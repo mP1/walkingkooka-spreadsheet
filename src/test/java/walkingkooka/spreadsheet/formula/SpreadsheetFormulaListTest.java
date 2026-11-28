@@ -339,6 +339,48 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
         );
     }
 
+    @Test
+    public void testTextIncludesEmptyString() {
+        this.textAndCheck(
+            SpreadsheetFormulaList.EMPTY.setElements(
+                Lists.of(
+                    SPREADSHEET_FORMULA1,
+                    SpreadsheetFormula.EMPTY,
+                    SPREADSHEET_FORMULA3
+                )
+            ),
+            "111,\"\"\"\"\"\",333" // empty double quoted inside double quotes
+        );
+    }
+
+    @Test
+    public void testTextIncludesQuotedEmptyString() {
+        this.textAndCheck(
+            SpreadsheetFormulaList.EMPTY.setElements(
+                Lists.of(
+                    SPREADSHEET_FORMULA1,
+                    SpreadsheetFormula.EMPTY.setText("\"\""),
+                    SPREADSHEET_FORMULA3
+                )
+            ),
+            "111,\"\"\"\"\"\"\"\"\"\"\"\"\"\",333"
+        );
+    }
+
+    @Test
+    public void testTextIncludesQuoted() {
+        this.textAndCheck(
+            SpreadsheetFormulaList.EMPTY.setElements(
+                Lists.of(
+                    SPREADSHEET_FORMULA1,
+                    SpreadsheetFormula.EMPTY.setText("\"hello\""),
+                    SPREADSHEET_FORMULA3
+                )
+            ),
+            "111,\"\"\"\"\"\"\"hello\"\"\"\"\"\"\",333"
+        );
+    }
+
     // fromCsvStringList...............................................................................................
 
     @Test
