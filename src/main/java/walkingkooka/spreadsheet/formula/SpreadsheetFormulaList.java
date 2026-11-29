@@ -23,6 +23,7 @@ import walkingkooka.collect.list.HasCsvStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringList;
+import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.text.HasText;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
@@ -52,8 +53,26 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
     public static SpreadsheetFormulaList fromCsvStringList(final CsvStringList csvStringList) {
         Objects.requireNonNull(csvStringList, "csvStringList");
 
+        return fromDelimiterSeparatedValues(
+            csvStringList,
+            csvStringList.delimiterSeparatedValuesKind()
+        );
+    }
+
+    public static SpreadsheetFormulaList fromTsvStringList(final TsvStringList tsvStringList) {
+        Objects.requireNonNull(tsvStringList, "tsvStringList");
+
+        return fromDelimiterSeparatedValues(
+            tsvStringList,
+            tsvStringList.delimiterSeparatedValuesKind()
+        );
+    }
+
+    private static SpreadsheetFormulaList fromDelimiterSeparatedValues(final List<String> strings,
+                                                                       final DelimiterSeparatedValuesKind<?> kind) {
+
         return new SpreadsheetFormulaList(
-            csvStringList.stream()
+            strings.stream()
                 .map(
                     (final String string) -> {
                         final String decoded;
@@ -61,13 +80,12 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
                         if (string.isEmpty()) {
                             decoded = null;
                         } else {
-                            decoded = DelimiterSeparatedValuesKind.COMMA.unescape(string);
+                            decoded = kind.unescape(string);
                         }
 
                         return decoded;
                     }
-                )
-                .collect(Collectors.toList())
+                ).collect(Collectors.toList())
         );
     }
 
