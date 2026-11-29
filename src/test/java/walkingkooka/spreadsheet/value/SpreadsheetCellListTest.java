@@ -28,7 +28,8 @@ import java.util.List;
 
 public final class SpreadsheetCellListTest implements ImmutableListTesting<SpreadsheetCellList, SpreadsheetCell>,
     IteratorTesting,
-    HasSpreadsheetCellTesting {
+    HasSpreadsheetCellTesting,
+    HasSpreadsheetCellValueKindTesting {
 
     private final static SpreadsheetCell CELL1 = SPREADSHEET_CELL;
 
@@ -237,6 +238,16 @@ public final class SpreadsheetCellListTest implements ImmutableListTesting<Sprea
         this.toStringAndCheck(
             SpreadsheetCellList.EMPTY.setElements(ELEMENTS),
             "[A1 valueType=text/Text currency=\"AUD\" currencyExchangeRater=\"test-currency-exchange-rater-111\" dateTimeSymbols=\"ampms=\"am\", \"pm\" monthNames=\"January\", \"February\", \"March\", \"April\", \"May\", \"June\", \"July\", \"August\", \"September\", \"October\", \"November\", \"December\" monthNameAbbreviations=\"Jan.\", \"Feb.\", \"Mar.\", \"Apr.\", \"May\", \"Jun.\", \"Jul.\", \"Aug.\", \"Sep.\", \"Oct.\", \"Nov.\", \"Dec.\" weekDayNames=\"Sunday\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\" weekDayNameAbbreviations=\"Sun.\", \"Mon.\", \"Tue.\", \"Wed.\", \"Thu.\", \"Fri.\", \"Sat.\"\" decimalNumberSymbols=\"negativeSign='-' positiveSign='+' zeroDigit='0' currencySymbol=\"$\" decimalSeparator='.' exponentSymbol=\"e\" groupSeparator=',' infinitySymbol=\"∞\" monetaryDecimalSeparator='.' nanSymbol=\"NaN\" percentSymbol='%' permillSymbol='‰'\" formatter=\"formatter-selector-111\" output=\"*output*\" locale=\"en_AU\" parser=\"parser-selector-111\" style={color=black} validator=\"absolute-url\", B2 valueType=number/Number currency=\"NZD\" currencyExchangeRater=\"test-different-currency-exchange-rater-222\" dateTimeSymbols=\"ampms=\"AM\", \"PM\" monthNames=\"January\", \"February\", \"March\", \"April\", \"May\", \"June\", \"July\", \"August\", \"September\", \"October\", \"November\", \"December\" monthNameAbbreviations=\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\" weekDayNames=\"Sunday\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\" weekDayNameAbbreviations=\"Sun\", \"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\"\" decimalNumberSymbols=\"negativeSign='-' positiveSign='+' zeroDigit='0' currencySymbol=\"$\" decimalSeparator='.' exponentSymbol=\"E\" groupSeparator=',' infinitySymbol=\"∞\" monetaryDecimalSeparator='.' nanSymbol=\"NaN\" percentSymbol='%' permillSymbol='‰'\" formatter=\"different-formatter-selector-222\" output=\"*different-output*\" locale=\"en_NZ\" parser=\"different-parser-selector-222\" style={color=white} validator=\"email-address\", C3, D4, E5]"
+        );
+    }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSpreadsheetCellValueKind() {
+        this.spreadsheetCellValueKindAndCheck(
+            SpreadsheetCellList.EMPTY,
+            SpreadsheetCellValueKind.CELL
         );
     }
 

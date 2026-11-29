@@ -28,7 +28,8 @@ import java.util.List;
  * An {@link walkingkooka.collect.list.ImmutableList} that may contain nullable {@link SpreadsheetCell}.
  */
 public final class SpreadsheetCellList extends AbstractList<SpreadsheetCell>
-    implements ImmutableListDefaults<SpreadsheetCellList, SpreadsheetCell> {
+    implements ImmutableListDefaults<SpreadsheetCellList, SpreadsheetCell>,
+    HasSpreadsheetCellValueKind {
 
     /**
      * Empty singleton
@@ -89,5 +90,12 @@ public final class SpreadsheetCellList extends AbstractList<SpreadsheetCell>
     @Override
     public void elementCheck(final SpreadsheetCell spreadsheetCell) {
         // allow nulls
+    }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return SpreadsheetCellValueKind.CELL;
     }
 }
