@@ -28,7 +28,8 @@ import java.util.List;
 
 public final class SpreadsheetCellValueListTest implements ImmutableListTesting<SpreadsheetCellValueList, Object>,
     IteratorTesting,
-    HasExpressionNumberKindTesting {
+    HasExpressionNumberKindTesting,
+    HasSpreadsheetCellValueKindTesting {
 
     private final static Object VALUE1 = "111";
 
@@ -237,6 +238,16 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
         this.toStringAndCheck(
             SpreadsheetCellValueList.EMPTY.setElements(ELEMENTS),
             "[111, 222, 2000-03-03, 444, 555]"
+        );
+    }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSpreadsheetCellValueKind() {
+        this.spreadsheetCellValueKindAndCheck(
+            SpreadsheetCellValueList.EMPTY.setElements(ELEMENTS),
+            SpreadsheetCellValueKind.VALUE
         );
     }
 
