@@ -176,7 +176,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     // HasContentType...................................................................................................
 
     @Override
-    public Optional<MediaType> contentType() {
+    public final Optional<MediaType> contentType() {
         return this.contentType;
     }
 
