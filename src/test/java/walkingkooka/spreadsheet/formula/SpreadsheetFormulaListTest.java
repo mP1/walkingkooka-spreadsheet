@@ -23,6 +23,7 @@ import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.HasCsvStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
@@ -451,6 +452,80 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
         this.checkEquals(
             expected,
             SpreadsheetFormulaList.fromCsvStringList(strings),
+            strings::toString
+        );
+    }
+
+    // fromTsvStringList...............................................................................................
+
+    @Test
+    public void testFromTsvStringListWithNullFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> SpreadsheetFormulaList.fromTsvStringList(null)
+        );
+    }
+
+    @Test
+    public void testFromTsvStringListWithEmpty() {
+        this.fromTsvStringList(
+            TsvStringList.EMPTY,
+            SpreadsheetFormulaList.EMPTY
+        );
+    }
+
+    @Test
+    public void testFromTsvStringListWithNotEmpty() {
+        final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
+            .concat(SPREADSHEET_FORMULA2);
+
+        this.fromTsvStringList(
+            spreadsheetFormulaList.tsvStringList(),
+            spreadsheetFormulaList
+        );
+    }
+
+    @Test
+    public void testFromTsvStringListWithNotEmptyWithEmptyString() {
+        final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
+            .concat(SpreadsheetFormula.EMPTY)
+            .concat(SPREADSHEET_FORMULA2);
+
+        this.fromTsvStringList(
+            spreadsheetFormulaList.tsvStringList(),
+            spreadsheetFormulaList
+        );
+    }
+
+    @Test
+    public void testFromTsvStringListWithNotEmptyWithEmptyQuotedString() {
+        final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
+            .concat(SpreadsheetFormula.EMPTY.setText("\"\""))
+            .concat(SPREADSHEET_FORMULA2);
+
+        this.fromTsvStringList(
+            spreadsheetFormulaList.tsvStringList(),
+            spreadsheetFormulaList
+        );
+    }
+
+    @Test
+    public void testFromTsvStringListWithFormulaExpression() {
+        final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
+            .concat(SpreadsheetFormula.EMPTY.setText("1+2+concat(\"hello\").concat(\"world\")"))
+            .concat(SPREADSHEET_FORMULA2);
+
+        this.fromTsvStringList(
+            spreadsheetFormulaList.tsvStringList(),
+            spreadsheetFormulaList
+        );
+    }
+
+    private void fromTsvStringList(final TsvStringList strings,
+                                   final SpreadsheetFormulaList expected) {
+        this.checkEquals(
+            expected,
+            SpreadsheetFormulaList.fromTsvStringList(strings),
             strings::toString
         );
     }
