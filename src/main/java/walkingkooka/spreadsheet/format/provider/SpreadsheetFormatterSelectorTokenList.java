@@ -100,12 +100,15 @@ public final class SpreadsheetFormatterSelectorTokenList extends AbstractList<Sp
     @Override
     public SpreadsheetFormatterSelectorTokenList subList(final int from,
                                                          final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceSpreadsheetFormatterSelectorTokens(
-                this.tokens.subList(
-                    from,
-                    to
+        return (SpreadsheetFormatterSelectorTokenList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceSpreadsheetFormatterSelectorTokens(
+                    this.tokens.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }

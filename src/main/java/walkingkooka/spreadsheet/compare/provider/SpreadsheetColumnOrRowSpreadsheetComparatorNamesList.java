@@ -134,12 +134,15 @@ public final class SpreadsheetColumnOrRowSpreadsheetComparatorNamesList extends 
     @Override
     public SpreadsheetColumnOrRowSpreadsheetComparatorNamesList subList(final int from,
                                                                         final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            new SpreadsheetColumnOrRowSpreadsheetComparatorNamesList(
-                this.comparators.subList(
-                    from,
-                    to
+        return (SpreadsheetColumnOrRowSpreadsheetComparatorNamesList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> new SpreadsheetColumnOrRowSpreadsheetComparatorNamesList(
+                    this.comparators.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }

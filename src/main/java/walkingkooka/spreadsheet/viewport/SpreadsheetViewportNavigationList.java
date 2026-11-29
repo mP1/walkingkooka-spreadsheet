@@ -120,12 +120,15 @@ public final class SpreadsheetViewportNavigationList extends AbstractList<Spread
     @Override
     public SpreadsheetViewportNavigationList subList(final int from,
                                                      final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceSpreadsheetViewportNavigations(
-                this.list.subList(
-                    from,
-                    to
+        return (SpreadsheetViewportNavigationList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceSpreadsheetViewportNavigations(
+                    this.list.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }

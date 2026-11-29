@@ -126,12 +126,15 @@ final class SpreadsheetColumnOrRowSpreadsheetComparatorsList extends AbstractLis
     @Override
     public SpreadsheetColumnOrRowSpreadsheetComparatorsList subList(final int from,
                                                                     final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            new SpreadsheetColumnOrRowSpreadsheetComparatorsList(
-                this.comparators.subList(
-                    from,
-                    to
+        return (SpreadsheetColumnOrRowSpreadsheetComparatorsList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> new SpreadsheetColumnOrRowSpreadsheetComparatorsList(
+                    this.comparators.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }

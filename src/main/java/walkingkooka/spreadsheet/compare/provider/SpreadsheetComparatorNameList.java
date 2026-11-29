@@ -99,12 +99,15 @@ public final class SpreadsheetComparatorNameList extends AbstractList<Spreadshee
     @Override
     public SpreadsheetComparatorNameList subList(final int from,
                                                  final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceSpreadsheetComparatorNames(
-                this.names.subList(
-                    from,
-                    to
+        return (SpreadsheetComparatorNameList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceSpreadsheetComparatorNames(
+                    this.names.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }

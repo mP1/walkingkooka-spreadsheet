@@ -86,12 +86,15 @@ public final class SpreadsheetFormatterSelectorList extends AbstractList<Spreads
     @Override
     public SpreadsheetFormatterSelectorList subList(final int from,
                                                     final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceSpreadsheetFormatterSelectors(
-                this.list.subList(
-                    from,
-                    to
+        return (SpreadsheetFormatterSelectorList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceSpreadsheetFormatterSelectors(
+                    this.list.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
