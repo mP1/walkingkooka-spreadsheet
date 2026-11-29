@@ -401,23 +401,48 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
 
     @Test
     public void testFromCsvStringListWithNotEmpty() {
+        final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
+            .concat(SPREADSHEET_FORMULA2);
+
         this.fromCsvStringList(
-            CsvStringList.EMPTY.concat(SPREADSHEET_FORMULA1.text())
-                .concat(SPREADSHEET_FORMULA2.text()),
-            SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
-                .concat(SPREADSHEET_FORMULA2)
+            spreadsheetFormulaList.csvStringList(),
+            spreadsheetFormulaList
         );
     }
 
     @Test
-    public void testFromCsvStringListWithNotEmptyWithEmpty() {
+    public void testFromCsvStringListWithNotEmptyWithEmptyString() {
+        final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
+            .concat(SpreadsheetFormula.EMPTY)
+            .concat(SPREADSHEET_FORMULA2);
+
         this.fromCsvStringList(
-            CsvStringList.EMPTY.concat(SPREADSHEET_FORMULA1.text())
-                .concat("")
-                .concat(SPREADSHEET_FORMULA2.text()),
-            SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
-                .concat(SpreadsheetFormula.EMPTY)
-                .concat(SPREADSHEET_FORMULA2)
+            spreadsheetFormulaList.csvStringList(),
+            spreadsheetFormulaList
+        );
+    }
+
+    @Test
+    public void testFromCsvStringListWithNotEmptyWithEmptyQuotedString() {
+        final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
+            .concat(SpreadsheetFormula.EMPTY.setText("\"\""))
+            .concat(SPREADSHEET_FORMULA2);
+
+        this.fromCsvStringList(
+            spreadsheetFormulaList.csvStringList(),
+            spreadsheetFormulaList
+        );
+    }
+
+    @Test
+    public void testFromCsvStringListWithFormulaExpression() {
+        final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
+            .concat(SpreadsheetFormula.EMPTY.setText("1+2+concat(\"hello\").concat(\"world\")"))
+            .concat(SPREADSHEET_FORMULA2);
+
+        this.fromCsvStringList(
+            spreadsheetFormulaList.csvStringList(),
+            spreadsheetFormulaList
         );
     }
 

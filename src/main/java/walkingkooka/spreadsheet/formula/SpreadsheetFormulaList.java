@@ -33,6 +33,7 @@ import java.util.AbstractList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * An {@link walkingkooka.collect.list.ImmutableList} that may contain nullable {@link SpreadsheetFormula}.
@@ -49,8 +50,24 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
     public final static SpreadsheetFormulaList EMPTY = new SpreadsheetFormulaList(Lists.empty());
 
     public static SpreadsheetFormulaList fromCsvStringList(final CsvStringList csvStringList) {
+        Objects.requireNonNull(csvStringList, "csvStringList");
+
         return new SpreadsheetFormulaList(
-            Objects.requireNonNull(csvStringList, "csvStringList")
+            csvStringList.stream()
+                .map(
+                    (final String string) -> {
+                        final String decoded;
+
+                        if (string.isEmpty()) {
+                            decoded = null;
+                        } else {
+                            decoded = DelimiterSeparatedValuesKind.COMMA.unescape(string);
+                        }
+
+                        return decoded;
+                    }
+                )
+                .collect(Collectors.toList())
         );
     }
 
