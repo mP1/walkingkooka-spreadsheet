@@ -22,6 +22,8 @@ import walkingkooka.collect.list.HasCsvStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
+import walkingkooka.spreadsheet.value.HasSpreadsheetCellValueKind;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.text.CharSequences;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
@@ -39,7 +41,8 @@ import java.util.stream.Collectors;
  */
 public final class SpreadsheetFormatterSelectorList extends AbstractList<SpreadsheetFormatterSelector>
     implements ImmutableListDefaults<SpreadsheetFormatterSelectorList, SpreadsheetFormatterSelector>,
-    HasCsvStringListTsvStringList {
+    HasCsvStringListTsvStringList,
+    HasSpreadsheetCellValueKind {
 
     public static SpreadsheetFormatterSelectorList fromStringLikeList(final StringLikeList stringLikeList) {
         Objects.requireNonNull(stringLikeList, "stringLikeList");
@@ -150,5 +153,12 @@ public final class SpreadsheetFormatterSelectorList extends AbstractList<Spreads
                 CsvStringList.class
             )
         );
+    }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return SpreadsheetCellValueKind.FORMATTER;
     }
 }

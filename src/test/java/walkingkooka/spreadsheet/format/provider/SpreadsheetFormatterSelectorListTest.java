@@ -25,6 +25,8 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.spreadsheet.value.HasSpreadsheetCellTesting;
+import walkingkooka.spreadsheet.value.HasSpreadsheetCellValueKindTesting;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
@@ -37,6 +39,7 @@ public final class SpreadsheetFormatterSelectorListTest implements ImmutableList
     HasCsvStringListTsvStringListTesting2<SpreadsheetFormatterSelectorList>,
     HasOptionalSpreadsheetFormatterSelectorTesting,
     HasSpreadsheetCellTesting,
+    HasSpreadsheetCellValueKindTesting,
     JsonNodeMarshallerTesting<SpreadsheetFormatterSelectorList> {
 
     private final static SpreadsheetFormatterSelector SPREADSHEET_FORMATTER_SELECTOR1 = FORMATTER_SELECTOR;
@@ -291,6 +294,16 @@ public final class SpreadsheetFormatterSelectorListTest implements ImmutableList
     @Override
     public SpreadsheetFormatterSelectorList createJsonNodeMarshallingValue() {
         return this.createList();
+    }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSpreadsheetCellValueKind() {
+        this.spreadsheetCellValueKindAndCheck(
+            SpreadsheetFormatterSelectorList.EMPTY,
+            SpreadsheetCellValueKind.FORMATTER
+        );
     }
 
     // class............................................................................................................
