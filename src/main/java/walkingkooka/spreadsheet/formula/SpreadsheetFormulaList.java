@@ -140,12 +140,15 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
     @Override
     public SpreadsheetFormulaList subList(final int from,
                                           final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceSpreadsheetFormulas(
-                this.formulas.subList(
-                    from,
-                    to
+        return (SpreadsheetFormulaList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceSpreadsheetFormulas(
+                    this.formulas.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }

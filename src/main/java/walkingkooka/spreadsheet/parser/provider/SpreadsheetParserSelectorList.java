@@ -86,12 +86,15 @@ public final class SpreadsheetParserSelectorList extends AbstractList<Spreadshee
     @Override
     public SpreadsheetParserSelectorList subList(final int from,
                                                  final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceSpreadsheetParserSelectors(
-                this.list.subList(
-                    from,
-                    to
+        return (SpreadsheetParserSelectorList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceSpreadsheetParserSelectors(
+                    this.list.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }

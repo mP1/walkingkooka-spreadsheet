@@ -95,12 +95,15 @@ public final class SpreadsheetFormatterSampleList extends AbstractList<Spreadshe
     @Override
     public SpreadsheetFormatterSampleList subList(final int from,
                                                   final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceSpreadsheetFormatterSamples(
-                this.samples.subList(
-                    from,
-                    to
+        return (SpreadsheetFormatterSampleList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceSpreadsheetFormatterSamples(
+                    this.samples.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }

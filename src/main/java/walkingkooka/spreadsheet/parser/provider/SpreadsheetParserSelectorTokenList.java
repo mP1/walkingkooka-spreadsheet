@@ -99,12 +99,15 @@ public final class SpreadsheetParserSelectorTokenList extends AbstractList<Sprea
     @Override
     public SpreadsheetParserSelectorTokenList subList(final int from,
                                                       final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceSpreadsheetParserSelectorTokens(
-                this.tokens.subList(
-                    from,
-                    to
+        return (SpreadsheetParserSelectorTokenList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceSpreadsheetParserSelectorTokens(
+                    this.tokens.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
