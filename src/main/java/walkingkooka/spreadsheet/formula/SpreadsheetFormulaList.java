@@ -24,6 +24,8 @@ import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.collect.list.TsvStringList;
+import walkingkooka.spreadsheet.value.HasSpreadsheetCellValueKind;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.text.HasText;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
@@ -43,6 +45,7 @@ import java.util.stream.Collectors;
 public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormula>
     implements ImmutableListDefaults<SpreadsheetFormulaList, SpreadsheetFormula>,
     HasCsvStringListTsvStringList,
+    HasSpreadsheetCellValueKind,
     HasText {
 
     /**
@@ -215,5 +218,12 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
             SpreadsheetFormulaList::marshall,
             SpreadsheetFormulaList.class
         );
+    }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return SpreadsheetCellValueKind.FORMULA;
     }
 }
