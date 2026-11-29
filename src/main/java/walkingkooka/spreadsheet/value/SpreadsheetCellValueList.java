@@ -80,14 +80,14 @@ public final class SpreadsheetCellValueList extends AbstractList<Object>
             );
     }
 
-    private SpreadsheetCellValueList replaceValues(final List<Object> spreadsheetFormulas) {
-        return spreadsheetFormulas.isEmpty() ?
+    private SpreadsheetCellValueList replaceValues(final List<Object> values) {
+        return values.isEmpty() ?
             EMPTY :
-            new SpreadsheetCellValueList(spreadsheetFormulas);
+            new SpreadsheetCellValueList(values);
     }
 
     @Override
-    public void elementCheck(final Object spreadsheetFormula) {
+    public void elementCheck(final Object value) {
         // allow nulls
     }
 }
