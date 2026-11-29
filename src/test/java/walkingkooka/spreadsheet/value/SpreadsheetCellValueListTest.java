@@ -1,0 +1,249 @@
+/*
+ * Copyright 2019 Miroslav Pokorny (github.com/mP1)
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+package walkingkooka.spreadsheet.value;
+
+import org.junit.jupiter.api.Test;
+import walkingkooka.collect.iterator.IteratorTesting;
+import walkingkooka.collect.list.ImmutableListTesting;
+import walkingkooka.collect.list.Lists;
+import walkingkooka.tree.expression.HasExpressionNumberKindTesting;
+
+import java.time.LocalDate;
+import java.util.List;
+
+public final class SpreadsheetCellValueListTest implements ImmutableListTesting<SpreadsheetCellValueList, Object>,
+    IteratorTesting,
+    HasExpressionNumberKindTesting {
+
+    private final static Object VALUE1 = "111";
+
+    private final static Object VALUE2 = EXPRESSION_NUMBER_KIND.create(222);
+
+    private final static Object VALUE3 = LocalDate.of(2000, 3, 3);
+
+    private final static Object VALUE4 = 444;
+
+    private final static Object VALUE5 = 555;
+
+    // get..............................................................................................................
+
+    @Test
+    public void testGet() {
+        this.getAndCheck(
+            new SpreadsheetCellValueList(
+                Lists.of(
+                    VALUE1,
+                    VALUE2
+                )
+            ),
+            0,
+            VALUE1
+        );
+    }
+
+    @Test
+    public void testGetNull() {
+        this.getAndCheck(
+            new SpreadsheetCellValueList(
+                Lists.of(
+                    VALUE1,
+                    null
+                )
+            ),
+            1,
+            null
+        );
+    }
+
+    // iterator.........................................................................................................
+
+    @Test
+    public void testIterator() {
+        this.iterateAndCheck(
+            SpreadsheetCellValueList.EMPTY.setElements(
+                Lists.of(
+                    VALUE1,
+                    VALUE2,
+                    VALUE3,
+                    VALUE4,
+                    VALUE5
+                )
+            ).iterator(),
+            VALUE1,
+            VALUE2,
+            VALUE3,
+            VALUE4,
+            VALUE5
+        );
+    }
+
+
+    @Test
+    public void testIteratorIncludesNull() {
+        this.iterateAndCheck(
+            SpreadsheetCellValueList.EMPTY.setElements(
+                Lists.of(
+                    VALUE1,
+                    null,
+                    VALUE3,
+                    VALUE4,
+                    VALUE5
+                )
+            ).iterator(),
+            VALUE1,
+            null,
+            VALUE3,
+            VALUE4,
+            VALUE5
+        );
+    }
+
+    // setElements......................................................................................................
+
+    @Test
+    public void testSetElementsWithListIncludesNull() {
+        this.setElementsAndCheck(
+            new SpreadsheetCellValueList(
+                Lists.of(
+                    VALUE1
+                )
+            ),
+            Lists.of(
+                VALUE2,
+                null
+            ),
+            new SpreadsheetCellValueList(
+                Lists.of(
+                    VALUE2,
+                    null
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSetElementsWithDifferent() {
+        this.setElementsAndCheck(
+            new SpreadsheetCellValueList(
+                Lists.of(
+                    VALUE1
+                )
+            ),
+            Lists.of(VALUE2),
+            new SpreadsheetCellValueList(
+                Lists.of(
+                    VALUE2
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSetElementsWithDifferentEmpty() {
+        this.setElementsAndCheck(
+            new SpreadsheetCellValueList(
+                Lists.of(
+                    VALUE1
+                )
+            ),
+            Lists.empty(),
+            SpreadsheetCellValueList.EMPTY
+        );
+    }
+
+    // subList..........................................................................................................
+
+    private final static List<Object> ELEMENTS = Lists.of(
+        VALUE1,
+        VALUE2,
+        VALUE3,
+        VALUE4,
+        VALUE5
+    );
+
+    @Test
+    public void testSubList() {
+        this.subListAndCheck(
+            SpreadsheetCellValueList.EMPTY.setElements(ELEMENTS),
+            0,
+            2,
+            new SpreadsheetCellValueList(
+                Lists.of(
+                    VALUE1,
+                    VALUE2
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSubList2() {
+        this.subListAndCheck(
+            SpreadsheetCellValueList.EMPTY.setElements(ELEMENTS),
+            2,
+            4,
+            new SpreadsheetCellValueList(
+                Lists.of(
+                    VALUE3,
+                    VALUE4
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSubListSubList() {
+        this.subListAndCheck(
+            SpreadsheetCellValueList.EMPTY.setElements(ELEMENTS)
+                .subList(
+                    1,
+                    4
+                ), // 2, 3, 4
+            1,
+            3,
+            new SpreadsheetCellValueList(
+                Lists.of(
+                    VALUE3,
+                    VALUE4
+                )
+            )
+        );
+    }
+
+    @Override
+    public SpreadsheetCellValueList createList() {
+        return SpreadsheetCellValueList.EMPTY;
+    }
+
+    // toString.........................................................................................................
+
+    @Test
+    public void testToString() {
+        this.toStringAndCheck(
+            SpreadsheetCellValueList.EMPTY.setElements(ELEMENTS),
+            "[111, 222, 2000-03-03, 444, 555]"
+        );
+    }
+
+    // class............................................................................................................
+
+    @Override
+    public Class<SpreadsheetCellValueList> type() {
+        return SpreadsheetCellValueList.class;
+    }
+}
