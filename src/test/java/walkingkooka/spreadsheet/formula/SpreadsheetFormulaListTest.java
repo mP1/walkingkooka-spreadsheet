@@ -24,6 +24,8 @@ import walkingkooka.collect.list.HasCsvStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.TsvStringList;
+import walkingkooka.spreadsheet.value.HasSpreadsheetCellValueKindTesting;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
@@ -36,6 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetFormulaListTest implements ImmutableListTesting<SpreadsheetFormulaList, SpreadsheetFormula>,
     IteratorTesting,
     HasCsvStringListTsvStringListTesting2<SpreadsheetFormulaList>,
+    HasSpreadsheetCellValueKindTesting,
     HasTextTesting,
     JsonNodeMarshallerTesting<SpreadsheetFormulaList> {
 
@@ -562,6 +565,16 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
         return SpreadsheetFormulaList.EMPTY.setElements(ELEMENTS)
             .concat(null)
             .concat(SpreadsheetFormula.EMPTY);
+    }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSpreadsheetCellValueKind() {
+        this.spreadsheetCellValueKindAndCheck(
+            this.createList(),
+            SpreadsheetCellValueKind.FORMULA
+        );
     }
 
     // class............................................................................................................
