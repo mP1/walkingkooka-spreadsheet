@@ -218,7 +218,7 @@ public final class SpreadsheetColumnTest extends SpreadsheetColumnOrRowTestCase<
         this.toStringAndCheck(
             REFERENCE.column()
                 .setHidden(true),
-            "A hidden=true"
+            "A hidden"
         );
     }
 

@@ -714,7 +714,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
                 .setAnchoredSelection(
                     SpreadsheetViewport.NO_ANCHORED_SELECTION
                 ),
-            "home: A1 width: 100.0 height: 50.0 includeFrozenColumnsRows: true"
+            "home: A1 width: 100.0 height: 50.0 includeFrozenColumnsRows"
         );
     }
 
