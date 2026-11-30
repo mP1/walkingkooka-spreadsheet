@@ -17,11 +17,16 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.currency.CurrencyList;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
+import walkingkooka.currency.provider.CurrencyExchangeRaterSelectorList;
 import walkingkooka.datetime.DateTimeSymbols;
+import walkingkooka.datetime.DateTimeSymbolsList;
 import walkingkooka.io.FileExtension;
 import walkingkooka.io.HasFileExtension;
+import walkingkooka.locale.LocaleList;
 import walkingkooka.math.DecimalNumberSymbols;
+import walkingkooka.math.DecimalNumberSymbolsList;
 import walkingkooka.net.header.HasContentType;
 import walkingkooka.net.header.MediaType;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
@@ -31,12 +36,17 @@ import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.text.CaseKind;
 import walkingkooka.text.CharSequences;
 import walkingkooka.tree.text.TextNode;
+import walkingkooka.tree.text.TextNodeList;
 import walkingkooka.tree.text.TextStyle;
+import walkingkooka.tree.text.TextStyleList;
 import walkingkooka.validation.ValueType;
+import walkingkooka.validation.ValueTypeList;
 import walkingkooka.validation.provider.ValidatorSelector;
+import walkingkooka.validation.provider.ValidatorSelectorList;
 
 import java.util.Arrays;
 import java.util.Currency;
+import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
@@ -200,6 +210,64 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     }
 
     private final String fileExtensionText;
+
+    // fromList.........................................................................................................
+
+    /**
+     * Because different list types belong to other projects, it is not possible for all of them to implement
+     * {@link HasSpreadsheetCellValueKind}, so the body of this method must also include some instanceof checks.
+     * Passing an unknown or invalid list type will return {@link Optional#empty()}.
+     */
+    public static Optional<SpreadsheetCellValueKind> fromList(final List<?> list) {
+        Objects.requireNonNull(list, "list");
+
+        final SpreadsheetCellValueKind spreadsheetCellValueKind;
+
+        if (list instanceof HasSpreadsheetCellValueKind) {
+            spreadsheetCellValueKind = ((HasSpreadsheetCellValueKind) list)
+                .spreadsheetCellValueKind();
+        } else {
+            if (list instanceof CurrencyList) {
+                spreadsheetCellValueKind = CURRENCY;
+            } else {
+                if (list instanceof CurrencyExchangeRaterSelectorList) {
+                    spreadsheetCellValueKind = CURRENCY_EXCHANGE_RATER;
+                } else {
+                    if (list instanceof DateTimeSymbolsList) {
+                        spreadsheetCellValueKind = DATE_TIME_SYMBOLS;
+                    } else {
+                        if (list instanceof DecimalNumberSymbolsList) {
+                            spreadsheetCellValueKind = DECIMAL_NUMBER_SYMBOLS;
+                        } else {
+                            if (list instanceof LocaleList) {
+                                spreadsheetCellValueKind = LOCALE;
+                            } else {
+                                if (list instanceof TextNodeList) {
+                                    spreadsheetCellValueKind = OUTPUT;
+                                } else {
+                                    if (list instanceof TextStyleList) {
+                                        spreadsheetCellValueKind = STYLE;
+                                    } else {
+                                        if (list instanceof ValidatorSelectorList) {
+                                            spreadsheetCellValueKind = VALIDATOR;
+                                        } else {
+                                            if (list instanceof ValueTypeList) {
+                                                spreadsheetCellValueKind = VALUE_TYPE;
+                                            } else {
+                                                spreadsheetCellValueKind = null;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return Optional.ofNullable(spreadsheetCellValueKind);
+    }
 
     // fromFileExtension................................................................................................
 

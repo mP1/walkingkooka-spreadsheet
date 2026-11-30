@@ -19,24 +19,38 @@ package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.HasValueTesting;
+import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.set.Sets;
+import walkingkooka.currency.CurrencyList;
 import walkingkooka.currency.HasCurrencyTesting;
+import walkingkooka.currency.provider.CurrencyExchangeRaterSelectorList;
 import walkingkooka.currency.provider.HasOptionalCurrencyExchangeRaterSelectorTesting;
+import walkingkooka.datetime.DateTimeSymbolsList;
 import walkingkooka.datetime.HasDateTimeSymbolsTesting;
 import walkingkooka.io.FileExtension;
 import walkingkooka.io.HasFileExtensionTesting;
+import walkingkooka.locale.LocaleList;
+import walkingkooka.math.DecimalNumberSymbolsList;
 import walkingkooka.math.HasDecimalNumberSymbolsTesting;
 import walkingkooka.net.header.HasContentTypeTesting;
 import walkingkooka.net.header.MediaType;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.format.provider.HasOptionalSpreadsheetFormatterSelectorTesting;
+import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelectorList;
+import walkingkooka.spreadsheet.formula.SpreadsheetFormulaList;
 import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
 import walkingkooka.spreadsheet.parser.provider.HasOptionalSpreadsheetParserSelectorTesting;
+import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelectorList;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
+import walkingkooka.tree.text.TextNodeList;
+import walkingkooka.tree.text.TextStyleList;
 import walkingkooka.validation.HasOptionalValueTypeTesting;
+import walkingkooka.validation.ValueTypeList;
 import walkingkooka.validation.provider.HasOptionalValidatorSelectorTesting;
+import walkingkooka.validation.provider.ValidatorSelectorList;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
@@ -634,6 +648,159 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.spreadsheetCellValueKindAndCheck(
             SpreadsheetCellValueKind.CURRENCY,
             SpreadsheetCellValueKind.CURRENCY
+        );
+    }
+
+    // fromList.........................................................................................................
+
+    @Test
+    public void testFromListWithNullFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> SpreadsheetCellValueKind.fromList(null)
+        );
+    }
+
+    @Test
+    public void testFromListWithArrayList() {
+        this.fromListAndCheck(
+            Lists.array()
+        );
+    }
+
+    @Test
+    public void testFromListWithSpreadsheetCellList() {
+        this.fromListAndCheck(
+            SpreadsheetCellList.EMPTY,
+            SpreadsheetCellValueKind.CELL
+        );
+    }
+
+    @Test
+    public void testFromListWithCurrencyList() {
+        this.fromListAndCheck(
+            CurrencyList.EMPTY,
+            SpreadsheetCellValueKind.CURRENCY
+        );
+    }
+
+    @Test
+    public void testFromListWithCurrencyExchangeRaterSelectorList() {
+        this.fromListAndCheck(
+            CurrencyExchangeRaterSelectorList.EMPTY,
+            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER
+        );
+    }
+
+    @Test
+    public void testFromListWithDateTimeSymbolsList() {
+        this.fromListAndCheck(
+            DateTimeSymbolsList.EMPTY,
+            SpreadsheetCellValueKind.DATE_TIME_SYMBOLS
+        );
+    }
+
+    @Test
+    public void testFromListWithDecimalNumberSymbolsList() {
+        this.fromListAndCheck(
+            DecimalNumberSymbolsList.EMPTY,
+            SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS
+        );
+    }
+
+    @Test
+    public void testFromListWithSpreadsheetFormatterSelectorList() {
+        this.fromListAndCheck(
+            SpreadsheetFormatterSelectorList.EMPTY,
+            SpreadsheetCellValueKind.FORMATTER
+        );
+    }
+
+    @Test
+    public void testFromListWithSpreadsheetFormulaList() {
+        this.fromListAndCheck(
+            SpreadsheetFormulaList.EMPTY,
+            SpreadsheetCellValueKind.FORMULA
+        );
+    }
+
+    @Test
+    public void testFromListWithLocaleList() {
+        this.fromListAndCheck(
+            LocaleList.EMPTY,
+            SpreadsheetCellValueKind.LOCALE
+        );
+    }
+
+    @Test
+    public void testFromListWithTextNodeList() {
+        this.fromListAndCheck(
+            TextNodeList.EMPTY,
+            SpreadsheetCellValueKind.OUTPUT
+        );
+    }
+
+    @Test
+    public void testFromListWithSpreadsheetParserSelectorList() {
+        this.fromListAndCheck(
+            SpreadsheetParserSelectorList.EMPTY,
+            SpreadsheetCellValueKind.PARSER
+        );
+    }
+
+    @Test
+    public void testFromListWithTextStyleList() {
+        this.fromListAndCheck(
+            TextStyleList.EMPTY,
+            SpreadsheetCellValueKind.STYLE
+        );
+    }
+
+    @Test
+    public void testFromListWithValidatorSelectorList() {
+        this.fromListAndCheck(
+            ValidatorSelectorList.EMPTY,
+            SpreadsheetCellValueKind.VALIDATOR
+        );
+    }
+
+    @Test
+    public void testFromListWithSpreadsheetCellValueList() {
+        this.fromListAndCheck(
+            SpreadsheetCellValueList.EMPTY,
+            SpreadsheetCellValueKind.VALUE
+        );
+    }
+
+    @Test
+    public void testFromListWithValueTypeList() {
+        this.fromListAndCheck(
+            ValueTypeList.EMPTY,
+            SpreadsheetCellValueKind.VALUE_TYPE
+        );
+    }
+
+    private void fromListAndCheck(final List<?> list) {
+        this.fromListAndCheck(
+            list,
+            Optional.empty()
+        );
+    }
+
+    private void fromListAndCheck(final List<?> list,
+                                  final SpreadsheetCellValueKind expected) {
+        this.fromListAndCheck(
+            list,
+            Optional.of(expected)
+        );
+    }
+
+    private void fromListAndCheck(final List<?> list,
+                                  final Optional<SpreadsheetCellValueKind> expected) {
+        this.checkEquals(
+            expected,
+            SpreadsheetCellValueKind.fromList(list),
+            list::toString
         );
     }
 
