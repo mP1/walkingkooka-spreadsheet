@@ -19,6 +19,10 @@ package walkingkooka.spreadsheet.value;
 
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.AbstractList;
 import java.util.Collection;
@@ -97,5 +101,27 @@ public final class SpreadsheetCellValueList extends AbstractList<Object>
     @Override
     public SpreadsheetCellValueKind spreadsheetCellValueKind() {
         return SpreadsheetCellValueKind.VALUE;
+    }
+
+    // json.............................................................................................................
+
+    static {
+        JsonNodeContext.register(
+            JsonNodeContext.computeTypeName(SpreadsheetCellValueList.class),
+            SpreadsheetCellValueList::unmarshall,
+            SpreadsheetCellValueList::marshall,
+            SpreadsheetCellValueList.class
+        );
+    }
+
+    private JsonNode marshall(final JsonNodeMarshallContext context) {
+        return context.marshallCollectionWithType(this);
+    }
+
+    static SpreadsheetCellValueList unmarshall(final JsonNode node,
+                                               final JsonNodeUnmarshallContext context) {
+        return EMPTY.setElements(
+            context.unmarshallListWithType(node)
+        );
     }
 }
