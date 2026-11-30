@@ -93,17 +93,17 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
     },
 
-    FORMULA(SpreadsheetMediaTypes.MEMORY_FORMULA) {
-        @Override
-        public SpreadsheetFormula cellValue(final SpreadsheetCell cell) {
-            return cell.formula();
-        }
-    },
-
     FORMATTER(SpreadsheetMediaTypes.MEMORY_FORMATTER) {
         @Override
         public Optional<SpreadsheetFormatterSelector> cellValue(final SpreadsheetCell cell) {
             return cell.formatter();
+        }
+    },
+
+    FORMULA(SpreadsheetMediaTypes.MEMORY_FORMULA) {
+        @Override
+        public SpreadsheetFormula cellValue(final SpreadsheetCell cell) {
+            return cell.formula();
         }
     },
 
