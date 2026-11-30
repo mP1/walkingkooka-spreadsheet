@@ -73,6 +73,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetLabelNameSet;
 import walkingkooka.spreadsheet.reference.SpreadsheetRowReferenceSet;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
+import walkingkooka.spreadsheet.value.SpreadsheetCellList;
 import walkingkooka.spreadsheet.value.SpreadsheetColumn;
 import walkingkooka.spreadsheet.value.SpreadsheetErrorKind;
 import walkingkooka.spreadsheet.value.SpreadsheetRow;
@@ -252,6 +253,7 @@ public final class SpreadsheetStartup implements PublicStaticHelper {
 
         SpreadsheetMetadata.EMPTY.id();
 
+        SpreadsheetCellList.EMPTY.size();
         SpreadsheetFormulaList.EMPTY.size();
     }
 

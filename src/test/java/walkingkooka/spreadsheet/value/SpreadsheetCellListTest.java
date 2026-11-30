@@ -23,13 +23,17 @@ import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.List;
 
 public final class SpreadsheetCellListTest implements ImmutableListTesting<SpreadsheetCellList, SpreadsheetCell>,
     IteratorTesting,
     HasSpreadsheetCellTesting,
-    HasSpreadsheetCellValueKindTesting {
+    HasSpreadsheetCellValueKindTesting,
+    JsonNodeMarshallerTesting<SpreadsheetCellList> {
 
     private final static SpreadsheetCell CELL1 = SPREADSHEET_CELL;
 
@@ -249,6 +253,201 @@ public final class SpreadsheetCellListTest implements ImmutableListTesting<Sprea
             SpreadsheetCellList.EMPTY,
             SpreadsheetCellValueKind.CELL
         );
+    }
+
+    // json.............................................................................................................
+
+    @Test
+    public void testMarshall() {
+        this.marshallAndCheck(
+            this.createJsonNodeMarshallingValue(),
+            "[\n" +
+                "  {\n" +
+                "    \"A1\": {\n" +
+                "      \"formula\": {\n" +
+                "        \"valueType\": \"Text\"\n" +
+                "      },\n" +
+                "      \"currency\": \"AUD\",\n" +
+                "      \"currencyExchangeRater\": \"test-currency-exchange-rater-111\",\n" +
+                "      \"dateTimeSymbols\": {\n" +
+                "        \"ampms\": [\n" +
+                "          \"am\",\n" +
+                "          \"pm\"\n" +
+                "        ],\n" +
+                "        \"monthNames\": [\n" +
+                "          \"January\",\n" +
+                "          \"February\",\n" +
+                "          \"March\",\n" +
+                "          \"April\",\n" +
+                "          \"May\",\n" +
+                "          \"June\",\n" +
+                "          \"July\",\n" +
+                "          \"August\",\n" +
+                "          \"September\",\n" +
+                "          \"October\",\n" +
+                "          \"November\",\n" +
+                "          \"December\"\n" +
+                "        ],\n" +
+                "        \"monthNameAbbreviations\": [\n" +
+                "          \"Jan.\",\n" +
+                "          \"Feb.\",\n" +
+                "          \"Mar.\",\n" +
+                "          \"Apr.\",\n" +
+                "          \"May\",\n" +
+                "          \"Jun.\",\n" +
+                "          \"Jul.\",\n" +
+                "          \"Aug.\",\n" +
+                "          \"Sep.\",\n" +
+                "          \"Oct.\",\n" +
+                "          \"Nov.\",\n" +
+                "          \"Dec.\"\n" +
+                "        ],\n" +
+                "        \"weekDayNames\": [\n" +
+                "          \"Sunday\",\n" +
+                "          \"Monday\",\n" +
+                "          \"Tuesday\",\n" +
+                "          \"Wednesday\",\n" +
+                "          \"Thursday\",\n" +
+                "          \"Friday\",\n" +
+                "          \"Saturday\"\n" +
+                "        ],\n" +
+                "        \"weekDayNameAbbreviations\": [\n" +
+                "          \"Sun.\",\n" +
+                "          \"Mon.\",\n" +
+                "          \"Tue.\",\n" +
+                "          \"Wed.\",\n" +
+                "          \"Thu.\",\n" +
+                "          \"Fri.\",\n" +
+                "          \"Sat.\"\n" +
+                "        ]\n" +
+                "      },\n" +
+                "      \"decimalNumberSymbols\": {\n" +
+                "        \"negativeSign\": \"-\",\n" +
+                "        \"positiveSign\": \"+\",\n" +
+                "        \"zeroDigit\": \"0\",\n" +
+                "        \"currencySymbol\": \"$\",\n" +
+                "        \"decimalSeparator\": \".\",\n" +
+                "        \"exponentSymbol\": \"e\",\n" +
+                "        \"groupSeparator\": \",\",\n" +
+                "        \"infinitySymbol\": \"∞\",\n" +
+                "        \"monetaryDecimalSeparator\": \".\",\n" +
+                "        \"nanSymbol\": \"NaN\",\n" +
+                "        \"percentSymbol\": \"%\",\n" +
+                "        \"permillSymbol\": \"‰\"\n" +
+                "      },\n" +
+                "      \"formatter\": \"formatter-selector-111\",\n" +
+                "      \"locale\": \"en-AU\",\n" +
+                "      \"output\": {\n" +
+                "        \"type\": \"text\",\n" +
+                "        \"value\": \"*output*\"\n" +
+                "      },\n" +
+                "      \"parser\": \"parser-selector-111\",\n" +
+                "      \"style\": \"color: black\",\n" +
+                "      \"validator\": \"absolute-url\"\n" +
+                "    }\n" +
+                "  },\n" +
+                "  {\n" +
+                "    \"B2\": {\n" +
+                "      \"formula\": {\n" +
+                "        \"valueType\": \"Number\"\n" +
+                "      },\n" +
+                "      \"currency\": \"NZD\",\n" +
+                "      \"currencyExchangeRater\": \"test-different-currency-exchange-rater-222\",\n" +
+                "      \"dateTimeSymbols\": {\n" +
+                "        \"ampms\": [\n" +
+                "          \"AM\",\n" +
+                "          \"PM\"\n" +
+                "        ],\n" +
+                "        \"monthNames\": [\n" +
+                "          \"January\",\n" +
+                "          \"February\",\n" +
+                "          \"March\",\n" +
+                "          \"April\",\n" +
+                "          \"May\",\n" +
+                "          \"June\",\n" +
+                "          \"July\",\n" +
+                "          \"August\",\n" +
+                "          \"September\",\n" +
+                "          \"October\",\n" +
+                "          \"November\",\n" +
+                "          \"December\"\n" +
+                "        ],\n" +
+                "        \"monthNameAbbreviations\": [\n" +
+                "          \"Jan\",\n" +
+                "          \"Feb\",\n" +
+                "          \"Mar\",\n" +
+                "          \"Apr\",\n" +
+                "          \"May\",\n" +
+                "          \"Jun\",\n" +
+                "          \"Jul\",\n" +
+                "          \"Aug\",\n" +
+                "          \"Sep\",\n" +
+                "          \"Oct\",\n" +
+                "          \"Nov\",\n" +
+                "          \"Dec\"\n" +
+                "        ],\n" +
+                "        \"weekDayNames\": [\n" +
+                "          \"Sunday\",\n" +
+                "          \"Monday\",\n" +
+                "          \"Tuesday\",\n" +
+                "          \"Wednesday\",\n" +
+                "          \"Thursday\",\n" +
+                "          \"Friday\",\n" +
+                "          \"Saturday\"\n" +
+                "        ],\n" +
+                "        \"weekDayNameAbbreviations\": [\n" +
+                "          \"Sun\",\n" +
+                "          \"Mon\",\n" +
+                "          \"Tue\",\n" +
+                "          \"Wed\",\n" +
+                "          \"Thu\",\n" +
+                "          \"Fri\",\n" +
+                "          \"Sat\"\n" +
+                "        ]\n" +
+                "      },\n" +
+                "      \"decimalNumberSymbols\": {\n" +
+                "        \"negativeSign\": \"-\",\n" +
+                "        \"positiveSign\": \"+\",\n" +
+                "        \"zeroDigit\": \"0\",\n" +
+                "        \"currencySymbol\": \"$\",\n" +
+                "        \"decimalSeparator\": \".\",\n" +
+                "        \"exponentSymbol\": \"E\",\n" +
+                "        \"groupSeparator\": \",\",\n" +
+                "        \"infinitySymbol\": \"∞\",\n" +
+                "        \"monetaryDecimalSeparator\": \".\",\n" +
+                "        \"nanSymbol\": \"NaN\",\n" +
+                "        \"percentSymbol\": \"%\",\n" +
+                "        \"permillSymbol\": \"‰\"\n" +
+                "      },\n" +
+                "      \"formatter\": \"different-formatter-selector-222\",\n" +
+                "      \"locale\": \"en-NZ\",\n" +
+                "      \"output\": {\n" +
+                "        \"type\": \"text\",\n" +
+                "        \"value\": \"*different-output*\"\n" +
+                "      },\n" +
+                "      \"parser\": \"different-parser-selector-222\",\n" +
+                "      \"style\": \"color: white\",\n" +
+                "      \"validator\": \"email-address\"\n" +
+                "    }\n" +
+                "  }\n" +
+                "]"
+        );
+    }
+
+    @Override
+    public SpreadsheetCellList createJsonNodeMarshallingValue() {
+        return SpreadsheetCellList.EMPTY.setElements(
+            Lists.of(
+                CELL1,
+                CELL2
+            )
+        );
+    }
+
+    @Override
+    public SpreadsheetCellList unmarshall(final JsonNode jsonNode,
+                                          final JsonNodeUnmarshallContext context) {
+        return SpreadsheetCellList.unmarshall(jsonNode, context);
     }
 
     // class............................................................................................................
