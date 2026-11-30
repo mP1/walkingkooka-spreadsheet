@@ -90,17 +90,6 @@ public final class SpreadsheetImporterCellValue implements HasSpreadsheetReferen
         );
     }
 
-    public static SpreadsheetImporterCellValue output(final SpreadsheetCellReference cell,
-                                                              final OptionalTextNode value) {
-        Objects.requireNonNull(cell, "cell");
-        Objects.requireNonNull(value, "value");
-
-        return new SpreadsheetImporterCellValue(
-            cell,
-            value
-        );
-    }
-
     public static SpreadsheetImporterCellValue formatter(final SpreadsheetCellReference cell,
                                                          final OptionalSpreadsheetFormatterSelector formatterSelector) {
         Objects.requireNonNull(cell, "cell");
@@ -131,6 +120,17 @@ public final class SpreadsheetImporterCellValue implements HasSpreadsheetReferen
         return new SpreadsheetImporterCellValue(
             cell,
             locale
+        );
+    }
+
+    public static SpreadsheetImporterCellValue output(final SpreadsheetCellReference cell,
+                                                      final OptionalTextNode value) {
+        Objects.requireNonNull(cell, "cell");
+        Objects.requireNonNull(value, "value");
+
+        return new SpreadsheetImporterCellValue(
+            cell,
+            value
         );
     }
     
