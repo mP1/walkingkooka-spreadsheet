@@ -105,55 +105,55 @@ final class SpreadsheetImporterJson implements SpreadsheetImporter {
                 )
             );
         } else {
-            if (SpreadsheetMediaTypes.JSON_FORMULA.equals(contentType)) {
-                value = (j) -> SpreadsheetImporterCellValue.formula(
+            if (SpreadsheetMediaTypes.JSON_CURRENCY.equals(contentType)) {
+                value = (j) -> SpreadsheetImporterCellValue.currency(
                     cell(j),
-                    SpreadsheetFormula.EMPTY.setText(
-                        j.stringOrFail()
+                    OptionalCurrency.with(
+                        context.unmarshallOptional(
+                            j,
+                            Currency.class
+                        )
                     )
                 );
             } else {
-                if (SpreadsheetMediaTypes.JSON_CURRENCY.equals(contentType)) {
-                    value = (j) -> SpreadsheetImporterCellValue.currency(
+                if (SpreadsheetMediaTypes.JSON_DATE_TIME_SYMBOLS.equals(contentType)) {
+                    value = (j) -> SpreadsheetImporterCellValue.dateTimeSymbols(
                         cell(j),
-                        OptionalCurrency.with(
+                        OptionalDateTimeSymbols.with(
                             context.unmarshallOptional(
                                 j,
-                                Currency.class
+                                DateTimeSymbols.class
                             )
                         )
                     );
                 } else {
-                    if (SpreadsheetMediaTypes.JSON_DATE_TIME_SYMBOLS.equals(contentType)) {
-                        value = (j) -> SpreadsheetImporterCellValue.dateTimeSymbols(
+                    if (SpreadsheetMediaTypes.JSON_DECIMAL_NUMBER_SYMBOLS.equals(contentType)) {
+                        value = (j) -> SpreadsheetImporterCellValue.decimalNumberSymbols(
                             cell(j),
-                            OptionalDateTimeSymbols.with(
+                            OptionalDecimalNumberSymbols.with(
                                 context.unmarshallOptional(
                                     j,
-                                    DateTimeSymbols.class
+                                    DecimalNumberSymbols.class
                                 )
                             )
                         );
                     } else {
-                        if (SpreadsheetMediaTypes.JSON_DECIMAL_NUMBER_SYMBOLS.equals(contentType)) {
-                            value = (j) -> SpreadsheetImporterCellValue.decimalNumberSymbols(
+                        if (SpreadsheetMediaTypes.JSON_FORMATTER.equals(contentType)) {
+                            value = (j) -> SpreadsheetImporterCellValue.formatter(
                                 cell(j),
-                                OptionalDecimalNumberSymbols.with(
+                                OptionalSpreadsheetFormatterSelector.with(
                                     context.unmarshallOptional(
                                         j,
-                                        DecimalNumberSymbols.class
+                                        SpreadsheetFormatterSelector.class
                                     )
                                 )
                             );
                         } else {
-                            if (SpreadsheetMediaTypes.JSON_FORMATTER.equals(contentType)) {
-                                value = (j) -> SpreadsheetImporterCellValue.formatter(
+                            if (SpreadsheetMediaTypes.JSON_FORMULA.equals(contentType)) {
+                                value = (j) -> SpreadsheetImporterCellValue.formula(
                                     cell(j),
-                                    OptionalSpreadsheetFormatterSelector.with(
-                                        context.unmarshallOptional(
-                                            j,
-                                            SpreadsheetFormatterSelector.class
-                                        )
+                                    SpreadsheetFormula.EMPTY.setText(
+                                        j.stringOrFail()
                                     )
                                 );
                             } else {
@@ -179,23 +179,23 @@ final class SpreadsheetImporterJson implements SpreadsheetImporter {
                                             )
                                         );
                                     } else {
-                                        if (SpreadsheetMediaTypes.JSON_STYLE.equals(contentType)) {
-                                            value = (j) -> SpreadsheetImporterCellValue.style(
+                                        if (SpreadsheetMediaTypes.JSON_PARSER.equals(contentType)) {
+                                            value = (j) -> SpreadsheetImporterCellValue.parser(
                                                 cell(j),
-                                                context.unmarshall(
-                                                    j,
-                                                    TextStyle.class
+                                                OptionalSpreadsheetParserSelector.with(
+                                                    context.unmarshallOptional(
+                                                        j,
+                                                        SpreadsheetParserSelector.class
+                                                    )
                                                 )
                                             );
                                         } else {
-                                            if (SpreadsheetMediaTypes.JSON_PARSER.equals(contentType)) {
-                                                value = (j) -> SpreadsheetImporterCellValue.parser(
+                                            if (SpreadsheetMediaTypes.JSON_STYLE.equals(contentType)) {
+                                                value = (j) -> SpreadsheetImporterCellValue.style(
                                                     cell(j),
-                                                    OptionalSpreadsheetParserSelector.with(
-                                                        context.unmarshallOptional(
-                                                            j,
-                                                            SpreadsheetParserSelector.class
-                                                        )
+                                                    context.unmarshall(
+                                                        j,
+                                                        TextStyle.class
                                                     )
                                                 );
                                             } else {
