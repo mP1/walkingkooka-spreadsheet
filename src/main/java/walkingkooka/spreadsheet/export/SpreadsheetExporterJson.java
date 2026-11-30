@@ -87,6 +87,13 @@ final class SpreadsheetExporterJson implements SpreadsheetExporter {
                 );
                 contentType = SpreadsheetMediaTypes.JSON_CURRENCY;
                 break;
+            case CURRENCY_EXCHANGE_RATER:
+                value = marshallOptional(
+                    SpreadsheetCell::currencyExchangeRater,
+                    context
+                );
+                contentType = SpreadsheetMediaTypes.JSON_CURRENCY_EXCHANGE_RATER;
+                break;
             case DATE_TIME_SYMBOLS:
                 value = marshallOptional(
                     SpreadsheetCell::dateTimeSymbols,

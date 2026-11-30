@@ -91,6 +91,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
                 .setValue(
                     Sets.of(
                         CELL_A1.setCurrency(OPTIONAL_CURRENCY)
+                            .setCurrencyExchangeRater(OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR)
                             .setDateTimeSymbols(OPTIONAL_DATE_TIME_SYMBOLS)
                             .setDecimalNumberSymbols(OPTIONAL_DECIMAL_NUMBER_SYMBOLS)
                             .setFormatter(FORMATTER)
@@ -111,6 +112,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
                 "      \"text\": \"=1+2\"\n" +
                 "    },\n" +
                 "    \"currency\": \"AUD\",\n" +
+                "    \"currencyExchangeRater\": \"test-currency-exchange-rater-111\",\n" +
                 "    \"dateTimeSymbols\": {\n" +
                 "      \"ampms\": [\n" +
                 "        \"am\",\n" +
@@ -231,6 +233,26 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
             SpreadsheetMediaTypes.JSON_CURRENCY,
             "{\n" +
                 "  \"A1\": \"AUD\",\n" +
+                "  \"A2\": null\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testExportWithCurrencyExchangeRaterSelector() {
+        this.exportAndCheck(
+            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+                .setValue(
+                    Sets.of(
+                        CELL_A1.setCurrencyExchangeRater(OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR),
+                        CELL_A2
+                    )
+                ),
+            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+            "A1-XFD1048576.currencyExchangeRater.json",
+            SpreadsheetMediaTypes.JSON_CURRENCY_EXCHANGE_RATER,
+            "{\n" +
+                "  \"A1\": \"test-currency-exchange-rater-111\",\n" +
                 "  \"A2\": null\n" +
                 "}"
         );
