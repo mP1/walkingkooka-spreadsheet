@@ -22,6 +22,9 @@ import walkingkooka.collect.iterator.IteratorTesting;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.tree.expression.HasExpressionNumberKindTesting;
+import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -29,7 +32,8 @@ import java.util.List;
 public final class SpreadsheetCellValueListTest implements ImmutableListTesting<SpreadsheetCellValueList, Object>,
     IteratorTesting,
     HasExpressionNumberKindTesting,
-    HasSpreadsheetCellValueKindTesting {
+    HasSpreadsheetCellValueKindTesting,
+    JsonNodeMarshallerTesting<SpreadsheetCellValueList> {
 
     private final static Object VALUE1 = "111";
 
@@ -249,6 +253,45 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
             SpreadsheetCellValueList.EMPTY.setElements(ELEMENTS),
             SpreadsheetCellValueKind.VALUE
         );
+    }
+
+    // json.............................................................................................................
+
+    @Test
+    public void testMarshall() {
+        this.marshallAndCheck(
+            this.createJsonNodeMarshallingValue(),
+            "[\n" +
+                "  \"111\",\n" +
+                "  {\n" +
+                "    \"type\": \"expression-number\",\n" +
+                "    \"value\": \"222\"\n" +
+                "  },\n" +
+                "  {\n" +
+                "    \"type\": \"local-date\",\n" +
+                "    \"value\": \"2000-03-03\"\n" +
+                "  },\n" +
+                "  {\n" +
+                "    \"type\": \"int\",\n" +
+                "    \"value\": 444\n" +
+                "  },\n" +
+                "  {\n" +
+                "    \"type\": \"int\",\n" +
+                "    \"value\": 555\n" +
+                "  }\n" +
+                "]"
+        );
+    }
+
+    @Override
+    public SpreadsheetCellValueList createJsonNodeMarshallingValue() {
+        return SpreadsheetCellValueList.EMPTY.setElements(ELEMENTS);
+    }
+
+    @Override
+    public SpreadsheetCellValueList unmarshall(final JsonNode jsonNode,
+                                               final JsonNodeUnmarshallContext context) {
+        return SpreadsheetCellValueList.unmarshall(jsonNode, context);
     }
 
     // class............................................................................................................
