@@ -213,7 +213,7 @@ public final class SpreadsheetRowTest extends SpreadsheetColumnOrRowTestCase<Spr
         this.toStringAndCheck(
             REFERENCE.row()
                 .setHidden(true),
-            "1 hidden=true"
+            "1 hidden"
         );
     }
 

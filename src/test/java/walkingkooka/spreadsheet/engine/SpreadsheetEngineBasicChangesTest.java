@@ -155,7 +155,7 @@ public final class SpreadsheetEngineBasicChangesTest extends SpreadsheetEngineBa
 
         this.toStringAndCheck(
             changes,
-            "SKIP_EVALUATE cells: A1: A1 \"1+2\" status=SAVED, B2: B2 \"3+4\" status=SAVED columns: M: M status=SAVED, N: N hidden=true status=SAVED rows: 6: 6 status=SAVED, 7: 7 hidden=true status=SAVED"
+            "SKIP_EVALUATE cells: A1: A1 \"1+2\" status=SAVED, B2: B2 \"3+4\" status=SAVED columns: M: M status=SAVED, N: N hidden status=SAVED rows: 6: 6 status=SAVED, 7: 7 hidden status=SAVED"
         );
     }
 
