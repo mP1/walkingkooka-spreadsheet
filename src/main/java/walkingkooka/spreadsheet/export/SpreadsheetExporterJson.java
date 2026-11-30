@@ -80,14 +80,6 @@ final class SpreadsheetExporterJson implements SpreadsheetExporter {
                     .get(0);
                 contentType = SpreadsheetMediaTypes.JSON_CELL;
                 break;
-            case FORMULA:
-                value = marshall(
-                    c -> c.formula()
-                        .text(),
-                    context
-                );
-                contentType = SpreadsheetMediaTypes.JSON_FORMULA;
-                break;
             case CURRENCY:
                 value = marshallOptional(
                     SpreadsheetCell::currency,
@@ -116,12 +108,28 @@ final class SpreadsheetExporterJson implements SpreadsheetExporter {
                 );
                 contentType = SpreadsheetMediaTypes.JSON_FORMATTER;
                 break;
+            case FORMULA:
+                value = marshall(
+                    c -> c.formula()
+                        .text(),
+                    context
+                );
+                contentType = SpreadsheetMediaTypes.JSON_FORMULA;
+                break;
             case LOCALE:
                 value = marshallOptional(
                     SpreadsheetCell::locale,
                     context
                 );
                 contentType = SpreadsheetMediaTypes.JSON_LOCALE;
+                break;
+            case OUTPUT:
+                value = (c) -> context.marshallOptionalWithType(
+                    c.output()
+                ).setName(
+                    name(c)
+                );
+                contentType = SpreadsheetMediaTypes.JSON_OUTPUT;
                 break;
             case PARSER:
                 value = marshallOptional(
@@ -163,14 +171,6 @@ final class SpreadsheetExporterJson implements SpreadsheetExporter {
                     name(c)
                 );
                 contentType = SpreadsheetMediaTypes.JSON_VALUE_TYPE;
-                break;
-            case OUTPUT:
-                value = (c) -> context.marshallOptionalWithType(
-                    c.output()
-                ).setName(
-                    name(c)
-                );
-                contentType = SpreadsheetMediaTypes.JSON_OUTPUT;
                 break;
             default:
                 value = null;
