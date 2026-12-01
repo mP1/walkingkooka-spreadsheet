@@ -21,7 +21,6 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.ToStringTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.set.Sets;
-import walkingkooka.datetime.OptionalDateTimeSymbols;
 import walkingkooka.math.OptionalDecimalNumberSymbols;
 import walkingkooka.reflect.PackagePrivateClassTesting;
 import walkingkooka.spreadsheet.export.SpreadsheetExporterContexts;
@@ -143,11 +142,11 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
             SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
             SpreadsheetImporterCellValue.dateTimeSymbols(
                 A1,
-                OptionalDateTimeSymbols.with(OPTIONAL_DATE_TIME_SYMBOLS)
+                DATE_TIME_SYMBOLS
             ),
             SpreadsheetImporterCellValue.dateTimeSymbols(
                 A2,
-                OptionalDateTimeSymbols.EMPTY
+                null
             )
         );
     }
