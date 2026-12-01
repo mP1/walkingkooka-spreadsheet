@@ -146,7 +146,7 @@ public final class SpreadsheetMediaTypesTest implements PublicStaticHelperTestin
     }
 
     @Test
-    public void testJsonAll() throws Exception {
+    public void testJsonAll() {
         this.checkEquals(
             SpreadsheetMediaTypes.JSON_ALL,
             Arrays.stream(SpreadsheetMediaTypes.class.getDeclaredFields())
