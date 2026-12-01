@@ -67,6 +67,7 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
 
     private final static SpreadsheetCell SPREADSHEET_CELL = A1.setFormula(FORMULA_A1)
         .setCurrency(OPTIONAL_CURRENCY)
+        .setCurrencyExchangeRater(OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR)
         .setDateTimeSymbols(OPTIONAL_DATE_TIME_SYMBOLS)
         .setDecimalNumberSymbols(OPTIONAL_DECIMAL_NUMBER_SYMBOLS)
         .setFormatter(OPTIONAL_FORMATTER_SELECTOR)
@@ -115,6 +116,21 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
                 CURRENCY
             ),
             SpreadsheetImporterCellValue.currency(
+                A2,
+                null
+            )
+        );
+    }
+
+    @Test
+    public void testDoImportWithCurrencyExchangeRaterSelector() {
+        this.doImportAndCheck(
+            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+            SpreadsheetImporterCellValue.currencyExchangeRater(
+                A1,
+                CURRENCY_EXCHANGE_RATER_SELECTOR
+            ),
+            SpreadsheetImporterCellValue.currencyExchangeRater(
                 A2,
                 null
             )
