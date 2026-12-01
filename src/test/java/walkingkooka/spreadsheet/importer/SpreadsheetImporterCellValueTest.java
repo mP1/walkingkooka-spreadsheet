@@ -37,7 +37,6 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.value.OptionalSpreadsheetValue;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.text.OptionalTextNode;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
 import walkingkooka.tree.text.TextStylePropertyName;
@@ -339,29 +338,14 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
             NullPointerException.class,
             () -> SpreadsheetImporterCellValue.output(
                 null,
-                OptionalTextNode.EMPTY
-            )
-        );
-    }
-
-    @Test
-    public void testOutputWithNullOutputFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetImporterCellValue.output(
-                SpreadsheetSelection.A1,
-                null
+                TextNode.EMPTY_TEXT
             )
         );
     }
 
     @Test
     public void testOutput() {
-        final OptionalTextNode output = OptionalTextNode.with(
-            Optional.of(
-                TextNode.text("Hello")
-            )
-        );
+        final TextNode output = TextNode.text("Hello");
 
         this.check(
             SpreadsheetImporterCellValue.output(
@@ -369,6 +353,17 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
                 output
             ),
             output
+        );
+    }
+
+    @Test
+    public void testOutputWithNull() {
+        this.check(
+            SpreadsheetImporterCellValue.output(
+                REFERENCE,
+                null
+            ),
+            null
         );
     }
 

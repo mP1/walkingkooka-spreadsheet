@@ -32,7 +32,7 @@ import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.text.CharSequences;
 import walkingkooka.text.printer.IndentingPrinter;
 import walkingkooka.text.printer.TreePrintable;
-import walkingkooka.tree.text.OptionalTextNode;
+import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
 import walkingkooka.validation.OptionalValueType;
 import walkingkooka.validation.provider.OptionalValidatorSelector;
@@ -130,9 +130,8 @@ public final class SpreadsheetImporterCellValue implements HasSpreadsheetReferen
     }
 
     public static SpreadsheetImporterCellValue output(final SpreadsheetCellReference cell,
-                                                      final OptionalTextNode value) {
+                                                      final TextNode value) {
         Objects.requireNonNull(cell, "cell");
-        Objects.requireNonNull(value, "value");
 
         return new SpreadsheetImporterCellValue(
             cell,
