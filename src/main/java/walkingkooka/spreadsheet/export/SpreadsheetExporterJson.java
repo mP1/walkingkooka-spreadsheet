@@ -30,7 +30,6 @@ import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
-import walkingkooka.validation.OptionalValueType;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -169,13 +168,10 @@ final class SpreadsheetExporterJson implements SpreadsheetExporter {
                 contentType = SpreadsheetMediaTypes.JSON_VALUE;
                 break;
             case VALUE_TYPE:
-                value = (c) -> context.marshall(
-                    OptionalValueType.with(
-                        c.formula()
-                            .valueType()
-                    )
-                ).setName(
-                    name(c)
+                value = marshallOptional(
+                    (final SpreadsheetCell c) -> c.formula()
+                        .valueType(),
+                    context
                 );
                 contentType = SpreadsheetMediaTypes.JSON_VALUE_TYPE;
                 break;
