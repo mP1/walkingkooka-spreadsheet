@@ -261,47 +261,6 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
         );
     }
 
-    // output...........................................................................................................
-
-    @Test
-    public void testOutputWithNullCellFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetImporterCellValue.output(
-                null,
-                OptionalTextNode.EMPTY
-            )
-        );
-    }
-
-    @Test
-    public void testOutputWithNullOutputFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetImporterCellValue.output(
-                SpreadsheetSelection.A1,
-                null
-            )
-        );
-    }
-
-    @Test
-    public void testOutput() {
-        final OptionalTextNode output = OptionalTextNode.with(
-            Optional.of(
-                TextNode.text("Hello")
-            )
-        );
-
-        this.check(
-            SpreadsheetImporterCellValue.output(
-                REFERENCE,
-                output
-            ),
-            output
-        );
-    }
-
     // formatter........................................................................................................
 
     @Test
@@ -371,7 +330,48 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
             null
         );
     }
-    
+
+    // output...........................................................................................................
+
+    @Test
+    public void testOutputWithNullCellFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> SpreadsheetImporterCellValue.output(
+                null,
+                OptionalTextNode.EMPTY
+            )
+        );
+    }
+
+    @Test
+    public void testOutputWithNullOutputFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> SpreadsheetImporterCellValue.output(
+                SpreadsheetSelection.A1,
+                null
+            )
+        );
+    }
+
+    @Test
+    public void testOutput() {
+        final OptionalTextNode output = OptionalTextNode.with(
+            Optional.of(
+                TextNode.text("Hello")
+            )
+        );
+
+        this.check(
+            SpreadsheetImporterCellValue.output(
+                REFERENCE,
+                output
+            ),
+            output
+        );
+    }
+
     // parser...........................................................................................................
 
     @Test
