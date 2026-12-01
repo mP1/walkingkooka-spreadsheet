@@ -406,7 +406,6 @@ public final class SpreadsheetCellRangeStoreTreeMapTest implements SpreadsheetCe
         store.addValue(RANGE1B, VALUE2B);
         store.addValue(RANGE2A, VALUE3);
 
-        //noinspection unchecked
         this.valuesAndCheck(
             store,
             0,
@@ -427,7 +426,6 @@ public final class SpreadsheetCellRangeStoreTreeMapTest implements SpreadsheetCe
         store.addValue(RANGE1B, VALUE2B);
         store.addValue(RANGE2A, VALUE3);
 
-        //noinspection unchecked
         this.valuesAndCheck(
             store,
             0,
@@ -447,7 +445,6 @@ public final class SpreadsheetCellRangeStoreTreeMapTest implements SpreadsheetCe
         store.addValue(RANGE1B, VALUE2B);
         store.addValue(RANGE2A, VALUE3);
 
-        //noinspection unchecked
         this.valuesAndCheck(
             store,
             0,
@@ -468,7 +465,6 @@ public final class SpreadsheetCellRangeStoreTreeMapTest implements SpreadsheetCe
         store.addValue(RANGE2A, VALUE3); // 3
         store.addValue(RANGE2B, VALUE4); // 2
 
-        //noinspection unchecked
         this.valuesAndCheck(
             store,
             1,

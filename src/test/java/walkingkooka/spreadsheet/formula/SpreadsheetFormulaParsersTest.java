@@ -3790,7 +3790,6 @@ public final class SpreadsheetFormulaParsersTest implements PublicStaticHelperTe
         this.testParseParenthesis9();
     }
 
-    @SuppressWarnings("PointlessArithmeticExpression")
     private void testParseParenthesis9() {
         this.parseEvaluateAndCheck(
             "((((1+2))))",
@@ -3808,7 +3807,6 @@ public final class SpreadsheetFormulaParsersTest implements PublicStaticHelperTe
         this.testParseParenthesis10();
     }
 
-    @SuppressWarnings("PointlessArithmeticExpression")
     private void testParseParenthesis10() {
         this.parseEvaluateAndCheck(
             "-(-(-(-(1+2))))",
@@ -3844,7 +3842,6 @@ public final class SpreadsheetFormulaParsersTest implements PublicStaticHelperTe
         this.testParseLongFormulaWithoutParens2();
     }
 
-    @SuppressWarnings("PointlessArithmeticExpression")
     private void testParseLongFormulaWithoutParens2() {
         this.parseEvaluateAndCheck(
             "-1+2-3+4-5*6+7-8*9",
