@@ -42,7 +42,6 @@ import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
 import walkingkooka.tree.text.TextStylePropertyName;
 import walkingkooka.util.HasLocaleTesting;
-import walkingkooka.util.OptionalLocale;
 import walkingkooka.validation.provider.OptionalValidatorSelector;
 import walkingkooka.validation.provider.ValidatorSelector;
 
@@ -346,34 +345,30 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
             NullPointerException.class,
             () -> SpreadsheetImporterCellValue.locale(
                 null,
-                OptionalLocale.EMPTY
-            )
-        );
-    }
-
-    @Test
-    public void testLocaleWithNullLocaleFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetImporterCellValue.locale(
-                SpreadsheetSelection.A1,
-                null
+                LOCALE
             )
         );
     }
 
     @Test
     public void testLocale() {
-        final OptionalLocale locale = OptionalLocale.with(
-            Optional.of(LOCALE)
-        );
-
         this.check(
             SpreadsheetImporterCellValue.locale(
                 REFERENCE,
-                locale
+                LOCALE
             ),
-            locale
+            LOCALE
+        );
+    }
+
+    @Test
+    public void testLocaleWithNull() {
+        this.check(
+            SpreadsheetImporterCellValue.locale(
+                REFERENCE,
+                null
+            ),
+            null
         );
     }
     

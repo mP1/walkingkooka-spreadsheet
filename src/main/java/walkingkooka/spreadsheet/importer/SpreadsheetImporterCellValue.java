@@ -34,11 +34,11 @@ import walkingkooka.text.printer.IndentingPrinter;
 import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.tree.text.OptionalTextNode;
 import walkingkooka.tree.text.TextStyle;
-import walkingkooka.util.OptionalLocale;
 import walkingkooka.validation.OptionalValueType;
 import walkingkooka.validation.provider.OptionalValidatorSelector;
 
 import java.util.Currency;
+import java.util.Locale;
 import java.util.Objects;
 
 /**
@@ -120,9 +120,8 @@ public final class SpreadsheetImporterCellValue implements HasSpreadsheetReferen
     }
 
     public static SpreadsheetImporterCellValue locale(final SpreadsheetCellReference cell,
-                                                      final OptionalLocale locale) {
+                                                      final Locale locale) {
         Objects.requireNonNull(cell, "cell");
-        Objects.requireNonNull(locale, "locale");
 
         return new SpreadsheetImporterCellValue(
             cell,
