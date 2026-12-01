@@ -20,7 +20,6 @@ package walkingkooka.spreadsheet.importer;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.math.DecimalNumberSymbols;
-import walkingkooka.math.OptionalDecimalNumberSymbols;
 import walkingkooka.net.WebEntity;
 import walkingkooka.net.header.MediaType;
 import walkingkooka.spreadsheet.format.provider.OptionalSpreadsheetFormatterSelector;
@@ -124,12 +123,10 @@ final class SpreadsheetImporterJson implements SpreadsheetImporter {
                         if (SpreadsheetMediaTypes.JSON_DECIMAL_NUMBER_SYMBOLS.equals(contentType)) {
                             value = (j) -> SpreadsheetImporterCellValue.decimalNumberSymbols(
                                 cell(j),
-                                OptionalDecimalNumberSymbols.with(
-                                    context.unmarshallOptional(
-                                        j,
-                                        DecimalNumberSymbols.class
-                                    )
-                                )
+                                context.unmarshallOptional(
+                                    j,
+                                    DecimalNumberSymbols.class
+                                ).orElse(null)
                             );
                         } else {
                             if (SpreadsheetMediaTypes.JSON_FORMATTER.equals(contentType)) {

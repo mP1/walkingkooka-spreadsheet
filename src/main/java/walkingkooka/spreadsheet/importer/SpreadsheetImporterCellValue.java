@@ -21,7 +21,7 @@ import walkingkooka.Cast;
 import walkingkooka.HasValue;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.datetime.DateTimeSymbols;
-import walkingkooka.math.OptionalDecimalNumberSymbols;
+import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.spreadsheet.format.provider.OptionalSpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.parser.provider.OptionalSpreadsheetParserSelector;
@@ -89,9 +89,8 @@ public final class SpreadsheetImporterCellValue implements HasSpreadsheetReferen
     }
 
     public static SpreadsheetImporterCellValue decimalNumberSymbols(final SpreadsheetCellReference cell,
-                                                                    final OptionalDecimalNumberSymbols decimalNumberSymbols) {
+                                                                    final DecimalNumberSymbols decimalNumberSymbols) {
         Objects.requireNonNull(cell, "cell");
-        Objects.requireNonNull(decimalNumberSymbols, "decimalNumberSymbols");
 
         return new SpreadsheetImporterCellValue(
             cell,

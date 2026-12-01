@@ -21,7 +21,6 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.ToStringTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.set.Sets;
-import walkingkooka.math.OptionalDecimalNumberSymbols;
 import walkingkooka.reflect.PackagePrivateClassTesting;
 import walkingkooka.spreadsheet.export.SpreadsheetExporterContexts;
 import walkingkooka.spreadsheet.export.SpreadsheetExporters;
@@ -157,11 +156,11 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
             SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
             SpreadsheetImporterCellValue.decimalNumberSymbols(
                 A1,
-                OptionalDecimalNumberSymbols.with(OPTIONAL_DECIMAL_NUMBER_SYMBOLS)
+                DECIMAL_NUMBER_SYMBOLS
             ),
             SpreadsheetImporterCellValue.decimalNumberSymbols(
                 A2,
-                OptionalDecimalNumberSymbols.EMPTY
+                null
             )
         );
     }

@@ -25,8 +25,7 @@ import walkingkooka.color.Color;
 import walkingkooka.currency.HasCurrencyTesting;
 import walkingkooka.currency.provider.HasOptionalCurrencyExchangeRaterSelectorTesting;
 import walkingkooka.datetime.HasDateTimeSymbolsTesting;
-import walkingkooka.math.DecimalNumberSymbols;
-import walkingkooka.math.OptionalDecimalNumberSymbols;
+import walkingkooka.math.HasDecimalNumberSymbolsTesting;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.format.provider.OptionalSpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
@@ -48,7 +47,6 @@ import walkingkooka.util.OptionalLocale;
 import walkingkooka.validation.provider.OptionalValidatorSelector;
 import walkingkooka.validation.provider.ValidatorSelector;
 
-import java.text.DecimalFormatSymbols;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -57,6 +55,7 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
     HashCodeEqualsDefinedTesting2<SpreadsheetImporterCellValue>,
     HasCurrencyTesting,
     HasDateTimeSymbolsTesting,
+    HasDecimalNumberSymbolsTesting,
     HasOptionalCurrencyExchangeRaterSelectorTesting,
     HasLocaleTesting,
     HasValueTesting,
@@ -236,39 +235,30 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
             NullPointerException.class,
             () -> SpreadsheetImporterCellValue.decimalNumberSymbols(
                 null,
-                OptionalDecimalNumberSymbols.EMPTY
-            )
-        );
-    }
-
-    @Test
-    public void testDecimalNumberSymbolsWithNullDecimalNumberSymbolsFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetImporterCellValue.decimalNumberSymbols(
-                SpreadsheetSelection.A1,
-                null
+                DECIMAL_NUMBER_SYMBOLS
             )
         );
     }
 
     @Test
     public void testDecimalNumberSymbols() {
-        final OptionalDecimalNumberSymbols decimalNumberSymbols = OptionalDecimalNumberSymbols.with(
-            Optional.of(
-                DecimalNumberSymbols.fromDecimalFormatSymbols(
-                    '+',
-                    new DecimalFormatSymbols(LOCALE)
-                )
-            )
-        );
-
         this.check(
             SpreadsheetImporterCellValue.decimalNumberSymbols(
                 REFERENCE,
-                decimalNumberSymbols
+                DECIMAL_NUMBER_SYMBOLS
             ),
-            decimalNumberSymbols
+            DECIMAL_NUMBER_SYMBOLS
+        );
+    }
+
+    @Test
+    public void testDecimalNumberSymbolsWithNullDecimalNumberSymbols() {
+        this.check(
+            SpreadsheetImporterCellValue.decimalNumberSymbols(
+                REFERENCE,
+                null
+            ),
+            null
         );
     }
 
