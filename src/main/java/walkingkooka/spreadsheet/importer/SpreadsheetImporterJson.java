@@ -31,7 +31,6 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.text.TextStyle;
-import walkingkooka.validation.OptionalValueType;
 import walkingkooka.validation.ValueType;
 import walkingkooka.validation.provider.ValidatorSelector;
 
@@ -186,12 +185,10 @@ final class SpreadsheetImporterJson implements SpreadsheetImporter {
                                                         if (SpreadsheetMediaTypes.JSON_VALUE_TYPE.equals(contentType)) {
                                                             value = (j) -> SpreadsheetImporterCellValue.valueType(
                                                                 cell(j),
-                                                                OptionalValueType.with(
-                                                                    context.unmarshallOptional(
-                                                                        j,
-                                                                        ValueType.class
-                                                                    )
-                                                                )
+                                                                context.unmarshallOptional(
+                                                                    j,
+                                                                    ValueType.class
+                                                                ).orElse(null)
                                                             );
                                                         } else {
                                                             throw new IllegalArgumentException("Unknown contentType " + contentType);
