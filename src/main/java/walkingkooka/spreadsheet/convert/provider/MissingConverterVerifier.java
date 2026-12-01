@@ -429,7 +429,7 @@ final class MissingConverterVerifier {
         )
     );
 
-    private final static ValidationError VALIDATION_ERROR = SpreadsheetForms.error(CELL)
+    private final static ValidationError<SpreadsheetValidationReference> VALIDATION_ERROR = SpreadsheetForms.error(CELL)
         .setMessage("Error message 123");
 
     private final static ValidationErrorList<SpreadsheetValidationReference> VALIDATION_ERROR_LIST = SpreadsheetForms.errorList()
