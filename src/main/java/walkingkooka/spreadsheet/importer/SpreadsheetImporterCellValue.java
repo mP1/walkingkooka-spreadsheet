@@ -19,7 +19,7 @@ package walkingkooka.spreadsheet.importer;
 
 import walkingkooka.Cast;
 import walkingkooka.HasValue;
-import walkingkooka.currency.provider.OptionalCurrencyExchangeRaterSelector;
+import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.datetime.OptionalDateTimeSymbols;
 import walkingkooka.math.OptionalDecimalNumberSymbols;
 import walkingkooka.spreadsheet.format.provider.OptionalSpreadsheetFormatterSelector;
@@ -69,9 +69,8 @@ public final class SpreadsheetImporterCellValue implements HasSpreadsheetReferen
     }
 
     public static SpreadsheetImporterCellValue currencyExchangeRater(final SpreadsheetCellReference cell,
-                                                                     final OptionalCurrencyExchangeRaterSelector currencyExchangeRaterSelector) {
+                                                                     final CurrencyExchangeRaterSelector currencyExchangeRaterSelector) {
         Objects.requireNonNull(cell, "cell");
-        Objects.requireNonNull(currencyExchangeRaterSelector, "currencyExchangeRaterSelector");
 
         return new SpreadsheetImporterCellValue(
             cell,
