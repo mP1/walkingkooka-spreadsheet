@@ -29,7 +29,6 @@ import walkingkooka.spreadsheet.meta.HasSpreadsheetMetadataTesting;
 import walkingkooka.spreadsheet.meta.SpreadsheetMetadata;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
-import walkingkooka.spreadsheet.value.OptionalSpreadsheetValue;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
@@ -242,11 +241,11 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
             SpreadsheetCellValueKind.VALUE,
             SpreadsheetImporterCellValue.value(
                 A1,
-                OptionalSpreadsheetValue.with(VALUE)
+                VALUE
             ),
             SpreadsheetImporterCellValue.value(
                 A2,
-                OptionalSpreadsheetValue.EMPTY
+                null
             )
         );
     }

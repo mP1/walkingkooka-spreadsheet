@@ -42,8 +42,6 @@ import walkingkooka.tree.text.TextStylePropertyName;
 import walkingkooka.util.HasLocaleTesting;
 import walkingkooka.validation.provider.HasOptionalValidatorSelectorTesting;
 
-import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetReferenceTesting,
@@ -494,23 +492,8 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
     }
 
     @Test
-    public void testValueWithNullValueFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetImporterCellValue.value(
-                SpreadsheetSelection.A1,
-                null
-            )
-        );
-    }
-
-    @Test
     public void testValue() {
-        final OptionalSpreadsheetValue<?> value = OptionalSpreadsheetValue.with(
-            Optional.of(
-                "Hello"
-            )
-        );
+        final Object value = "***Value***";
 
         this.check(
             SpreadsheetImporterCellValue.value(
@@ -518,6 +501,17 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
                 value
             ),
             value
+        );
+    }
+
+    @Test
+    public void testValueWithNullValue() {
+        this.check(
+            SpreadsheetImporterCellValue.value(
+                REFERENCE,
+                null
+            ),
+            null
         );
     }
 

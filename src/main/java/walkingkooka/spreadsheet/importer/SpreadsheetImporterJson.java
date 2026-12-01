@@ -28,7 +28,6 @@ import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
-import walkingkooka.spreadsheet.value.OptionalSpreadsheetValue;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.text.TextStyle;
@@ -181,9 +180,7 @@ final class SpreadsheetImporterJson implements SpreadsheetImporter {
                                                     if (SpreadsheetMediaTypes.JSON_VALUE.equals(contentType)) {
                                                         value = (j) -> SpreadsheetImporterCellValue.value(
                                                             cell(j),
-                                                            OptionalSpreadsheetValue.with(
-                                                                context.unmarshallOptionalWithType(j)
-                                                            )
+                                                            context.unmarshallOptionalWithType(j)
                                                         );
                                                     } else {
                                                         if (SpreadsheetMediaTypes.JSON_VALUE_TYPE.equals(contentType)) {
