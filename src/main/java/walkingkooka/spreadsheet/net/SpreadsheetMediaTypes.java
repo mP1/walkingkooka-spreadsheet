@@ -17,6 +17,7 @@
 
 package walkingkooka.spreadsheet.net;
 
+import walkingkooka.collect.list.Lists;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.math.DecimalNumberSymbols;
@@ -36,6 +37,7 @@ import walkingkooka.validation.form.Form;
 import walkingkooka.validation.provider.ValidatorSelector;
 
 import java.util.Currency;
+import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
@@ -76,6 +78,23 @@ public final class SpreadsheetMediaTypes implements PublicStaticHelper {
     public static final MediaType JSON_VALIDATOR = ValidatorSelector.CONTENT_TYPE;
 
     public static final MediaType JSON_VALUE_TYPE = ValueType.CONTENT_TYPE;
+
+    public static final List<MediaType> JSON_ALL = Lists.of(
+        JSON_CELL,
+        JSON_CURRENCY,
+        JSON_CURRENCY_EXCHANGE_RATER,
+        JSON_DATE_TIME_SYMBOLS,
+        JSON_DECIMAL_NUMBER_SYMBOLS,
+        JSON_FORMATTER,
+        JSON_FORMULA,
+        JSON_LOCALE,
+        JSON_OUTPUT,
+        JSON_PARSER,
+        JSON_STYLE,
+        JSON_VALIDATOR,
+        JSON_VALUE,
+        JSON_VALUE_TYPE
+    );
 
     // object...........................................................................................................
 
