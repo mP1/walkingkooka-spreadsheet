@@ -36,7 +36,6 @@ import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
 import walkingkooka.validation.OptionalValueType;
-import walkingkooka.validation.provider.OptionalValidatorSelector;
 
 import java.util.List;
 import java.util.Optional;
@@ -228,11 +227,11 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
             SpreadsheetCellValueKind.VALIDATOR,
             SpreadsheetImporterCellValue.validator(
                 A1,
-                OptionalValidatorSelector.with(OPTIONAL_VALIDATOR_SELECTOR)
+                VALIDATOR_SELECTOR
             ),
             SpreadsheetImporterCellValue.validator(
                 A2,
-                OptionalValidatorSelector.EMPTY
+                null
             )
         );
     }
