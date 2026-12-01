@@ -72,18 +72,8 @@ final class SpreadsheetImporterJson implements SpreadsheetImporter {
         final MediaType contentType = cells.contentType()
             .orElse(null);
 
-        return SpreadsheetMediaTypes.JSON_CELL.test(contentType) ||
-            SpreadsheetMediaTypes.JSON_FORMULA.test(contentType) ||
-            SpreadsheetMediaTypes.JSON_CURRENCY.test(contentType) ||
-            SpreadsheetMediaTypes.JSON_DATE_TIME_SYMBOLS.test(contentType) ||
-            SpreadsheetMediaTypes.JSON_DECIMAL_NUMBER_SYMBOLS.test(contentType) ||
-            SpreadsheetMediaTypes.JSON_FORMATTER.test(contentType) ||
-            SpreadsheetMediaTypes.JSON_LOCALE.test(contentType) ||
-            SpreadsheetMediaTypes.JSON_PARSER.test(contentType) ||
-            SpreadsheetMediaTypes.JSON_STYLE.test(contentType) ||
-            SpreadsheetMediaTypes.JSON_VALIDATOR.test(contentType) ||
-            SpreadsheetMediaTypes.JSON_VALUE.test(contentType) ||
-            SpreadsheetMediaTypes.JSON_VALUE_TYPE.test(contentType);
+        return SpreadsheetMediaTypes.JSON_ALL.stream()
+            .anyMatch((final MediaType mediaType) -> mediaType.test(contentType));
     }
 
     @Override
