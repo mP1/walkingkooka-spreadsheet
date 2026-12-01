@@ -27,7 +27,6 @@ import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.HasSpreadsheetReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.value.OptionalSpreadsheetValue;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.text.CharSequences;
 import walkingkooka.text.printer.IndentingPrinter;
@@ -171,9 +170,8 @@ public final class SpreadsheetImporterCellValue implements HasSpreadsheetReferen
     }
     
     public static SpreadsheetImporterCellValue value(final SpreadsheetCellReference cell,
-                                                     final OptionalSpreadsheetValue<?> value) {
+                                                     final Object value) {
         Objects.requireNonNull(cell, "cell");
-        Objects.requireNonNull(value, "value");
 
         return new SpreadsheetImporterCellValue(
             cell,
