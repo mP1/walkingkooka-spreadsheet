@@ -25,7 +25,6 @@ import walkingkooka.net.header.MediaType;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
-import walkingkooka.spreadsheet.parser.provider.OptionalSpreadsheetParserSelector;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
@@ -156,66 +155,52 @@ final class SpreadsheetImporterJson implements SpreadsheetImporter {
                                         if (SpreadsheetMediaTypes.JSON_PARSER.equals(contentType)) {
                                             value = (j) -> SpreadsheetImporterCellValue.parser(
                                                 cell(j),
-                                                OptionalSpreadsheetParserSelector.with(
-                                                    context.unmarshallOptional(
-                                                        j,
-                                                        SpreadsheetParserSelector.class
-                                                    )
-                                                )
+                                                context.unmarshallOptional(
+                                                    j,
+                                                    SpreadsheetParserSelector.class
+                                                ).orElse(null)
                                             );
                                         } else {
-                                            if (SpreadsheetMediaTypes.JSON_PARSER.equals(contentType)) {
-                                                value = (j) -> SpreadsheetImporterCellValue.parser(
+                                            if (SpreadsheetMediaTypes.JSON_STYLE.equals(contentType)) {
+                                                value = (j) -> SpreadsheetImporterCellValue.style(
                                                     cell(j),
-                                                    OptionalSpreadsheetParserSelector.with(
-                                                        context.unmarshallOptional(
-                                                            j,
-                                                            SpreadsheetParserSelector.class
-                                                        )
+                                                    context.unmarshall(
+                                                        j,
+                                                        TextStyle.class
                                                     )
                                                 );
                                             } else {
-                                                if (SpreadsheetMediaTypes.JSON_STYLE.equals(contentType)) {
-                                                    value = (j) -> SpreadsheetImporterCellValue.style(
+                                                if (SpreadsheetMediaTypes.JSON_VALIDATOR.equals(contentType)) {
+                                                    value = (j) -> SpreadsheetImporterCellValue.validator(
                                                         cell(j),
-                                                        context.unmarshall(
-                                                            j,
-                                                            TextStyle.class
+                                                        OptionalValidatorSelector.with(
+                                                            context.unmarshallOptional(
+                                                                j,
+                                                                ValidatorSelector.class
+                                                            )
                                                         )
                                                     );
                                                 } else {
-                                                    if (SpreadsheetMediaTypes.JSON_VALIDATOR.equals(contentType)) {
-                                                        value = (j) -> SpreadsheetImporterCellValue.validator(
+                                                    if (SpreadsheetMediaTypes.JSON_VALUE.equals(contentType)) {
+                                                        value = (j) -> SpreadsheetImporterCellValue.value(
                                                             cell(j),
-                                                            OptionalValidatorSelector.with(
-                                                                context.unmarshallOptional(
-                                                                    j,
-                                                                    ValidatorSelector.class
-                                                                )
+                                                            OptionalSpreadsheetValue.with(
+                                                                context.unmarshallOptionalWithType(j)
                                                             )
                                                         );
                                                     } else {
-                                                        if (SpreadsheetMediaTypes.JSON_VALUE.equals(contentType)) {
-                                                            value = (j) -> SpreadsheetImporterCellValue.value(
+                                                        if (SpreadsheetMediaTypes.JSON_VALUE_TYPE.equals(contentType)) {
+                                                            value = (j) -> SpreadsheetImporterCellValue.valueType(
                                                                 cell(j),
-                                                                OptionalSpreadsheetValue.with(
-                                                                    context.unmarshallOptionalWithType(j)
+                                                                OptionalValueType.with(
+                                                                    context.unmarshallOptional(
+                                                                        j,
+                                                                        ValueType.class
+                                                                    )
                                                                 )
                                                             );
                                                         } else {
-                                                            if (SpreadsheetMediaTypes.JSON_VALUE_TYPE.equals(contentType)) {
-                                                                value = (j) -> SpreadsheetImporterCellValue.valueType(
-                                                                    cell(j),
-                                                                    OptionalValueType.with(
-                                                                        context.unmarshallOptional(
-                                                                            j,
-                                                                            ValueType.class
-                                                                        )
-                                                                    )
-                                                                );
-                                                            } else {
-                                                                throw new IllegalArgumentException("Unknown contentType " + contentType);
-                                                            }
+                                                            throw new IllegalArgumentException("Unknown contentType " + contentType);
                                                         }
                                                     }
                                                 }

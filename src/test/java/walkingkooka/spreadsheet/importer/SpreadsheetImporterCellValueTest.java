@@ -29,8 +29,7 @@ import walkingkooka.math.HasDecimalNumberSymbolsTesting;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.format.provider.HasOptionalSpreadsheetFormatterSelectorTesting;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
-import walkingkooka.spreadsheet.parser.provider.OptionalSpreadsheetParserSelector;
-import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
+import walkingkooka.spreadsheet.parser.provider.HasOptionalSpreadsheetParserSelectorTesting;
 import walkingkooka.spreadsheet.reference.HasSpreadsheetReferenceTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
@@ -56,6 +55,7 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
     HasOptionalCurrencyExchangeRaterSelectorTesting,
     HasLocaleTesting,
     HasOptionalSpreadsheetFormatterSelectorTesting,
+    HasOptionalSpreadsheetParserSelectorTesting,
     HasValueTesting,
     ToStringTesting,
     TreePrintableTesting,
@@ -375,36 +375,30 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
             NullPointerException.class,
             () -> SpreadsheetImporterCellValue.parser(
                 null,
-                OptionalSpreadsheetParserSelector.EMPTY
-            )
-        );
-    }
-
-    @Test
-    public void testParserWithNullParserFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetImporterCellValue.parser(
-                SpreadsheetSelection.A1,
-                null
+                PARSER_SELECTOR
             )
         );
     }
 
     @Test
     public void testParser() {
-        final OptionalSpreadsheetParserSelector parser = OptionalSpreadsheetParserSelector.with(
-            Optional.of(
-                SpreadsheetParserSelector.parse("test-parser")
-            )
-        );
-
         this.check(
             SpreadsheetImporterCellValue.parser(
                 REFERENCE,
-                parser
+                PARSER_SELECTOR
             ),
-            parser
+            PARSER_SELECTOR
+        );
+    }
+
+    @Test
+    public void testParserWithNullParserSelector() {
+        this.check(
+            SpreadsheetImporterCellValue.parser(
+                REFERENCE,
+                null
+            ),
+            null
         );
     }
 
