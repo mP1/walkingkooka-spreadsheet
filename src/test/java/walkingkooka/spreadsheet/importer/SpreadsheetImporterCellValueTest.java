@@ -33,7 +33,6 @@ import walkingkooka.spreadsheet.parser.provider.HasOptionalSpreadsheetParserSele
 import walkingkooka.spreadsheet.reference.HasSpreadsheetReferenceTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
-import walkingkooka.spreadsheet.value.OptionalSpreadsheetValue;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.text.TextNode;
@@ -488,7 +487,7 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
             NullPointerException.class,
             () -> SpreadsheetImporterCellValue.value(
                 null,
-                OptionalSpreadsheetValue.EMPTY
+                "**value**"
             )
         );
     }
