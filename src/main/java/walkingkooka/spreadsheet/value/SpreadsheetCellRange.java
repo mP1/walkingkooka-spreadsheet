@@ -48,6 +48,7 @@ import java.util.stream.Collectors;
  * A container for cells within a {@link SpreadsheetCellRangeReference}.
  */
 public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>>,
+    HasSpreadsheetCellValueKind,
     TreePrintable {
 
     public static SpreadsheetCellRange with(final SpreadsheetCellRangeReference range) {
@@ -55,14 +56,17 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
 
         return new SpreadsheetCellRange(
             range,
-            Sets.empty()
+            Sets.empty(),
+            SpreadsheetCellValueKind.CELL
         );
     }
 
     private SpreadsheetCellRange(final SpreadsheetCellRangeReference range,
-                                 final Set<SpreadsheetCell> value) {
+                                 final Set<SpreadsheetCell> value,
+                                 final SpreadsheetCellValueKind spreadsheetCellValueKind) {
         this.range = range;
         this.value = value;
+        this.spreadsheetCellValueKind = spreadsheetCellValueKind;
     }
 
     public SpreadsheetCellRangeReference range() {
@@ -89,7 +93,8 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
 
         return new SpreadsheetCellRange(
             range,
-            value
+            value,
+            this.spreadsheetCellValueKind
         );
     }
 
@@ -113,7 +118,8 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
             this :
             new SpreadsheetCellRange(
                 this.range,
-                copy
+                copy,
+                this.spreadsheetCellValueKind
             );
     }
 
@@ -179,7 +185,8 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
 
         return new SpreadsheetCellRange(
             to,
-            movedCells
+            movedCells,
+            this.spreadsheetCellValueKind
         );
     }
 
@@ -324,13 +331,23 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
         printer.outdent();
     }
 
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return this.spreadsheetCellValueKind;
+    }
+
+    private final SpreadsheetCellValueKind spreadsheetCellValueKind;
+
     // Object...........................................................................................................
 
     @Override
     public int hashCode() {
         return Objects.hash(
             this.range,
-            this.value
+            this.value,
+            this.spreadsheetCellValueKind
         );
     }
 
@@ -343,11 +360,12 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
 
     private boolean equals0(final SpreadsheetCellRange other) {
         return this.range.equals(other.range) &&
-            this.value.equals(other.value);
+            this.value.equals(other.value) &&
+            this.spreadsheetCellValueKind.equals(other.spreadsheetCellValueKind);
     }
 
     @Override
     public String toString() {
-        return this.range + " " + this.value;
+        return this.range + " " + this.spreadsheetCellValueKind + " " + this.value;
     }
 }
