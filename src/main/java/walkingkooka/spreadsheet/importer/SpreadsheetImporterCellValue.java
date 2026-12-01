@@ -22,7 +22,7 @@ import walkingkooka.HasValue;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.math.DecimalNumberSymbols;
-import walkingkooka.spreadsheet.format.provider.OptionalSpreadsheetFormatterSelector;
+import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.parser.provider.OptionalSpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.HasSpreadsheetReference;
@@ -99,9 +99,8 @@ public final class SpreadsheetImporterCellValue implements HasSpreadsheetReferen
     }
 
     public static SpreadsheetImporterCellValue formatter(final SpreadsheetCellReference cell,
-                                                         final OptionalSpreadsheetFormatterSelector formatterSelector) {
+                                                         final SpreadsheetFormatterSelector formatterSelector) {
         Objects.requireNonNull(cell, "cell");
-        Objects.requireNonNull(formatterSelector, "formatterSelector");
 
         return new SpreadsheetImporterCellValue(
             cell,

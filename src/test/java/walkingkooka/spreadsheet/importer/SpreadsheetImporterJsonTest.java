@@ -24,7 +24,6 @@ import walkingkooka.collect.set.Sets;
 import walkingkooka.reflect.PackagePrivateClassTesting;
 import walkingkooka.spreadsheet.export.SpreadsheetExporterContexts;
 import walkingkooka.spreadsheet.export.SpreadsheetExporters;
-import walkingkooka.spreadsheet.format.provider.OptionalSpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.meta.HasSpreadsheetMetadataTesting;
 import walkingkooka.spreadsheet.meta.SpreadsheetMetadata;
@@ -171,11 +170,11 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
             SpreadsheetCellValueKind.FORMATTER,
             SpreadsheetImporterCellValue.formatter(
                 A1,
-                OptionalSpreadsheetFormatterSelector.with(OPTIONAL_FORMATTER_SELECTOR)
+                FORMATTER_SELECTOR
             ),
             SpreadsheetImporterCellValue.formatter(
                 A2,
-                OptionalSpreadsheetFormatterSelector.EMPTY
+                null
             )
         );
     }
