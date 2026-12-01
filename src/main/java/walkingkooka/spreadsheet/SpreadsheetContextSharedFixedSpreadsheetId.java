@@ -126,7 +126,7 @@ final class SpreadsheetContextSharedFixedSpreadsheetId extends SpreadsheetContex
                     @Override
                     public SpreadsheetMetadata createMetadata(final EmailAddress user,
                                                               final Optional<Locale> locale) {
-                        return this.createMetadata(
+                        return SpreadsheetContextSharedFixedSpreadsheetId.this.createMetadata(
                             user,
                             locale
                         );
