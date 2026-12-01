@@ -1884,7 +1884,6 @@ public abstract class SpreadsheetSelection implements HasText,
             SpreadsheetCellReference.class
         );
 
-        //noinspection StaticInitializerReferencesSubClass
         register(
             SpreadsheetSelection::unmarshallCellRange,
             SpreadsheetCellRangeReference.class
@@ -1901,7 +1900,6 @@ public abstract class SpreadsheetSelection implements HasText,
             SpreadsheetColumnRangeReference.class
         );
 
-        //noinspection StaticInitializerReferencesSubClass
         register(
             SpreadsheetSelection::unmarshallExpressionReference,
             SpreadsheetExpressionReference.class

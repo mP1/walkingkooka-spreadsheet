@@ -458,7 +458,6 @@ public final class SpreadsheetMetadataPropertyNameTest extends SpreadsheetMetada
         final SpreadsheetMetadataPropertyName<?> hideZeroValues = SpreadsheetMetadataPropertyName.HIDE_ZERO_VALUES;
         final SpreadsheetMetadataPropertyName<?> spreadsheetId = SpreadsheetMetadataPropertyName.SPREADSHEET_ID;
 
-        //noinspection unchecked
         this.compareToArraySortAndCheck(
             spreadsheetId, hideZeroValues, audit,
             spreadsheetId, audit, hideZeroValues
@@ -472,7 +471,6 @@ public final class SpreadsheetMetadataPropertyNameTest extends SpreadsheetMetada
         final SpreadsheetMetadataPropertyName<?> color2 = numberedColor(2);
         final SpreadsheetMetadataPropertyName<?> color3 = numberedColor(3);
 
-        //noinspection unchecked
         this.compareToArraySortAndCheck(
             color3, color2, audit, color10,
             audit, color2, color3, color10
@@ -487,7 +485,6 @@ public final class SpreadsheetMetadataPropertyNameTest extends SpreadsheetMetada
         final SpreadsheetMetadataPropertyName<?> color2 = numberedColor(2);
         final SpreadsheetMetadataPropertyName<?> color3 = numberedColor(3);
 
-        //noinspection unchecked
         this.compareToArraySortAndCheck(
             color3, color2, audit, spreadsheetId, color10,
             spreadsheetId, audit, color2, color3, color10

@@ -156,7 +156,6 @@ public class SpreadsheetExpressionReferencesStoreReadOnlyTest extends Spreadshee
             I99
         );
 
-        //noinspection unchecked
         this.valuesAndCheck(
             SpreadsheetExpressionReferencesStoreReadOnly.with(store),
             0,
