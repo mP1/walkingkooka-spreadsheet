@@ -33,7 +33,6 @@ import walkingkooka.spreadsheet.value.OptionalSpreadsheetValue;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.text.TextStyle;
-import walkingkooka.util.OptionalLocale;
 import walkingkooka.validation.OptionalValueType;
 import walkingkooka.validation.ValueType;
 import walkingkooka.validation.provider.OptionalValidatorSelector;
@@ -148,12 +147,10 @@ final class SpreadsheetImporterJson implements SpreadsheetImporter {
                                     if (SpreadsheetMediaTypes.JSON_LOCALE.equals(contentType)) {
                                         value = (j) -> SpreadsheetImporterCellValue.locale(
                                             cell(j),
-                                            OptionalLocale.with(
-                                                context.unmarshallOptional(
-                                                    j,
-                                                    Locale.class
-                                                )
-                                            )
+                                            context.unmarshallOptional(
+                                                j,
+                                                Locale.class
+                                            ).orElse(null)
                                         );
                                     } else {
                                         if (SpreadsheetMediaTypes.JSON_PARSER.equals(contentType)) {

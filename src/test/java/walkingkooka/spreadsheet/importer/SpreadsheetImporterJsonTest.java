@@ -36,7 +36,6 @@ import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
-import walkingkooka.util.OptionalLocale;
 import walkingkooka.validation.OptionalValueType;
 import walkingkooka.validation.provider.OptionalValidatorSelector;
 
@@ -185,13 +184,11 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
             SpreadsheetCellValueKind.LOCALE,
             SpreadsheetImporterCellValue.locale(
                 A1,
-                OptionalLocale.with(
-                    Optional.of(LOCALE)
-                )
+                LOCALE
             ),
             SpreadsheetImporterCellValue.locale(
                 A2,
-                OptionalLocale.EMPTY
+                null
             )
         );
     }
