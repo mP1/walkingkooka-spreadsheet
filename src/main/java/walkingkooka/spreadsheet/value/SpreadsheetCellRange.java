@@ -74,28 +74,30 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
     }
 
     public SpreadsheetCellRange setRange(final SpreadsheetCellRangeReference range) {
-        return this.range.equals(range) ?
-            this :
-            this.setRange0(
-                Objects.requireNonNull(range, "range")
-            );
-    }
+        final SpreadsheetCellRange spreadsheetCellRange;
 
-    private SpreadsheetCellRange setRange0(final SpreadsheetCellRangeReference range) {
-        final Set<SpreadsheetCell> value = this.value;
+        if (this.range.equals(range)) {
+            spreadsheetCellRange = this;
+        } else {
+            Objects.requireNonNull(range, "range");
 
-        if (false == range.containsAll(this.range)) {
-            checkValues(
+            final Set<SpreadsheetCell> value = this.value;
+
+            if (false == range.containsAll(this.range)) {
+                checkValues(
+                    range,
+                    value
+                );
+            }
+
+            return new SpreadsheetCellRange(
                 range,
-                value
+                value,
+                this.spreadsheetCellValueKind
             );
         }
 
-        return new SpreadsheetCellRange(
-            range,
-            value,
-            this.spreadsheetCellValueKind
-        );
+        return spreadsheetCellRange;
     }
 
     private final SpreadsheetCellRangeReference range;
