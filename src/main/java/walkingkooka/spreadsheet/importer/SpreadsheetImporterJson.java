@@ -34,7 +34,6 @@ import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.text.TextStyle;
 import walkingkooka.validation.OptionalValueType;
 import walkingkooka.validation.ValueType;
-import walkingkooka.validation.provider.OptionalValidatorSelector;
 import walkingkooka.validation.provider.ValidatorSelector;
 
 import java.util.Currency;
@@ -173,12 +172,10 @@ final class SpreadsheetImporterJson implements SpreadsheetImporter {
                                                 if (SpreadsheetMediaTypes.JSON_VALIDATOR.equals(contentType)) {
                                                     value = (j) -> SpreadsheetImporterCellValue.validator(
                                                         cell(j),
-                                                        OptionalValidatorSelector.with(
-                                                            context.unmarshallOptional(
-                                                                j,
-                                                                ValidatorSelector.class
-                                                            )
-                                                        )
+                                                        context.unmarshallOptional(
+                                                            j,
+                                                            ValidatorSelector.class
+                                                        ).orElse(null)
                                                     );
                                                 } else {
                                                     if (SpreadsheetMediaTypes.JSON_VALUE.equals(contentType)) {

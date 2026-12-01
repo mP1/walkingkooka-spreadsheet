@@ -40,8 +40,7 @@ import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
 import walkingkooka.tree.text.TextStylePropertyName;
 import walkingkooka.util.HasLocaleTesting;
-import walkingkooka.validation.provider.OptionalValidatorSelector;
-import walkingkooka.validation.provider.ValidatorSelector;
+import walkingkooka.validation.provider.HasOptionalValidatorSelectorTesting;
 
 import java.util.Optional;
 
@@ -56,6 +55,7 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
     HasLocaleTesting,
     HasOptionalSpreadsheetFormatterSelectorTesting,
     HasOptionalSpreadsheetParserSelectorTesting,
+    HasOptionalValidatorSelectorTesting,
     HasValueTesting,
     ToStringTesting,
     TreePrintableTesting,
@@ -453,36 +453,30 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
             NullPointerException.class,
             () -> SpreadsheetImporterCellValue.validator(
                 null,
-                OptionalValidatorSelector.EMPTY
-            )
-        );
-    }
-
-    @Test
-    public void testValidatorWithNullValidatorFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetImporterCellValue.validator(
-                SpreadsheetSelection.A1,
-                null
+                VALIDATOR_SELECTOR
             )
         );
     }
 
     @Test
     public void testValidator() {
-        final OptionalValidatorSelector validator = OptionalValidatorSelector.with(
-            Optional.of(
-                ValidatorSelector.parse("test-validator-123")
-            )
-        );
-
         this.check(
             SpreadsheetImporterCellValue.validator(
                 REFERENCE,
-                validator
+                VALIDATOR_SELECTOR
             ),
-            validator
+            VALIDATOR_SELECTOR
+        );
+    }
+
+    @Test
+    public void testValidatorWithNullValidatorSelector() {
+        this.check(
+            SpreadsheetImporterCellValue.validator(
+                REFERENCE,
+                null
+            ),
+            null
         );
     }
     

@@ -35,7 +35,7 @@ import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
 import walkingkooka.validation.OptionalValueType;
-import walkingkooka.validation.provider.OptionalValidatorSelector;
+import walkingkooka.validation.provider.ValidatorSelector;
 
 import java.util.Currency;
 import java.util.Locale;
@@ -161,9 +161,8 @@ public final class SpreadsheetImporterCellValue implements HasSpreadsheetReferen
     }
 
     public static SpreadsheetImporterCellValue validator(final SpreadsheetCellReference cell, 
-                                                         final OptionalValidatorSelector validator) {
+                                                         final ValidatorSelector validator) {
         Objects.requireNonNull(cell, "cell");
-        Objects.requireNonNull(validator, "validator");
 
         return new SpreadsheetImporterCellValue(
             cell,
