@@ -24,7 +24,7 @@ import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
-import walkingkooka.spreadsheet.parser.provider.OptionalSpreadsheetParserSelector;
+import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.HasSpreadsheetReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.value.OptionalSpreadsheetValue;
@@ -140,9 +140,8 @@ public final class SpreadsheetImporterCellValue implements HasSpreadsheetReferen
     }
     
     public static SpreadsheetImporterCellValue parser(final SpreadsheetCellReference cell,
-                                                      final OptionalSpreadsheetParserSelector parserSelector) {
+                                                      final SpreadsheetParserSelector parserSelector) {
         Objects.requireNonNull(cell, "cell");
-        Objects.requireNonNull(parserSelector, "parserSelector");
 
         return new SpreadsheetImporterCellValue(
             cell,
