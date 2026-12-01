@@ -129,7 +129,7 @@ public abstract class SpreadsheetContextSharedTestCase<C extends SpreadsheetCont
         return storageEnvironmentContext;
     }
 
-    final static Storage<SpreadsheetStorageContext> STORAGE = new FakeStorage() {
+    final static Storage<SpreadsheetStorageContext> STORAGE = new FakeStorage<>() {
 
         @Override
         public String toString() {
