@@ -24,8 +24,7 @@ import walkingkooka.ToStringTesting;
 import walkingkooka.color.Color;
 import walkingkooka.currency.HasCurrencyTesting;
 import walkingkooka.currency.provider.HasOptionalCurrencyExchangeRaterSelectorTesting;
-import walkingkooka.datetime.DateTimeSymbols;
-import walkingkooka.datetime.OptionalDateTimeSymbols;
+import walkingkooka.datetime.HasDateTimeSymbolsTesting;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.math.OptionalDecimalNumberSymbols;
 import walkingkooka.reflect.PublicClassTesting;
@@ -49,7 +48,6 @@ import walkingkooka.util.OptionalLocale;
 import walkingkooka.validation.provider.OptionalValidatorSelector;
 import walkingkooka.validation.provider.ValidatorSelector;
 
-import java.text.DateFormatSymbols;
 import java.text.DecimalFormatSymbols;
 import java.util.Optional;
 
@@ -58,6 +56,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetReferenceTesting,
     HashCodeEqualsDefinedTesting2<SpreadsheetImporterCellValue>,
     HasCurrencyTesting,
+    HasDateTimeSymbolsTesting,
     HasOptionalCurrencyExchangeRaterSelectorTesting,
     HasLocaleTesting,
     HasValueTesting,
@@ -202,38 +201,30 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
             NullPointerException.class,
             () -> SpreadsheetImporterCellValue.dateTimeSymbols(
                 null,
-                OptionalDateTimeSymbols.EMPTY
-            )
-        );
-    }
-
-    @Test
-    public void testDateTimeSymbolsWithNullDateTimeSymbolsFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetImporterCellValue.dateTimeSymbols(
-                SpreadsheetSelection.A1,
-                null
+                DATE_TIME_SYMBOLS
             )
         );
     }
 
     @Test
     public void testDateTimeSymbols() {
-        final OptionalDateTimeSymbols dateTimeSymbols = OptionalDateTimeSymbols.with(
-            Optional.of(
-                DateTimeSymbols.fromDateFormatSymbols(
-                    new DateFormatSymbols(LOCALE)
-                )
-            )
-        );
-
         this.check(
             SpreadsheetImporterCellValue.dateTimeSymbols(
                 REFERENCE,
-                dateTimeSymbols
+                DATE_TIME_SYMBOLS
             ),
-            dateTimeSymbols
+            DATE_TIME_SYMBOLS
+        );
+    }
+
+    @Test
+    public void testDateTimeSymbolsWithNullDateTimeSymbols() {
+        this.check(
+            SpreadsheetImporterCellValue.dateTimeSymbols(
+                REFERENCE,
+                null
+            ),
+            null
         );
     }
 

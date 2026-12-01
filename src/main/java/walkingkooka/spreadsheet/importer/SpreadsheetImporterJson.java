@@ -19,7 +19,6 @@ package walkingkooka.spreadsheet.importer;
 
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.datetime.DateTimeSymbols;
-import walkingkooka.datetime.OptionalDateTimeSymbols;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.math.OptionalDecimalNumberSymbols;
 import walkingkooka.net.WebEntity;
@@ -116,12 +115,10 @@ final class SpreadsheetImporterJson implements SpreadsheetImporter {
                     if (SpreadsheetMediaTypes.JSON_DATE_TIME_SYMBOLS.equals(contentType)) {
                         value = (j) -> SpreadsheetImporterCellValue.dateTimeSymbols(
                             cell(j),
-                            OptionalDateTimeSymbols.with(
                                 context.unmarshallOptional(
                                     j,
                                     DateTimeSymbols.class
-                                )
-                            )
+                                ).orElse(null)
                         );
                     } else {
                         if (SpreadsheetMediaTypes.JSON_DECIMAL_NUMBER_SYMBOLS.equals(contentType)) {
