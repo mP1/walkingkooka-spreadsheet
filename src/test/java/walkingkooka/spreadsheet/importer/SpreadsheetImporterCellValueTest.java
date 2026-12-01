@@ -24,7 +24,6 @@ import walkingkooka.ToStringTesting;
 import walkingkooka.color.Color;
 import walkingkooka.currency.HasCurrencyTesting;
 import walkingkooka.currency.provider.HasOptionalCurrencyExchangeRaterSelectorTesting;
-import walkingkooka.currency.provider.OptionalCurrencyExchangeRaterSelector;
 import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.datetime.OptionalDateTimeSymbols;
 import walkingkooka.math.DecimalNumberSymbols;
@@ -167,32 +166,31 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
             NullPointerException.class,
             () -> SpreadsheetImporterCellValue.currencyExchangeRater(
                 null,
-                OptionalCurrencyExchangeRaterSelector.EMPTY
+                CURRENCY_EXCHANGE_RATER_SELECTOR
             )
         );
     }
 
     @Test
-    public void testCurrencyExchangeRaterSelectorWithNullCurrencyExchangeRaterSelectorFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetImporterCellValue.currencyExchangeRater(
-                SpreadsheetSelection.A1,
-                null
-            )
-        );
-    }
-
-    @Test
-    public void testCurrencyExchangeRaterSelector() {
-        final OptionalCurrencyExchangeRaterSelector currencyExchangeRaterSelector = OptionalCurrencyExchangeRaterSelector.with(OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR);
-
+    public void testCurrencyExchangeRaterSelectorWithCurrencyExchangeRaterSelector() {
         this.check(
             SpreadsheetImporterCellValue.currencyExchangeRater(
                 REFERENCE,
-                currencyExchangeRaterSelector
+                CURRENCY_EXCHANGE_RATER_SELECTOR
             ),
-            currencyExchangeRaterSelector
+            CURRENCY_EXCHANGE_RATER_SELECTOR
+        );
+    }
+
+
+    @Test
+    public void testCurrencyExchangeRaterSelectorWithNullCurrencyExchangeRaterSelector() {
+        this.check(
+            SpreadsheetImporterCellValue.currencyExchangeRater(
+                REFERENCE,
+                null
+            ),
+            null
         );
     }
 
