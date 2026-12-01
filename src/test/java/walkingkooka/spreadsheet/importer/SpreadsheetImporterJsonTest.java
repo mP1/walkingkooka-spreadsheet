@@ -21,7 +21,6 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.ToStringTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.set.Sets;
-import walkingkooka.currency.OptionalCurrency;
 import walkingkooka.datetime.OptionalDateTimeSymbols;
 import walkingkooka.math.OptionalDecimalNumberSymbols;
 import walkingkooka.reflect.PackagePrivateClassTesting;
@@ -113,11 +112,11 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
             SpreadsheetCellValueKind.CURRENCY,
             SpreadsheetImporterCellValue.currency(
                 A1,
-                OptionalCurrency.with(OPTIONAL_CURRENCY)
+                CURRENCY
             ),
             SpreadsheetImporterCellValue.currency(
                 A2,
-                OptionalCurrency.EMPTY
+                null
             )
         );
     }

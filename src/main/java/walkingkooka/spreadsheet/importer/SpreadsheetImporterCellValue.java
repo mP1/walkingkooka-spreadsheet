@@ -19,7 +19,6 @@ package walkingkooka.spreadsheet.importer;
 
 import walkingkooka.Cast;
 import walkingkooka.HasValue;
-import walkingkooka.currency.OptionalCurrency;
 import walkingkooka.currency.provider.OptionalCurrencyExchangeRaterSelector;
 import walkingkooka.datetime.OptionalDateTimeSymbols;
 import walkingkooka.math.OptionalDecimalNumberSymbols;
@@ -39,6 +38,7 @@ import walkingkooka.util.OptionalLocale;
 import walkingkooka.validation.OptionalValueType;
 import walkingkooka.validation.provider.OptionalValidatorSelector;
 
+import java.util.Currency;
 import java.util.Objects;
 
 /**
@@ -59,9 +59,8 @@ public final class SpreadsheetImporterCellValue implements HasSpreadsheetReferen
     }
 
     public static SpreadsheetImporterCellValue currency(final SpreadsheetCellReference cell,
-                                                        final OptionalCurrency currency) {
+                                                        final Currency currency) {
         Objects.requireNonNull(cell, "cell");
-        Objects.requireNonNull(currency, "currency");
 
         return new SpreadsheetImporterCellValue(
             cell,
@@ -244,7 +243,10 @@ public final class SpreadsheetImporterCellValue implements HasSpreadsheetReferen
 
     private boolean equals0(final SpreadsheetImporterCellValue other) {
         return this.reference.equals(other.reference()) &&
-            this.value.equals(other.value);
+            Objects.equals(
+                this.value,
+                other.value
+            );
     }
 
     @Override

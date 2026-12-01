@@ -23,7 +23,6 @@ import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
 import walkingkooka.color.Color;
 import walkingkooka.currency.HasCurrencyTesting;
-import walkingkooka.currency.OptionalCurrency;
 import walkingkooka.currency.provider.HasOptionalCurrencyExchangeRaterSelectorTesting;
 import walkingkooka.currency.provider.OptionalCurrencyExchangeRaterSelector;
 import walkingkooka.datetime.DateTimeSymbols;
@@ -133,32 +132,30 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
             NullPointerException.class,
             () -> SpreadsheetImporterCellValue.currency(
                 null,
-                OptionalCurrency.EMPTY
+                CURRENCY
             )
         );
     }
 
     @Test
-    public void testCurrencyWithNullCurrencyFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetImporterCellValue.currency(
-                SpreadsheetSelection.A1,
-                null
-            )
-        );
-    }
-
-    @Test
-    public void testCurrency() {
-        final OptionalCurrency currency = OptionalCurrency.with(OPTIONAL_CURRENCY);
-
+    public void testCurrencyWithCurrency() {
         this.check(
             SpreadsheetImporterCellValue.currency(
                 REFERENCE,
-                currency
+                CURRENCY
             ),
-            currency
+            CURRENCY
+        );
+    }
+
+    @Test
+    public void testCurrencyWithNullCurrency() {
+        this.check(
+            SpreadsheetImporterCellValue.currency(
+                REFERENCE,
+                CURRENCY
+            ),
+            CURRENCY
         );
     }
 
