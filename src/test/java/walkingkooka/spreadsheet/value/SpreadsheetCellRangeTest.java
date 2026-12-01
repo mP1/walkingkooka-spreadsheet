@@ -54,6 +54,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetCellRangeTest implements PublicClassTesting<SpreadsheetCellRange>,
     HashCodeEqualsDefinedTesting2<SpreadsheetCellRange>,
     HasSpreadsheetMetadataTesting,
+    HasSpreadsheetCellValueKindTesting,
     ThrowableTesting,
     TreePrintableTesting,
     HasValueTesting {
@@ -108,6 +109,10 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
             spreadsheetCellRange,
             Sets.empty()
         );
+        this.spreadsheetCellValueKindAndCheck(
+            spreadsheetCellRange,
+            SpreadsheetCellValueKind.CELL
+        );
     }
 
 
@@ -159,6 +164,10 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
 
         this.checkRange(different, differentRange);
         this.valueAndCheck(different);
+        this.spreadsheetCellValueKindAndCheck(
+            different,
+            SpreadsheetCellValueKind.CELL
+        );
 
         this.checkRange(spreadsheetCellRange);
         this.valueAndCheck(spreadsheetCellRange);
@@ -179,6 +188,10 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
 
         this.checkRange(different);
         this.valueAndCheck(different);
+        this.spreadsheetCellValueKindAndCheck(
+            different,
+            SpreadsheetCellValueKind.CELL
+        );
 
         this.checkRange(spreadsheetCellRange);
         this.valueAndCheck(spreadsheetCellRange);
@@ -269,6 +282,10 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
 
         this.checkRange(different);
         this.valueAndCheck(different, differentValue);
+        this.spreadsheetCellValueKindAndCheck(
+            different,
+            SpreadsheetCellValueKind.CELL
+        );
 
         this.checkRange(spreadsheetCellRange);
         this.valueAndCheck(spreadsheetCellRange);
@@ -419,6 +436,11 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.checkEquals(
             expected,
             moved
+        );
+
+        this.spreadsheetCellValueKindAndCheck(
+            expected,
+            SpreadsheetCellValueKind.CELL
         );
     }
 
@@ -1117,14 +1139,21 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                               final BiConsumer<SpreadsheetCell, SpreadsheetCell> movedCells,
                               final SpreadsheetComparatorContext context,
                               final SpreadsheetCellRange expected) {
+        final SpreadsheetCellRange actual = range.sort(
+            comparators,
+            movedCells,
+            context
+        );
+
         this.checkEquals(
             expected,
-            range.sort(
-                comparators,
-                movedCells,
-                context
-            ),
+            actual,
             () -> range.range() + " sort " + comparators
+        );
+
+        this.spreadsheetCellValueKindAndCheck(
+            actual,
+            SpreadsheetCellValueKind.CELL
         );
     }
 
