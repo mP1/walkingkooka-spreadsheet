@@ -67,36 +67,41 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     CURRENCY(SpreadsheetMediaTypes.MEMORY_CURRENCY) {
         @Override
-        public Optional<Currency> cellValue(final SpreadsheetCell cell) {
-            return cell.currency();
+        public Currency cellValue(final SpreadsheetCell cell) {
+            return cell.currency()
+                .orElse(null);
         }
     },
 
     CURRENCY_EXCHANGE_RATER(SpreadsheetMediaTypes.MEMORY_CURRENCY_EXCHANGE_RATER) {
         @Override
-        public Optional<CurrencyExchangeRaterSelector> cellValue(final SpreadsheetCell cell) {
-            return cell.currencyExchangeRater();
+        public CurrencyExchangeRaterSelector cellValue(final SpreadsheetCell cell) {
+            return cell.currencyExchangeRater()
+                .orElse(null);
         }
     },
 
     DATE_TIME_SYMBOLS(SpreadsheetMediaTypes.MEMORY_DATE_TIME_SYMBOLS) {
         @Override
-        public Optional<DateTimeSymbols> cellValue(final SpreadsheetCell cell) {
-            return cell.dateTimeSymbols();
+        public DateTimeSymbols cellValue(final SpreadsheetCell cell) {
+            return cell.dateTimeSymbols()
+                .orElse(null);
         }
     },
 
     DECIMAL_NUMBER_SYMBOLS(SpreadsheetMediaTypes.MEMORY_DECIMAL_NUMBER_SYMBOLS) {
         @Override
-        public Optional<DecimalNumberSymbols> cellValue(final SpreadsheetCell cell) {
-            return cell.decimalNumberSymbols();
+        public DecimalNumberSymbols cellValue(final SpreadsheetCell cell) {
+            return cell.decimalNumberSymbols()
+                .orElse(null);
         }
     },
 
     FORMATTER(SpreadsheetMediaTypes.MEMORY_FORMATTER) {
         @Override
-        public Optional<SpreadsheetFormatterSelector> cellValue(final SpreadsheetCell cell) {
-            return cell.formatter();
+        public SpreadsheetFormatterSelector cellValue(final SpreadsheetCell cell) {
+            return cell.formatter()
+                .orElse(null);
         }
     },
 
@@ -109,22 +114,25 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     LOCALE(SpreadsheetMediaTypes.MEMORY_LOCALE) {
         @Override
-        public Optional<Locale> cellValue(final SpreadsheetCell cell) {
-            return cell.locale();
+        public Locale cellValue(final SpreadsheetCell cell) {
+            return cell.locale()
+                .orElse(null);
         }
     },
 
     OUTPUT(SpreadsheetMediaTypes.MEMORY_OUTPUT) {
         @Override
-        public Optional<TextNode> cellValue(final SpreadsheetCell cell) {
-            return cell.output();
+        public TextNode cellValue(final SpreadsheetCell cell) {
+            return cell.output()
+                .orElse(null);
         }
     },
 
     PARSER(SpreadsheetMediaTypes.MEMORY_PARSER) {
         @Override
-        public Optional<SpreadsheetParserSelector> cellValue(final SpreadsheetCell cell) {
-            return cell.parser();
+        public SpreadsheetParserSelector cellValue(final SpreadsheetCell cell) {
+            return cell.parser()
+                .orElse(null);
         }
     },
 
@@ -137,24 +145,27 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     VALIDATOR(SpreadsheetMediaTypes.MEMORY_VALIDATOR) {
         @Override
-        public Optional<ValidatorSelector> cellValue(final SpreadsheetCell cell) {
-            return cell.validator();
+        public ValidatorSelector cellValue(final SpreadsheetCell cell) {
+            return cell.validator()
+                .orElse(null);
         }
     },
 
     VALUE(SpreadsheetMediaTypes.MEMORY_VALUE) {
         @Override
-        public Optional<Object> cellValue(final SpreadsheetCell cell) {
+        public Object cellValue(final SpreadsheetCell cell) {
             return cell.formula()
-                .value();
+                .value()
+                .orElse(null);
         }
     },
 
     VALUE_TYPE(SpreadsheetMediaTypes.MEMORY_VALUE_TYPE) {
         @Override
-        public Optional<ValueType> cellValue(final SpreadsheetCell cell) {
+        public ValueType cellValue(final SpreadsheetCell cell) {
             return cell.formula()
-                .valueType();
+                .valueType()
+                .orElse(null);
         }
     };
 
@@ -181,6 +192,10 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     // cellValue........................................................................................................
 
+    /**
+     * Getter that returns the property or the entire {@link SpreadsheetCell} using this {@link SpreadsheetCellValueKind}
+     * to select. If a property is absent or {@link Optional#empty()} null will be returned
+     */
     public abstract Object cellValue(final SpreadsheetCell cell);
 
     // HasContentType...................................................................................................
