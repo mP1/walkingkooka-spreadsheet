@@ -22,7 +22,6 @@ import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.net.WebEntity;
 import walkingkooka.net.header.MediaType;
-import walkingkooka.spreadsheet.format.provider.OptionalSpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
@@ -132,12 +131,10 @@ final class SpreadsheetImporterJson implements SpreadsheetImporter {
                             if (SpreadsheetMediaTypes.JSON_FORMATTER.equals(contentType)) {
                                 value = (j) -> SpreadsheetImporterCellValue.formatter(
                                     cell(j),
-                                    OptionalSpreadsheetFormatterSelector.with(
-                                        context.unmarshallOptional(
-                                            j,
-                                            SpreadsheetFormatterSelector.class
-                                        )
-                                    )
+                                    context.unmarshallOptional(
+                                        j,
+                                        SpreadsheetFormatterSelector.class
+                                    ).orElse(null)
                                 );
                             } else {
                                 if (SpreadsheetMediaTypes.JSON_FORMULA.equals(contentType)) {

@@ -27,8 +27,7 @@ import walkingkooka.currency.provider.HasOptionalCurrencyExchangeRaterSelectorTe
 import walkingkooka.datetime.HasDateTimeSymbolsTesting;
 import walkingkooka.math.HasDecimalNumberSymbolsTesting;
 import walkingkooka.reflect.PublicClassTesting;
-import walkingkooka.spreadsheet.format.provider.OptionalSpreadsheetFormatterSelector;
-import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
+import walkingkooka.spreadsheet.format.provider.HasOptionalSpreadsheetFormatterSelectorTesting;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.parser.provider.OptionalSpreadsheetParserSelector;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
@@ -58,6 +57,7 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
     HasDecimalNumberSymbolsTesting,
     HasOptionalCurrencyExchangeRaterSelectorTesting,
     HasLocaleTesting,
+    HasOptionalSpreadsheetFormatterSelectorTesting,
     HasValueTesting,
     ToStringTesting,
     TreePrintableTesting,
@@ -311,36 +311,30 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
             NullPointerException.class,
             () -> SpreadsheetImporterCellValue.formatter(
                 null,
-                OptionalSpreadsheetFormatterSelector.EMPTY
-            )
-        );
-    }
-
-    @Test
-    public void testFormatterWithNullFormatterFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetImporterCellValue.formatter(
-                SpreadsheetSelection.A1,
-                null
+                FORMATTER_SELECTOR
             )
         );
     }
 
     @Test
     public void testFormatter() {
-        final OptionalSpreadsheetFormatterSelector formatter = OptionalSpreadsheetFormatterSelector.with(
-            Optional.of(
-                SpreadsheetFormatterSelector.DEFAULT_TEXT_FORMAT
-            )
-        );
-
         this.check(
             SpreadsheetImporterCellValue.formatter(
                 REFERENCE,
-                formatter
+                FORMATTER_SELECTOR
             ),
-            formatter
+            FORMATTER_SELECTOR
+        );
+    }
+
+    @Test
+    public void testFormatterWithNull() {
+        this.check(
+            SpreadsheetImporterCellValue.formatter(
+                REFERENCE,
+                null
+            ),
+            null
         );
     }
 
