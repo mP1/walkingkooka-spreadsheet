@@ -19,9 +19,13 @@ package walkingkooka.spreadsheet.net;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.net.header.MediaType;
+import walkingkooka.reflect.FieldAttributes;
 import walkingkooka.reflect.PublicStaticHelperTesting;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -138,6 +142,27 @@ public final class SpreadsheetMediaTypesTest implements PublicStaticHelperTestin
         this.mediaTypeAndCheck(
             SpreadsheetMediaTypes.JSON_VALUE_TYPE,
             "application/json+walkingkooka.validation.ValueType"
+        );
+    }
+
+    @Test
+    public void testJsonAll() throws Exception {
+        this.checkEquals(
+            SpreadsheetMediaTypes.JSON_ALL,
+            Arrays.stream(SpreadsheetMediaTypes.class.getDeclaredFields())
+                .filter(FieldAttributes.STATIC::is)
+                .filter((final Field field) -> field.getType() == MediaType.class)
+                .filter((final Field field) -> field.getName().startsWith("JSON_"))
+                .filter((final Field field) -> false == field.getName().equals("JSON_FORM"))
+                .sorted(
+                    (final Field left, final Field right) -> left.getName().compareTo(right.getName())
+                ).map((final Field field) -> {
+                    try {
+                        return (MediaType) field.get(null);
+                    } catch (final Exception rethrow) {
+                        throw new RuntimeException(rethrow.getMessage(), rethrow);
+                    }
+                }).collect(Collectors.toList())
         );
     }
 
