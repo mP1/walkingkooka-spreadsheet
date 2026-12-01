@@ -24,6 +24,8 @@ import walkingkooka.ToStringTesting;
 import walkingkooka.color.Color;
 import walkingkooka.currency.HasCurrencyTesting;
 import walkingkooka.currency.OptionalCurrency;
+import walkingkooka.currency.provider.HasOptionalCurrencyExchangeRaterSelectorTesting;
+import walkingkooka.currency.provider.OptionalCurrencyExchangeRaterSelector;
 import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.datetime.OptionalDateTimeSymbols;
 import walkingkooka.math.DecimalNumberSymbols;
@@ -58,6 +60,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetReferenceTesting,
     HashCodeEqualsDefinedTesting2<SpreadsheetImporterCellValue>,
     HasCurrencyTesting,
+    HasOptionalCurrencyExchangeRaterSelectorTesting,
     HasLocaleTesting,
     HasValueTesting,
     ToStringTesting,
@@ -156,6 +159,43 @@ public final class SpreadsheetImporterCellValueTest implements HasSpreadsheetRef
                 currency
             ),
             currency
+        );
+    }
+
+    // currencyExchangeRaterSelector....................................................................................
+
+    @Test
+    public void testCurrencyExchangeRaterSelectorWithNullCellFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> SpreadsheetImporterCellValue.currencyExchangeRater(
+                null,
+                OptionalCurrencyExchangeRaterSelector.EMPTY
+            )
+        );
+    }
+
+    @Test
+    public void testCurrencyExchangeRaterSelectorWithNullCurrencyExchangeRaterSelectorFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> SpreadsheetImporterCellValue.currencyExchangeRater(
+                SpreadsheetSelection.A1,
+                null
+            )
+        );
+    }
+
+    @Test
+    public void testCurrencyExchangeRaterSelector() {
+        final OptionalCurrencyExchangeRaterSelector currencyExchangeRaterSelector = OptionalCurrencyExchangeRaterSelector.with(OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR);
+
+        this.check(
+            SpreadsheetImporterCellValue.currencyExchangeRater(
+                REFERENCE,
+                currencyExchangeRaterSelector
+            ),
+            currencyExchangeRaterSelector
         );
     }
 
