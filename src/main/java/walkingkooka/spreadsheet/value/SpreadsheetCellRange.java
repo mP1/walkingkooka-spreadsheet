@@ -67,6 +67,8 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
         this.spreadsheetCellValueKind = spreadsheetCellValueKind;
     }
 
+    // range............................................................................................................
+
     public SpreadsheetCellRangeReference range() {
         return this.range;
     }
@@ -97,6 +99,8 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
 
         return spreadsheetCellRange;
     }
+
+    // cells............................................................................................................
 
     private final SpreadsheetCellRangeReference range;
 
