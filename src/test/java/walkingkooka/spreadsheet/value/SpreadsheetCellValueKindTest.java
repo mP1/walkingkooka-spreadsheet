@@ -692,6 +692,17 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
+    public void testParseWithUnknownFileExtensionFails() {
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> SpreadsheetCellValueKind.parse("unknown")
+            ),
+            "Unknown file extension \"unknown\""
+        );
+    }
+
+    @Test
     public void testParseWithCurrencyExchangeRaterString() {
         this.parseStringAndCheck(
             "currencyExchangeRater",

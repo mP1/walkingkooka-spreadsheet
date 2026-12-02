@@ -290,7 +290,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         final SpreadsheetCellValueKind spreadsheetCellValueKind = fromFileExtensionOrNull(fileExtension);
 
         if (null == spreadsheetCellValueKind) {
-            new IllegalArgumentException("Unknown file extension " + CharSequences.quote(fileExtension));
+            throw new IllegalArgumentException("Unknown file extension " + CharSequences.quote(fileExtension));
         }
 
         return spreadsheetCellValueKind;
