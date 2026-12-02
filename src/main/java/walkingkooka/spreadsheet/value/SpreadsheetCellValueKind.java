@@ -235,6 +235,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         this.cellValueType = cellValueType;
     }
 
+    // cellValueType....................................................................................................
+
     /**
      * Getter that returns the {@link SpreadsheetCell} property type which is never {@link Optional}. Optional properties
      * will return the actual type rather than {@link Optional}, such as {@link DateTimeSymbols}.
@@ -244,6 +246,21 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     }
 
     private final Class<?> cellValueType;
+
+    /**
+     * Tests if this {@link SpreadsheetCellValueKind} contains the value for given {@link SpreadsheetCellValueKind}.
+     * This will be used to disable PASTE menu items, for example if the clipboard contains a {@link #CELL},
+     * then all {@link SpreadsheetCellValueKind} are available. If the clipboard contains a {@link #CURRENCY} then only
+     * {@link #CELL} or {@link #CURRENCY} should be enabled.
+     */
+    public boolean contains(final SpreadsheetCellValueKind contains) {
+        return null != contains &&
+            (
+                CELL.equals(this) ||
+                    CELL.equals(contains) ||
+                    this.equals(contains)
+            );
+    }
 
     // cellValue........................................................................................................
 

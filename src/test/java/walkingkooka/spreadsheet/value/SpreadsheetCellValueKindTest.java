@@ -87,6 +87,92 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     ParseStringTesting<SpreadsheetCellValueKind>,
     PublicClassTesting<SpreadsheetCellValueKind> {
 
+    // contain..........................................................................................................
+
+    @Test
+    public void testContainsWithNull() {
+        this.containsAndCheck(
+            SpreadsheetCellValueKind.CELL,
+            null,
+            false
+        );
+    }
+
+    @Test
+    public void testContainsWithCellAndCell() {
+        this.containsAndCheck(
+            SpreadsheetCellValueKind.CELL,
+            SpreadsheetCellValueKind.CELL,
+            true
+        );
+    }
+
+    @Test
+    public void testContainsWithCellAndCurrency() {
+        this.containsAndCheck(
+            SpreadsheetCellValueKind.CELL,
+            SpreadsheetCellValueKind.CURRENCY,
+            true
+        );
+    }
+
+    @Test
+    public void testContainsWithCellAndCurrencyExchangeRater() {
+        this.containsAndCheck(
+            SpreadsheetCellValueKind.CELL,
+            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+            true
+        );
+    }
+
+    @Test
+    public void testContainsWithCellAndValues() {
+        for(final SpreadsheetCellValueKind kind : SpreadsheetCellValueKind.values()) {
+            this.containsAndCheck(
+                SpreadsheetCellValueKind.CELL,
+                kind,
+                true
+            );
+        }
+    }
+
+    @Test
+    public void testContainsWithCurrencyAndCell() {
+        this.containsAndCheck(
+            SpreadsheetCellValueKind.CURRENCY,
+            SpreadsheetCellValueKind.CELL,
+            true
+        );
+    }
+
+    @Test
+    public void testContainsWithCurrencyAndCurrency() {
+        this.containsAndCheck(
+            SpreadsheetCellValueKind.CURRENCY,
+            SpreadsheetCellValueKind.CURRENCY,
+            true
+        );
+    }
+
+    @Test
+    public void testContainsWithCurrencyAndDateTimeSymbols() {
+        this.containsAndCheck(
+            SpreadsheetCellValueKind.CURRENCY,
+            SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
+            false
+        );
+    }
+
+    private void containsAndCheck(final SpreadsheetCellValueKind kind,
+                                  final SpreadsheetCellValueKind contains,
+                                  final boolean expected) {
+        this.checkEquals(
+            expected,
+            kind.contains(contains),
+            () -> kind + " contains " + contains
+        );
+    }
+
     // cellValueType....................................................................................................
 
     @Test
