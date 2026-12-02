@@ -104,7 +104,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     @Test
     public void testWith() {
         final SpreadsheetCellRange spreadsheetCellRange = SpreadsheetCellRange.with(RANGE);
-        this.checkRange(spreadsheetCellRange);
+        this.rangeAndCheck(spreadsheetCellRange);
         this.valueAndCheck(
             spreadsheetCellRange,
             Sets.empty()
@@ -162,14 +162,14 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
             different
         );
 
-        this.checkRange(different, differentRange);
+        this.rangeAndCheck(different, differentRange);
         this.valueAndCheck(different);
         this.spreadsheetCellValueKindAndCheck(
             different,
             SpreadsheetCellValueKind.CELL
         );
 
-        this.checkRange(spreadsheetCellRange);
+        this.rangeAndCheck(spreadsheetCellRange);
         this.valueAndCheck(spreadsheetCellRange);
     }
 
@@ -186,14 +186,14 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
             different
         );
 
-        this.checkRange(different);
+        this.rangeAndCheck(different);
         this.valueAndCheck(different);
         this.spreadsheetCellValueKindAndCheck(
             different,
             SpreadsheetCellValueKind.CELL
         );
 
-        this.checkRange(spreadsheetCellRange);
+        this.rangeAndCheck(spreadsheetCellRange);
         this.valueAndCheck(spreadsheetCellRange);
     }
 
@@ -280,28 +280,28 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
             different
         );
 
-        this.checkRange(different);
+        this.rangeAndCheck(different);
         this.valueAndCheck(different, differentValue);
         this.spreadsheetCellValueKindAndCheck(
             different,
             SpreadsheetCellValueKind.CELL
         );
 
-        this.checkRange(spreadsheetCellRange);
+        this.rangeAndCheck(spreadsheetCellRange);
         this.valueAndCheck(spreadsheetCellRange);
     }
 
     // helpers..........................................................................................................
 
-    private void checkRange(final SpreadsheetCellRange spreadsheetCellRange) {
-        this.checkRange(
+    private void rangeAndCheck(final SpreadsheetCellRange spreadsheetCellRange) {
+        this.rangeAndCheck(
             spreadsheetCellRange,
             RANGE
         );
     }
 
-    private void checkRange(final SpreadsheetCellRange spreadsheetCellRange,
-                            final SpreadsheetCellRangeReference range) {
+    private void rangeAndCheck(final SpreadsheetCellRange spreadsheetCellRange,
+                               final SpreadsheetCellRangeReference range) {
         this.checkEquals(
             range,
             spreadsheetCellRange.range()
@@ -431,7 +431,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
             moved
         );
 
-        this.checkRange(from);
+        this.rangeAndCheck(from);
 
         this.checkEquals(
             expected,
