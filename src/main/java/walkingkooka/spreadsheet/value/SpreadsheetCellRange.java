@@ -82,7 +82,7 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
             final Set<SpreadsheetCell> cells = this.cells;
 
             if (false == range.containsAll(this.range)) {
-                checkValues(
+                checkCellsWithinBounds(
                     range,
                     cells
                 );
@@ -111,7 +111,10 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
         treeSet.addAll(cells);
 
         final Set<SpreadsheetCell> copy = SortedSets.immutable(treeSet);
-        checkValues(this.range, copy);
+        checkCellsWithinBounds(
+            this.range,
+            copy
+        );
 
         return this.cells.equals(copy) ?
             this :
@@ -124,9 +127,12 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
 
     private final Set<SpreadsheetCell> cells;
 
-    private static void checkValues(final SpreadsheetCellRangeReference range,
-                                    final Set<SpreadsheetCell> value) {
-        final Set<SpreadsheetCellReference> outOfBounds = value.stream()
+    /**
+     * Verifies that each {@link SpreadsheetCell} is within the {@link SpreadsheetCellRangeReference}.
+     */
+    private static void checkCellsWithinBounds(final SpreadsheetCellRangeReference range,
+                                               final Set<SpreadsheetCell> cells) {
+        final Set<SpreadsheetCellReference> outOfBounds = cells.stream()
             .map(SpreadsheetCell::reference)
             .filter(c -> false == range.testCell(c))
             .collect(Collectors.toCollection(SortedSets::tree));
