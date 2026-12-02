@@ -253,7 +253,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
      * then all {@link SpreadsheetCellValueKind} are available. If the clipboard contains a {@link #CURRENCY} then only
      * {@link #CELL} or {@link #CURRENCY} should be enabled.
      */
-    public boolean contains(final SpreadsheetCellValueKind contains) {
+    public final boolean contains(final SpreadsheetCellValueKind contains) {
         return null != contains &&
             (
                 CELL.equals(this) ||
