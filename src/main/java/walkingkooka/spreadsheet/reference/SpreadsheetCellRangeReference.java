@@ -374,9 +374,9 @@ public final class SpreadsheetCellRangeReference extends SpreadsheetCellReferenc
     /**
      * {@see SpreadsheetCellRange}
      */
-    public SpreadsheetCellRange setValue(final Set<SpreadsheetCell> value) {
+    public SpreadsheetCellRange setCells(final Set<SpreadsheetCell> value) {
         return SpreadsheetCellRange.with(this)
-            .setValue(value);
+            .setCells(value);
     }
 
     // navigation.......................................................................................................

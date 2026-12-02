@@ -268,7 +268,7 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
                                   final SpreadsheetImporterCellValue... values) {
         this.doImportAndCheck(
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
-                .setValue(
+                .setCells(
                     Sets.of(
                         SPREADSHEET_CELL,
                         CELL_A2

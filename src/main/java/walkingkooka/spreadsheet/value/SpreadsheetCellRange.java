@@ -17,7 +17,6 @@
 
 package walkingkooka.spreadsheet.value;
 
-import walkingkooka.HasValue;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.collect.set.Sets;
@@ -47,8 +46,7 @@ import java.util.stream.Collectors;
 /**
  * A container for cells within a {@link SpreadsheetCellRangeReference}.
  */
-public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>>,
-    HasSpreadsheetCellValueKind,
+public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
     TreePrintable {
 
     public static SpreadsheetCellRange with(final SpreadsheetCellRangeReference range) {
@@ -56,16 +54,16 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
 
         return new SpreadsheetCellRange(
             range,
-            Sets.empty(),
+            Sets.empty(), // cells
             SpreadsheetCellValueKind.CELL
         );
     }
 
     private SpreadsheetCellRange(final SpreadsheetCellRangeReference range,
-                                 final Set<SpreadsheetCell> value,
+                                 final Set<SpreadsheetCell> cells,
                                  final SpreadsheetCellValueKind spreadsheetCellValueKind) {
         this.range = range;
-        this.value = value;
+        this.cells = cells;
         this.spreadsheetCellValueKind = spreadsheetCellValueKind;
     }
 
@@ -81,18 +79,18 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
         } else {
             Objects.requireNonNull(range, "range");
 
-            final Set<SpreadsheetCell> value = this.value;
+            final Set<SpreadsheetCell> cells = this.cells;
 
             if (false == range.containsAll(this.range)) {
                 checkValues(
                     range,
-                    value
+                    cells
                 );
             }
 
             return new SpreadsheetCellRange(
                 range,
-                value,
+                cells,
                 this.spreadsheetCellValueKind
             );
         }
@@ -102,21 +100,20 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
 
     private final SpreadsheetCellRangeReference range;
 
-    @Override
-    public Set<SpreadsheetCell> value() {
-        return this.value;
+    public Set<SpreadsheetCell> cells() {
+        return this.cells;
     }
 
-    public SpreadsheetCellRange setValue(final Set<SpreadsheetCell> value) {
-        Objects.requireNonNull(value, "value");
+    public SpreadsheetCellRange setCells(final Set<SpreadsheetCell> cells) {
+        Objects.requireNonNull(cells, "cells");
 
         final SortedSet<SpreadsheetCell> treeSet = SortedSets.tree(SpreadsheetCell.REFERENCE_COMPARATOR);
-        treeSet.addAll(value);
+        treeSet.addAll(cells);
 
         final Set<SpreadsheetCell> copy = SortedSets.immutable(treeSet);
         checkValues(this.range, copy);
 
-        return this.value.equals(copy) ?
+        return this.cells.equals(copy) ?
             this :
             new SpreadsheetCellRange(
                 this.range,
@@ -125,7 +122,7 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
             );
     }
 
-    private final Set<SpreadsheetCell> value;
+    private final Set<SpreadsheetCell> cells;
 
     private static void checkValues(final SpreadsheetCellRangeReference range,
                                     final Set<SpreadsheetCell> value) {
@@ -172,7 +169,7 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
                                        final Function<SpreadsheetCellReference, Optional<SpreadsheetCellReference>> mapper) {
         final Set<SpreadsheetCell> movedCells = SortedSets.tree(SpreadsheetCell.REFERENCE_COMPARATOR);
 
-        for (final SpreadsheetCell cell : this.value) {
+        for (final SpreadsheetCell cell : this.cells) {
             final Optional<SpreadsheetCellReference> maybeMoved = mapper.apply(cell.reference());
 
             // destination could be out of bounds, ignore those.
@@ -248,7 +245,7 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
         // this allows the comparator to loop thru the cells when the first column/row is equal
         final List<SpreadsheetCellRangeSortList> allCells = Lists.array(); // this will the list that is sorted.
 
-        for (final SpreadsheetCell cell : this.value) {
+        for (final SpreadsheetCell cell : this.cells) {
             final SpreadsheetColumnOrRowReferenceOrRange y = heightKind.columnOrRow(
                 cell.reference()
             );
@@ -320,7 +317,7 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
             actualY = actualY.add(1);
         }
 
-        return this.setValue(newCells);
+        return this.setCells(newCells);
     }
 
     // HasSpreadsheetCellValueKind......................................................................................
@@ -350,7 +347,7 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
     public int hashCode() {
         return Objects.hash(
             this.range,
-            this.value,
+            this.cells,
             this.spreadsheetCellValueKind
         );
     }
@@ -364,13 +361,13 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
 
     private boolean equals0(final SpreadsheetCellRange other) {
         return this.range.equals(other.range) &&
-            this.value.equals(other.value) &&
+            this.cells.equals(other.cells) &&
             this.spreadsheetCellValueKind.equals(other.spreadsheetCellValueKind);
     }
 
     @Override
     public String toString() {
-        return this.range + " " + this.spreadsheetCellValueKind + " " + this.value;
+        return this.range + " " + this.spreadsheetCellValueKind + " " + this.cells;
     }
 
     // TreePrintable....................................................................................................
@@ -385,7 +382,7 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
 
             printer.indent();
             {
-                for (final SpreadsheetCell cell : this.value) {
+                for (final SpreadsheetCell cell : this.cells) {
                     cell.printTree(printer);
                 }
             }
