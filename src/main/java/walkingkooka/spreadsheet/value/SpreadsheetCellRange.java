@@ -323,21 +323,6 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
         return this.setValue(newCells);
     }
 
-    // TreePrintable....................................................................................................
-
-    @Override
-    public void printTree(final IndentingPrinter printer) {
-        printer.println(this.range.toStringMaybeStar());
-
-        printer.indent();
-        {
-            for (final SpreadsheetCell cell : this.value) {
-                cell.printTree(printer);
-            }
-        }
-        printer.outdent();
-    }
-
     // HasSpreadsheetCellValueKind......................................................................................
 
     @Override
@@ -386,5 +371,20 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
     @Override
     public String toString() {
         return this.range + " " + this.spreadsheetCellValueKind + " " + this.value;
+    }
+
+    // TreePrintable....................................................................................................
+
+    @Override
+    public void printTree(final IndentingPrinter printer) {
+        printer.println(this.range.toStringMaybeStar());
+
+        printer.indent();
+        {
+            for (final SpreadsheetCell cell : this.value) {
+                cell.printTree(printer);
+            }
+        }
+        printer.outdent();
     }
 }
