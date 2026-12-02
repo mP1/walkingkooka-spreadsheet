@@ -1164,23 +1164,24 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.treePrintAndCheck(
             this.createObject(),
             "A1:B2\n" +
-                "  Cell A1\n" +
-                "    Formula\n" +
-                "      text:\n" +
-                "        \"=1\"\n" +
-                "  Cell B2\n" +
-                "    Formula\n" +
-                "      text:\n" +
-                "        \"=22\"\n" +
-                "    formatter:\n" +
-                "      text\n" +
-                "        \"@\"\n" +
-                "    parser:\n" +
-                "      number\n" +
-                "        \"#.##\"\n" +
-                "    style:\n" +
-                "      TextStyle\n" +
-                "        text-align=LEFT\n"
+                "  CELL\n" +
+                "    Cell A1\n" +
+                "      Formula\n" +
+                "        text:\n" +
+                "          \"=1\"\n" +
+                "    Cell B2\n" +
+                "      Formula\n" +
+                "        text:\n" +
+                "          \"=22\"\n" +
+                "      formatter:\n" +
+                "        text\n" +
+                "          \"@\"\n" +
+                "      parser:\n" +
+                "        number\n" +
+                "          \"#.##\"\n" +
+                "      style:\n" +
+                "        TextStyle\n" +
+                "          text-align=LEFT\n"
         );
     }
 
