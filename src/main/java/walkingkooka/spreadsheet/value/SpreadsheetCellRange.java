@@ -381,9 +381,15 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
 
         printer.indent();
         {
-            for (final SpreadsheetCell cell : this.value) {
-                cell.printTree(printer);
+            printer.println(this.spreadsheetCellValueKind.name());
+
+            printer.indent();
+            {
+                for (final SpreadsheetCell cell : this.value) {
+                    cell.printTree(printer);
+                }
             }
+            printer.outdent();
         }
         printer.outdent();
     }
