@@ -58,14 +58,20 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     HasFileExtension,
     HasSpreadsheetCellValueKind {
 
-    CELL(SpreadsheetMediaTypes.MEMORY_CELL) {
+    CELL(
+        SpreadsheetMediaTypes.MEMORY_CELL,
+        SpreadsheetCell.class
+    ) {
         @Override
         public SpreadsheetCell cellValue(final SpreadsheetCell cell) {
             return cell;
         }
     },
 
-    CURRENCY(SpreadsheetMediaTypes.MEMORY_CURRENCY) {
+    CURRENCY(
+        SpreadsheetMediaTypes.MEMORY_CURRENCY,
+        Currency.class
+    ) {
         @Override
         public Currency cellValue(final SpreadsheetCell cell) {
             return cell.currency()
@@ -73,7 +79,10 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
     },
 
-    CURRENCY_EXCHANGE_RATER(SpreadsheetMediaTypes.MEMORY_CURRENCY_EXCHANGE_RATER) {
+    CURRENCY_EXCHANGE_RATER(
+        SpreadsheetMediaTypes.MEMORY_CURRENCY_EXCHANGE_RATER,
+        CurrencyExchangeRaterSelector.class
+    ) {
         @Override
         public CurrencyExchangeRaterSelector cellValue(final SpreadsheetCell cell) {
             return cell.currencyExchangeRater()
@@ -81,7 +90,10 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
     },
 
-    DATE_TIME_SYMBOLS(SpreadsheetMediaTypes.MEMORY_DATE_TIME_SYMBOLS) {
+    DATE_TIME_SYMBOLS(
+        SpreadsheetMediaTypes.MEMORY_DATE_TIME_SYMBOLS,
+        DateTimeSymbols.class
+    ) {
         @Override
         public DateTimeSymbols cellValue(final SpreadsheetCell cell) {
             return cell.dateTimeSymbols()
@@ -89,7 +101,10 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
     },
 
-    DECIMAL_NUMBER_SYMBOLS(SpreadsheetMediaTypes.MEMORY_DECIMAL_NUMBER_SYMBOLS) {
+    DECIMAL_NUMBER_SYMBOLS(
+        SpreadsheetMediaTypes.MEMORY_DECIMAL_NUMBER_SYMBOLS,
+        DecimalNumberSymbols.class
+    ) {
         @Override
         public DecimalNumberSymbols cellValue(final SpreadsheetCell cell) {
             return cell.decimalNumberSymbols()
@@ -97,7 +112,10 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
     },
 
-    FORMATTER(SpreadsheetMediaTypes.MEMORY_FORMATTER) {
+    FORMATTER(
+        SpreadsheetMediaTypes.MEMORY_FORMATTER,
+        SpreadsheetFormatterSelector.class
+    ) {
         @Override
         public SpreadsheetFormatterSelector cellValue(final SpreadsheetCell cell) {
             return cell.formatter()
@@ -105,14 +123,20 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
     },
 
-    FORMULA(SpreadsheetMediaTypes.MEMORY_FORMULA) {
+    FORMULA(
+        SpreadsheetMediaTypes.MEMORY_FORMULA,
+        SpreadsheetFormula.class
+    ) {
         @Override
         public SpreadsheetFormula cellValue(final SpreadsheetCell cell) {
             return cell.formula();
         }
     },
 
-    LOCALE(SpreadsheetMediaTypes.MEMORY_LOCALE) {
+    LOCALE(
+        SpreadsheetMediaTypes.MEMORY_LOCALE,
+        Locale.class
+    ) {
         @Override
         public Locale cellValue(final SpreadsheetCell cell) {
             return cell.locale()
@@ -120,7 +144,10 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
     },
 
-    OUTPUT(SpreadsheetMediaTypes.MEMORY_OUTPUT) {
+    OUTPUT(
+        SpreadsheetMediaTypes.MEMORY_OUTPUT,
+        TextNode.class
+    ) {
         @Override
         public TextNode cellValue(final SpreadsheetCell cell) {
             return cell.output()
@@ -128,7 +155,10 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
     },
 
-    PARSER(SpreadsheetMediaTypes.MEMORY_PARSER) {
+    PARSER(
+        SpreadsheetMediaTypes.MEMORY_PARSER,
+        SpreadsheetParserSelector.class
+    ) {
         @Override
         public SpreadsheetParserSelector cellValue(final SpreadsheetCell cell) {
             return cell.parser()
@@ -136,14 +166,20 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
     },
 
-    STYLE(SpreadsheetMediaTypes.MEMORY_STYLE) {
+    STYLE(
+        SpreadsheetMediaTypes.MEMORY_STYLE,
+        TextStyle.class
+    ) {
         @Override
         public TextStyle cellValue(final SpreadsheetCell cell) {
             return cell.style();
         }
     },
 
-    VALIDATOR(SpreadsheetMediaTypes.MEMORY_VALIDATOR) {
+    VALIDATOR(
+        SpreadsheetMediaTypes.MEMORY_VALIDATOR,
+        ValidatorSelector.class
+    ) {
         @Override
         public ValidatorSelector cellValue(final SpreadsheetCell cell) {
             return cell.validator()
@@ -151,7 +187,10 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
     },
 
-    VALUE(SpreadsheetMediaTypes.MEMORY_VALUE) {
+    VALUE(
+        SpreadsheetMediaTypes.MEMORY_VALUE,
+        Object.class
+    ) {
         @Override
         public Object cellValue(final SpreadsheetCell cell) {
             return cell.formula()
@@ -160,7 +199,10 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
     },
 
-    VALUE_TYPE(SpreadsheetMediaTypes.MEMORY_VALUE_TYPE) {
+    VALUE_TYPE(
+        SpreadsheetMediaTypes.MEMORY_VALUE_TYPE,
+        ValueType.class
+    ) {
         @Override
         public ValueType cellValue(final SpreadsheetCell cell) {
             return cell.formula()
@@ -169,7 +211,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
     };
 
-    SpreadsheetCellValueKind(final MediaType contentType) {
+    SpreadsheetCellValueKind(final MediaType contentType,
+                             final Class<?> cellValueType) {
         this.contentType = Optional.of(contentType);
 
         final String name = this.name();
@@ -188,7 +231,19 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                 null :
                 FileExtension.parse(fileExtensionText)
         );
+
+        this.cellValueType = cellValueType;
     }
+
+    /**
+     * Getter that returns the {@link SpreadsheetCell} property type which is never {@link Optional}. Optional properties
+     * will return the actual type rather than {@link Optional}, such as {@link DateTimeSymbols}.
+     */
+    public final Class<?> cellValueType() {
+        return this.cellValueType;
+    }
+
+    private final Class<?> cellValueType;
 
     // cellValue........................................................................................................
 

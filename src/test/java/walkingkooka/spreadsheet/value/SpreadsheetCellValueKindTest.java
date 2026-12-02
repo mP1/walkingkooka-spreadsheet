@@ -24,36 +24,47 @@ import walkingkooka.collect.set.Sets;
 import walkingkooka.currency.CurrencyList;
 import walkingkooka.currency.HasCurrencyTesting;
 import walkingkooka.currency.HasOptionalCurrency;
+import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelectorList;
 import walkingkooka.currency.provider.HasOptionalCurrencyExchangeRaterSelectorTesting;
+import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.datetime.DateTimeSymbolsList;
 import walkingkooka.datetime.HasDateTimeSymbolsTesting;
 import walkingkooka.io.FileExtension;
 import walkingkooka.io.HasFileExtensionTesting;
 import walkingkooka.locale.LocaleList;
+import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.math.DecimalNumberSymbolsList;
 import walkingkooka.math.HasDecimalNumberSymbolsTesting;
 import walkingkooka.net.header.HasContentTypeTesting;
 import walkingkooka.net.header.MediaType;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.format.provider.HasOptionalSpreadsheetFormatterSelectorTesting;
+import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelectorList;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormulaList;
 import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
 import walkingkooka.spreadsheet.parser.provider.HasOptionalSpreadsheetParserSelectorTesting;
+import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelectorList;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
+import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextNodeList;
+import walkingkooka.tree.text.TextStyle;
 import walkingkooka.tree.text.TextStyleList;
 import walkingkooka.validation.HasOptionalValueType;
 import walkingkooka.validation.HasOptionalValueTypeTesting;
+import walkingkooka.validation.ValueType;
 import walkingkooka.validation.ValueTypeList;
 import walkingkooka.validation.provider.HasOptionalValidatorSelectorTesting;
+import walkingkooka.validation.provider.ValidatorSelector;
 import walkingkooka.validation.provider.ValidatorSelectorList;
 
+import java.util.Currency;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 
@@ -75,6 +86,131 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     HasValueTesting,
     ParseStringTesting<SpreadsheetCellValueKind>,
     PublicClassTesting<SpreadsheetCellValueKind> {
+
+    // cellValueType....................................................................................................
+
+    @Test
+    public void testCellValueTypeWithCell() {
+        this.cellValueTypeAndCheck(
+            SpreadsheetCellValueKind.CELL,
+            SpreadsheetCell.class
+        );
+    }
+
+    @Test
+    public void testCellValueTypeWithCurrency() {
+        this.cellValueTypeAndCheck(
+            SpreadsheetCellValueKind.CURRENCY,
+            Currency.class
+        );
+    }
+
+    @Test
+    public void testCellValueTypeWithCurrencyExchangeRater() {
+        this.cellValueTypeAndCheck(
+            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+            CurrencyExchangeRaterSelector.class
+        );
+    }
+
+    @Test
+    public void testCellValueTypeWithDateTimeSymbols() {
+        this.cellValueTypeAndCheck(
+            SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
+            DateTimeSymbols.class
+        );
+    }
+
+    @Test
+    public void testCellValueTypeWithDecimalNumberSymbols() {
+        this.cellValueTypeAndCheck(
+            SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
+            DecimalNumberSymbols.class
+        );
+    }
+
+    @Test
+    public void testCellValueTypeWithFormatter() {
+        this.cellValueTypeAndCheck(
+            SpreadsheetCellValueKind.FORMATTER,
+            SpreadsheetFormatterSelector.class
+        );
+    }
+
+    @Test
+    public void testCellValueTypeWithFormula() {
+        this.cellValueTypeAndCheck(
+            SpreadsheetCellValueKind.FORMULA,
+            SpreadsheetFormula.class
+        );
+    }
+
+    @Test
+    public void testCellValueTypeWithLocale() {
+        this.cellValueTypeAndCheck(
+            SpreadsheetCellValueKind.LOCALE,
+            Locale.class
+        );
+    }
+
+    @Test
+    public void testCellValueTypeWithOutput() {
+        this.cellValueTypeAndCheck(
+            SpreadsheetCellValueKind.OUTPUT,
+            TextNode.class
+        );
+    }
+
+    @Test
+    public void testCellValueTypeWithParser() {
+        this.cellValueTypeAndCheck(
+            SpreadsheetCellValueKind.PARSER,
+            SpreadsheetParserSelector.class
+        );
+    }
+
+    @Test
+    public void testCellValueTypeWithStyle() {
+        this.cellValueTypeAndCheck(
+            SpreadsheetCellValueKind.STYLE,
+            TextStyle.class
+        );
+    }
+
+    @Test
+    public void testCellValueTypeWithValidator() {
+        this.cellValueTypeAndCheck(
+            SpreadsheetCellValueKind.VALIDATOR,
+            ValidatorSelector.class
+        );
+    }
+
+    @Test
+    public void testCellValueTypeWithValue() {
+        this.cellValueTypeAndCheck(
+            SpreadsheetCellValueKind.VALUE,
+            Object.class
+        );
+    }
+
+    @Test
+    public void testCellValueTypeWithValueType() {
+        this.cellValueTypeAndCheck(
+            SpreadsheetCellValueKind.VALUE_TYPE,
+            ValueType.class
+        );
+    }
+
+    private void cellValueTypeAndCheck(final SpreadsheetCellValueKind kind,
+                                       final Class<?> expected) {
+        this.checkEquals(
+            expected,
+            kind.cellValueType(),
+            kind::toString
+        );
+    }
+
+    // cellValue........................................................................................................
 
     @Test
     public void testCellValue() {
