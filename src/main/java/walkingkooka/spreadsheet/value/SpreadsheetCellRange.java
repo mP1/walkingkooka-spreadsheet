@@ -156,10 +156,13 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
      * cells will be clipped and lost.
      */
     public SpreadsheetCellRange move(final SpreadsheetCellRangeReference range) {
+        Objects.requireNonNull(range, "range");
+        this.requireCellOrFail("MOVE");
+
         return this.range.equalsIgnoreReferenceKind(range) ?
             this.setRange(range) :
             this.move0(
-                Objects.requireNonNull(range, "range"),
+                range,
                 this.range.replaceReferencesMapper(range)
                     .orElse(CanReplaceReferences.NULL_REPLACE_REFERENCE_MAPPER)
             );
@@ -205,6 +208,8 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
         Objects.requireNonNull(comparators, "comparators");
         Objects.requireNonNull(movedCells, "movedCells");
         Objects.requireNonNull(context, "context");
+
+        this.requireCellOrFail("SORT");
 
         return this.sort0(
             SpreadsheetColumnOrRowSpreadsheetComparators.list(comparators),
@@ -341,6 +346,18 @@ public final class SpreadsheetCellRange implements HasValue<Set<SpreadsheetCell>
     }
 
     private final SpreadsheetCellValueKind spreadsheetCellValueKind;
+
+    /**
+     * Checks that this range contains {@link SpreadsheetCellValueKind#CELL}, as required by moving and sort.
+     */
+    // @VisibleForTesting
+    void requireCellOrFail(final String operation) {
+        final SpreadsheetCellValueKind kind = this.spreadsheetCellValueKind;
+        if (SpreadsheetCellValueKind.CELL != kind) {
+            // Unable to SORT A1:B2 with FORMULA require CELL"
+            throw new IllegalStateException("Unable to " + operation + " " + this.range.toStringMaybeStar() + " with " + kind + " require " + SpreadsheetCellValueKind.CELL);
+        }
+    }
 
     // Object...........................................................................................................
 
