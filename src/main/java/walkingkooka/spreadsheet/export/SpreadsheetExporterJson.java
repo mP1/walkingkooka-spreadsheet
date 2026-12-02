@@ -206,7 +206,7 @@ final class SpreadsheetExporterJson implements SpreadsheetExporter {
             ).setText(
                 JsonNode.object()
                     .setChildren(
-                        cells.value()
+                        cells.cells()
                             .stream()
                             .map(value)
                             .collect(Collectors.toList())

@@ -88,7 +88,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     public void testExportWithCells() {
         this.exportAndCheck(
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
-                .setValue(
+                .setCells(
                     Sets.of(
                         CELL_A1.setCurrency(OPTIONAL_CURRENCY)
                             .setCurrencyExchangeRater(OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR)
@@ -202,7 +202,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     public void testExportWithFormula() {
         this.exportAndCheck(
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
-                .setValue(
+                .setCells(
                     Sets.of(
                         CELL_A1.setFormatter(FORMATTER),
                         CELL_A2
@@ -222,7 +222,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     public void testExportWithCurrency() {
         this.exportAndCheck(
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
-                    .setValue(
+                    .setCells(
                 Sets.of(
                     CELL_A1.setCurrency(OPTIONAL_CURRENCY),
                     CELL_A2
@@ -242,7 +242,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     public void testExportWithCurrencyExchangeRaterSelector() {
         this.exportAndCheck(
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
-                .setValue(
+                .setCells(
                     Sets.of(
                         CELL_A1.setCurrencyExchangeRater(OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR),
                         CELL_A2
@@ -262,7 +262,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     public void testExportWithDateTimeSymbols() {
         this.exportAndCheck(
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
-                .setValue(
+                .setCells(
                     Sets.of(
                         CELL_A1.setDateTimeSymbols(OPTIONAL_DATE_TIME_SYMBOLS),
                         CELL_A2
@@ -333,7 +333,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     public void testExportWithDecimalNumberSymbols() {
         this.exportAndCheck(
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
-                .setValue(
+                .setCells(
                     Sets.of(
                         CELL_A1.setDecimalNumberSymbols(OPTIONAL_DECIMAL_NUMBER_SYMBOLS),
                         CELL_A2
@@ -366,7 +366,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     public void testExportWithFormatter() {
         this.exportAndCheck(
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
-                .setValue(
+                .setCells(
                     Sets.of(
                         CELL_A1.setFormatter(FORMATTER),
                         CELL_A2
@@ -386,7 +386,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     public void testExportWithLocale() {
         this.exportAndCheck(
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
-                .setValue(
+                .setCells(
                     Sets.of(
                         CELL_A1.setLocale(OPTIONAL_LOCALE),
                         CELL_A2
@@ -406,7 +406,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     public void testExportWithOutput() {
         this.exportAndCheck(
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
-                .setValue(
+                .setCells(
                     Sets.of(
                         CELL_A1.setOutput(FORMATTED_VALUE),
                         CELL_A2
@@ -429,7 +429,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     public void testExportWithParser() {
         this.exportAndCheck(
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
-                .setValue(
+                .setCells(
                     Sets.of(
                         CELL_A1.setParser(PARSER),
                         CELL_A2
@@ -449,7 +449,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     public void testExportWithStyle() {
         this.exportAndCheck(
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
-                .setValue(
+                .setCells(
                     Sets.of(
                         CELL_A1.setStyle(STYLE),
                         CELL_A2
@@ -469,7 +469,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     public void testExportWithValidator() {
         this.exportAndCheck(
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
-                .setValue(
+                .setCells(
                     Sets.of(
                         CELL_A1.setValidator(VALIDATOR),
                         CELL_A2
@@ -489,7 +489,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     public void testExportWithValue() {
         this.exportAndCheck(
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
-                .setValue(
+                .setCells(
                     Sets.of(
                         CELL_A1.setFormula(
                             CELL_A1.formula()
@@ -515,7 +515,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     public void testExportWithMissingValue() {
         this.exportAndCheck(
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
-                .setValue(
+                .setCells(
                     Sets.of(
                         CELL_A1,
                         CELL_A2
@@ -535,7 +535,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     public void testExportWithValueType() {
         this.exportAndCheck(
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
-                .setValue(
+                .setCells(
                     Sets.of(
                         SpreadsheetSelection.A1.setFormula(
                             SpreadsheetFormula.EMPTY.setText("=1+2")

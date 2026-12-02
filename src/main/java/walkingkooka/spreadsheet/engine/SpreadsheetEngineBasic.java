@@ -762,7 +762,7 @@ final class SpreadsheetEngineBasic implements SpreadsheetEngine {
                 loaded.add(evaluated);
             }
 
-            final SpreadsheetCellRange range = cellRange.setValue(loaded);
+            final SpreadsheetCellRange range = cellRange.setCells(loaded);
 
             final Map<SpreadsheetCell, SpreadsheetCell> movedFromTo = Maps.sorted(SpreadsheetCell.REFERENCE_COMPARATOR);
 
