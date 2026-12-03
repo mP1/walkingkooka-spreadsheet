@@ -20,6 +20,7 @@ package walkingkooka.spreadsheet.value;
 import org.junit.jupiter.api.Test;
 import walkingkooka.HasValueTesting;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.map.Maps;
 import walkingkooka.collect.set.Sets;
 import walkingkooka.currency.CurrencyList;
 import walkingkooka.currency.HasCurrencyTesting;
@@ -52,6 +53,9 @@ import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
+import walkingkooka.tree.expression.HasExpressionNumberKindTesting;
+import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContextTesting;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextNodeList;
 import walkingkooka.tree.text.TextStyle;
@@ -67,6 +71,7 @@ import walkingkooka.validation.provider.ValidatorSelectorList;
 import java.util.Currency;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
@@ -77,6 +82,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     HasCurrencyTesting,
     HasDateTimeSymbolsTesting,
     HasDecimalNumberSymbolsTesting,
+    HasExpressionNumberKindTesting,
     HasFileExtensionTesting,
     HasOptionalCurrencyExchangeRaterSelectorTesting,
     HasOptionalSpreadsheetFormatterSelectorTesting,
@@ -86,6 +92,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     HasSpreadsheetCellTesting,
     HasSpreadsheetCellValueKindTesting,
     HasValueTesting,
+    JsonNodeMarshallContextTesting,
     ParseStringTesting<SpreadsheetCellValueKind>,
     PublicClassTesting<SpreadsheetCellValueKind> {
 
@@ -1499,6 +1506,330 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
             expected,
             SpreadsheetCellValueKind.fromList(list),
             list::toString
+        );
+    }
+
+    // marshall.........................................................................................................
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindCellFails() {
+        assertThrows(
+            UnsupportedOperationException.class,
+            () -> SpreadsheetCellValueKind.CELL.marshall(
+                Maps.empty(),
+                JSON_NODE_MARSHALL_CONTEXT
+            )
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindCurrency() {
+        this.marshallAndCheck(
+            SpreadsheetCellValueKind.CURRENCY,
+            CURRENCY,
+            null,
+            "{\n" +
+                "  \"A1\": \"AUD\",\n" +
+                "  \"B2\": null\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindCurrencyExchangeRater() {
+        this.marshallAndCheck(
+            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+            CURRENCY_EXCHANGE_RATER_SELECTOR,
+            null,
+            "{\n" +
+                "  \"A1\": \"test-currency-exchange-rater-111\",\n" +
+                "  \"B2\": null\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindDateTimeSymbols() {
+        this.marshallAndCheck(
+            SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
+            DATE_TIME_SYMBOLS,
+            null,
+            "{\n" +
+                "  \"A1\": {\n" +
+                "    \"ampms\": [\n" +
+                "      \"am\",\n" +
+                "      \"pm\"\n" +
+                "    ],\n" +
+                "    \"monthNames\": [\n" +
+                "      \"January\",\n" +
+                "      \"February\",\n" +
+                "      \"March\",\n" +
+                "      \"April\",\n" +
+                "      \"May\",\n" +
+                "      \"June\",\n" +
+                "      \"July\",\n" +
+                "      \"August\",\n" +
+                "      \"September\",\n" +
+                "      \"October\",\n" +
+                "      \"November\",\n" +
+                "      \"December\"\n" +
+                "    ],\n" +
+                "    \"monthNameAbbreviations\": [\n" +
+                "      \"Jan.\",\n" +
+                "      \"Feb.\",\n" +
+                "      \"Mar.\",\n" +
+                "      \"Apr.\",\n" +
+                "      \"May\",\n" +
+                "      \"Jun.\",\n" +
+                "      \"Jul.\",\n" +
+                "      \"Aug.\",\n" +
+                "      \"Sep.\",\n" +
+                "      \"Oct.\",\n" +
+                "      \"Nov.\",\n" +
+                "      \"Dec.\"\n" +
+                "    ],\n" +
+                "    \"weekDayNames\": [\n" +
+                "      \"Sunday\",\n" +
+                "      \"Monday\",\n" +
+                "      \"Tuesday\",\n" +
+                "      \"Wednesday\",\n" +
+                "      \"Thursday\",\n" +
+                "      \"Friday\",\n" +
+                "      \"Saturday\"\n" +
+                "    ],\n" +
+                "    \"weekDayNameAbbreviations\": [\n" +
+                "      \"Sun.\",\n" +
+                "      \"Mon.\",\n" +
+                "      \"Tue.\",\n" +
+                "      \"Wed.\",\n" +
+                "      \"Thu.\",\n" +
+                "      \"Fri.\",\n" +
+                "      \"Sat.\"\n" +
+                "    ]\n" +
+                "  },\n" +
+                "  \"B2\": null\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindDecimalNumberSymbols() {
+        this.marshallAndCheck(
+            SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
+            DECIMAL_NUMBER_SYMBOLS,
+            null,
+            "{\n" +
+                "  \"A1\": {\n" +
+                "    \"negativeSign\": \"-\",\n" +
+                "    \"positiveSign\": \"+\",\n" +
+                "    \"zeroDigit\": \"0\",\n" +
+                "    \"currencySymbol\": \"$\",\n" +
+                "    \"decimalSeparator\": \".\",\n" +
+                "    \"exponentSymbol\": \"e\",\n" +
+                "    \"groupSeparator\": \",\",\n" +
+                "    \"infinitySymbol\": \"∞\",\n" +
+                "    \"monetaryDecimalSeparator\": \".\",\n" +
+                "    \"nanSymbol\": \"NaN\",\n" +
+                "    \"percentSymbol\": \"%\",\n" +
+                "    \"permillSymbol\": \"‰\"\n" +
+                "  },\n" +
+                "  \"B2\": null\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindFormatter() {
+        this.marshallAndCheck(
+            SpreadsheetCellValueKind.FORMATTER,
+            FORMATTER_SELECTOR,
+            null,
+            "{\n" +
+                "  \"A1\": \"formatter-selector-111\",\n" +
+                "  \"B2\": null\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindFormula() {
+        this.marshallAndCheck(
+            SpreadsheetCellValueKind.FORMULA,
+            SpreadsheetFormula.EMPTY.setText("=1+2"),
+            null,
+            "{\n" +
+                "  \"A1\": \"=1+2\",\n" +
+                "  \"B2\": null\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindLocale() {
+        this.marshallAndCheck(
+            SpreadsheetCellValueKind.LOCALE,
+            LOCALE,
+            null,
+            "{\n" +
+                "  \"A1\": \"en-AU\",\n" +
+                "  \"B2\": null\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindOutput() {
+        this.marshallAndCheck(
+            SpreadsheetCellValueKind.OUTPUT,
+            TextNode.text("Hello"),
+            null,
+            "{\n" +
+                "  \"A1\": {\n" +
+                "    \"type\": \"text\",\n" +
+                "    \"value\": \"Hello\"\n" +
+                "  },\n" +
+                "  \"B2\": null\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindOutput2() {
+        this.marshallAndCheck(
+            SpreadsheetCellValueKind.OUTPUT,
+            TextNode.text("Hello"),
+            TextNode.text("World")
+                .setTextStyle(TEXT_STYLE),
+            "{\n" +
+                "  \"A1\": {\n" +
+                "    \"type\": \"text\",\n" +
+                "    \"value\": \"Hello\"\n" +
+                "  },\n" +
+                "  \"B2\": {\n" +
+                "    \"type\": \"text-style-node\",\n" +
+                "    \"value\": {\n" +
+                "      \"styles\": {\n" +
+                "        \"color\": \"black\"\n" +
+                "      },\n" +
+                "      \"children\": [\n" +
+                "        {\n" +
+                "          \"type\": \"text\",\n" +
+                "          \"value\": \"World\"\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  }\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindParser() {
+        this.marshallAndCheck(
+            SpreadsheetCellValueKind.PARSER,
+            PARSER_SELECTOR,
+            null,
+            "{\n" +
+                "  \"A1\": \"parser-selector-111\",\n" +
+                "  \"B2\": null\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindStyle() {
+        this.marshallAndCheck(
+            SpreadsheetCellValueKind.PARSER,
+            TEXT_STYLE,
+            null,
+            "{\n" +
+                "  \"A1\": \"color: black\",\n" +
+                "  \"B2\": null\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindValidator() {
+        this.marshallAndCheck(
+            SpreadsheetCellValueKind.VALIDATOR,
+            VALIDATOR_SELECTOR,
+            null,
+            "{\n" +
+                "  \"A1\": \"absolute-url\",\n" +
+                "  \"B2\": null\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindValue() {
+        this.marshallAndCheck(
+            SpreadsheetCellValueKind.VALUE,
+            EXPRESSION_NUMBER_KIND.create(123.5),
+            null,
+            "{\n" +
+                "  \"A1\": {\n" +
+                "    \"type\": \"expression-number\",\n" +
+                "    \"value\": \"123.5\"\n" +
+                "  },\n" +
+                "  \"B2\": null\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindValueType() {
+        this.marshallAndCheck(
+            SpreadsheetCellValueKind.VALUE,
+            VALUE_TYPE,
+            null,
+            "{\n" +
+                "  \"A1\": {\n" +
+                "    \"type\": \"value-type\",\n" +
+                "    \"value\": \"Text\"\n" +
+                "  },\n" +
+                "  \"B2\": null\n" +
+                "}"
+        );
+    }
+
+    private void marshallAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
+                                  final Object value1,
+                                  final Object value2,
+                                  final String expected) {
+        this.marshallAndCheck(
+            spreadsheetCellValueKind,
+            Maps.of(
+                SpreadsheetSelection.A1,
+                value1,
+                SpreadsheetSelection.parseCell("B2"),
+                value2
+            ),
+            expected
+        );
+    }
+
+    private void marshallAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
+                                  final Map<SpreadsheetCellReference, Object> map,
+                                  final String expected) {
+        this.marshallAndCheck(
+            spreadsheetCellValueKind,
+            map,
+            JsonNode.parse(expected)
+        );
+    }
+
+    private void marshallAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
+                                  final Map<SpreadsheetCellReference, Object> map,
+                                  final JsonNode expected) {
+        this.checkEquals(
+            expected,
+            spreadsheetCellValueKind.marshall(
+                map,
+                JSON_NODE_MARSHALL_CONTEXT
+            ),
+            () -> spreadsheetCellValueKind + " " + map
         );
     }
 
