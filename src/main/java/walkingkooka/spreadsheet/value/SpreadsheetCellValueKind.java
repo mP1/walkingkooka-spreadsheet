@@ -850,6 +850,9 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     // marshallMap......................................................................................................
 
+    /**
+     * Marshalls the given {@link Map} except if this is a {@link #CELL} which will throw a {@link UnsupportedOperationException}.
+     */
     abstract JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
                                final JsonNodeMarshallContext context);
 
