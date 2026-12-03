@@ -29,6 +29,7 @@ import walkingkooka.spreadsheet.meta.HasSpreadsheetMetadataTesting;
 import walkingkooka.spreadsheet.meta.SpreadsheetMetadata;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.value.HasSpreadsheetCellTesting;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
@@ -57,16 +58,7 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
         .setValueType(OPTIONAL_VALUE_TYPE)
         .setValue(VALUE); // setValue AFTER setValueType otherwise value gets cleared
 
-    private final static SpreadsheetCell SPREADSHEET_CELL = A1.setFormula(FORMULA_A1)
-        .setCurrency(OPTIONAL_CURRENCY)
-        .setCurrencyExchangeRater(OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR)
-        .setDateTimeSymbols(OPTIONAL_DATE_TIME_SYMBOLS)
-        .setDecimalNumberSymbols(OPTIONAL_DECIMAL_NUMBER_SYMBOLS)
-        .setFormatter(OPTIONAL_FORMATTER_SELECTOR)
-        .setLocale(OPTIONAL_LOCALE)
-        .setParser(OPTIONAL_PARSER_SELECTOR)
-        .setStyle(TEXT_STYLE)
-        .setValidator(OPTIONAL_VALIDATOR_SELECTOR)
+    private final static SpreadsheetCell SPREADSHEET_CELL = HasSpreadsheetCellTesting.SPREADSHEET_CELL.setFormula(FORMULA_A1)
         .setOutput(FORMATTED_VALUE);
 
     private final static SpreadsheetCellReference A2 = SpreadsheetSelection.parseCell("A2");
