@@ -36,6 +36,10 @@ import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.text.CaseKind;
 import walkingkooka.text.CharSequences;
+import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.JsonObject;
+import walkingkooka.tree.json.JsonPropertyName;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextNodeList;
 import walkingkooka.tree.text.TextStyle;
@@ -49,8 +53,11 @@ import java.util.Arrays;
 import java.util.Currency;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Directive that controls what part of a cell to export or when importing what part of a cell to replace.
@@ -82,6 +89,12 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
             return spreadsheetCell;
         }
+
+        @Override
+        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
+                          final JsonNodeMarshallContext context) {
+            throw new UnsupportedOperationException();
+        }
     },
 
     CURRENCY(
@@ -103,6 +116,12 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                         (Currency) value
                     )
                 );
+        }
+
+        @Override
+        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
+                          final JsonNodeMarshallContext context) {
+            return context.marshallMap(value);
         }
     },
 
@@ -126,6 +145,12 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                     )
                 );
         }
+
+        @Override
+        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
+                          final JsonNodeMarshallContext context) {
+            return context.marshallMap(value);
+        }
     },
 
     DATE_TIME_SYMBOLS(
@@ -147,6 +172,12 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                         (DateTimeSymbols) value
                     )
                 );
+        }
+
+        @Override
+        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
+                          final JsonNodeMarshallContext context) {
+            return context.marshallMap(value);
         }
     },
 
@@ -170,6 +201,12 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                     )
                 );
         }
+
+        @Override
+        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
+                          final JsonNodeMarshallContext context) {
+            return context.marshallMap(value);
+        }
     },
 
     FORMATTER(
@@ -192,6 +229,12 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                     )
                 );
         }
+
+        @Override
+        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
+                          final JsonNodeMarshallContext context) {
+            return context.marshallMap(value);
+        }
     },
 
     FORMULA(
@@ -211,6 +254,12 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                     (SpreadsheetFormula) value :
                     SpreadsheetFormula.EMPTY
             );
+        }
+
+        @Override
+        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
+                          final JsonNodeMarshallContext context) {
+            return context.marshallMap(value);
         }
     },
 
@@ -234,6 +283,12 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                     )
                 );
         }
+
+        @Override
+        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
+                          final JsonNodeMarshallContext context) {
+            return context.marshallMap(value);
+        }
     },
 
     OUTPUT(
@@ -255,6 +310,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                         (TextNode) value
                     )
                 );
+        }
+
+        @Override
+        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
+                          final JsonNodeMarshallContext context) {
+            return this.marshallWithValueType(
+                value,
+                context
+            );
         }
     },
 
@@ -278,6 +342,12 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                     )
                 );
         }
+
+        @Override
+        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
+                          final JsonNodeMarshallContext context) {
+            return context.marshallMap(value);
+        }
     },
 
     STYLE(
@@ -298,6 +368,12 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                         (TextStyle) value :
                         TextStyle.EMPTY
                 );
+        }
+
+        @Override
+        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
+                          final JsonNodeMarshallContext context) {
+            return context.marshallMap(value);
         }
     },
 
@@ -321,6 +397,12 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                     )
                 );
         }
+
+        @Override
+        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
+                          final JsonNodeMarshallContext context) {
+            return context.marshallMap(value);
+        }
     },
 
     VALUE(
@@ -341,6 +423,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                 SpreadsheetFormula.EMPTY.setValue(
                     Optional.ofNullable(value)
                 )
+            );
+        }
+
+        @Override
+        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
+                          final JsonNodeMarshallContext context) {
+            return this.marshallWithValueType(
+                value,
+                context
             );
         }
     },
@@ -366,6 +457,12 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                     )
                 )
             );
+        }
+
+        @Override
+        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
+                          final JsonNodeMarshallContext context) {
+            return context.marshallMap(value);
         }
     };
 
@@ -624,4 +721,27 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         return this;
     }
 
+    // marshallMap......................................................................................................
+
+    abstract JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
+                               final JsonNodeMarshallContext context);
+
+    final JsonObject marshallWithValueType(final Map<SpreadsheetCellReference, Object> value,
+                                           final JsonNodeMarshallContext context) {
+        return JsonNode.object()
+            .setChildren(
+                value.entrySet()
+                    .stream()
+                    .map(
+                        (final Entry<SpreadsheetCellReference, Object> spreadsheetCellReferenceAndValue) -> context.marshallWithType(
+                            spreadsheetCellReferenceAndValue.getValue()
+                        ).setName(
+                            JsonPropertyName.with(
+                                spreadsheetCellReferenceAndValue.getKey()
+                                    .toString()
+                            )
+                        )
+                    ).collect(Collectors.toList())
+            );
+    }
 }
