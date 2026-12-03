@@ -35,6 +35,7 @@ import walkingkooka.spreadsheet.meta.HasSpreadsheetMetadataTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
@@ -484,6 +485,11 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
             expected,
             spreadsheetCellRange.cells(),
             spreadsheetCellRange::toString
+        );
+
+        this.checkEquals(
+            SpreadsheetCellSet.class,
+            spreadsheetCellRange.cells().getClass()
         );
     }
 

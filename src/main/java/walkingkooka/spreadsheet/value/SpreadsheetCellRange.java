@@ -20,7 +20,6 @@ package walkingkooka.spreadsheet.value;
 import walkingkooka.HasValue;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.map.Maps;
-import walkingkooka.collect.set.Sets;
 import walkingkooka.collect.set.SortedSets;
 import walkingkooka.spreadsheet.compare.SpreadsheetComparatorContext;
 import walkingkooka.spreadsheet.compare.provider.SpreadsheetColumnOrRowSpreadsheetComparatorNamesList;
@@ -31,6 +30,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetColumnOrRowReferenceKind;
 import walkingkooka.spreadsheet.reference.SpreadsheetColumnOrRowReferenceOrRange;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
 import walkingkooka.text.printer.IndentingPrinter;
 import walkingkooka.text.printer.TreePrintable;
 
@@ -40,7 +40,6 @@ import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-import java.util.SortedSet;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -58,7 +57,7 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
         return new SpreadsheetCellRange(
             range,
             SpreadsheetCellValueKind.CELL,
-            Sets.empty(), // cells
+            SpreadsheetCellSet.EMPTY,
             Maps.empty() // value
         );
     }
@@ -132,7 +131,7 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
                 );
             }
 
-            this.cells = Sets.readOnly(cells);
+            this.cells = SpreadsheetCellSet.EMPTY.setElements(cells);
         }
 
         return this.cells;
@@ -141,10 +140,7 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
     public SpreadsheetCellRange setCells(final Set<SpreadsheetCell> cells) {
         Objects.requireNonNull(cells, "cells");
 
-        final SortedSet<SpreadsheetCell> treeSet = SortedSets.tree(SpreadsheetCell.REFERENCE_COMPARATOR);
-        treeSet.addAll(cells);
-
-        final Set<SpreadsheetCell> copy = SortedSets.immutable(treeSet);
+        final SpreadsheetCellSet copy = SpreadsheetCellSet.EMPTY.setElements(cells);
         checkCellsWithinBounds(
             this.range,
             copy
