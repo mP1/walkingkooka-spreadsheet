@@ -1781,14 +1781,11 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     @Test
     public void testMarshallWhenSpreadsheetCellValueKindValueType() {
         this.marshallAndCheck(
-            SpreadsheetCellValueKind.VALUE,
+            SpreadsheetCellValueKind.VALUE_TYPE,
             VALUE_TYPE,
             null,
             "{\n" +
-                "  \"A1\": {\n" +
-                "    \"type\": \"value-type\",\n" +
-                "    \"value\": \"Text\"\n" +
-                "  },\n" +
+                "  \"A1\": \"Text\",\n" +
                 "  \"B2\": null\n" +
                 "}"
         );
