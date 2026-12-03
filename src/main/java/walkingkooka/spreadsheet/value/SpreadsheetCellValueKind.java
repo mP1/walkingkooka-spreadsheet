@@ -17,6 +17,8 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.Cast;
+import walkingkooka.collect.map.Maps;
 import walkingkooka.currency.CurrencyList;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelectorList;
@@ -34,12 +36,14 @@ import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
+import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.text.CaseKind;
 import walkingkooka.text.CharSequences;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextNodeList;
 import walkingkooka.tree.text.TextStyle;
@@ -95,6 +99,12 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                           final JsonNodeMarshallContext context) {
             throw new UnsupportedOperationException();
         }
+
+        @Override
+        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
+                                                         final JsonNodeUnmarshallContext context) {
+            throw new UnsupportedOperationException();
+        }
     },
 
     CURRENCY(
@@ -122,6 +132,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
                           final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
+        }
+
+        @Override
+        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
+                                                         final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMap(
+                jsonNode,
+                context
+            );
         }
     },
 
@@ -151,6 +170,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                           final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
         }
+
+        @Override
+        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
+                                                         final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMap(
+                jsonNode,
+                context
+            );
+        }
     },
 
     DATE_TIME_SYMBOLS(
@@ -178,6 +206,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
                           final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
+        }
+
+        @Override
+        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
+                                                         final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMap(
+                jsonNode,
+                context
+            );
         }
     },
 
@@ -207,6 +244,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                           final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
         }
+
+        @Override
+        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
+                                                         final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMap(
+                jsonNode,
+                context
+            );
+        }
     },
 
     FORMATTER(
@@ -235,6 +281,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                           final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
         }
+
+        @Override
+        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
+                                                         final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMap(
+                jsonNode,
+                context
+            );
+        }
     },
 
     FORMULA(
@@ -260,6 +315,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
                           final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
+        }
+
+        @Override
+        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
+                                                         final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMap(
+                jsonNode,
+                context
+            );
         }
     },
 
@@ -288,6 +352,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
                           final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
+        }
+
+        @Override
+        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
+                                                         final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMap(
+                jsonNode,
+                context
+            );
         }
     },
 
@@ -320,6 +393,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                 context
             );
         }
+
+        @Override
+        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
+                                                         final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMapWithValueType(
+                jsonNode,
+                context
+            );
+        }
     },
 
     PARSER(
@@ -348,6 +430,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                           final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
         }
+
+        @Override
+        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
+                                                         final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMap(
+                jsonNode,
+                context
+            );
+        }
     },
 
     STYLE(
@@ -374,6 +465,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
                           final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
+        }
+
+        @Override
+        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
+                                                         final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMap(
+                jsonNode,
+                context
+            );
         }
     },
 
@@ -402,6 +502,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
                           final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
+        }
+
+        @Override
+        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
+                                                         final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMap(
+                jsonNode,
+                context
+            );
         }
     },
 
@@ -434,6 +543,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                 context
             );
         }
+
+        @Override
+        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
+                                                         final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMapWithValueType(
+                jsonNode,
+                context
+            );
+        }
     },
 
     VALUE_TYPE(
@@ -463,6 +581,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
                           final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
+        }
+
+        @Override
+        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
+                                                         final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMap(
+                jsonNode,
+                context
+            );
         }
     };
 
@@ -743,5 +870,43 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                         )
                     ).collect(Collectors.toList())
             );
+    }
+
+    // unmarshall.......................................................................................................
+
+    abstract Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
+                                                              final JsonNodeUnmarshallContext context);
+
+    final Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
+                                                              final JsonNodeUnmarshallContext context) {
+        return Cast.to(
+            context.unmarshallMap(
+                jsonNode,
+                SpreadsheetCellReference.class,
+                this.cellValueType()
+            )
+        );
+    }
+
+    /**
+     * Provided only for {@link #OUTPUT} and {@link #VALUE} which may accept polymorphic values.
+     */
+    final Map<SpreadsheetCellReference, Object> unmarshallMapWithValueType(final JsonNode jsonNode,
+                                                                           final JsonNodeUnmarshallContext context) {
+        final Map<SpreadsheetCellReference, Object> spreadsheetCellReferenceToValue = Maps.sorted(
+            SpreadsheetSelection.IGNORES_REFERENCE_KIND_COMPARATOR
+        );
+
+        for (final JsonNode spreadsheetCellReferenceAndValue : jsonNode.children()) {
+            spreadsheetCellReferenceToValue.put(
+                SpreadsheetSelection.parseCell(
+                    spreadsheetCellReferenceAndValue.name()
+                        .text()
+                ),
+                context.unmarshallWithType(spreadsheetCellReferenceAndValue)
+            );
+        }
+
+        return spreadsheetCellReferenceToValue;
     }
 }
