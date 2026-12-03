@@ -108,9 +108,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
             SpreadsheetMediaTypes.JSON_CELL,
                 "{\n" +
                 "  \"A1\": {\n" +
-                "    \"formula\": {\n" +
-                "      \"text\": \"=1+2\"\n" +
-                "    },\n" +
+                "    \"formula\": \"=1+2\",\n" +
                 "    \"currency\": \"AUD\",\n" +
                 "    \"currencyExchangeRater\": \"test-currency-exchange-rater-111\",\n" +
                 "    \"dateTimeSymbols\": {\n" +
@@ -190,9 +188,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
                 "    \"validator\": \"test-validator-123\"\n" +
                 "  },\n" +
                 "  \"A2\": {\n" +
-                "    \"formula\": {\n" +
-                "      \"text\": \"=333\"\n" +
-                "    }\n" +
+                "    \"formula\": \"=333\"\n" +
                 "  }\n" +
                 "}"
         );

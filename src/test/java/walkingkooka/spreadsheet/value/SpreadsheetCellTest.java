@@ -1922,9 +1922,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
             ),
             "{\n" +
                 "  \"A1\": {\n" +
-                "    \"formula\": {\n" +
-                "      \"text\": \"=1+2\"\n" +
-                "    },\n" +
+                "    \"formula\": \"=1+2\",\n" +
                 "    \"currency\": \"AUD\",\n" +
                 "    \"dateTimeSymbols\": {\n" +
                 "      \"ampms\": [\n" +
@@ -2008,7 +2006,12 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
                 REFERENCE,
                 FORMULA
             ),
-            "{\"A1\": {\"formula\": {\"text\": \"=1+2\"}}}");
+            "{\n" +
+                "  \"A1\": {\n" +
+                "    \"formula\": \"=1+2\"\n" +
+                "  }\n" +
+                "}"
+        );
     }
 
     @Test
@@ -2022,9 +2025,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
             ),
             "{\n" +
                 "  \"A1\": {\n" +
-                "    \"formula\": {\n" +
-                "      \"text\": \"=1+2\"\n" +
-                "    },\n" +
+                "    \"formula\": \"=1+2\",\n" +
                 "    \"currency\": \"AUD\"\n" +
                 "  }\n" +
                 "}"
@@ -2040,9 +2041,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
             ).setCurrencyExchangeRater(OPTIONAL_DIFFERENT_CURRENCY_EXCHANGE_RATER_SELECTOR),
             "{\n" +
                 "  \"A1\": {\n" +
-                "    \"formula\": {\n" +
-                "      \"text\": \"=1+2\"\n" +
-                "    },\n" +
+                "    \"formula\": \"=1+2\",\n" +
                 "    \"currencyExchangeRater\": \"test-different-currency-exchange-rater-222\"\n" +
                 "  }\n" +
                 "}"
@@ -2058,9 +2057,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
             ).setDateTimeSymbols(OPTIONAL_DATE_TIME_SYMBOLS),
             "{\n" +
                 "  \"A1\": {\n" +
-                "    \"formula\": {\n" +
-                "      \"text\": \"=1+2\"\n" +
-                "    },\n" +
+                "    \"formula\": \"=1+2\",\n" +
                 "    \"dateTimeSymbols\": {\n" +
                 "      \"ampms\": [\n" +
                 "        \"am\",\n" +
@@ -2127,9 +2124,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
             ).setDecimalNumberSymbols(OPTIONAL_DECIMAL_NUMBER_SYMBOLS),
             "{\n" +
                 "  \"A1\": {\n" +
-                "    \"formula\": {\n" +
-                "      \"text\": \"=1+2\"\n" +
-                "    },\n" +
+                "    \"formula\": \"=1+2\",\n" +
                 "    \"decimalNumberSymbols\": {\n" +
                 "      \"negativeSign\": \"-\",\n" +
                 "      \"positiveSign\": \"+\",\n" +
@@ -2159,9 +2154,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
                 .setStyle(TEXT_STYLE),
             "{\n" +
                 "  \"A1\": {\n" +
-                "    \"formula\": {\n" +
-                "      \"text\": \"=1+2\"\n" +
-                "    },\n" +
+                "    \"formula\": \"=1+2\",\n" +
                 "    \"style\": \"color: black\"\n" +
                 "  }\n" +
                 "}"
@@ -2177,9 +2170,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
             ).setOutput(OUTPUT),
             "{\n" +
                 "  \"A1\": {\n" +
-                "    \"formula\": {\n" +
-                "      \"text\": \"=1+2\"\n" +
-                "    },\n" +
+                "    \"formula\": \"=1+2\",\n" +
                 "    \"output\": {\n" +
                 "      \"type\": \"text\",\n" +
                 "      \"value\": \"output-text\"\n" +
@@ -2197,9 +2188,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
                 .setOutput(OUTPUT),
                 "{\n" +
                 "  \"A1\": {\n" +
-                "    \"formula\": {\n" +
-                "      \"text\": \"=1+2\"\n" +
-                "    },\n" +
+                "    \"formula\": \"=1+2\",\n" +
                 "    \"currency\": \"AUD\",\n" +
                 "    \"currencyExchangeRater\": \"test-currency-exchange-rater-111\",\n" +
                 "    \"dateTimeSymbols\": {\n" +
@@ -2946,7 +2935,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
     }
 
     @Test
-    public void testFormulaPatch() {
+    public void testFormulaPatchWithText() {
         final Optional<SpreadsheetFormatterSelector> formatter = Optional.of(
             SpreadsheetPattern.parseDateFormatPattern("dd/mm/yyyy")
                 .spreadsheetFormatterSelector()
@@ -2962,8 +2951,40 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
             patch,
             "{\n" +
                 "  \"A1\": {\n" +
+                "    \"formula\": \"=1+2\"\n" +
+                "  }\n" +
+                "}"
+        );
+
+        this.patchAndCheck(
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setFormatter(formatter),
+            patch,
+            cell
+        );
+    }
+
+    @Test
+    public void testFormulaPatch() {
+        final Optional<SpreadsheetFormatterSelector> formatter = Optional.of(
+            SpreadsheetPattern.parseDateFormatPattern("dd/mm/yyyy")
+                .spreadsheetFormatterSelector()
+        );
+        final SpreadsheetCell cell = SpreadsheetSelection.A1.setFormula(
+            FORMULA.setValueType(OPTIONAL_VALUE_TYPE)
+        ).setFormatter(formatter);
+
+        final JsonNode patch = cell.formulaPatch(
+            JSON_NODE_MARSHALL_CONTEXT
+        );
+
+        this.checkEquals(
+            patch,
+            "{\n" +
+                "  \"A1\": {\n" +
                 "    \"formula\": {\n" +
-                "      \"text\": \"=1+2\"\n" +
+                "      \"text\": \"=1+2\",\n" +
+                "      \"valueType\": \"Text\"\n" +
                 "    }\n" +
                 "  }\n" +
                 "}"

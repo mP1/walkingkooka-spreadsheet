@@ -630,9 +630,21 @@ public final class SpreadsheetFormula implements CanBeEmpty,
         Objects.requireNonNull(json, "json");
         Objects.requireNonNull(context, "context");
 
+        return json.isString() ?
+            EMPTY.setText(
+                json.stringOrFail()
+            ) :
+            this.patchJsonObject(
+                json.objectOrFail(),
+                context
+            );
+    }
+
+    private SpreadsheetFormula patchJsonObject(final JsonObject object,
+                                               final JsonNodeUnmarshallContext context) {
         SpreadsheetFormula patched = this;
 
-        for (final JsonNode propertyAndValue : json.objectOrFail().children()) {
+        for (final JsonNode propertyAndValue : object.children()) {
             final JsonPropertyName propertyName = propertyAndValue.name();
             switch (propertyName.value()) {
                 case TEXT_PROPERTY_STRING:
@@ -774,11 +786,18 @@ public final class SpreadsheetFormula implements CanBeEmpty,
 
     // json.............................................................................................................
 
-    /**
-     * Factory that creates a {@link SpreadsheetFormula} parse a {@link JsonNode}.
-     */
     static SpreadsheetFormula unmarshall(final JsonNode node,
                                          final JsonNodeUnmarshallContext context) {
+        return node.isString() ?
+            EMPTY.setText(node.stringOrFail()) :
+            unmarshallJsonObject(
+                node.objectOrFail(),
+                context
+            );
+    }
+
+    private static SpreadsheetFormula unmarshallJsonObject(final JsonObject node,
+                                                           final JsonNodeUnmarshallContext context) {
         String text = NO_TEXT;
         SpreadsheetFormulaParserToken token = null;
         Expression expression = null;
@@ -832,9 +851,20 @@ public final class SpreadsheetFormula implements CanBeEmpty,
     }
 
     /**
-     * Creates an JSON object with all the non null properties of this formula.
+     * Supports marshalling a {@link SpreadsheetFormula} into either a {@link walkingkooka.tree.json.JsonString}
+     * when only text is set or a {@link JsonObject} when many properties are present.
      */
     private JsonNode marshall(final JsonNodeMarshallContext context) {
+        return this.token.isEmpty() &&
+            this.expression.isEmpty() &&
+            this.valueType.isEmpty() &&
+            this.value.isEmpty() &&
+            this.error.isEmpty() ?
+            JsonNode.string(this.text) :
+            this.marshallTextAndOtherProperties(context);
+    }
+
+    private JsonObject marshallTextAndOtherProperties(final JsonNodeMarshallContext context) {
         JsonObject object = JsonNode.object();
 
         final Optional<Object> value = this.value;

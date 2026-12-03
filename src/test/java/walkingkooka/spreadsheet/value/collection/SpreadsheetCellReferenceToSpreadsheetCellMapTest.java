@@ -198,14 +198,10 @@ public final class SpreadsheetCellReferenceToSpreadsheetCellMapTest implements M
             this.createMap(),
             "{\n" +
                 "  \"A1\": {\n" +
-                "    \"formula\": {\n" +
-                "      \"text\": \"=1\"\n" +
-                "    }\n" +
+                "    \"formula\": \"=1\"\n" +
                 "  },\n" +
                 "  \"A2\": {\n" +
-                "    \"formula\": {\n" +
-                "      \"text\": \"=2\"\n" +
-                "    }\n" +
+                "    \"formula\": \"=2\"\n" +
                 "  }\n" +
                 "}"
         );
@@ -216,14 +212,10 @@ public final class SpreadsheetCellReferenceToSpreadsheetCellMapTest implements M
         this.unmarshallAndCheck(
             "{\n" +
                 "  \"A1\": {\n" +
-                "    \"formula\": {\n" +
-                "      \"text\": \"=1\"\n" +
-                "    }\n" +
+                "    \"formula\": \"=1\"\n" +
                 "  },\n" +
                 "  \"A2\": {\n" +
-                "    \"formula\": {\n" +
-                "      \"text\": \"=2\"\n" +
-                "    }\n" +
+                "    \"formula\": \"=2\"\n" +
                 "  }\n" +
                 "}",
             this.createMap()
@@ -250,7 +242,7 @@ public final class SpreadsheetCellReferenceToSpreadsheetCellMapTest implements M
     public void testUrlFragment() {
         this.urlFragmentAndCheck(
             this.createMap(),
-            "%7B%0A%20%20%22A1%22:%20%7B%0A%20%20%20%20%22formula%22:%20%7B%0A%20%20%20%20%20%20%22text%22:%20%22=1%22%0A%20%20%20%20%7D%0A%20%20%7D,%0A%20%20%22A2%22:%20%7B%0A%20%20%20%20%22formula%22:%20%7B%0A%20%20%20%20%20%20%22text%22:%20%22=2%22%0A%20%20%20%20%7D%0A%20%20%7D%0A%7D"
+            "%7B%0A%20%20%22A1%22:%20%7B%0A%20%20%20%20%22formula%22:%20%22=1%22%0A%20%20%7D,%0A%20%20%22A2%22:%20%7B%0A%20%20%20%20%22formula%22:%20%22=2%22%0A%20%20%7D%0A%7D"
         );
     }
 
