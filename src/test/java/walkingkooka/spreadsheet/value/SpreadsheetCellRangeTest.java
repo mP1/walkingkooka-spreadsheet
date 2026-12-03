@@ -680,7 +680,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 CELLS,
                 Maps.of(
                     SpreadsheetSelection.A1,
-                    CURRENCY_EXCHANGE_RATER,
+                    CURRENCY_EXCHANGE_RATER_SELECTOR,
                     B2,
                     null
                 )
