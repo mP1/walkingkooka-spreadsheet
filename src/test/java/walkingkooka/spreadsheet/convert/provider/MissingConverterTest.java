@@ -28,7 +28,7 @@ import walkingkooka.convert.provider.ConverterName;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.time.LocalDate;
@@ -43,7 +43,7 @@ public final class MissingConverterTest implements PublicClassTesting<MissingCon
     IteratorTesting,
     ToStringTesting,
     TreePrintableTesting,
-    JsonNodeMarshallerTesting<MissingConverter> {
+    JsonNodeMarshallerTesting2<MissingConverter> {
 
     private final static ConverterName NAME = ConverterName.BOOLEAN_TO_NUMBER;
 

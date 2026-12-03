@@ -84,7 +84,7 @@ import walkingkooka.tree.expression.HasExpressionTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContexts;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.patch.PatchableTesting;
 import walkingkooka.validation.HasOptionalValueTypeTesting;
@@ -116,7 +116,7 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
     HasValueTesting,
     HasValidationPromptValueTesting,
     HashCodeEqualsDefinedTesting2<SpreadsheetFormula>,
-    JsonNodeMarshallerTesting<SpreadsheetFormula>,
+    JsonNodeMarshallerTesting2<SpreadsheetFormula>,
     PatchableTesting<SpreadsheetFormula>,
     SpreadsheetParserContextTesting,
     ToStringTesting,

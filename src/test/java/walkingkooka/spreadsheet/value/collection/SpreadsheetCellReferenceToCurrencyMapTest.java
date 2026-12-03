@@ -27,7 +27,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Currency;
@@ -41,7 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetCellReferenceToCurrencyMapTest implements MapTesting2<SpreadsheetCellReferenceToCurrencyMap, SpreadsheetCellReference, Optional<Currency>>,
     PublicClassTesting<SpreadsheetCellReferenceToCurrencyMap>,
     HasCurrencyTesting,
-    JsonNodeMarshallerTesting<SpreadsheetCellReferenceToCurrencyMap>,
+    JsonNodeMarshallerTesting2<SpreadsheetCellReferenceToCurrencyMap>,
     HasUrlFragmentTesting {
 
     private final static SpreadsheetCellReference KEY1 = SpreadsheetCellReference.A1;

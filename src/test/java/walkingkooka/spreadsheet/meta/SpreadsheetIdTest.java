@@ -28,7 +28,7 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 public final class SpreadsheetIdTest implements PublicClassTesting<SpreadsheetId>,
@@ -36,7 +36,7 @@ public final class SpreadsheetIdTest implements PublicClassTesting<SpreadsheetId
     HasNotFoundTextTesting,
     HasTextTesting,
     HasUrlFragmentTesting,
-    JsonNodeMarshallerTesting<SpreadsheetId>,
+    JsonNodeMarshallerTesting2<SpreadsheetId>,
     ParseStringTesting<SpreadsheetId>,
     TreePrintableTesting,
     ToStringTesting,
@@ -148,7 +148,7 @@ public final class SpreadsheetIdTest implements PublicClassTesting<SpreadsheetId
             Long.toHexString(VALUE));
     }
 
-    // JsonNodeMarshallerTesting........................................................................................
+    // JsonNodeMarshallerTesting2.......................................................................................
 
     @Test
     public void testUnmarshallInvalidStringFails() {

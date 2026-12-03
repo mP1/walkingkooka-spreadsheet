@@ -30,7 +30,7 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.List;
@@ -43,7 +43,7 @@ public final class SpreadsheetViewportNavigationListTest implements ImmutableLis
     PublicClassTesting<SpreadsheetViewportNavigationList>,
     HasTextTesting,
     HasUrlFragmentTesting,
-    JsonNodeMarshallerTesting<SpreadsheetViewportNavigationList> {
+    JsonNodeMarshallerTesting2<SpreadsheetViewportNavigationList> {
 
     @Test
     public void testSetElementsWithEmpty() {

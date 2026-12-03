@@ -38,7 +38,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
@@ -57,7 +57,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     HashCodeEqualsDefinedTesting2<SpreadsheetCellRange>,
     HasSpreadsheetMetadataTesting,
     HasSpreadsheetCellValueKindTesting,
-    JsonNodeMarshallerTesting<SpreadsheetCellRange>,
+    JsonNodeMarshallerTesting2<SpreadsheetCellRange>,
     ThrowableTesting,
     TreePrintableTesting,
     HasValueTesting {
