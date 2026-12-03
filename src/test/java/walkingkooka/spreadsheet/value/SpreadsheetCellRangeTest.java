@@ -1783,7 +1783,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     // TreePrintable....................................................................................................
 
     @Test
-    public void testTreePrint() {
+    public void testTreePrintWhenSpreadsheetCellValueKindCell() {
         this.treePrintAndCheck(
             this.createObject(),
             "A1:B2\n" +
@@ -1888,6 +1888,48 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 "      Formula\n" +
                 "        text:\n" +
                 "          \"=22\"\n"
+        );
+    }
+
+    @Test
+    public void testTreePrintWhenSpreadsheetCellValueKindCurrency() {
+        this.treePrintAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY),
+            "A1:B2\n" +
+                "  CURRENCY\n" +
+                "    A1\n" +
+                "    AUD (java.util.Currency)\n" +
+                "    B2\n" +
+                "    null\n"
+        );
+    }
+
+    @Test
+    public void testTreePrintWhenSpreadsheetCellValueKindLocale() {
+        this.treePrintAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.LOCALE),
+            "A1:B2\n" +
+                "  LOCALE\n" +
+                "    A1\n" +
+                "    en_AU (java.util.Locale)\n" +
+                "    B2\n" +
+                "    null\n"
+        );
+    }
+
+    @Test
+    public void testTreePrintWhenSpreadsheetCellValueKindStyle() {
+        this.treePrintAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.STYLE),
+            "A1:B2\n" +
+                "  STYLE\n" +
+                "    A1\n" +
+                "    TextStyle\n" +
+                "      color=black\n" +
+                "    B2\n"
         );
     }
 

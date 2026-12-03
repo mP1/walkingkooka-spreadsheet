@@ -515,12 +515,27 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
 
         printer.indent();
         {
-            printer.println(this.spreadsheetCellValueKind.name());
+            final SpreadsheetCellValueKind kind = this.spreadsheetCellValueKind;
+            printer.println(kind.name());
 
             printer.indent();
             {
-                for (final SpreadsheetCell cell : this.cells) {
-                    cell.printTree(printer);
+                if (SpreadsheetCellValueKind.CELL == kind) {
+                    for (final SpreadsheetCell cell : this.cells) {
+                        cell.printTree(printer);
+                    }
+                } else {
+                    for (final Entry<SpreadsheetCellReference, Object> referenceAndValue : this.value().entrySet()) {
+                        printer.println(
+                            referenceAndValue.getKey()
+                                .toString()
+                        );
+                        TreePrintable.printTreeOrToString(
+                            referenceAndValue.getValue(),
+                            printer
+                        );
+                        printer.lineStart();
+                    }
                 }
             }
             printer.outdent();
