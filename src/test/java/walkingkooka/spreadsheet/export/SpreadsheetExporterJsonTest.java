@@ -19,28 +19,26 @@ package walkingkooka.spreadsheet.export;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.set.Sets;
-import walkingkooka.color.Color;
 import walkingkooka.datetime.DateTimeContextTesting;
 import walkingkooka.datetime.HasDateTimeSymbolsTesting;
 import walkingkooka.math.DecimalNumberContextTesting;
 import walkingkooka.net.WebEntity;
 import walkingkooka.net.WebEntityFileName;
 import walkingkooka.net.header.MediaType;
-import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
+import walkingkooka.spreadsheet.format.SpreadsheetFormatterTesting;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.meta.HasSpreadsheetMetadataTesting;
 import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
-import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
+import walkingkooka.spreadsheet.parser.SpreadsheetParserTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.tree.expression.ExpressionNumberKind;
+import walkingkooka.tree.text.HasTextStyleTesting;
 import walkingkooka.tree.text.TextNode;
-import walkingkooka.tree.text.TextStyle;
-import walkingkooka.tree.text.TextStylePropertyName;
 import walkingkooka.validation.ValueType;
-import walkingkooka.validation.provider.ValidatorSelector;
+import walkingkooka.validation.provider.HasOptionalValidatorSelectorTesting;
 
 import java.util.Optional;
 
@@ -48,37 +46,25 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     HasSpreadsheetMetadataTesting,
     DateTimeContextTesting,
     HasDateTimeSymbolsTesting,
+    HasTextStyleTesting,
+    SpreadsheetFormatterTesting,
+    SpreadsheetParserTesting,
+    HasOptionalValidatorSelectorTesting,
     DecimalNumberContextTesting {
-
-    private static final SpreadsheetCell CELL_A1 = SpreadsheetSelection.A1.setFormula(
-        SpreadsheetFormula.EMPTY.setText("=1+2")
-    );
-
-    private static final SpreadsheetCell CELL_A2 = SpreadsheetSelection.parseCell("A2")
-        .setFormula(
-            SpreadsheetFormula.EMPTY.setText("=333")
-        );
-
-    private final static Optional<SpreadsheetFormatterSelector> FORMATTER = Optional.of(
-        SpreadsheetFormatterSelector.DEFAULT_TEXT_FORMAT
-    );
 
     private final static Optional<TextNode> OUTPUT = Optional.of(
         TextNode.text("Formatted text 123")
     );
 
-    private final static Optional<SpreadsheetParserSelector> PARSER = Optional.of(
-        SpreadsheetParserSelector.parse("test-parser-123")
-    );
+    private static final SpreadsheetCell CELL_A1 = SPREADSHEET_CELL.setFormula(
+        SPREADSHEET_CELL.formula()
+            .setText("=1+2")
+    ).setOutput(OUTPUT);
 
-    private final static TextStyle STYLE = TextStyle.EMPTY.set(
-        TextStylePropertyName.COLOR,
-        Color.BLACK
-    );
-
-    private final static Optional<ValidatorSelector> VALIDATOR = Optional.of(
-        ValidatorSelector.parse("test-validator-123")
-    );
+    private static final SpreadsheetCell CELL_A2 = SpreadsheetSelection.parseCell("A2")
+        .setFormula(
+            SpreadsheetFormula.EMPTY.setText("=333")
+        );
 
     private final static Optional<Object> VALUE = Optional.of(
         ExpressionNumberKind.BIG_DECIMAL.create(123)
@@ -90,16 +76,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
                 .setCells(
                     Sets.of(
-                        CELL_A1.setCurrency(OPTIONAL_CURRENCY)
-                            .setCurrencyExchangeRater(OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR)
-                            .setDateTimeSymbols(OPTIONAL_DATE_TIME_SYMBOLS)
-                            .setDecimalNumberSymbols(OPTIONAL_DECIMAL_NUMBER_SYMBOLS)
-                            .setFormatter(FORMATTER)
-                            .setLocale(OPTIONAL_LOCALE)
-                            .setParser(PARSER)
-                            .setStyle(STYLE)
-                            .setValidator(VALIDATOR)
-                            .setOutput(OUTPUT),
+                        CELL_A1,
                         CELL_A2
                     )
                 ),
@@ -107,90 +84,93 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
             "A1-XFD1048576.json",
             SpreadsheetMediaTypes.JSON_CELL,
                 "{\n" +
-                "  \"A1\": {\n" +
-                "    \"formula\": \"=1+2\",\n" +
-                "    \"currency\": \"AUD\",\n" +
-                "    \"currencyExchangeRater\": \"test-currency-exchange-rater-111\",\n" +
-                "    \"dateTimeSymbols\": {\n" +
-                "      \"ampms\": [\n" +
-                "        \"am\",\n" +
-                "        \"pm\"\n" +
-                "      ],\n" +
-                "      \"monthNames\": [\n" +
-                "        \"January\",\n" +
-                "        \"February\",\n" +
-                "        \"March\",\n" +
-                "        \"April\",\n" +
-                "        \"May\",\n" +
-                "        \"June\",\n" +
-                "        \"July\",\n" +
-                "        \"August\",\n" +
-                "        \"September\",\n" +
-                "        \"October\",\n" +
-                "        \"November\",\n" +
-                "        \"December\"\n" +
-                "      ],\n" +
-                "      \"monthNameAbbreviations\": [\n" +
-                "        \"Jan.\",\n" +
-                "        \"Feb.\",\n" +
-                "        \"Mar.\",\n" +
-                "        \"Apr.\",\n" +
-                "        \"May\",\n" +
-                "        \"Jun.\",\n" +
-                "        \"Jul.\",\n" +
-                "        \"Aug.\",\n" +
-                "        \"Sep.\",\n" +
-                "        \"Oct.\",\n" +
-                "        \"Nov.\",\n" +
-                "        \"Dec.\"\n" +
-                "      ],\n" +
-                "      \"weekDayNames\": [\n" +
-                "        \"Sunday\",\n" +
-                "        \"Monday\",\n" +
-                "        \"Tuesday\",\n" +
-                "        \"Wednesday\",\n" +
-                "        \"Thursday\",\n" +
-                "        \"Friday\",\n" +
-                "        \"Saturday\"\n" +
-                "      ],\n" +
-                "      \"weekDayNameAbbreviations\": [\n" +
-                "        \"Sun.\",\n" +
-                "        \"Mon.\",\n" +
-                "        \"Tue.\",\n" +
-                "        \"Wed.\",\n" +
-                "        \"Thu.\",\n" +
-                "        \"Fri.\",\n" +
-                "        \"Sat.\"\n" +
-                "      ]\n" +
-                "    },\n" +
-                "    \"decimalNumberSymbols\": {\n" +
-                "      \"negativeSign\": \"-\",\n" +
-                "      \"positiveSign\": \"+\",\n" +
-                "      \"zeroDigit\": \"0\",\n" +
-                "      \"currencySymbol\": \"$\",\n" +
-                "      \"decimalSeparator\": \".\",\n" +
-                "      \"exponentSymbol\": \"e\",\n" +
-                "      \"groupSeparator\": \",\",\n" +
-                "      \"infinitySymbol\": \"∞\",\n" +
-                "      \"monetaryDecimalSeparator\": \".\",\n" +
-                "      \"nanSymbol\": \"NaN\",\n" +
-                "      \"percentSymbol\": \"%\",\n" +
-                "      \"permillSymbol\": \"‰\"\n" +
-                "    },\n" +
-                "    \"formatter\": \"text @\",\n" +
-                "    \"locale\": \"en-AU\",\n" +
-                "    \"output\": {\n" +
-                "      \"type\": \"text\",\n" +
-                "      \"value\": \"Formatted text 123\"\n" +
-                "    },\n" +
-                "    \"parser\": \"test-parser-123\",\n" +
-                "    \"style\": \"color: black\",\n" +
-                "    \"validator\": \"test-validator-123\"\n" +
-                "  },\n" +
-                "  \"A2\": {\n" +
-                "    \"formula\": \"=333\"\n" +
-                "  }\n" +
-                "}"
+                    "  \"A1\": {\n" +
+                    "    \"formula\": {\n" +
+                    "      \"text\": \"=1+2\",\n" +
+                    "      \"valueType\": \"Text\"\n" +
+                    "    },\n" +
+                    "    \"currency\": \"AUD\",\n" +
+                    "    \"currencyExchangeRater\": \"test-currency-exchange-rater-111\",\n" +
+                    "    \"dateTimeSymbols\": {\n" +
+                    "      \"ampms\": [\n" +
+                    "        \"am\",\n" +
+                    "        \"pm\"\n" +
+                    "      ],\n" +
+                    "      \"monthNames\": [\n" +
+                    "        \"January\",\n" +
+                    "        \"February\",\n" +
+                    "        \"March\",\n" +
+                    "        \"April\",\n" +
+                    "        \"May\",\n" +
+                    "        \"June\",\n" +
+                    "        \"July\",\n" +
+                    "        \"August\",\n" +
+                    "        \"September\",\n" +
+                    "        \"October\",\n" +
+                    "        \"November\",\n" +
+                    "        \"December\"\n" +
+                    "      ],\n" +
+                    "      \"monthNameAbbreviations\": [\n" +
+                    "        \"Jan.\",\n" +
+                    "        \"Feb.\",\n" +
+                    "        \"Mar.\",\n" +
+                    "        \"Apr.\",\n" +
+                    "        \"May\",\n" +
+                    "        \"Jun.\",\n" +
+                    "        \"Jul.\",\n" +
+                    "        \"Aug.\",\n" +
+                    "        \"Sep.\",\n" +
+                    "        \"Oct.\",\n" +
+                    "        \"Nov.\",\n" +
+                    "        \"Dec.\"\n" +
+                    "      ],\n" +
+                    "      \"weekDayNames\": [\n" +
+                    "        \"Sunday\",\n" +
+                    "        \"Monday\",\n" +
+                    "        \"Tuesday\",\n" +
+                    "        \"Wednesday\",\n" +
+                    "        \"Thursday\",\n" +
+                    "        \"Friday\",\n" +
+                    "        \"Saturday\"\n" +
+                    "      ],\n" +
+                    "      \"weekDayNameAbbreviations\": [\n" +
+                    "        \"Sun.\",\n" +
+                    "        \"Mon.\",\n" +
+                    "        \"Tue.\",\n" +
+                    "        \"Wed.\",\n" +
+                    "        \"Thu.\",\n" +
+                    "        \"Fri.\",\n" +
+                    "        \"Sat.\"\n" +
+                    "      ]\n" +
+                    "    },\n" +
+                    "    \"decimalNumberSymbols\": {\n" +
+                    "      \"negativeSign\": \"-\",\n" +
+                    "      \"positiveSign\": \"+\",\n" +
+                    "      \"zeroDigit\": \"0\",\n" +
+                    "      \"currencySymbol\": \"$\",\n" +
+                    "      \"decimalSeparator\": \".\",\n" +
+                    "      \"exponentSymbol\": \"e\",\n" +
+                    "      \"groupSeparator\": \",\",\n" +
+                    "      \"infinitySymbol\": \"∞\",\n" +
+                    "      \"monetaryDecimalSeparator\": \".\",\n" +
+                    "      \"nanSymbol\": \"NaN\",\n" +
+                    "      \"percentSymbol\": \"%\",\n" +
+                    "      \"permillSymbol\": \"‰\"\n" +
+                    "    },\n" +
+                    "    \"formatter\": \"formatter-selector-111\",\n" +
+                    "    \"locale\": \"en-AU\",\n" +
+                    "    \"output\": {\n" +
+                    "      \"type\": \"text\",\n" +
+                    "      \"value\": \"Formatted text 123\"\n" +
+                    "    },\n" +
+                    "    \"parser\": \"parser-selector-111\",\n" +
+                    "    \"style\": \"color: black\",\n" +
+                    "    \"validator\": \"absolute-url\"\n" +
+                    "  },\n" +
+                    "  \"A2\": {\n" +
+                    "    \"formula\": \"=333\"\n" +
+                    "  }\n" +
+                    "}"
         );
     }
 
@@ -200,7 +180,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
                 .setCells(
                     Sets.of(
-                        CELL_A1.setFormatter(FORMATTER),
+                        CELL_A1.setFormatter(OPTIONAL_FORMATTER_SELECTOR),
                         CELL_A2
                     )
                 ),
@@ -364,7 +344,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
                 .setCells(
                     Sets.of(
-                        CELL_A1.setFormatter(FORMATTER),
+                        CELL_A1.setFormatter(OPTIONAL_FORMATTER_SELECTOR),
                         CELL_A2
                     )
                 ),
@@ -372,7 +352,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
             "A1-XFD1048576.formatter.json",
             SpreadsheetMediaTypes.JSON_FORMATTER,
             "{\n" +
-                "  \"A1\": \"text @\",\n" +
+                "  \"A1\": \"formatter-selector-111\",\n" +
                 "  \"A2\": null\n" +
                 "}"
         );
@@ -427,7 +407,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
                 .setCells(
                     Sets.of(
-                        CELL_A1.setParser(PARSER),
+                        CELL_A1.setParser(OPTIONAL_PARSER_SELECTOR),
                         CELL_A2
                     )
                 ),
@@ -435,7 +415,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
             "A1-XFD1048576.parser.json",
             SpreadsheetMediaTypes.JSON_PARSER,
             "{\n" +
-                "  \"A1\": \"test-parser-123\",\n" +
+                "  \"A1\": \"parser-selector-111\",\n" +
                 "  \"A2\": null\n" +
                 "}"
         );
@@ -447,7 +427,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
                 .setCells(
                     Sets.of(
-                        CELL_A1.setStyle(STYLE),
+                        CELL_A1.setStyle(TEXT_STYLE),
                         CELL_A2
                     )
                 ),
@@ -467,7 +447,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
                 .setCells(
                     Sets.of(
-                        CELL_A1.setValidator(VALIDATOR),
+                        CELL_A1.setValidator(OPTIONAL_VALIDATOR_SELECTOR),
                         CELL_A2
                     )
                 ),
@@ -475,7 +455,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
             "A1-XFD1048576.validator.json",
             SpreadsheetMediaTypes.JSON_VALIDATOR,
             "{\n" +
-                "  \"A1\": \"test-validator-123\",\n" +
+                "  \"A1\": \"absolute-url\",\n" +
                 "  \"A2\": null\n" +
                 "}"
         );
