@@ -606,12 +606,13 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testSpreadsheetCellWithCellAndNullSpreadsheetCell() {
-        this.spreadsheetCellReferenceAndCheck(
-            SpreadsheetCellValueKind.CELL,
-            SpreadsheetSelection.A1,
-            null,
-            null
+    public void testSpreadsheetCellWithCellAndNullSpreadsheetCellFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> SpreadsheetCellValueKind.CELL.spreadsheetCell(
+                SpreadsheetSelection.A1,
+                null
+            )
         );
     }
 

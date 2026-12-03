@@ -71,13 +71,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         @Override
         SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
                                          final Object value) {
+            Objects.requireNonNull(value, "value");
+
             SpreadsheetCell spreadsheetCell = (SpreadsheetCell) value;
 
-            if(null != value) {
-                final SpreadsheetCellReference spreadsheetCellReference = spreadsheetCell.reference();
-                if (false == reference.equalsIgnoreReferenceKind(spreadsheetCellReference)) {
-                    throw new IllegalArgumentException("Different SpreadsheetCell " + spreadsheetCellReference + " and " + reference);
-                }
+            final SpreadsheetCellReference spreadsheetCellReference = spreadsheetCell.reference();
+            if (false == reference.equalsIgnoreReferenceKind(spreadsheetCellReference)) {
+                throw new IllegalArgumentException("Different SpreadsheetCell " + spreadsheetCellReference + " and " + reference);
             }
 
             return spreadsheetCell;
@@ -432,6 +432,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     /**
      * Returns or creates a {@link SpreadsheetCell}, using the nullable {@link SpreadsheetCellReference} and cell component.
+     * Note for {@link #CELL} does not allow null {@link SpreadsheetCell}.
      */
     public final SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
                                                     final Object value) {
