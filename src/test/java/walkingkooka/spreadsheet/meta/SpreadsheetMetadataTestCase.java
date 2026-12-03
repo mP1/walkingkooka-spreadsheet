@@ -1083,7 +1083,7 @@ public abstract class SpreadsheetMetadataTestCase<T extends SpreadsheetMetadata>
             .set(SpreadsheetMetadataPropertyName.LOCALE, Locale.ENGLISH);
         final SpreadsheetMetadata withDefaults = metadata.setDefaults(notEmptyDefaults);
 
-        this.marshallRoundTripTwiceAndCheck(withDefaults);
+        this.marshallUnmarshallTwiceAndCheck(withDefaults);
     }
 
     @Override

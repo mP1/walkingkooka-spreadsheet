@@ -2273,12 +2273,12 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
 
     @Test
     public void testMarshallFormulaRoundtripTwice() {
-        this.marshallRoundTripTwiceAndCheck(this.createObject());
+        this.marshallUnmarshallTwiceAndCheck(this.createObject());
     }
 
     @Test
     public void testMarshallStyleRoundtripTwice() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetSelection.parseCell("A99")
                 .setFormula(SpreadsheetFormula.EMPTY)
                 .setStyle(
@@ -2292,7 +2292,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
 
     @Test
     public void testMarshallFormulaStyleFormatterAndFormattedRoundtripTwice() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetSelection.parseCell("A99")
                 .setFormula(SpreadsheetFormula.EMPTY.setText("=123.5"))
                 .setStyle(TextStyle.EMPTY.set(TextStylePropertyName.BACKGROUND_COLOR, Color.parse("#123456")))

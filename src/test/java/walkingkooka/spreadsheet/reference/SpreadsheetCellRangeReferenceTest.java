@@ -3667,8 +3667,8 @@ public final class SpreadsheetCellRangeReferenceTest extends SpreadsheetCellRefe
     }
 
     @Test
-    public void testMarshallRoundtrip() {
-        this.marshallRoundTripTwiceAndCheck(SpreadsheetSelection.parseCellRange("A1:A2"));
+    public void testMarshallUnmarshall() {
+        this.marshallUnmarshallTwiceAndCheck(SpreadsheetSelection.parseCellRange("A1:A2"));
     }
 
     @Override

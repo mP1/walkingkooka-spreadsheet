@@ -185,25 +185,25 @@ public final class SpreadsheetLabelMappingTest implements ClassTesting2<Spreadsh
 
     @Test
     public void testJsonRoundtripCellReference() {
-        this.marshallRoundTrip2(SpreadsheetSelection.A1);
+        this.marshallUnmarshall2(SpreadsheetSelection.A1);
     }
 
     @Test
     public void testJsonRoundtripLabelName() {
-        this.marshallRoundTrip2(
+        this.marshallUnmarshall2(
             SpreadsheetLabelName.labelName("LABEL456")
         );
     }
 
     @Test
     public void testJsonRoundtripRange() {
-        this.marshallRoundTrip2(
+        this.marshallUnmarshall2(
             SpreadsheetSelection.parseCellRange("A1:B2")
         );
     }
 
-    private void marshallRoundTrip2(final SpreadsheetExpressionReference reference) {
-        this.marshallRoundTripTwiceAndCheck(
+    private void marshallUnmarshall2(final SpreadsheetExpressionReference reference) {
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetLabelName.with("Label234")
                 .setLabelMappingReference(reference)
         );

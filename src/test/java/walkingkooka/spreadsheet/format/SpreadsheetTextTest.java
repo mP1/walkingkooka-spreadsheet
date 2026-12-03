@@ -205,7 +205,7 @@ public final class SpreadsheetTextTest implements PublicClassTesting<Spreadsheet
 
     @Test
     public void testJsonRoundtrip() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetText.EMPTY.setText("text-abc-123")
                 .setColor(Optional.of(Color.fromRgb(0x123456)))
         );

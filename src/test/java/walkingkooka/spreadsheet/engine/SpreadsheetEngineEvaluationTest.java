@@ -60,13 +60,13 @@ public final class SpreadsheetEngineEvaluationTest implements PublicClassTesting
     }
 
     @Test
-    public void testMarshallRoundtrip() {
-        this.marshallRoundTripTwiceAndCheck(SpreadsheetEngineEvaluation.COMPUTE_IF_NECESSARY);
+    public void testMarshallUnmarshall() {
+        this.marshallUnmarshallTwiceAndCheck(SpreadsheetEngineEvaluation.COMPUTE_IF_NECESSARY);
     }
 
     @Test
-    public void testMarshallRoundtrip2() {
-        this.marshallRoundTripTwiceAndCheck(SpreadsheetEngineEvaluation.SKIP_EVALUATE);
+    public void testMarshallUnmarshall2() {
+        this.marshallUnmarshallTwiceAndCheck(SpreadsheetEngineEvaluation.SKIP_EVALUATE);
     }
 
     // HasLinkRelation..................................................................................................

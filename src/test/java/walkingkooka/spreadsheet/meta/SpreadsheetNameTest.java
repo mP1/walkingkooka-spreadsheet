@@ -99,8 +99,8 @@ public final class SpreadsheetNameTest implements NameTesting2<SpreadsheetName, 
     }
 
     @Test
-    public void testMarshallJsonNodeUnmarshallRoundtrip() {
-        this.marshallRoundTripTwiceAndCheck(SpreadsheetName.with(VALUE));
+    public void testMarshallJsonNodeUnmarshallUnmarshall() {
+        this.marshallUnmarshallTwiceAndCheck(SpreadsheetName.with(VALUE));
     }
 
     // ToString..........................................................................................................

@@ -3680,13 +3680,13 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
 
     @Test
     @Override
-    public void testMarshallRoundtripTwice() {
-        this.marshallRoundTripTwiceAndCheck(this.createObject());
+    public void testMarshallUnmarshallTwice() {
+        this.marshallUnmarshallTwiceAndCheck(this.createObject());
     }
 
     @Test
-    public void testMarshallRoundtripTextAndValue() {
-        this.marshallRoundTripTwiceAndCheck(
+    public void testMarshallUnmarshallTextAndValue() {
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetFormula.EMPTY
                 .setText(TEXT)
                 .setValue(OPTIONAL_VALUE)
@@ -3694,8 +3694,8 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
     }
 
     @Test
-    public void testMarshallRoundtripTextValueAndExpression() {
-        this.marshallRoundTripTwiceAndCheck(
+    public void testMarshallUnmarshallTextValueAndExpression() {
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetFormula.EMPTY
                 .setText(TEXT)
                 .setValue(OPTIONAL_VALUE)
@@ -3704,8 +3704,8 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
     }
 
     @Test
-    public void testMarshallRoundtripTextAndValueWithError() {
-        this.marshallRoundTripTwiceAndCheck(
+    public void testMarshallUnmarshallTextAndValueWithError() {
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetFormula.EMPTY
                 .setText(TEXT)
                 .setValue(OPTIONAL_VALUE)
@@ -3714,8 +3714,8 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
     }
 
     @Test
-    public void testMarshallRoundtripTextAndError() {
-        this.marshallRoundTripTwiceAndCheck(
+    public void testMarshallUnmarshallTextAndError() {
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetFormula.EMPTY
                 .setText(TEXT)
                 .setError(ERROR)
