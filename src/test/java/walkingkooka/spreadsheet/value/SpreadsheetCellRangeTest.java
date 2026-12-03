@@ -30,16 +30,14 @@ import walkingkooka.spreadsheet.compare.SpreadsheetComparatorContexts;
 import walkingkooka.spreadsheet.compare.SpreadsheetComparators;
 import walkingkooka.spreadsheet.compare.provider.SpreadsheetColumnOrRowSpreadsheetComparators;
 import walkingkooka.spreadsheet.compare.provider.SpreadsheetComparatorProviders;
-import walkingkooka.spreadsheet.format.pattern.SpreadsheetPattern;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.meta.HasSpreadsheetMetadataTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.text.TextAlign;
+import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
-import walkingkooka.tree.text.TextStylePropertyName;
 
 import java.util.List;
 import java.util.Map;
@@ -61,28 +59,24 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
 
     private final static SpreadsheetCellRangeReference RANGE = SpreadsheetSelection.parseCellRange("A1:b2");
 
-    private final static SpreadsheetCell A1_CELL = SpreadsheetSelection.A1.setFormula(
-        SpreadsheetFormula.EMPTY.setText("=1")
-    );
+    private final static Object VALUE = "***value***";
+
+    private final static Optional<Object> OPTIONAL_VALUE = Optional.of(VALUE);
+
+    private final static TextNode OUTPUT = TextNode.text("***output***");
+
+    private final static Optional<TextNode> OPTIONAL_OUTPUT = Optional.of(OUTPUT);
+
+    // all properties will not be null
+    private final static SpreadsheetCell A1_CELL = SPREADSHEET_CELL.setFormula(
+        SPREADSHEET_CELL.formula()
+            .setValue(OPTIONAL_VALUE)
+    ).setOutput(OPTIONAL_OUTPUT);
 
     private final static SpreadsheetCellReference B2 = SpreadsheetSelection.parseCell("B2");
 
-    private final static SpreadsheetCell B2_CELL = B2.setFormula(SpreadsheetFormula.EMPTY.setText("=22"))
-        .setFormatter(
-            Optional.of(
-                SpreadsheetPattern.DEFAULT_TEXT_FORMAT_PATTERN.spreadsheetFormatterSelector()
-            )
-        ).setParser(
-            Optional.of(
-                SpreadsheetPattern.parseNumberParsePattern("#.##")
-                    .spreadsheetParserSelector()
-            )
-        ).setStyle(
-            TextStyle.EMPTY.set(
-                TextStylePropertyName.TEXT_ALIGN,
-                TextAlign.LEFT
-            )
-        );
+    // all properties except for FORMULA will be null
+    private final static SpreadsheetCell B2_CELL = B2.setFormula(SpreadsheetFormula.EMPTY.setText("=22"));
 
     private final static SpreadsheetCellReference C3 = SpreadsheetSelection.parseCell("C3");
 
@@ -197,6 +191,302 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.cellsAndCheck(spreadsheetCellRange);
     }
 
+    // cells............................................................................................................
+
+    @Test
+    public void testCells() {
+        this.cellsAndCheck(
+            this.createObject(),
+            CELLS
+        );
+    }
+
+    @Test
+    public void testCellsWhenSpreadsheetCellValueKindCellAndNullCells() {
+        this.cellsAndCheck(
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.CELL,
+                null,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    A1_CELL,
+                    B2,
+                    B2_CELL
+                )
+            ),
+            CELLS
+        );
+    }
+
+    @Test
+    public void testCellsWhenSpreadsheetCellValueKindCurrency() {
+        this.cellsAndCheck(
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.CURRENCY,
+                null,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    CURRENCY,
+                    B2,
+                    null
+                )
+            ),
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setCurrency(OPTIONAL_CURRENCY),
+            B2.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testCellsWhenSpreadsheetCellValueKindCurrencyExchangeRater() {
+        this.cellsAndCheck(
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+                null,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    CURRENCY_EXCHANGE_RATER_SELECTOR,
+                    B2,
+                    null
+                )
+            ),
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setCurrencyExchangeRater(OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR),
+            B2.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testCellsWhenSpreadsheetCellValueKindDateTimeSymbols() {
+        this.cellsAndCheck(
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
+                null,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    DATE_TIME_SYMBOLS,
+                    B2,
+                    null
+                )
+            ),
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setDateTimeSymbols(OPTIONAL_DATE_TIME_SYMBOLS),
+            B2.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testCellsWhenSpreadsheetCellValueKindDecimalNumberSymbols() {
+        this.cellsAndCheck(
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
+                null,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    DECIMAL_NUMBER_SYMBOLS,
+                    B2,
+                    null
+                )
+            ),
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setDecimalNumberSymbols(OPTIONAL_DECIMAL_NUMBER_SYMBOLS),
+            B2.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testCellsWhenSpreadsheetCellValueKindFormatter() {
+        this.cellsAndCheck(
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.FORMATTER,
+                null,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    FORMATTER_SELECTOR,
+                    B2,
+                    null
+                )
+            ),
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setFormatter(OPTIONAL_FORMATTER_SELECTOR),
+            B2.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testCellsWhenSpreadsheetCellValueKindLocale() {
+        this.cellsAndCheck(
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.LOCALE,
+                null,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    LOCALE,
+                    B2,
+                    null
+                )
+            ),
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setLocale(OPTIONAL_LOCALE),
+            B2.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testCellsWhenSpreadsheetCellValueKindOutput() {
+        this.cellsAndCheck(
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.OUTPUT,
+                null,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    OUTPUT,
+                    B2,
+                    null
+                )
+            ),
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setOutput(OPTIONAL_OUTPUT),
+            B2.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testCellsWhenSpreadsheetCellValueKindParser() {
+        this.cellsAndCheck(
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.PARSER,
+                null,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    PARSER_SELECTOR,
+                    B2,
+                    null
+                )
+            ),
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setParser(OPTIONAL_PARSER_SELECTOR),
+            B2.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testCellsWhenSpreadsheetCellValueKindStyle() {
+        this.cellsAndCheck(
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.STYLE,
+                null,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    TEXT_STYLE,
+                    B2,
+                    null
+                )
+            ),
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setStyle(TEXT_STYLE),
+            B2.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testCellsWhenSpreadsheetCellValueKindValidator() {
+        this.cellsAndCheck(
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.VALIDATOR,
+                null,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    VALIDATOR_SELECTOR,
+                    B2,
+                    null
+                )
+            ),
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setValidator(OPTIONAL_VALIDATOR_SELECTOR),
+            B2.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testCellsWhenSpreadsheetCellValueKindValue() {
+        this.cellsAndCheck(
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.VALUE,
+                null,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    VALUE,
+                    B2,
+                    null
+                )
+            ),
+            SpreadsheetSelection.A1.setFormula(
+                SpreadsheetFormula.EMPTY.setValue(OPTIONAL_VALUE)
+            ),
+            B2.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testCellsWhenSpreadsheetCellValueKindValueType() {
+        this.cellsAndCheck(
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.VALUE_TYPE,
+                null,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    VALUE_TYPE,
+                    B2,
+                    null
+                )
+            ),
+            SpreadsheetSelection.A1.setFormula(
+                SpreadsheetFormula.EMPTY.setValueType(OPTIONAL_VALUE_TYPE)
+            ),
+            B2.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    private void cellsAndCheck(final SpreadsheetCellRange spreadsheetCellRange) {
+        this.cellsAndCheck(
+            spreadsheetCellRange,
+            CELLS
+        );
+    }
+
+    private void cellsAndCheck(final SpreadsheetCellRange spreadsheetCellRange,
+                               final SpreadsheetCell... expected) {
+        this.cellsAndCheck(
+            spreadsheetCellRange,
+            Sets.of(
+                expected
+            )
+        );
+    }
+
+    private void cellsAndCheck(final SpreadsheetCellRange spreadsheetCellRange,
+                               final Set<SpreadsheetCell> expected) {
+        this.checkEquals(
+            expected,
+            spreadsheetCellRange.cells(),
+            spreadsheetCellRange::toString
+        );
+    }
+
     // setCells.........................................................................................................
 
     @Test
@@ -308,19 +598,343 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         );
     }
 
-    private void cellsAndCheck(final SpreadsheetCellRange spreadsheetCellRange) {
-        this.cellsAndCheck(
-            spreadsheetCellRange,
-            CELLS
+    // setSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSetSpreadsheetCellValueKindWithNullFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> this.createObject()
+                .setSpreadsheetCellValueKind(null)
         );
     }
 
-    private void cellsAndCheck(final SpreadsheetCellRange spreadsheetCellRange,
-                               final Set<SpreadsheetCell> expected) {
-        this.checkEquals(
-            expected,
-            spreadsheetCellRange.cells(),
-            spreadsheetCellRange::toString
+    @Test
+    public void testSetSpreadsheetCellValueKindWithIncompatible() {
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> new SpreadsheetCellRange(
+                    RANGE,
+                    SpreadsheetCellValueKind.CURRENCY,
+                    CELLS,
+                    null
+                ).setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER)
+            ),
+            "Cannot convert CURRENCY to CURRENCY_EXCHANGE_RATER"
+        );
+    }
+
+    @Test
+    public void testSetSpreadsheetCellValueKindWithIncompatible2() {
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> new SpreadsheetCellRange(
+                    RANGE,
+                    SpreadsheetCellValueKind.LOCALE,
+                    CELLS,
+                    null
+                ).setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE_TYPE)
+            ),
+            "Cannot convert LOCALE to VALUE_TYPE"
+        );
+    }
+
+    @Test
+    public void testSetSpreadsheetCellValueWithSame() {
+        this.setSpreadsheetCellValueKindAndCheck(
+            this.createObject(),
+            SpreadsheetCellValueKind.CELL
+        );
+    }
+
+    @Test
+    public void testSetSpreadsheetCellValueWithCurrency() {
+        this.setSpreadsheetCellValueKindAndCheck(
+            this.createObject(),
+            SpreadsheetCellValueKind.CURRENCY,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.CURRENCY,
+                CELLS,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    CURRENCY,
+                    B2,
+                    null
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSetSpreadsheetCellValueWithCurrencyExchangeRater() {
+
+        this.setSpreadsheetCellValueKindAndCheck(
+            this.createObject(),
+            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+                CELLS,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    CURRENCY_EXCHANGE_RATER,
+                    B2,
+                    null
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSetSpreadsheetCellValueWithDateTimeSymbols() {
+        this.setSpreadsheetCellValueKindAndCheck(
+            this.createObject(),
+            SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
+                CELLS,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    DATE_TIME_SYMBOLS,
+                    B2,
+                    null
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSetSpreadsheetCellValueWithDecimalNumberSymbols() {
+        this.setSpreadsheetCellValueKindAndCheck(
+            this.createObject(),
+            SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
+                CELLS,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    DECIMAL_NUMBER_SYMBOLS,
+                    B2,
+                    null
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSetSpreadsheetCellValueWithFormatter() {
+        this.setSpreadsheetCellValueKindAndCheck(
+            this.createObject(),
+            SpreadsheetCellValueKind.FORMATTER,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.FORMATTER,
+                CELLS,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    FORMATTER_SELECTOR,
+                    B2,
+                    null
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSetSpreadsheetCellValueWithFormula() {
+        this.setSpreadsheetCellValueKindAndCheck(
+            this.createObject(),
+            SpreadsheetCellValueKind.FORMULA,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.FORMULA,
+                CELLS,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    A1_CELL.formula(),
+                    B2,
+                    B2_CELL.formula()
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSetSpreadsheetCellValueWithLocale() {
+        this.setSpreadsheetCellValueKindAndCheck(
+            this.createObject(),
+            SpreadsheetCellValueKind.LOCALE,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.LOCALE,
+                CELLS,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    LOCALE,
+                    B2,
+                    null
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSetSpreadsheetCellValueWithOutput() {
+        final Optional<TextNode> output = A1_CELL.output();
+
+        this.checkNotEquals(
+            SpreadsheetCell.NO_OUTPUT,
+            output
+        );
+
+        this.setSpreadsheetCellValueKindAndCheck(
+            this.createObject(),
+            SpreadsheetCellValueKind.OUTPUT,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.OUTPUT,
+                CELLS,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    output.orElse(null),
+                    B2,
+                    null
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSetSpreadsheetCellValueWithParser() {
+        this.setSpreadsheetCellValueKindAndCheck(
+            this.createObject(),
+            SpreadsheetCellValueKind.PARSER,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.PARSER,
+                CELLS,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    PARSER_SELECTOR,
+                    B2,
+                    null
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSetSpreadsheetCellValueWithStyle() {
+        this.setSpreadsheetCellValueKindAndCheck(
+            this.createObject(),
+            SpreadsheetCellValueKind.STYLE,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.STYLE,
+                CELLS,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    TEXT_STYLE,
+                    B2,
+                    TextStyle.EMPTY
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSetSpreadsheetCellValueWithValidator() {
+        this.setSpreadsheetCellValueKindAndCheck(
+            this.createObject(),
+            SpreadsheetCellValueKind.VALIDATOR,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.VALIDATOR,
+                CELLS,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    VALIDATOR_SELECTOR,
+                    B2,
+                    null
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSetSpreadsheetCellValueWithValue() {
+        this.setSpreadsheetCellValueKindAndCheck(
+            this.createObject(),
+            SpreadsheetCellValueKind.VALUE,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.VALUE,
+                CELLS,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    VALUE,
+                    B2,
+                    null
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSetSpreadsheetCellValueWithValueType() {
+        this.setSpreadsheetCellValueKindAndCheck(
+            this.createObject(),
+            SpreadsheetCellValueKind.VALUE_TYPE,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.VALUE_TYPE,
+                CELLS,
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    VALUE_TYPE,
+                    B2,
+                    null
+                )
+            )
+        );
+    }
+    
+    private void setSpreadsheetCellValueKindAndCheck(final SpreadsheetCellRange spreadsheetCellRange,
+                                                     final SpreadsheetCellValueKind spreadsheetCellValueKind) {
+        this.setSpreadsheetCellValueKindAndCheck(
+            spreadsheetCellRange,
+            spreadsheetCellValueKind,
+            spreadsheetCellRange
+        );
+    }
+
+    private void setSpreadsheetCellValueKindAndCheck(final SpreadsheetCellRange spreadsheetCellRange,
+                                                     final SpreadsheetCellValueKind spreadsheetCellValueKind,
+                                                     final SpreadsheetCellRange expected) {
+        final SpreadsheetCellRange actual = spreadsheetCellRange.setSpreadsheetCellValueKind(spreadsheetCellValueKind);
+
+        if (expected.equals(spreadsheetCellRange)) {
+            assertSame(
+                expected,
+                actual,
+                () -> "setSpreadsheetCellValueKind " + spreadsheetCellValueKind
+            );
+        } else {
+            this.checkEquals(
+                expected,
+                actual,
+                () -> "setSpreadsheetCellValueKind " + spreadsheetCellValueKind
+            );
+        }
+
+        this.spreadsheetCellValueKindAndCheck(
+            actual,
+            spreadsheetCellValueKind
         );
     }
 
@@ -1176,21 +1790,104 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 "  CELL\n" +
                 "    Cell A1\n" +
                 "      Formula\n" +
-                "        text:\n" +
-                "          \"=1\"\n" +
+                "        valueType:\n" +
+                "          text/Text\n" +
+                "        value:\n" +
+                "          \"***value***\"\n" +
+                "      currency:\n" +
+                "        AUD (java.util.Currency)\n" +
+                "      currencyExchangeRater:\n" +
+                "        test-currency-exchange-rater-111\n" +
+                "      dateTimeSymbols:\n" +
+                "        DateTimeSymbols\n" +
+                "          ampms\n" +
+                "            am\n" +
+                "            pm\n" +
+                "          monthNames\n" +
+                "            January\n" +
+                "            February\n" +
+                "            March\n" +
+                "            April\n" +
+                "            May\n" +
+                "            June\n" +
+                "            July\n" +
+                "            August\n" +
+                "            September\n" +
+                "            October\n" +
+                "            November\n" +
+                "            December\n" +
+                "          monthNameAbbreviations\n" +
+                "            Jan.\n" +
+                "            Feb.\n" +
+                "            Mar.\n" +
+                "            Apr.\n" +
+                "            May\n" +
+                "            Jun.\n" +
+                "            Jul.\n" +
+                "            Aug.\n" +
+                "            Sep.\n" +
+                "            Oct.\n" +
+                "            Nov.\n" +
+                "            Dec.\n" +
+                "          weekDayNames\n" +
+                "            Sunday\n" +
+                "            Monday\n" +
+                "            Tuesday\n" +
+                "            Wednesday\n" +
+                "            Thursday\n" +
+                "            Friday\n" +
+                "            Saturday\n" +
+                "          weekDayNameAbbreviations\n" +
+                "            Sun.\n" +
+                "            Mon.\n" +
+                "            Tue.\n" +
+                "            Wed.\n" +
+                "            Thu.\n" +
+                "            Fri.\n" +
+                "            Sat.\n" +
+                "      decimalNumberSymbols:\n" +
+                "        DecimalNumberSymbols\n" +
+                "          negativeSign\n" +
+                "            '-'\n" +
+                "          positiveSign\n" +
+                "            '+'\n" +
+                "          zeroDigit\n" +
+                "            '0'\n" +
+                "          currencySymbol\n" +
+                "            \"$\"\n" +
+                "          decimalSeparator\n" +
+                "            '.'\n" +
+                "          exponentSymbol\n" +
+                "            \"e\"\n" +
+                "          groupSeparator\n" +
+                "            ','\n" +
+                "          infinitySymbol\n" +
+                "            \"∞\"\n" +
+                "          monetaryDecimalSeparator\n" +
+                "            '.'\n" +
+                "          nanSymbol\n" +
+                "            \"NaN\"\n" +
+                "          percentSymbol\n" +
+                "            '%'\n" +
+                "          permillSymbol\n" +
+                "            '‰'\n" +
+                "      formatter:\n" +
+                "        formatter-selector-111\n" +
+                "      locale:\n" +
+                "        en_AU (java.util.Locale)\n" +
+                "      output:\n" +
+                "        Text \"***output***\"\n" +
+                "      parser:\n" +
+                "        parser-selector-111\n" +
+                "      style:\n" +
+                "        TextStyle\n" +
+                "          color=black\n" +
+                "      validator:\n" +
+                "        absolute-url\n" +
                 "    Cell B2\n" +
                 "      Formula\n" +
                 "        text:\n" +
-                "          \"=22\"\n" +
-                "      formatter:\n" +
-                "        text\n" +
-                "          \"@\"\n" +
-                "      parser:\n" +
-                "        number\n" +
-                "          \"#.##\"\n" +
-                "      style:\n" +
-                "        TextStyle\n" +
-                "          text-align=LEFT\n"
+                "          \"=22\"\n"
         );
     }
 

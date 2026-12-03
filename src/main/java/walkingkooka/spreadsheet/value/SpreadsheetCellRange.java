@@ -17,6 +17,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.HasValue;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.collect.set.Sets;
@@ -35,6 +36,7 @@ import walkingkooka.text.printer.TreePrintable;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -47,6 +49,7 @@ import java.util.stream.Collectors;
  * A container for cells within a {@link SpreadsheetCellRangeReference}.
  */
 public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
+    HasValue<Map<SpreadsheetCellReference, Object>>,
     TreePrintable {
 
     public static SpreadsheetCellRange with(final SpreadsheetCellRangeReference range) {
@@ -54,17 +57,23 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
 
         return new SpreadsheetCellRange(
             range,
+            SpreadsheetCellValueKind.CELL,
             Sets.empty(), // cells
-            SpreadsheetCellValueKind.CELL
+            Maps.empty() // value
         );
     }
 
-    private SpreadsheetCellRange(final SpreadsheetCellRangeReference range,
-                                 final Set<SpreadsheetCell> cells,
-                                 final SpreadsheetCellValueKind spreadsheetCellValueKind) {
+    // @VisibleForTesting
+    SpreadsheetCellRange(final SpreadsheetCellRangeReference range,
+                         final SpreadsheetCellValueKind spreadsheetCellValueKind,
+                         final Set<SpreadsheetCell> cells,
+                         final Map<SpreadsheetCellReference, Object> value) {
         this.range = range;
-        this.cells = cells;
+
         this.spreadsheetCellValueKind = spreadsheetCellValueKind;
+
+        this.cells = cells;
+        this.value = value;
     }
 
     // range............................................................................................................
@@ -92,8 +101,9 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
 
             return new SpreadsheetCellRange(
                 range,
-                cells,
-                this.spreadsheetCellValueKind
+                this.spreadsheetCellValueKind,
+                this.cells,
+                this.value
             );
         }
 
@@ -105,6 +115,26 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
     private final SpreadsheetCellRangeReference range;
 
     public Set<SpreadsheetCell> cells() {
+        Set<SpreadsheetCell> cells = this.cells;
+
+        if (null == cells) {
+            // recreate #cells from #value
+            final SpreadsheetCellValueKind kind = this.spreadsheetCellValueKind;
+
+            cells = SortedSets.tree(SpreadsheetCell.REFERENCE_COMPARATOR);
+
+            for (final Entry<SpreadsheetCellReference, Object> cellAndValue : this.value.entrySet()) {
+                cells.add(
+                    kind.spreadsheetCell(
+                        cellAndValue.getKey(),
+                        cellAndValue.getValue()
+                    )
+                );
+            }
+
+            this.cells = Sets.readOnly(cells);
+        }
+
         return this.cells;
     }
 
@@ -124,12 +154,13 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
             this :
             new SpreadsheetCellRange(
                 this.range,
+                this.spreadsheetCellValueKind,
                 copy,
-                this.spreadsheetCellValueKind
+                null // recreate value later
             );
     }
 
-    private final Set<SpreadsheetCell> cells;
+    private Set<SpreadsheetCell> cells;
 
     /**
      * Verifies that each {@link SpreadsheetCell} is within the {@link SpreadsheetCellRangeReference}.
@@ -154,6 +185,37 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
             );
         }
     }
+
+    // HasValue.........................................................................................................
+
+    @Override
+    public Map<SpreadsheetCellReference, Object> value() {
+        Map<SpreadsheetCellReference, Object> value = this.value;
+
+        if (null == value) {
+            this.value = this.filterCells(this.spreadsheetCellValueKind);
+        }
+
+        return value;
+    }
+
+    /**
+     * Assumes {@link #cells()} is not null and filters each and every {@link SpreadsheetCell} using {@link }
+     */
+    private Map<SpreadsheetCellReference, Object> filterCells(final SpreadsheetCellValueKind kind) {
+        final Map<SpreadsheetCellReference, Object> value = Maps.sorted(SpreadsheetSelection.IGNORES_REFERENCE_KIND_COMPARATOR);
+
+        for (final SpreadsheetCell cell : this.cells) {
+            value.put(
+                cell.reference(),
+                kind.cellValue(cell)
+            );
+        }
+
+        return value;
+    }
+
+    private Map<SpreadsheetCellReference, Object> value;
 
     // move.............................................................................................................
 
@@ -197,8 +259,9 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
 
         return new SpreadsheetCellRange(
             to,
+            this.spreadsheetCellValueKind,
             movedCells,
-            this.spreadsheetCellValueKind
+            null // recreate value later
         );
     }
 
@@ -339,6 +402,52 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
 
     private final SpreadsheetCellValueKind spreadsheetCellValueKind;
 
+    public SpreadsheetCellRange setSpreadsheetCellValueKind(final SpreadsheetCellValueKind spreadsheetCellValueKind) {
+        final SpreadsheetCellRange spreadsheetCellRange;
+
+        final SpreadsheetCellValueKind old = this.spreadsheetCellValueKind;
+        if (old.equals(spreadsheetCellValueKind)) {
+            spreadsheetCellRange = this;
+        } else {
+            Objects.requireNonNull(spreadsheetCellValueKind, "spreadsheetCellValueKind");
+
+            if (false == old.contains(spreadsheetCellValueKind)) {
+                // Cannot convert CURRENCY to CURRENCY_EXCHANGE_RATER
+                throw new IllegalArgumentException("Cannot convert " + old + " to " + spreadsheetCellValueKind);
+            }
+
+            final Set<SpreadsheetCell> cells = this.cells;
+            final Map<SpreadsheetCellReference, Object> newValue;
+
+            if (null != cells) {
+                newValue = this.filterCells(spreadsheetCellValueKind);
+            } else {
+                newValue = Maps.sorted(SpreadsheetSelection.IGNORES_REFERENCE_KIND_COMPARATOR);
+
+                for (final Entry<SpreadsheetCellReference, Object> referenceAndValue : this.value.entrySet()) {
+                    final SpreadsheetCellReference spreadsheetCellReference = referenceAndValue.getKey();
+
+                    newValue.put(
+                        spreadsheetCellReference,
+                        spreadsheetCellValueKind.spreadsheetCell(
+                            spreadsheetCellReference,
+                            referenceAndValue.getValue()
+                        )
+                    );
+                }
+            }
+
+            spreadsheetCellRange = new SpreadsheetCellRange(
+                this.range,
+                spreadsheetCellValueKind,
+                cells,
+                newValue
+            );
+        }
+
+        return spreadsheetCellRange;
+    }
+
     /**
      * Checks that this range contains {@link SpreadsheetCellValueKind#CELL}, as required by moving and sort.
      */
@@ -357,7 +466,7 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
     public int hashCode() {
         return Objects.hash(
             this.range,
-            this.cells,
+            // cells and value are lazy so dont include
             this.spreadsheetCellValueKind
         );
     }
@@ -371,8 +480,26 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
 
     private boolean equals0(final SpreadsheetCellRange other) {
         return this.range.equals(other.range) &&
-            this.cells.equals(other.cells) &&
-            this.spreadsheetCellValueKind.equals(other.spreadsheetCellValueKind);
+            this.spreadsheetCellValueKind.equals(other.spreadsheetCellValueKind) &&
+            // each instance must have a non null cells or value, both will never be null
+            equalsNotNullOrTrue(
+                this.cells,
+                other.cells
+            ) &&
+            equalsNotNullOrTrue(
+                this.value,
+                other.value
+            );
+    }
+
+    /**
+     * Because {@link #cells} and {@link #value} are lazy and could be null, equals only when both are non null.
+     */
+    private static boolean equalsNotNullOrTrue(final Object left,
+                                               final Object right) {
+        return null != left && null != right ?
+            left.equals(right) :
+            true; // one or two were null return true
     }
 
     @Override
