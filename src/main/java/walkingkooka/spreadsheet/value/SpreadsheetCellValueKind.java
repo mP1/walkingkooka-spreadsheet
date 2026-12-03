@@ -33,6 +33,7 @@ import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
+import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.text.CaseKind;
 import walkingkooka.text.CharSequences;
 import walkingkooka.tree.text.TextNode;
@@ -66,6 +67,21 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         public SpreadsheetCell cellValue(final SpreadsheetCell cell) {
             return cell;
         }
+
+        @Override
+        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
+                                         final Object value) {
+            SpreadsheetCell spreadsheetCell = (SpreadsheetCell) value;
+
+            if(null != value) {
+                final SpreadsheetCellReference spreadsheetCellReference = spreadsheetCell.reference();
+                if (false == reference.equalsIgnoreReferenceKind(spreadsheetCellReference)) {
+                    throw new IllegalArgumentException("Different SpreadsheetCell " + spreadsheetCellReference + " and " + reference);
+                }
+            }
+
+            return spreadsheetCell;
+        }
     },
 
     CURRENCY(
@@ -76,6 +92,17 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         public Currency cellValue(final SpreadsheetCell cell) {
             return cell.currency()
                 .orElse(null);
+        }
+
+        @Override
+        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
+                                         final Object value) {
+            return reference.setFormula(SpreadsheetFormula.EMPTY)
+                .setCurrency(
+                    Optional.ofNullable(
+                        (Currency) value
+                    )
+                );
         }
     },
 
@@ -88,6 +115,17 @@ public enum SpreadsheetCellValueKind implements HasContentType,
             return cell.currencyExchangeRater()
                 .orElse(null);
         }
+
+        @Override
+        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
+                                         final Object value) {
+            return reference.setFormula(SpreadsheetFormula.EMPTY)
+                .setCurrencyExchangeRater(
+                    Optional.ofNullable(
+                        (CurrencyExchangeRaterSelector) value
+                    )
+                );
+        }
     },
 
     DATE_TIME_SYMBOLS(
@@ -98,6 +136,17 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         public DateTimeSymbols cellValue(final SpreadsheetCell cell) {
             return cell.dateTimeSymbols()
                 .orElse(null);
+        }
+
+        @Override
+        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
+                                         final Object value) {
+            return reference.setFormula(SpreadsheetFormula.EMPTY)
+                .setDateTimeSymbols(
+                    Optional.ofNullable(
+                        (DateTimeSymbols) value
+                    )
+                );
         }
     },
 
@@ -110,6 +159,17 @@ public enum SpreadsheetCellValueKind implements HasContentType,
             return cell.decimalNumberSymbols()
                 .orElse(null);
         }
+
+        @Override
+        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
+                                         final Object value) {
+            return reference.setFormula(SpreadsheetFormula.EMPTY)
+                .setDecimalNumberSymbols(
+                    Optional.ofNullable(
+                        (DecimalNumberSymbols) value
+                    )
+                );
+        }
     },
 
     FORMATTER(
@@ -121,6 +181,17 @@ public enum SpreadsheetCellValueKind implements HasContentType,
             return cell.formatter()
                 .orElse(null);
         }
+
+        @Override
+        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
+                                         final Object value) {
+            return reference.setFormula(SpreadsheetFormula.EMPTY)
+                .setFormatter(
+                    Optional.ofNullable(
+                        (SpreadsheetFormatterSelector) value
+                    )
+                );
+        }
     },
 
     FORMULA(
@@ -130,6 +201,16 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         @Override
         public SpreadsheetFormula cellValue(final SpreadsheetCell cell) {
             return cell.formula();
+        }
+
+        @Override
+        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
+                                         final Object value) {
+            return reference.setFormula(
+                null != value ?
+                    (SpreadsheetFormula) value :
+                    SpreadsheetFormula.EMPTY
+            );
         }
     },
 
@@ -142,6 +223,17 @@ public enum SpreadsheetCellValueKind implements HasContentType,
             return cell.locale()
                 .orElse(null);
         }
+
+        @Override
+        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
+                                         final Object value) {
+            return reference.setFormula(SpreadsheetFormula.EMPTY)
+                .setLocale(
+                    Optional.ofNullable(
+                        (Locale) value
+                    )
+                );
+        }
     },
 
     OUTPUT(
@@ -152,6 +244,17 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         public TextNode cellValue(final SpreadsheetCell cell) {
             return cell.output()
                 .orElse(null);
+        }
+
+        @Override
+        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
+                                         final Object value) {
+            return reference.setFormula(SpreadsheetFormula.EMPTY)
+                .setOutput(
+                    Optional.ofNullable(
+                        (TextNode) value
+                    )
+                );
         }
     },
 
@@ -164,6 +267,17 @@ public enum SpreadsheetCellValueKind implements HasContentType,
             return cell.parser()
                 .orElse(null);
         }
+
+        @Override
+        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
+                                         final Object value) {
+            return reference.setFormula(SpreadsheetFormula.EMPTY)
+                .setParser(
+                    Optional.ofNullable(
+                        (SpreadsheetParserSelector) value
+                    )
+                );
+        }
     },
 
     STYLE(
@@ -173,6 +287,17 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         @Override
         public TextStyle cellValue(final SpreadsheetCell cell) {
             return cell.style();
+        }
+
+        @Override
+        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
+                                         final Object value) {
+            return reference.setFormula(SpreadsheetFormula.EMPTY)
+                .setStyle(
+                    value instanceof TextStyle ?
+                        (TextStyle) value :
+                        TextStyle.EMPTY
+                );
         }
     },
 
@@ -184,6 +309,17 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         public ValidatorSelector cellValue(final SpreadsheetCell cell) {
             return cell.validator()
                 .orElse(null);
+        }
+
+        @Override
+        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
+                                         final Object value) {
+            return reference.setFormula(SpreadsheetFormula.EMPTY)
+                .setValidator(
+                    Optional.ofNullable(
+                        (ValidatorSelector) value
+                    )
+                );
         }
     },
 
@@ -197,6 +333,16 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                 .value()
                 .orElse(null);
         }
+
+        @Override
+        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
+                                         final Object value) {
+            return reference.setFormula(
+                SpreadsheetFormula.EMPTY.setValue(
+                    Optional.ofNullable(value)
+                )
+            );
+        }
     },
 
     VALUE_TYPE(
@@ -208,6 +354,18 @@ public enum SpreadsheetCellValueKind implements HasContentType,
             return cell.formula()
                 .valueType()
                 .orElse(null);
+        }
+
+        @Override
+        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
+                                         final Object value) {
+            return reference.setFormula(
+                SpreadsheetFormula.EMPTY.setValueType(
+                    Optional.ofNullable(
+                        (ValueType) value
+                    )
+                )
+            );
         }
     };
 
@@ -269,6 +427,27 @@ public enum SpreadsheetCellValueKind implements HasContentType,
      * to select. If a property is absent or {@link Optional#empty()} null will be returned
      */
     public abstract Object cellValue(final SpreadsheetCell cell);
+
+    // spreadsheetCell..................................................................................................
+
+    /**
+     * Returns or creates a {@link SpreadsheetCell}, using the nullable {@link SpreadsheetCellReference} and cell component.
+     */
+    public final SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
+                                                    final Object value) {
+        Objects.requireNonNull(reference, "reference");
+
+        return spreadsheetCell0(
+            reference.toAbsolute(),
+            value
+        );
+    }
+
+    /**
+     * Sub-classes should create a {@link SpreadsheetCell} with the provided {@link SpreadsheetCellReference}.
+     */
+    abstract SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
+                                              final Object value);
 
     // HasContentType...................................................................................................
 

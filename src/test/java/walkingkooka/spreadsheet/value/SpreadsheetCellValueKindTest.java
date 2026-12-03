@@ -48,6 +48,8 @@ import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
 import walkingkooka.spreadsheet.parser.provider.HasOptionalSpreadsheetParserSelectorTesting;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelectorList;
+import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
+import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.text.TextNode;
@@ -560,6 +562,355 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
             expected,
             kind.cellValue(cell),
             cell::toString
+        );
+    }
+
+    // spreadsheetCell..................................................................................................
+
+    @Test
+    public void testSpreadsheetCellWithNullSpreadsheetCellReferenceFails() {
+        for(final SpreadsheetCellValueKind kind : SpreadsheetCellValueKind.values()) {
+            assertThrows(
+                NullPointerException.class,
+                () -> kind.spreadsheetCell(
+                    null,
+                    null
+                )
+            );
+        }
+    }
+
+    @Test
+    public void testSpreadsheetCellWithDifferentSpreadsheetCellReferenceFails() {
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> SpreadsheetCellValueKind.CELL.spreadsheetCell(
+                    SpreadsheetSelection.A1,
+                    SpreadsheetSelection.parseCell("B2")
+                        .setFormula(SpreadsheetFormula.EMPTY)
+                )
+            ),
+            "Different SpreadsheetCell B2 and $A$1"
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithCellAndSpreadsheetCell() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.CELL,
+            SpreadsheetSelection.A1,
+            SPREADSHEET_CELL,
+            SPREADSHEET_CELL
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithCellAndNullSpreadsheetCell() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.CELL,
+            SpreadsheetSelection.A1,
+            null,
+            null
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithCurrency() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.CURRENCY,
+            SpreadsheetSelection.A1,
+            CURRENCY,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setCurrency(OPTIONAL_CURRENCY)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithNullCurrency() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.CURRENCY,
+            SpreadsheetSelection.A1,
+            null,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithCurrencyExchangeRater() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+            SpreadsheetSelection.A1,
+            CURRENCY_EXCHANGE_RATER_SELECTOR,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setCurrencyExchangeRater(OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithNullCurrencyExchangeRater() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+            SpreadsheetSelection.A1,
+            null,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithDateTimeSymbols() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
+            SpreadsheetSelection.A1,
+            DATE_TIME_SYMBOLS,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setDateTimeSymbols(OPTIONAL_DATE_TIME_SYMBOLS)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithNullDateTimeSymbols() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
+            SpreadsheetSelection.A1,
+            null,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithDecimalNumberSymbols() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
+            SpreadsheetSelection.A1,
+            DECIMAL_NUMBER_SYMBOLS,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setDecimalNumberSymbols(OPTIONAL_DECIMAL_NUMBER_SYMBOLS)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithNullDecimalNumberSymbols() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
+            SpreadsheetSelection.A1,
+            null,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithFormatter() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.FORMATTER,
+            SpreadsheetSelection.A1,
+            FORMATTER_SELECTOR,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setFormatter(OPTIONAL_FORMATTER_SELECTOR)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithNullFormatter() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.FORMATTER,
+            SpreadsheetSelection.A1,
+            null,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithFormula() {
+        final SpreadsheetFormula formula = SpreadsheetFormula.EMPTY.setText("=1+2+3");
+
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.FORMULA,
+            SpreadsheetSelection.A1,
+            formula,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setFormula(formula)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithNullFormula() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.FORMULA,
+            SpreadsheetSelection.A1,
+            null,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithLocale() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.LOCALE,
+            SpreadsheetSelection.A1,
+            LOCALE,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setLocale(OPTIONAL_LOCALE)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithNullLocale() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.LOCALE,
+            SpreadsheetSelection.A1,
+            null,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithOutput() {
+        final TextNode output = TextNode.text("**OUTPUT**");
+        
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.OUTPUT,
+            SpreadsheetSelection.A1,
+            output,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setOutput(
+                    Optional.of(output)
+                )
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithNullOutput() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.OUTPUT,
+            SpreadsheetSelection.A1,
+            null,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithParser() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.PARSER,
+            SpreadsheetSelection.A1,
+            PARSER_SELECTOR,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setParser(OPTIONAL_PARSER_SELECTOR)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithNullParser() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.PARSER,
+            SpreadsheetSelection.A1,
+            null,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithStyle() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.STYLE,
+            SpreadsheetSelection.A1,
+            TEXT_STYLE,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setStyle(TEXT_STYLE)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithNullStyle() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.STYLE,
+            SpreadsheetSelection.A1,
+            null,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithValidator() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.VALIDATOR,
+            SpreadsheetSelection.A1,
+            VALIDATOR_SELECTOR,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setValidator(OPTIONAL_VALIDATOR_SELECTOR)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithNullValidator() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.VALIDATOR,
+            SpreadsheetSelection.A1,
+            null,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithValue() {
+        final Object value = "***value***";
+        
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.VALUE,
+            SpreadsheetSelection.A1,
+            value,
+            SpreadsheetSelection.A1.setFormula(
+                SpreadsheetFormula.EMPTY.setValue(
+                    Optional.of(value)
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithNullValue() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.VALUE,
+            SpreadsheetSelection.A1,
+            null,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithValueType() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.VALUE_TYPE,
+            SpreadsheetSelection.A1,
+            VALUE_TYPE,
+            SpreadsheetSelection.A1.setFormula(
+                SpreadsheetFormula.EMPTY.setValueType(OPTIONAL_VALUE_TYPE)
+            )
+        );
+    }
+
+    @Test
+    public void testSpreadsheetCellWithNullValueType() {
+        this.spreadsheetCellReferenceAndCheck(
+            SpreadsheetCellValueKind.VALUE_TYPE,
+            SpreadsheetSelection.A1,
+            null,
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+    
+    private void spreadsheetCellReferenceAndCheck(final SpreadsheetCellValueKind kind,
+                                                  final SpreadsheetCellReference spreadsheetCellReference,
+                                                  final Object value,
+                                                  final SpreadsheetCell expected) {
+        this.checkEquals(
+            expected,
+            kind.spreadsheetCell(
+                spreadsheetCellReference,
+                value
+            ),
+            () -> kind + " spreadsheetCellReference " + spreadsheetCellReference + " AND " + value
         );
     }
 
