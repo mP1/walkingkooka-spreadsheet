@@ -3354,9 +3354,11 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
     }
 
     @Test
-    public void testUnmarshallStringFails() {
-        this.unmarshallFails(
-            JsonNode.string("fails")
+    public void testUnmarshallJsonString() {
+        this.unmarshallAndCheck(
+            JsonNode.string(TEXT),
+            SpreadsheetFormula.EMPTY
+                .setText(TEXT)
         );
     }
 
@@ -3551,7 +3553,7 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
         this.marshallAndCheck(
             SpreadsheetFormula.EMPTY
                 .setText(TEXT),
-            "{ \"text\": \"1+2\"}"
+            JsonNode.string(TEXT)
         );
     }
 
