@@ -63,6 +63,10 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
         SpreadsheetFormatterSelector.DEFAULT_TEXT_FORMAT
     );
 
+    private final static Optional<TextNode> OUTPUT = Optional.of(
+        TextNode.text("Formatted text 123")
+    );
+
     private final static Optional<SpreadsheetParserSelector> PARSER = Optional.of(
         SpreadsheetParserSelector.parse("test-parser-123")
     );
@@ -80,10 +84,6 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
         ExpressionNumberKind.BIG_DECIMAL.create(123)
     );
 
-    private final static Optional<TextNode> FORMATTED_VALUE = Optional.of(
-        TextNode.text("Formatted text 123")
-    );
-
     @Test
     public void testExportWithCells() {
         this.exportAndCheck(
@@ -99,7 +99,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
                             .setParser(PARSER)
                             .setStyle(STYLE)
                             .setValidator(VALIDATOR)
-                            .setOutput(FORMATTED_VALUE),
+                            .setOutput(OUTPUT),
                         CELL_A2
                     )
                 ),
@@ -404,7 +404,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
             SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
                 .setCells(
                     Sets.of(
-                        CELL_A1.setOutput(FORMATTED_VALUE),
+                        CELL_A1.setOutput(OUTPUT),
                         CELL_A2
                     )
                 ),
