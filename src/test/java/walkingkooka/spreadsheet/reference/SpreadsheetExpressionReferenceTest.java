@@ -21,11 +21,11 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.tree.expression.function.ExpressionFunctionParameterName;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 public final class SpreadsheetExpressionReferenceTest implements PublicClassTesting<SpreadsheetExpressionReference>,
-    JsonNodeMarshallerTesting<SpreadsheetExpressionReference> {
+    JsonNodeMarshallerTesting2<SpreadsheetExpressionReference> {
 
     // testParameterName...............................................................................................
 

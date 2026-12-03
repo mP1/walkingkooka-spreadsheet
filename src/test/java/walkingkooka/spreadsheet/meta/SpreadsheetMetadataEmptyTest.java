@@ -294,7 +294,7 @@ public final class SpreadsheetMetadataEmptyTest extends SpreadsheetMetadataTestC
         this.toStringAndCheck(SpreadsheetMetadata.EMPTY, "{}");
     }
 
-    // JsonNodeMarshallerTesting........................................................................................
+    // JsonNodeMarshallerTesting2.......................................................................................
 
     @Test
     public void testFromEmptyJsonObject() {

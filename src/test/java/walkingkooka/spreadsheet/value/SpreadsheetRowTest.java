@@ -142,7 +142,7 @@ public final class SpreadsheetRowTest extends SpreadsheetColumnOrRowTestCase<Spr
         );
     }
 
-    // JsonNodeMarshallerTesting........................................................................................
+    // JsonNodeMarshallerTesting2.......................................................................................
 
     @Test
     public void testMarshall() {
@@ -261,7 +261,7 @@ public final class SpreadsheetRowTest extends SpreadsheetColumnOrRowTestCase<Spr
         return SpreadsheetRow.class;
     }
 
-    // JsonNodeMarshallerTesting........................................................................................
+    // JsonNodeMarshallerTesting2.......................................................................................
 
     @Override
     public SpreadsheetRow unmarshall(final JsonNode jsonNode,

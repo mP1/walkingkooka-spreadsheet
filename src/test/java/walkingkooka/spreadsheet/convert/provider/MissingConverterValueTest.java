@@ -26,7 +26,7 @@ import walkingkooka.text.printer.IndentingPrinter;
 import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Optional;
@@ -37,7 +37,7 @@ public final class MissingConverterValueTest implements PublicClassTesting<Missi
     HashCodeEqualsDefinedTesting2<MissingConverterValue>,
     ToStringTesting,
     TreePrintableTesting,
-    JsonNodeMarshallerTesting<MissingConverterValue> {
+    JsonNodeMarshallerTesting2<MissingConverterValue> {
 
     private final static Object VALUE = "Hello";
 

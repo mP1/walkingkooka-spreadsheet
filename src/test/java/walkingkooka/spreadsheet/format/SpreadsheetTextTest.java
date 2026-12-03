@@ -27,7 +27,7 @@ import walkingkooka.text.CharSequences;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.text.HasTextNodeTesting;
 import walkingkooka.tree.text.TextNode;
@@ -43,7 +43,7 @@ public final class SpreadsheetTextTest implements PublicClassTesting<Spreadsheet
     HashCodeEqualsDefinedTesting2<SpreadsheetText>,
     HasTextTesting,
     HasTextNodeTesting,
-    JsonNodeMarshallerTesting<SpreadsheetText>,
+    JsonNodeMarshallerTesting2<SpreadsheetText>,
     ToStringTesting,
     TreePrintableTesting {
 

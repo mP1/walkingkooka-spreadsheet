@@ -1343,7 +1343,7 @@ public final class SpreadsheetNumberParsePatternTest extends SpreadsheetParsePat
         return SpreadsheetNumberParsePattern.class;
     }
 
-    // JsonNodeMarshallerTesting........................................................................................
+    // JsonNodeMarshallerTesting2.......................................................................................
 
     @Override
     public SpreadsheetNumberParsePattern unmarshall(final JsonNode jsonNode,

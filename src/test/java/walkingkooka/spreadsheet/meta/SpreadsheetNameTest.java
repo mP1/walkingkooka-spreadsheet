@@ -25,12 +25,12 @@ import walkingkooka.net.UrlFragment;
 import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.text.CaseSensitivity;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 public final class SpreadsheetNameTest implements NameTesting2<SpreadsheetName, SpreadsheetName>,
     ComparableTesting2<SpreadsheetName>,
-    JsonNodeMarshallerTesting<SpreadsheetName>,
+    JsonNodeMarshallerTesting2<SpreadsheetName>,
     ToStringTesting {
 
     private final static String VALUE = "SpreadsheetName123";
@@ -81,7 +81,7 @@ public final class SpreadsheetNameTest implements NameTesting2<SpreadsheetName, 
             name1, name2, name3);
     }
 
-    // JsonNodeMarshallerTesting........................................................................................
+    // JsonNodeMarshallerTesting2.......................................................................................
 
     @Test
     public void testUnmarshallInvalidStringFails() {
@@ -180,7 +180,7 @@ public final class SpreadsheetNameTest implements NameTesting2<SpreadsheetName, 
         return SpreadsheetName.class;
     }
 
-    // JsonNodeMarshallerTesting........................................................................................
+    // JsonNodeMarshallerTesting2.......................................................................................
 
     @Override
     public SpreadsheetName createJsonNodeMarshallingValue() {
