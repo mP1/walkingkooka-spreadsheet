@@ -48,8 +48,8 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
         EXPRESSION_NUMBER_KIND.create(123)
     );
 
-    private final static Optional<TextNode> FORMATTED_VALUE = Optional.of(
-        TextNode.text("Formatted text 123")
+    private final static Optional<TextNode> OUTPUT = Optional.of(
+        TextNode.text("***OUTPUT***")
     );
 
     private final static SpreadsheetCellReference A1 = SpreadsheetSelection.A1;
@@ -59,7 +59,7 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
         .setValue(VALUE); // setValue AFTER setValueType otherwise value gets cleared
 
     private final static SpreadsheetCell SPREADSHEET_CELL = HasSpreadsheetCellTesting.SPREADSHEET_CELL.setFormula(FORMULA_A1)
-        .setOutput(FORMATTED_VALUE);
+        .setOutput(OUTPUT);
 
     private final static SpreadsheetCellReference A2 = SpreadsheetSelection.parseCell("A2");
 
