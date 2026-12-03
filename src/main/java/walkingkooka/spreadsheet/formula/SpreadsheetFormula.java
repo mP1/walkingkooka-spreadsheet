@@ -850,20 +850,24 @@ public final class SpreadsheetFormula implements CanBeEmpty,
 
         final Optional<SpreadsheetFormulaParserToken> token = this.token;
         if (token.isPresent()) {
-            object = object.set(TOKEN_PROPERTY, context.marshallWithType(token.get()));
+            object = object.set(
+                TOKEN_PROPERTY,
+                context.marshallOptionalWithType(token)
+            );
         }
 
         final Optional<Expression> expression = this.expression;
         if (expression.isPresent()) {
-            object = object.set(EXPRESSION_PROPERTY, context.marshallWithType(expression.get()));
+            object = object.set(
+                EXPRESSION_PROPERTY,
+                context.marshallOptionalWithType(expression)
+            );
         }
 
         if (value.isPresent()) {
             object = object.set(
                 VALUE_PROPERTY,
-                context.marshallWithType(
-                    value.get()
-                )
+                context.marshallOptionalWithType(value)
             );
         }
 
