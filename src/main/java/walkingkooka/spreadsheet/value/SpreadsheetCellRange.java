@@ -17,6 +17,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.Cast;
 import walkingkooka.HasValue;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.map.Maps;
@@ -33,6 +34,12 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
 import walkingkooka.text.printer.IndentingPrinter;
 import walkingkooka.text.printer.TreePrintable;
+import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.JsonPropertyName;
+import walkingkooka.tree.json.MissingPropertyJsonNodeException;
+import walkingkooka.tree.json.marshall.JsonNodeContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.List;
 import java.util.Map;
@@ -537,5 +544,136 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
             printer.outdent();
         }
         printer.outdent();
+    }
+
+    // json.............................................................................................................
+
+    static SpreadsheetCellRange unmarshall(final JsonNode node,
+                                           final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(node, "node");
+
+        SpreadsheetCellRangeReference range = null;
+        SpreadsheetCellValueKind kind = null;
+        Set<SpreadsheetCell> cells = null;
+        JsonNode value = null;
+
+        for (final JsonNode child : node.objectOrFail().children()) {
+            final JsonPropertyName name = child.name();
+            switch (name.value()) {
+                case RANGE_PROPERTY_STRING:
+                    range = context.unmarshall(
+                        child,
+                        SpreadsheetCellRangeReference.class
+                    );
+                    break;
+                case SPREADSHEET_CELL_VALUE_KIND_PROPERTY_STRING:
+                    kind = SpreadsheetCellValueKind.valueOf(
+                        context.unmarshall(
+                            child,
+                            String.class
+                        )
+                    );
+                    break;
+                case CELLS_PROPERTY_STRING:
+                    cells = context.unmarshall(
+                        child,
+                        SpreadsheetCellSet.class
+                    );
+                    break;
+                case VALUE_PROPERTY_STRING:
+                    value = child;
+                    break;
+                default:
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(
+                        name,
+                        node
+                    );
+                    break;
+            }
+        }
+
+        if(null == range) {
+            throw new MissingPropertyJsonNodeException(
+                RANGE_PROPERTY,
+                node
+            );
+        }
+
+        if(null == kind) {
+            throw new MissingPropertyJsonNodeException(
+                SPREADSHEET_CELL_VALUE_KIND_PROPERTY,
+                node
+            );
+        }
+
+        if(null == cells && null == value) {
+            throw new MissingPropertyJsonNodeException(
+                CELLS_PROPERTY,
+                node
+            );
+        }
+
+        return new SpreadsheetCellRange(
+            range,
+            kind,
+            cells,
+            null != value ?
+                Cast.to(
+                    kind.unmarshall(
+                        value,
+                        context
+                    )
+                ) :
+                null
+        );
+    }
+
+    private JsonNode marshall(final JsonNodeMarshallContext context) {
+        final SpreadsheetCellValueKind kind = this.spreadsheetCellValueKind;
+        final boolean isCell = SpreadsheetCellValueKind.CELL.equals(kind);
+
+        return JsonNode.object()
+            .set(
+                RANGE_PROPERTY,
+                context.marshall(this.range)
+            ).set(
+                SPREADSHEET_CELL_VALUE_KIND_PROPERTY,
+                context.marshall(kind.name())
+            ).set(
+                isCell ?
+                    CELLS_PROPERTY :
+                    VALUE_PROPERTY,
+                isCell ?
+                    context.marshall(this.cells()) :
+                    kind.marshall(
+                        this.value(),
+                        context
+                    )
+            );
+    }
+
+    private final static String RANGE_PROPERTY_STRING = "range";
+
+    private final static String SPREADSHEET_CELL_VALUE_KIND_PROPERTY_STRING = "spreadsheetCellValueKind";
+
+    private final static String CELLS_PROPERTY_STRING = "cells";
+
+    private final static String VALUE_PROPERTY_STRING = "value";
+
+    final static JsonPropertyName RANGE_PROPERTY = JsonPropertyName.with(RANGE_PROPERTY_STRING);
+
+    final static JsonPropertyName SPREADSHEET_CELL_VALUE_KIND_PROPERTY = JsonPropertyName.with(SPREADSHEET_CELL_VALUE_KIND_PROPERTY_STRING);
+
+    final static JsonPropertyName CELLS_PROPERTY = JsonPropertyName.with(CELLS_PROPERTY_STRING);
+
+    final static JsonPropertyName VALUE_PROPERTY = JsonPropertyName.with(VALUE_PROPERTY_STRING);
+
+    static {
+        JsonNodeContext.register(
+            JsonNodeContext.computeTypeName(SpreadsheetCellRange.class),
+            SpreadsheetCellRange::unmarshall,
+            SpreadsheetCellRange::marshall,
+            SpreadsheetCellRange.class
+        );
     }
 }

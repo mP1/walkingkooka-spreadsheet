@@ -37,6 +37,9 @@ import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
 import walkingkooka.text.printer.TreePrintableTesting;
+import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
 
@@ -54,6 +57,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     HashCodeEqualsDefinedTesting2<SpreadsheetCellRange>,
     HasSpreadsheetMetadataTesting,
     HasSpreadsheetCellValueKindTesting,
+    JsonNodeMarshallerTesting<SpreadsheetCellRange>,
     ThrowableTesting,
     TreePrintableTesting,
     HasValueTesting {
@@ -1937,6 +1941,443 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 "      color=black\n" +
                 "    B2\n"
         );
+    }
+
+    // json.............................................................................................................
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindCell() {
+        this.marshallAndCheck(
+            this.createObject(),
+            "{\n" +
+                "  \"range\": \"A1:B2\",\n" +
+                "  \"spreadsheetCellValueKind\": \"CELL\",\n" +
+                "  \"cells\": {\n" +
+                "    \"A1\": {\n" +
+                "      \"formula\": {\n" +
+                "        \"value\": \"***value***\",\n" +
+                "        \"valueType\": \"Text\"\n" +
+                "      },\n" +
+                "      \"currency\": \"AUD\",\n" +
+                "      \"currencyExchangeRater\": \"test-currency-exchange-rater-111\",\n" +
+                "      \"dateTimeSymbols\": {\n" +
+                "        \"ampms\": [\n" +
+                "          \"am\",\n" +
+                "          \"pm\"\n" +
+                "        ],\n" +
+                "        \"monthNames\": [\n" +
+                "          \"January\",\n" +
+                "          \"February\",\n" +
+                "          \"March\",\n" +
+                "          \"April\",\n" +
+                "          \"May\",\n" +
+                "          \"June\",\n" +
+                "          \"July\",\n" +
+                "          \"August\",\n" +
+                "          \"September\",\n" +
+                "          \"October\",\n" +
+                "          \"November\",\n" +
+                "          \"December\"\n" +
+                "        ],\n" +
+                "        \"monthNameAbbreviations\": [\n" +
+                "          \"Jan.\",\n" +
+                "          \"Feb.\",\n" +
+                "          \"Mar.\",\n" +
+                "          \"Apr.\",\n" +
+                "          \"May\",\n" +
+                "          \"Jun.\",\n" +
+                "          \"Jul.\",\n" +
+                "          \"Aug.\",\n" +
+                "          \"Sep.\",\n" +
+                "          \"Oct.\",\n" +
+                "          \"Nov.\",\n" +
+                "          \"Dec.\"\n" +
+                "        ],\n" +
+                "        \"weekDayNames\": [\n" +
+                "          \"Sunday\",\n" +
+                "          \"Monday\",\n" +
+                "          \"Tuesday\",\n" +
+                "          \"Wednesday\",\n" +
+                "          \"Thursday\",\n" +
+                "          \"Friday\",\n" +
+                "          \"Saturday\"\n" +
+                "        ],\n" +
+                "        \"weekDayNameAbbreviations\": [\n" +
+                "          \"Sun.\",\n" +
+                "          \"Mon.\",\n" +
+                "          \"Tue.\",\n" +
+                "          \"Wed.\",\n" +
+                "          \"Thu.\",\n" +
+                "          \"Fri.\",\n" +
+                "          \"Sat.\"\n" +
+                "        ]\n" +
+                "      },\n" +
+                "      \"decimalNumberSymbols\": {\n" +
+                "        \"negativeSign\": \"-\",\n" +
+                "        \"positiveSign\": \"+\",\n" +
+                "        \"zeroDigit\": \"0\",\n" +
+                "        \"currencySymbol\": \"$\",\n" +
+                "        \"decimalSeparator\": \".\",\n" +
+                "        \"exponentSymbol\": \"e\",\n" +
+                "        \"groupSeparator\": \",\",\n" +
+                "        \"infinitySymbol\": \"∞\",\n" +
+                "        \"monetaryDecimalSeparator\": \".\",\n" +
+                "        \"nanSymbol\": \"NaN\",\n" +
+                "        \"percentSymbol\": \"%\",\n" +
+                "        \"permillSymbol\": \"‰\"\n" +
+                "      },\n" +
+                "      \"formatter\": \"formatter-selector-111\",\n" +
+                "      \"locale\": \"en-AU\",\n" +
+                "      \"output\": {\n" +
+                "        \"type\": \"text\",\n" +
+                "        \"value\": \"***output***\"\n" +
+                "      },\n" +
+                "      \"parser\": \"parser-selector-111\",\n" +
+                "      \"style\": \"color: black\",\n" +
+                "      \"validator\": \"absolute-url\"\n" +
+                "    },\n" +
+                "    \"B2\": {\n" +
+                "      \"formula\": \"=22\"\n" +
+                "    }\n" +
+                "  }\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindCurrency() {
+        this.marshallAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY),
+            "{\n" +
+                "  \"range\": \"A1:B2\",\n" +
+                "  \"spreadsheetCellValueKind\": \"CURRENCY\",\n" +
+                "  \"value\": {\n" +
+                "    \"A1\": \"AUD\",\n" +
+                "    \"B2\": null\n" +
+                "  }\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindCurrencyExchangeRater() {
+        this.marshallAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER),
+            "{\n" +
+                "  \"range\": \"A1:B2\",\n" +
+                "  \"spreadsheetCellValueKind\": \"CURRENCY_EXCHANGE_RATER\",\n" +
+                "  \"value\": {\n" +
+                "    \"A1\": \"test-currency-exchange-rater-111\",\n" +
+                "    \"B2\": null\n" +
+                "  }\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindDateTimeSymbols() {
+        this.marshallAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.DATE_TIME_SYMBOLS),
+            "{\n" +
+                "  \"range\": \"A1:B2\",\n" +
+                "  \"spreadsheetCellValueKind\": \"DATE_TIME_SYMBOLS\",\n" +
+                "  \"value\": {\n" +
+                "    \"A1\": {\n" +
+                "      \"ampms\": [\n" +
+                "        \"am\",\n" +
+                "        \"pm\"\n" +
+                "      ],\n" +
+                "      \"monthNames\": [\n" +
+                "        \"January\",\n" +
+                "        \"February\",\n" +
+                "        \"March\",\n" +
+                "        \"April\",\n" +
+                "        \"May\",\n" +
+                "        \"June\",\n" +
+                "        \"July\",\n" +
+                "        \"August\",\n" +
+                "        \"September\",\n" +
+                "        \"October\",\n" +
+                "        \"November\",\n" +
+                "        \"December\"\n" +
+                "      ],\n" +
+                "      \"monthNameAbbreviations\": [\n" +
+                "        \"Jan.\",\n" +
+                "        \"Feb.\",\n" +
+                "        \"Mar.\",\n" +
+                "        \"Apr.\",\n" +
+                "        \"May\",\n" +
+                "        \"Jun.\",\n" +
+                "        \"Jul.\",\n" +
+                "        \"Aug.\",\n" +
+                "        \"Sep.\",\n" +
+                "        \"Oct.\",\n" +
+                "        \"Nov.\",\n" +
+                "        \"Dec.\"\n" +
+                "      ],\n" +
+                "      \"weekDayNames\": [\n" +
+                "        \"Sunday\",\n" +
+                "        \"Monday\",\n" +
+                "        \"Tuesday\",\n" +
+                "        \"Wednesday\",\n" +
+                "        \"Thursday\",\n" +
+                "        \"Friday\",\n" +
+                "        \"Saturday\"\n" +
+                "      ],\n" +
+                "      \"weekDayNameAbbreviations\": [\n" +
+                "        \"Sun.\",\n" +
+                "        \"Mon.\",\n" +
+                "        \"Tue.\",\n" +
+                "        \"Wed.\",\n" +
+                "        \"Thu.\",\n" +
+                "        \"Fri.\",\n" +
+                "        \"Sat.\"\n" +
+                "      ]\n" +
+                "    },\n" +
+                "    \"B2\": null\n" +
+                "  }\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindDecimalNumberSymbols() {
+        this.marshallAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS),
+            "{\n" +
+                "  \"range\": \"A1:B2\",\n" +
+                "  \"spreadsheetCellValueKind\": \"DECIMAL_NUMBER_SYMBOLS\",\n" +
+                "  \"value\": {\n" +
+                "    \"A1\": {\n" +
+                "      \"negativeSign\": \"-\",\n" +
+                "      \"positiveSign\": \"+\",\n" +
+                "      \"zeroDigit\": \"0\",\n" +
+                "      \"currencySymbol\": \"$\",\n" +
+                "      \"decimalSeparator\": \".\",\n" +
+                "      \"exponentSymbol\": \"e\",\n" +
+                "      \"groupSeparator\": \",\",\n" +
+                "      \"infinitySymbol\": \"∞\",\n" +
+                "      \"monetaryDecimalSeparator\": \".\",\n" +
+                "      \"nanSymbol\": \"NaN\",\n" +
+                "      \"percentSymbol\": \"%\",\n" +
+                "      \"permillSymbol\": \"‰\"\n" +
+                "    },\n" +
+                "    \"B2\": null\n" +
+                "  }\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindFormatter() {
+        this.marshallAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMATTER),
+            "{\n" +
+                "  \"range\": \"A1:B2\",\n" +
+                "  \"spreadsheetCellValueKind\": \"FORMATTER\",\n" +
+                "  \"value\": {\n" +
+                "    \"A1\": \"formatter-selector-111\",\n" +
+                "    \"B2\": null\n" +
+                "  }\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindFormula() {
+        this.marshallAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMULA),
+            "{\n" +
+                "  \"range\": \"A1:B2\",\n" +
+                "  \"spreadsheetCellValueKind\": \"FORMULA\",\n" +
+                "  \"value\": {\n" +
+                "    \"A1\": {\n" +
+                "      \"value\": \"***value***\",\n" +
+                "      \"valueType\": \"Text\"\n" +
+                "    },\n" +
+                "    \"B2\": \"=22\"\n" +
+                "  }\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindLocale() {
+        this.marshallAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.LOCALE),
+            "{\n" +
+                "  \"range\": \"A1:B2\",\n" +
+                "  \"spreadsheetCellValueKind\": \"LOCALE\",\n" +
+                "  \"value\": {\n" +
+                "    \"A1\": \"en-AU\",\n" +
+                "    \"B2\": null\n" +
+                "  }\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindOutput() {
+        this.marshallAndCheck(
+            SpreadsheetCellRange.with(
+                SpreadsheetSelection.parseCellRange("A1:C3")
+            ).setCells(
+                Sets.of(
+                    A1_CELL,
+                    B2_CELL,
+                    C3.setFormula(SpreadsheetFormula.EMPTY)
+                        .setOutput(
+                            Optional.of(
+                                TextNode.text("***Output***")
+                                    .setTextStyle(TEXT_STYLE)
+                            )
+                        )
+                )
+            ).setSpreadsheetCellValueKind(SpreadsheetCellValueKind.OUTPUT),
+            "{\n" +
+                "  \"range\": \"A1:C3\",\n" +
+                "  \"spreadsheetCellValueKind\": \"OUTPUT\",\n" +
+                "  \"value\": {\n" +
+                "    \"A1\": {\n" +
+                "      \"type\": \"text\",\n" +
+                "      \"value\": \"***output***\"\n" +
+                "    },\n" +
+                "    \"B2\": null,\n" +
+                "    \"C3\": {\n" +
+                "      \"type\": \"text-style-node\",\n" +
+                "      \"value\": {\n" +
+                "        \"styles\": {\n" +
+                "          \"color\": \"black\"\n" +
+                "        },\n" +
+                "        \"children\": [\n" +
+                "          {\n" +
+                "            \"type\": \"text\",\n" +
+                "            \"value\": \"***Output***\"\n" +
+                "          }\n" +
+                "        ]\n" +
+                "      }\n" +
+                "    }\n" +
+                "  }\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindParser() {
+        this.marshallAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.PARSER),
+            "{\n" +
+                "  \"range\": \"A1:B2\",\n" +
+                "  \"spreadsheetCellValueKind\": \"PARSER\",\n" +
+                "  \"value\": {\n" +
+                "    \"A1\": \"parser-selector-111\",\n" +
+                "    \"B2\": null\n" +
+                "  }\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindStyle() {
+        this.marshallAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.STYLE),
+            "{\n" +
+                "  \"range\": \"A1:B2\",\n" +
+                "  \"spreadsheetCellValueKind\": \"STYLE\",\n" +
+                "  \"value\": {\n" +
+                "    \"A1\": \"color: black\",\n" +
+                "    \"B2\": \"\"\n" +
+                "  }\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindValidator() {
+        this.marshallAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALIDATOR),
+            "{\n" +
+                "  \"range\": \"A1:B2\",\n" +
+                "  \"spreadsheetCellValueKind\": \"VALIDATOR\",\n" +
+                "  \"value\": {\n" +
+                "    \"A1\": \"absolute-url\",\n" +
+                "    \"B2\": null\n" +
+                "  }\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindValue() {
+        this.marshallAndCheck(
+            SpreadsheetCellRange.with(
+                SpreadsheetSelection.parseCellRange("A1:C3")
+            ).setCells(
+                Sets.of(
+                    A1_CELL,
+                    B2_CELL,
+                    C3.setFormula(
+                        SpreadsheetFormula.EMPTY.setValue(
+                            Optional.of(
+                                EXPRESSION_NUMBER_KIND.create(456)
+                            )
+                        )
+                    )
+                )
+            ).setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE),
+            "{\n" +
+                "  \"range\": \"A1:C3\",\n" +
+                "  \"spreadsheetCellValueKind\": \"VALUE\",\n" +
+                "  \"value\": {\n" +
+                "    \"A1\": \"***value***\",\n" +
+                "    \"B2\": null,\n" +
+                "    \"C3\": {\n" +
+                "      \"type\": \"expression-number\",\n" +
+                "      \"value\": \"456\"\n" +
+                "    }\n" +
+                "  }\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallWhenSpreadsheetCellValueKindValueType() {
+        this.marshallAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE_TYPE),
+            "{\n" +
+                "  \"range\": \"A1:B2\",\n" +
+                "  \"spreadsheetCellValueKind\": \"VALUE_TYPE\",\n" +
+                "  \"value\": {\n" +
+                "    \"A1\": \"Text\",\n" +
+                "    \"B2\": null\n" +
+                "  }\n" +
+                "}"
+        );
+    }
+
+    @Override
+    public SpreadsheetCellRange unmarshall(final JsonNode jsonNode,
+                                           final JsonNodeUnmarshallContext context) {
+        return SpreadsheetCellRange.unmarshall(
+            jsonNode,
+            context
+        );
+    }
+
+    @Override
+    public SpreadsheetCellRange createJsonNodeMarshallingValue() {
+        return this.createObject();
     }
 
     // Class............................................................................................................
