@@ -41,6 +41,7 @@ import walkingkooka.tree.expression.ExpressionFunctionName;
 import walkingkooka.tree.expression.ExpressionReference;
 import walkingkooka.tree.expression.FakeExpressionReference;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.validation.HasValidationPromptValueTesting;
@@ -60,7 +61,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetErrorTest implements ParseStringTesting<SpreadsheetError>,
     PublicClassTesting<SpreadsheetError>,
     ComparableTesting2<SpreadsheetError>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetError>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetError, JsonNodeMarshallUnmarshallContext>,
     HasSpreadsheetErrorTesting,
     HasSpreadsheetErrorKindTesting,
     HasTextTesting,
@@ -1577,6 +1578,11 @@ public final class SpreadsheetErrorTest implements ParseStringTesting<Spreadshee
     public SpreadsheetError unmarshall(final JsonNode jsonNode,
                                        final JsonNodeUnmarshallContext context) {
         return SpreadsheetError.unmarshall(jsonNode, context);
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // toString.........................................................................................................

@@ -34,6 +34,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -48,7 +49,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetViewportWindowsTest implements CanBeEmptyTesting,
     PublicClassTesting<SpreadsheetViewportWindows>,
     HashCodeEqualsDefinedTesting2<SpreadsheetViewportWindows>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetViewportWindows>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetViewportWindows, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<SpreadsheetViewportWindows>,
     PredicateTesting,
     ThrowableTesting,
@@ -1021,6 +1022,11 @@ public final class SpreadsheetViewportWindowsTest implements CanBeEmptyTesting,
     @Override
     public SpreadsheetViewportWindows createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // equals...........................................................................................................

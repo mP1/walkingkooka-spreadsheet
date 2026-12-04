@@ -36,6 +36,7 @@ import walkingkooka.text.CharSequences;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -52,7 +53,7 @@ public final class SpreadsheetColumnOrRowSpreadsheetComparatorNamesTest implemen
     HasTextTesting,
     ToStringTesting,
     ParseStringTesting<SpreadsheetColumnOrRowSpreadsheetComparatorNames>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetColumnOrRowSpreadsheetComparatorNames>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetColumnOrRowSpreadsheetComparatorNames, JsonNodeMarshallUnmarshallContext>,
     TreePrintableTesting,
     ThrowableTesting {
 
@@ -1142,6 +1143,11 @@ public final class SpreadsheetColumnOrRowSpreadsheetComparatorNamesTest implemen
     @Override
     public SpreadsheetColumnOrRowSpreadsheetComparatorNames createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // Class............................................................................................................

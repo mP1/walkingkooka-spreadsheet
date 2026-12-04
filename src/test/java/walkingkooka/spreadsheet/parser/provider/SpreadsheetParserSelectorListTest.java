@@ -25,6 +25,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -35,7 +36,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetParserSelectorListTest implements ImmutableListTesting<SpreadsheetParserSelectorList, SpreadsheetParserSelector>,
     HasCsvStringListTsvStringListTesting2<SpreadsheetParserSelectorList>,
     HasOptionalSpreadsheetParserSelectorTesting,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetParserSelectorList> {
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetParserSelectorList, JsonNodeMarshallUnmarshallContext> {
 
     // fromStringLikeList................................................................................................
 
@@ -236,6 +237,11 @@ public final class SpreadsheetParserSelectorListTest implements ImmutableListTes
     @Override
     public SpreadsheetParserSelectorList createJsonNodeMarshallingValue() {
         return this.createList();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................

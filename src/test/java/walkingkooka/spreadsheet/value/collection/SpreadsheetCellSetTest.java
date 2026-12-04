@@ -32,6 +32,7 @@ import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -43,7 +44,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<SpreadsheetCellSet, SpreadsheetCell>,
     TreePrintableTesting,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellSet>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellSet, JsonNodeMarshallUnmarshallContext>,
     HasCsvStringListTesting,
     HasSpreadsheetCellTesting,
     HasSpreadsheetCellValueKindTesting,
@@ -482,6 +483,11 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     @Override
     public SpreadsheetCellSet createJsonNodeMarshallingValue() {
         return this.createSet();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // UrlFragment......................................................................................................

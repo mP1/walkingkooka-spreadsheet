@@ -22,11 +22,12 @@ import walkingkooka.naming.NameTesting2;
 import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.text.CaseSensitivity;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 final public class SpreadsheetFunctionNameTest implements NameTesting2<SpreadsheetFunctionName, SpreadsheetFunctionName>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFunctionName> {
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFunctionName, JsonNodeMarshallUnmarshallContext> {
 
     // toExpressionFunctionName ........................................................................................
 
@@ -114,6 +115,11 @@ final public class SpreadsheetFunctionNameTest implements NameTesting2<Spreadshe
     @Override
     public SpreadsheetFunctionName createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................

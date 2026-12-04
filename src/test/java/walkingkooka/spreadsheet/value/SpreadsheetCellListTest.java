@@ -24,6 +24,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -33,7 +34,7 @@ public final class SpreadsheetCellListTest implements ImmutableListTesting<Sprea
     IteratorTesting,
     HasSpreadsheetCellTesting,
     HasSpreadsheetCellValueKindTesting,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellList> {
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellList, JsonNodeMarshallUnmarshallContext> {
 
     private final static SpreadsheetCell CELL1 = SPREADSHEET_CELL;
 
@@ -448,6 +449,11 @@ public final class SpreadsheetCellListTest implements ImmutableListTesting<Sprea
     public SpreadsheetCellList unmarshall(final JsonNode jsonNode,
                                           final JsonNodeUnmarshallContext context) {
         return SpreadsheetCellList.unmarshall(jsonNode, context);
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................

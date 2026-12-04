@@ -84,6 +84,7 @@ import walkingkooka.tree.expression.HasExpressionTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContexts;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.patch.PatchableTesting;
@@ -116,7 +117,7 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
     HasValueTesting,
     HasValidationPromptValueTesting,
     HashCodeEqualsDefinedTesting2<SpreadsheetFormula>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormula>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormula, JsonNodeMarshallUnmarshallContext>,
     PatchableTesting<SpreadsheetFormula>,
     SpreadsheetParserContextTesting,
     ToStringTesting,
@@ -3734,6 +3735,11 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
             jsonNode,
             context
         );
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // CanHaveCurrencyValue.............................................................................................

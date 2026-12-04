@@ -24,6 +24,7 @@ import walkingkooka.ToStringTesting;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.text.TextNode;
@@ -36,7 +37,7 @@ public final class SpreadsheetFormatterSampleTest implements HashCodeEqualsDefin
     PublicClassTesting<SpreadsheetFormatterSample>,
     ToStringTesting,
     TreePrintableTesting,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormatterSample> {
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormatterSample, JsonNodeMarshallUnmarshallContext> {
 
     private final static String LABEL = "Label123";
 
@@ -323,6 +324,11 @@ public final class SpreadsheetFormatterSampleTest implements HashCodeEqualsDefin
             SELECTOR,
             VALUE
         );
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................

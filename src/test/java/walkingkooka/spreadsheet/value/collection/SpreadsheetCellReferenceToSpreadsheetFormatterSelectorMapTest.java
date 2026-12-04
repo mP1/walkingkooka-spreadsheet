@@ -28,6 +28,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -40,7 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMapTest implements MapTesting2<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>>,
     PublicClassTesting<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, JsonNodeMarshallUnmarshallContext>,
     HasUrlFragmentTesting {
 
     private final static SpreadsheetCellReference KEY1 = SpreadsheetCellReference.A1;
@@ -233,6 +234,11 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMapTest
     @Override
     public SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap createJsonNodeMarshallingValue() {
         return this.createMap();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // HasUrlFragment...................................................................................................

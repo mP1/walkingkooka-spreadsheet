@@ -33,6 +33,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -47,7 +48,7 @@ public final class SpreadsheetColumnOrRowSpreadsheetComparatorNamesListTest impl
     HasTextTesting,
     HasUrlFragmentTesting,
     ImmutableListTesting<SpreadsheetColumnOrRowSpreadsheetComparatorNamesList, SpreadsheetColumnOrRowSpreadsheetComparatorNames>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetColumnOrRowSpreadsheetComparatorNamesList>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetColumnOrRowSpreadsheetComparatorNamesList, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<SpreadsheetColumnOrRowSpreadsheetComparatorNamesList>,
     ThrowableTesting {
 
@@ -732,6 +733,11 @@ public final class SpreadsheetColumnOrRowSpreadsheetComparatorNamesListTest impl
         return Cast.to(
             SpreadsheetColumnOrRowSpreadsheetComparatorNamesList.parse("A=day-of-month;B=month-of-year;C=year")
         );
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // firstOrEmpty.....................................................................................................

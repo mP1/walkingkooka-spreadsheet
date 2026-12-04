@@ -94,6 +94,7 @@ import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContexts;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContexts;
@@ -141,7 +142,7 @@ public final class SpreadsheetMetadataTest implements BinaryTextContextTesting,
     HasPropertiesTesting,
     HasSpreadsheetMetadataTesting,
     HasUrlFragmentTesting,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetMetadata>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetMetadata, JsonNodeMarshallUnmarshallContext>,
     LocaleContextTesting,
     MediaTypeDetectorTesting,
     PatchableTesting<SpreadsheetMetadata>,
@@ -1624,6 +1625,11 @@ public final class SpreadsheetMetadataTest implements BinaryTextContextTesting,
     @Override
     public SpreadsheetMetadata createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // HasProperties....................................................................................................

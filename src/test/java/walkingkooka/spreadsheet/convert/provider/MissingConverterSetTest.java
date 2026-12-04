@@ -24,6 +24,7 @@ import walkingkooka.collect.set.SortedSets;
 import walkingkooka.convert.provider.ConverterName;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -33,7 +34,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 
 public final class MissingConverterSetTest implements ImmutableSortedSetTesting<MissingConverterSet, MissingConverter>,
     TreePrintableTesting,
-    JsonNodeMarshallerUnmarshallerTesting<MissingConverterSet> {
+    JsonNodeMarshallerUnmarshallerTesting<MissingConverterSet, JsonNodeMarshallUnmarshallContext> {
 
     @Test
     public void testDeleteBecomesEmpty() {
@@ -190,6 +191,11 @@ public final class MissingConverterSetTest implements ImmutableSortedSetTesting<
     @Override
     public MissingConverterSet createJsonNodeMarshallingValue() {
         return this.createSet();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................
