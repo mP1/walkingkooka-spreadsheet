@@ -239,6 +239,11 @@ public final class SpreadsheetCellReferenceToTextStyleMapTest implements MapTest
     }
 
     @Override
+    public Class<SpreadsheetCellReferenceToTextStyleMap> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

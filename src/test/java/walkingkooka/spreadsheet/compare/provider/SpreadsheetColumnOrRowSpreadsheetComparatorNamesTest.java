@@ -1146,6 +1146,11 @@ public final class SpreadsheetColumnOrRowSpreadsheetComparatorNamesTest implemen
     }
 
     @Override
+    public Class<SpreadsheetColumnOrRowSpreadsheetComparatorNames> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

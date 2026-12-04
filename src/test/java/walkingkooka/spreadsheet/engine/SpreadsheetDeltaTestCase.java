@@ -2429,6 +2429,11 @@ public abstract class SpreadsheetDeltaTestCase<D extends SpreadsheetDelta> imple
     }
 
     @Override
+    public final Class<D> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public final D unmarshall(final JsonNode jsonNode,
                               final JsonNodeUnmarshallContext context) {
         return Cast.to(SpreadsheetDelta.unmarshall(jsonNode, context));

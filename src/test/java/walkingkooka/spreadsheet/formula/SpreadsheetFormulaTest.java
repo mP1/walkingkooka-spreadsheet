@@ -3729,6 +3729,11 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
     }
 
     @Override
+    public Class<SpreadsheetFormula> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public SpreadsheetFormula unmarshall(final JsonNode jsonNode,
                                          final JsonNodeUnmarshallContext context) {
         return SpreadsheetFormula.unmarshall(

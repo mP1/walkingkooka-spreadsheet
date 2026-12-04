@@ -237,6 +237,11 @@ public final class SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMapTes
     }
 
     @Override
+    public Class<SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

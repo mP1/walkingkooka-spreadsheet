@@ -2382,6 +2382,11 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     }
 
     @Override
+    public Class<SpreadsheetCellRange> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

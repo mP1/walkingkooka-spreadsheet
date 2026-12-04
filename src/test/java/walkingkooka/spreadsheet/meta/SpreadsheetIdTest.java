@@ -192,6 +192,11 @@ public final class SpreadsheetIdTest implements PublicClassTesting<SpreadsheetId
     }
 
     @Override
+    public Class<SpreadsheetId> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public SpreadsheetId unmarshall(final JsonNode node,
                                     final JsonNodeUnmarshallContext context) {
         return SpreadsheetId.unmarshall(node, context);

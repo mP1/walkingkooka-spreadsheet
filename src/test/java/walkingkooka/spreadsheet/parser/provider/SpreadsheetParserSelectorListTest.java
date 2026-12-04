@@ -240,6 +240,11 @@ public final class SpreadsheetParserSelectorListTest implements ImmutableListTes
     }
 
     @Override
+    public Class<SpreadsheetParserSelectorList> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

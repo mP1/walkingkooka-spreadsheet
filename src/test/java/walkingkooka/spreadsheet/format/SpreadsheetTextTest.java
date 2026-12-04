@@ -224,6 +224,11 @@ public final class SpreadsheetTextTest implements PublicClassTesting<Spreadsheet
     }
 
     @Override
+    public Class<SpreadsheetText> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

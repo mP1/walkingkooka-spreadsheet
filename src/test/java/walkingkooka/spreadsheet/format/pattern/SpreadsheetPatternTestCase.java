@@ -512,6 +512,11 @@ public abstract class SpreadsheetPatternTestCase<P extends SpreadsheetPattern>
     }
 
     @Override
+    public final Class<P> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public final P createJsonNodeMarshallingValue() {
         return this.createPattern();
     }

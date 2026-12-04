@@ -31,6 +31,7 @@ import walkingkooka.net.http.HttpProtocolVersion;
 import walkingkooka.net.http.HttpTransport;
 import walkingkooka.net.http.server.HttpRequestAttribute;
 import walkingkooka.net.http.server.HttpRequests;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReferencePath;
 import walkingkooka.spreadsheet.value.SpreadsheetValueType;
@@ -55,6 +56,7 @@ public final class SpreadsheetCellQueryRequestTest implements HasUrlFragmentTest
     HashCodeEqualsDefinedTesting2<SpreadsheetCellQueryRequest>,
     ToStringTesting,
     ParseStringTesting<SpreadsheetCellQueryRequest>,
+    PublicClassTesting<SpreadsheetCellQueryRequest>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellQueryRequest, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting {
 
@@ -800,6 +802,11 @@ public final class SpreadsheetCellQueryRequestTest implements HasUrlFragmentTest
     @Override
     public SpreadsheetCellQueryRequest createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public Class<SpreadsheetCellQueryRequest> jsonNodeMarshallingValueType() {
+        return this.type();
     }
 
     @Override

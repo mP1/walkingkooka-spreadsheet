@@ -298,6 +298,11 @@ public final class SpreadsheetFormatterSelectorListTest implements ImmutableList
     }
 
     @Override
+    public Class<SpreadsheetFormatterSelectorList> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

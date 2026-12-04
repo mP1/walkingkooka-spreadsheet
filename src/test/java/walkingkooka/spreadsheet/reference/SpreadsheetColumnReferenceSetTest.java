@@ -188,6 +188,11 @@ public final class SpreadsheetColumnReferenceSetTest implements ImmutableSortedS
     }
 
     @Override
+    public Class<SpreadsheetColumnReferenceSet> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

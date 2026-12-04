@@ -189,6 +189,11 @@ public final class SpreadsheetNameTest implements NameTesting2<SpreadsheetName, 
     }
 
     @Override
+    public Class<SpreadsheetName> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public SpreadsheetName unmarshall(final JsonNode node,
                                       final JsonNodeUnmarshallContext context) {
         return SpreadsheetName.unmarshall(node, context);
