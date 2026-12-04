@@ -37,6 +37,7 @@ import walkingkooka.spreadsheet.value.SpreadsheetValueType;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.validation.ValueType;
@@ -54,7 +55,7 @@ public final class SpreadsheetCellQueryRequestTest implements HasUrlFragmentTest
     HashCodeEqualsDefinedTesting2<SpreadsheetCellQueryRequest>,
     ToStringTesting,
     ParseStringTesting<SpreadsheetCellQueryRequest>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellQueryRequest>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellQueryRequest, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting {
 
     private final static Optional<SpreadsheetCellRangeReferencePath> PATH = Optional.of(
@@ -799,6 +800,11 @@ public final class SpreadsheetCellQueryRequestTest implements HasUrlFragmentTest
     @Override
     public SpreadsheetCellQueryRequest createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // ClassTesting.....................................................................................................

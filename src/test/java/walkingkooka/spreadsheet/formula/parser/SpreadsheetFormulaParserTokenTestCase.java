@@ -28,6 +28,7 @@ import walkingkooka.tree.expression.Expression;
 import walkingkooka.tree.expression.ExpressionEvaluationContext;
 import walkingkooka.tree.expression.ExpressionNumberKind;
 import walkingkooka.tree.expression.FakeExpressionEvaluationContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 
 import java.lang.reflect.Method;
@@ -37,7 +38,7 @@ import java.util.function.Predicate;
 
 public abstract class SpreadsheetFormulaParserTokenTestCase<T extends SpreadsheetFormulaParserToken> implements PublicClassTesting<T>,
     IsMethodTesting<T>,
-    JsonNodeMarshallerUnmarshallerTesting<T>,
+    JsonNodeMarshallerUnmarshallerTesting<T, JsonNodeMarshallUnmarshallContext>,
     ParserTokenTesting<T> {
 
     final static int DEFAULT_YEAR = 1900;
@@ -222,10 +223,16 @@ public abstract class SpreadsheetFormulaParserTokenTestCase<T extends Spreadshee
         );
     }
 
-    // JsonNodeMarshallTesting..........................................................................................
+    // Json.............................................................................................................
 
     @Override
     public final T createJsonNodeMarshallingValue() {
         return this.createToken();
     }
+
+    @Override
+    public final JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
+    }
+
 }

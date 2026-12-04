@@ -30,6 +30,7 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -43,7 +44,7 @@ public final class SpreadsheetViewportNavigationListTest implements ImmutableLis
     PublicClassTesting<SpreadsheetViewportNavigationList>,
     HasTextTesting,
     HasUrlFragmentTesting,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetViewportNavigationList> {
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetViewportNavigationList, JsonNodeMarshallUnmarshallContext> {
 
     @Test
     public void testSetElementsWithEmpty() {
@@ -831,6 +832,11 @@ public final class SpreadsheetViewportNavigationListTest implements ImmutableLis
         return Cast.to(
             SpreadsheetViewportNavigationList.parse("move&extend left column,move&extend right column,move&extend up row,move&extend down row,scroll up 123px")
         );
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // HasUrlFragment...................................................................................................

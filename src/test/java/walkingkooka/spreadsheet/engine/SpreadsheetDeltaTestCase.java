@@ -51,6 +51,7 @@ import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonPropertyName;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.validation.ValueType;
@@ -73,7 +74,7 @@ public abstract class SpreadsheetDeltaTestCase<D extends SpreadsheetDelta> imple
     TypeNameTesting<D>,
     HashCodeEqualsDefinedTesting2<D>,
     ToStringTesting,
-    JsonNodeMarshallerUnmarshallerTesting<D>,
+    JsonNodeMarshallerUnmarshallerTesting<D, JsonNodeMarshallUnmarshallContext>,
     TreePrintableTesting {
 
     SpreadsheetDeltaTestCase() {
@@ -2431,6 +2432,11 @@ public abstract class SpreadsheetDeltaTestCase<D extends SpreadsheetDelta> imple
     public final D unmarshall(final JsonNode jsonNode,
                               final JsonNodeUnmarshallContext context) {
         return Cast.to(SpreadsheetDelta.unmarshall(jsonNode, context));
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // helpers..........................................................................................................

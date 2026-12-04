@@ -21,11 +21,12 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.tree.expression.function.ExpressionFunctionParameterName;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 public final class SpreadsheetExpressionReferenceTest implements PublicClassTesting<SpreadsheetExpressionReference>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetExpressionReference> {
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetExpressionReference, JsonNodeMarshallUnmarshallContext> {
 
     // testParameterName...............................................................................................
 
@@ -138,6 +139,11 @@ public final class SpreadsheetExpressionReferenceTest implements PublicClassTest
     @Override
     public SpreadsheetExpressionReference createJsonNodeMarshallingValue() {
         return SpreadsheetSelection.parseExpressionReference("A1");
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // Class............................................................................................................

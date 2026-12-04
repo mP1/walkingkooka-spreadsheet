@@ -37,6 +37,7 @@ import walkingkooka.spreadsheet.viewport.SpreadsheetViewportRectangle;
 import walkingkooka.spreadsheet.viewport.SpreadsheetViewportWindows;
 import walkingkooka.text.cursor.parser.ParserToken;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.validation.ValidationReferenceTesting;
 import walkingkooka.visit.Visiting;
@@ -49,7 +50,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetCellReferenceTest extends SpreadsheetCellReferenceOrRangeTestCase<SpreadsheetCellReference>
     implements ComparableTesting2<SpreadsheetCellReference>,
-    HateosResourceTesting2<SpreadsheetCellReference, String>,
+    HateosResourceTesting2<SpreadsheetCellReference, String, JsonNodeMarshallUnmarshallContext>,
     CanReplaceReferencesTesting2<SpreadsheetCellReference>,
     ValidationReferenceTesting,
     ThrowableTesting {

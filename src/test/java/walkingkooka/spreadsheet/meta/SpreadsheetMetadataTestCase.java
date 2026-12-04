@@ -41,7 +41,7 @@ import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
 import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.reflect.PackagePrivateClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
-import walkingkooka.spreadsheet.color.SpreadsheetColorContextTesting2;
+import walkingkooka.spreadsheet.color.SpreadsheetColorContextTesting;
 import walkingkooka.spreadsheet.environment.SpreadsheetEnvironmentContextTesting;
 import walkingkooka.spreadsheet.expression.SpreadsheetExpressionEvaluationContext;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterProviders;
@@ -54,7 +54,7 @@ import walkingkooka.text.CharSequences;
 import walkingkooka.text.HasText;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.text.TextStyle;
 import walkingkooka.tree.text.TextStylePropertyName;
@@ -78,12 +78,11 @@ public abstract class SpreadsheetMetadataTestCase<T extends SpreadsheetMetadata>
     HasContentTypeTesting,
     HasOptionalNameTesting,
     HashCodeEqualsDefinedTesting2<T>,
-    HateosResourceTesting2<T, SpreadsheetId>,
-    JsonNodeMarshallerUnmarshallerTesting<T>,
+    HateosResourceTesting2<T, SpreadsheetId, JsonNodeMarshallUnmarshallContext>,
     LocaleContextTesting,
     MediaTypeDetectorTesting,
     PackagePrivateClassTesting<T>,
-    SpreadsheetColorContextTesting2<T>,
+    SpreadsheetColorContextTesting,
     SpreadsheetEnvironmentContextTesting,
     ThrowableTesting,
     ToStringTesting,
@@ -453,12 +452,11 @@ public abstract class SpreadsheetMetadataTestCase<T extends SpreadsheetMetadata>
     // namedColor.......................................................................................................
 
     @Test
-    @Override
     public final void testNamedColorWithInvalidCharactersFails() {
         this.getMessageAndCheck(
             assertThrows(
                 IllegalArgumentException.class,
-                () -> this.createContext()
+                () -> this.createObject()
                     .namedColor("Hello!World")
             ),
             "Invalid \"NamedColor\" character '!' at 5"
@@ -1100,6 +1098,11 @@ public abstract class SpreadsheetMetadataTestCase<T extends SpreadsheetMetadata>
         return this.createObject();
     }
 
+    @Override
+    public final JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
+    }
+
     // missingRequiredProperties........................................................................................
 
     @Test
@@ -1138,22 +1141,10 @@ public abstract class SpreadsheetMetadataTestCase<T extends SpreadsheetMetadata>
         return this.createObject();
     }
 
-    // ColorContext.....................................................................................................
-
-    @Override
-    public final T createContext() {
-        return this.createObject();
-    }
-
     // class............................................................................................................
 
     @Override
     public final JavaVisibility typeVisibility() {
         return JavaVisibility.PACKAGE_PRIVATE;
-    }
-
-    @Override
-    public final void testTypeNaming() {
-        throw new UnsupportedOperationException();
     }
 }

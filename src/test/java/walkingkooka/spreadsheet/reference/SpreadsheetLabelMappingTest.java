@@ -25,7 +25,7 @@ import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import static org.junit.jupiter.api.Assertions.assertNotSame;
@@ -34,8 +34,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetLabelMappingTest implements ClassTesting2<SpreadsheetLabelMapping>,
     ComparableTesting2<SpreadsheetLabelMapping>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetLabelMapping>,
-    HateosResourceTesting2<SpreadsheetLabelMapping, SpreadsheetLabelName>,
+    HateosResourceTesting2<SpreadsheetLabelMapping, SpreadsheetLabelName, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting,
     TreePrintableTesting,
     ToStringTesting {
@@ -221,6 +220,11 @@ public final class SpreadsheetLabelMappingTest implements ClassTesting2<Spreadsh
     @Override
     public SpreadsheetLabelMapping createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // HateosResource...................................................................................................

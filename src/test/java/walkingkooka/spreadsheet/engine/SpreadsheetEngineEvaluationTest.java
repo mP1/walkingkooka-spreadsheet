@@ -22,11 +22,12 @@ import walkingkooka.net.header.LinkRelation;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 public final class SpreadsheetEngineEvaluationTest implements PublicClassTesting<SpreadsheetEngineEvaluation>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetEngineEvaluation>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetEngineEvaluation, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<SpreadsheetEngineEvaluation> {
 
     // parse............................................................................................................
@@ -100,7 +101,7 @@ public final class SpreadsheetEngineEvaluationTest implements PublicClassTesting
         return SpreadsheetEngineEvaluation.class;
     }
 
-    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
+    // json.............................................................................................................
 
     @Override
     public SpreadsheetEngineEvaluation createJsonNodeMarshallingValue() {
@@ -111,5 +112,10 @@ public final class SpreadsheetEngineEvaluationTest implements PublicClassTesting
     public SpreadsheetEngineEvaluation unmarshall(final JsonNode node,
                                                   final JsonNodeUnmarshallContext context) {
         return SpreadsheetEngineEvaluation.unmarshall(node, context);
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 }

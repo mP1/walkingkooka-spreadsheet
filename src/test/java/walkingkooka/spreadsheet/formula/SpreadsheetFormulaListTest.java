@@ -28,6 +28,7 @@ import walkingkooka.spreadsheet.value.HasSpreadsheetCellValueKindTesting;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -40,7 +41,7 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
     HasCsvStringListTsvStringListTesting2<SpreadsheetFormulaList>,
     HasSpreadsheetCellValueKindTesting,
     HasTextTesting,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormulaList> {
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormulaList, JsonNodeMarshallUnmarshallContext> {
 
     private final static SpreadsheetFormula SPREADSHEET_FORMULA1 = SpreadsheetFormula.EMPTY.setText("111");
 
@@ -565,6 +566,11 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
         return SpreadsheetFormulaList.EMPTY.setElements(ELEMENTS)
             .concat(null)
             .concat(SpreadsheetFormula.EMPTY);
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // HasSpreadsheetCellValueKind......................................................................................

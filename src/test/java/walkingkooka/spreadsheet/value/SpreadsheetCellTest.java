@@ -60,7 +60,7 @@ import walkingkooka.tree.expression.HasExpressionTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonPropertyName;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.patch.PatchableTesting;
 import walkingkooka.tree.text.HasTextNodeTesting;
@@ -110,8 +110,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
     HasTextStyleTesting,
     HasTextTesting,
     HasValidationPromptValueTesting,
-    HateosResourceTesting2<SpreadsheetCell, SpreadsheetCellReference>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCell>,
+    HateosResourceTesting2<SpreadsheetCell, SpreadsheetCellReference, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<SpreadsheetCell>,
     PatchableTesting<SpreadsheetCell>,
     HasSpreadsheetMetadataTesting,
@@ -2332,6 +2331,11 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
     public SpreadsheetCell unmarshall(final JsonNode jsonNode,
                                       final JsonNodeUnmarshallContext context) {
         return SpreadsheetCell.unmarshall(jsonNode, context);
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     private void checkEquals(final JsonNode node,

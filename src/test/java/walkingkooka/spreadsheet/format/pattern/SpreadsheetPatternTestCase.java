@@ -35,6 +35,7 @@ import walkingkooka.text.CharSequences;
 import walkingkooka.text.cursor.parser.ParserTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 
 import java.util.Arrays;
@@ -49,7 +50,7 @@ public abstract class SpreadsheetPatternTestCase<P extends SpreadsheetPattern>
     implements PublicClassTesting<P>,
     SpreadsheetPatternSpreadsheetFormatterTesting,
     HashCodeEqualsDefinedTesting2<P>,
-    JsonNodeMarshallerUnmarshallerTesting<P>,
+    JsonNodeMarshallerUnmarshallerTesting<P, JsonNodeMarshallUnmarshallContext>,
     IsMethodTesting<P>,
     MathTesting,
     ParserTesting,
@@ -482,7 +483,8 @@ public abstract class SpreadsheetPatternTestCase<P extends SpreadsheetPattern>
         );
     }
 
-    final SpreadsheetFormatterContext createContext() {
+    @Override
+    public final SpreadsheetFormatterContext createContext() {
         return this.createContext('0');
     }
 

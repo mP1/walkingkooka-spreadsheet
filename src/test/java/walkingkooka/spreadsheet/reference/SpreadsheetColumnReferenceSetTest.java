@@ -24,6 +24,7 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -33,7 +34,7 @@ public final class SpreadsheetColumnReferenceSetTest implements ImmutableSortedS
     HasTextTesting,
     ParseStringTesting<SpreadsheetColumnReferenceSet>,
     TreePrintableTesting,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetColumnReferenceSet> {
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetColumnReferenceSet, JsonNodeMarshallUnmarshallContext> {
 
     @Test
     public void testDeleteBecomesEmpty() {
@@ -184,6 +185,11 @@ public final class SpreadsheetColumnReferenceSetTest implements ImmutableSortedS
     @Override
     public SpreadsheetColumnReferenceSet createJsonNodeMarshallingValue() {
         return this.createSet();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................

@@ -28,6 +28,7 @@ import walkingkooka.convert.provider.ConverterName;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -43,7 +44,7 @@ public final class MissingConverterTest implements PublicClassTesting<MissingCon
     IteratorTesting,
     ToStringTesting,
     TreePrintableTesting,
-    JsonNodeMarshallerUnmarshallerTesting<MissingConverter> {
+    JsonNodeMarshallerUnmarshallerTesting<MissingConverter, JsonNodeMarshallUnmarshallContext> {
 
     private final static ConverterName NAME = ConverterName.BOOLEAN_TO_NUMBER;
 
@@ -278,6 +279,11 @@ public final class MissingConverterTest implements PublicClassTesting<MissingCon
     @Override
     public MissingConverter createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................
