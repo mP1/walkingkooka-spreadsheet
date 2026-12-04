@@ -90,8 +90,6 @@ public final class SpreadsheetPatternTest implements PublicClassTesting<Spreadsh
 
     final static Color COLOR_INDEX_44 = Color.indexed(44);
 
-    final static Optional<Color> OPTIONAL_COLOR_INDEX_44 = Optional.of(COLOR_INDEX_44);
-
     final static Color COLOR_44 = Color.parse("#444444");
 
     final static Optional<Color> OPTIONAL_COLOR_44 = Optional.of(COLOR_44);
