@@ -524,7 +524,7 @@ public final class SpreadsheetTextFormatPatternTest extends SpreadsheetFormatPat
         return SpreadsheetTextFormatPattern.class;
     }
 
-    // JsonNodeMarshallerTesting2.......................................................................................
+    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
 
     @Override
     public SpreadsheetTextFormatPattern unmarshall(final JsonNode jsonNode,

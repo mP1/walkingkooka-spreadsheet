@@ -627,7 +627,7 @@ final public class SpreadsheetLabelNameTest extends SpreadsheetExpressionReferen
         );
     }
 
-    // JsonNodeMarshallerTesting2.......................................................................................
+    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
 
     @Test
     public void testUnmarshallString() {
@@ -709,7 +709,7 @@ final public class SpreadsheetLabelNameTest extends SpreadsheetExpressionReferen
             CONTROL + "!@#$%^&*()";
     }
 
-    // JsonNodeMarshallerTesting2.......................................................................................
+    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
 
     @Override
     public SpreadsheetLabelName unmarshall(final JsonNode from,

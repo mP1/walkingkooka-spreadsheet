@@ -679,7 +679,7 @@ public final class SpreadsheetTimeFormatPatternTest extends SpreadsheetFormatPat
         return SpreadsheetTimeFormatPattern.class;
     }
 
-    // JsonNodeMarshallerTesting2.......................................................................................
+    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
 
     @Override
     public SpreadsheetTimeFormatPattern unmarshall(final JsonNode jsonNode,

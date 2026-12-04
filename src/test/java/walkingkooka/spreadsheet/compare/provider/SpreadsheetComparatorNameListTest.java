@@ -26,7 +26,7 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.List;
@@ -38,7 +38,7 @@ public class SpreadsheetComparatorNameListTest implements ListTesting2<Spreadshe
     ImmutableListTesting<SpreadsheetComparatorNameList, SpreadsheetComparatorName>,
     HasUrlFragmentTesting,
     ParseStringTesting<SpreadsheetComparatorNameList>,
-    JsonNodeMarshallerTesting2<SpreadsheetComparatorNameList>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetComparatorNameList>,
     ThrowableTesting {
 
     private final static SpreadsheetComparatorName SPREADSHEET_COMPARATOR_NAME1 = SpreadsheetComparatorName.with("comparator-111");

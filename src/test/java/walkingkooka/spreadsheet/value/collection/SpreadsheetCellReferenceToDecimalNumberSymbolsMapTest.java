@@ -28,7 +28,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.text.DecimalFormatSymbols;
@@ -42,7 +42,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMapTest implements MapTesting2<SpreadsheetCellReferenceToDecimalNumberSymbolsMap, SpreadsheetCellReference, Optional<DecimalNumberSymbols>>,
     PublicClassTesting<SpreadsheetCellReferenceToDecimalNumberSymbolsMap>,
-    JsonNodeMarshallerTesting2<SpreadsheetCellReferenceToDecimalNumberSymbolsMap>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToDecimalNumberSymbolsMap>,
     HasUrlFragmentTesting {
 
     private final static SpreadsheetCellReference KEY1 = SpreadsheetCellReference.A1;

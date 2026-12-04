@@ -570,7 +570,7 @@ public final class SpreadsheetDateParsePatternTest extends SpreadsheetParsePatte
         return SpreadsheetDateParsePattern.class;
     }
 
-    // JsonNodeMarshallerTesting2.......................................................................................
+    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
 
     @Override
     public SpreadsheetDateParsePattern unmarshall(final JsonNode jsonNode,

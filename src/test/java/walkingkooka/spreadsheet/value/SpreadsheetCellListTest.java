@@ -24,7 +24,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.List;
@@ -33,7 +33,7 @@ public final class SpreadsheetCellListTest implements ImmutableListTesting<Sprea
     IteratorTesting,
     HasSpreadsheetCellTesting,
     HasSpreadsheetCellValueKindTesting,
-    JsonNodeMarshallerTesting2<SpreadsheetCellList> {
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellList> {
 
     private final static SpreadsheetCell CELL1 = SPREADSHEET_CELL;
 

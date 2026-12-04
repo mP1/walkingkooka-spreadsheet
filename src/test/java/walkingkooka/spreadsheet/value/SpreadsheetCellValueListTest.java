@@ -23,7 +23,7 @@ import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.tree.expression.HasExpressionNumberKindTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.time.LocalDate;
@@ -33,7 +33,7 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
     IteratorTesting,
     HasExpressionNumberKindTesting,
     HasSpreadsheetCellValueKindTesting,
-    JsonNodeMarshallerTesting2<SpreadsheetCellValueList> {
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellValueList> {
 
     private final static Object VALUE1 = "111";
 

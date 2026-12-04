@@ -23,7 +23,7 @@ import walkingkooka.ToStringTesting;
 import walkingkooka.collect.set.SortedSets;
 import walkingkooka.plugin.PluginAliasSetLikeTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -36,7 +36,7 @@ public final class SpreadsheetParserAliasSetTest implements PluginAliasSetLikeTe
     SpreadsheetParserAliasSet>,
     HashCodeEqualsDefinedTesting2<SpreadsheetParserAliasSet>,
     ToStringTesting,
-    JsonNodeMarshallerTesting2<SpreadsheetParserAliasSet> {
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetParserAliasSet> {
 
     // name.............................................................................................................
 

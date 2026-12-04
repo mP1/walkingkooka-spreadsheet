@@ -54,7 +54,7 @@ import walkingkooka.text.CharSequences;
 import walkingkooka.text.HasText;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.text.TextStyle;
 import walkingkooka.tree.text.TextStylePropertyName;
@@ -79,7 +79,7 @@ public abstract class SpreadsheetMetadataTestCase<T extends SpreadsheetMetadata>
     HasOptionalNameTesting,
     HashCodeEqualsDefinedTesting2<T>,
     HateosResourceTesting2<T, SpreadsheetId>,
-    JsonNodeMarshallerTesting2<T>,
+    JsonNodeMarshallerUnmarshallerTesting<T>,
     LocaleContextTesting,
     MediaTypeDetectorTesting,
     PackagePrivateClassTesting<T>,
