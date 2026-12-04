@@ -19,7 +19,7 @@ package walkingkooka.spreadsheet.expression;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.naming.NameTesting2;
-import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.CaseSensitivity;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
@@ -27,7 +27,8 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 final public class SpreadsheetFunctionNameTest implements NameTesting2<SpreadsheetFunctionName, SpreadsheetFunctionName>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFunctionName, JsonNodeMarshallUnmarshallContext> {
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFunctionName, JsonNodeMarshallUnmarshallContext>,
+    PublicClassTesting<SpreadsheetFunctionName> {
 
     // toExpressionFunctionName ........................................................................................
 
@@ -127,10 +128,5 @@ final public class SpreadsheetFunctionNameTest implements NameTesting2<Spreadshe
     @Override
     public Class<SpreadsheetFunctionName> type() {
         return SpreadsheetFunctionName.class;
-    }
-
-    @Override
-    public JavaVisibility typeVisibility() {
-        return JavaVisibility.PUBLIC;
     }
 }
