@@ -21,7 +21,7 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.ToStringTesting;
 import walkingkooka.compare.ComparableTesting2;
 import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
-import walkingkooka.reflect.ClassTesting2;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class SpreadsheetLabelMappingTest implements ClassTesting2<SpreadsheetLabelMapping>,
+public final class SpreadsheetLabelMappingTest implements PublicClassTesting<SpreadsheetLabelMapping>,
     ComparableTesting2<SpreadsheetLabelMapping>,
     HateosResourceTesting2<SpreadsheetLabelMapping, SpreadsheetLabelName, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting,
