@@ -36,7 +36,7 @@ import walkingkooka.text.CharSequences;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.List;
@@ -52,7 +52,7 @@ public final class SpreadsheetColumnOrRowSpreadsheetComparatorNamesTest implemen
     HasTextTesting,
     ToStringTesting,
     ParseStringTesting<SpreadsheetColumnOrRowSpreadsheetComparatorNames>,
-    JsonNodeMarshallerTesting2<SpreadsheetColumnOrRowSpreadsheetComparatorNames>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetColumnOrRowSpreadsheetComparatorNames>,
     TreePrintableTesting,
     ThrowableTesting {
 

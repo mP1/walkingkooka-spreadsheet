@@ -28,7 +28,7 @@ import walkingkooka.spreadsheet.value.HasSpreadsheetCellValueKindTesting;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.List;
@@ -40,7 +40,7 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
     HasCsvStringListTsvStringListTesting2<SpreadsheetFormulaList>,
     HasSpreadsheetCellValueKindTesting,
     HasTextTesting,
-    JsonNodeMarshallerTesting2<SpreadsheetFormulaList> {
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormulaList> {
 
     private final static SpreadsheetFormula SPREADSHEET_FORMULA1 = SpreadsheetFormula.EMPTY.setText("111");
 

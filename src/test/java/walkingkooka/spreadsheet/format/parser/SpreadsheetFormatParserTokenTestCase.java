@@ -24,7 +24,7 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.PublicStaticFactoryTesting;
 import walkingkooka.text.CharSequences;
 import walkingkooka.text.cursor.parser.ParserTokenTesting;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 
 import java.lang.reflect.Method;
 import java.util.Arrays;
@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public abstract class SpreadsheetFormatParserTokenTestCase<T extends SpreadsheetFormatParserToken> implements PublicClassTesting<T>,
     IsMethodTesting<T>,
-    JsonNodeMarshallerTesting2<T>,
+    JsonNodeMarshallerUnmarshallerTesting<T>,
     ParserTokenTesting<T> {
 
     SpreadsheetFormatParserTokenTestCase() {

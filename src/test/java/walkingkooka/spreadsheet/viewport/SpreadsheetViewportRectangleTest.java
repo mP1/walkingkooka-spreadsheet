@@ -30,7 +30,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -38,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetViewportRectangleTest implements PublicClassTesting<SpreadsheetViewportRectangle>,
     HashCodeEqualsDefinedTesting2<SpreadsheetViewportRectangle>,
-    JsonNodeMarshallerTesting2<SpreadsheetViewportRectangle>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetViewportRectangle>,
     ParseStringTesting<SpreadsheetViewportRectangle>,
     ThrowableTesting,
     ToStringTesting,
@@ -543,7 +543,7 @@ public final class SpreadsheetViewportRectangleTest implements PublicClassTestin
         );
     }
 
-    // JsonNodeMarshallerTesting2.......................................................................................
+    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
 
     @Test
     public void testMarshall2() {

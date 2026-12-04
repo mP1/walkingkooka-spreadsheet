@@ -28,7 +28,7 @@ import walkingkooka.spreadsheet.value.HasSpreadsheetCellTesting;
 import walkingkooka.spreadsheet.value.HasSpreadsheetCellValueKindTesting;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.List;
@@ -40,7 +40,7 @@ public final class SpreadsheetFormatterSelectorListTest implements ImmutableList
     HasOptionalSpreadsheetFormatterSelectorTesting,
     HasSpreadsheetCellTesting,
     HasSpreadsheetCellValueKindTesting,
-    JsonNodeMarshallerTesting2<SpreadsheetFormatterSelectorList> {
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormatterSelectorList> {
 
     private final static SpreadsheetFormatterSelector SPREADSHEET_FORMATTER_SELECTOR1 = FORMATTER_SELECTOR;
     private final static SpreadsheetFormatterSelector SPREADSHEET_FORMATTER_SELECTOR2 = DIFFERENT_FORMATTER_SELECTOR;

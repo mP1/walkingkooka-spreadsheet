@@ -60,7 +60,7 @@ import walkingkooka.tree.expression.HasExpressionTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonPropertyName;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.patch.PatchableTesting;
 import walkingkooka.tree.text.HasTextNodeTesting;
@@ -111,7 +111,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
     HasTextTesting,
     HasValidationPromptValueTesting,
     HateosResourceTesting2<SpreadsheetCell, SpreadsheetCellReference>,
-    JsonNodeMarshallerTesting2<SpreadsheetCell>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCell>,
     ParseStringTesting<SpreadsheetCell>,
     PatchableTesting<SpreadsheetCell>,
     HasSpreadsheetMetadataTesting,

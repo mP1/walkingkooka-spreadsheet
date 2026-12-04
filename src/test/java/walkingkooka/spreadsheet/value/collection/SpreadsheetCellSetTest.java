@@ -32,7 +32,7 @@ import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Arrays;
@@ -43,7 +43,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<SpreadsheetCellSet, SpreadsheetCell>,
     TreePrintableTesting,
-    JsonNodeMarshallerTesting2<SpreadsheetCellSet>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellSet>,
     HasCsvStringListTesting,
     HasSpreadsheetCellTesting,
     HasSpreadsheetCellValueKindTesting,

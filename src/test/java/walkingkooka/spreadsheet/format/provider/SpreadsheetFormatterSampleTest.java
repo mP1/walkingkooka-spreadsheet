@@ -24,7 +24,7 @@ import walkingkooka.ToStringTesting;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.text.TextNode;
 
@@ -36,7 +36,7 @@ public final class SpreadsheetFormatterSampleTest implements HashCodeEqualsDefin
     PublicClassTesting<SpreadsheetFormatterSample>,
     ToStringTesting,
     TreePrintableTesting,
-    JsonNodeMarshallerTesting2<SpreadsheetFormatterSample> {
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormatterSample> {
 
     private final static String LABEL = "Label123";
 

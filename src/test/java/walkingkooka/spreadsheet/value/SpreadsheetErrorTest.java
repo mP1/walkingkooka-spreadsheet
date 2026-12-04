@@ -41,7 +41,7 @@ import walkingkooka.tree.expression.ExpressionFunctionName;
 import walkingkooka.tree.expression.ExpressionReference;
 import walkingkooka.tree.expression.FakeExpressionReference;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.validation.HasValidationPromptValueTesting;
 import walkingkooka.validation.ValidationCheckbox;
@@ -60,7 +60,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetErrorTest implements ParseStringTesting<SpreadsheetError>,
     PublicClassTesting<SpreadsheetError>,
     ComparableTesting2<SpreadsheetError>,
-    JsonNodeMarshallerTesting2<SpreadsheetError>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetError>,
     HasSpreadsheetErrorTesting,
     HasSpreadsheetErrorKindTesting,
     HasTextTesting,

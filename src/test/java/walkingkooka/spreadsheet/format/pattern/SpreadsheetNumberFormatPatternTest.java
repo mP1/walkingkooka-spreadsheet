@@ -999,7 +999,7 @@ public final class SpreadsheetNumberFormatPatternTest extends SpreadsheetFormatP
         return SpreadsheetNumberFormatPattern.class;
     }
 
-    // JsonNodeMarshallerTesting2.......................................................................................
+    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
 
     @Override
     public SpreadsheetNumberFormatPattern unmarshall(final JsonNode jsonNode,

@@ -22,11 +22,11 @@ import walkingkooka.net.header.LinkRelation;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 public final class SpreadsheetEngineEvaluationTest implements PublicClassTesting<SpreadsheetEngineEvaluation>,
-    JsonNodeMarshallerTesting2<SpreadsheetEngineEvaluation>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetEngineEvaluation>,
     ParseStringTesting<SpreadsheetEngineEvaluation> {
 
     // parse............................................................................................................
@@ -52,7 +52,7 @@ public final class SpreadsheetEngineEvaluationTest implements PublicClassTesting
         return SpreadsheetEngineEvaluation.parse(text);
     }
 
-    // JsonNodeMarshallerTesting2.......................................................................................
+    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
 
     @Test
     public void testUnmarshallStringUnknownFails() {
@@ -100,7 +100,7 @@ public final class SpreadsheetEngineEvaluationTest implements PublicClassTesting
         return SpreadsheetEngineEvaluation.class;
     }
 
-    // JsonNodeMarshallerTesting2.......................................................................................
+    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
 
     @Override
     public SpreadsheetEngineEvaluation createJsonNodeMarshallingValue() {
