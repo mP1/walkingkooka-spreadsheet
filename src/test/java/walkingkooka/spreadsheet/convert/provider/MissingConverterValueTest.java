@@ -388,6 +388,11 @@ public final class MissingConverterValueTest implements PublicClassTesting<Missi
     }
 
     @Override
+    public Class<MissingConverterValue> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

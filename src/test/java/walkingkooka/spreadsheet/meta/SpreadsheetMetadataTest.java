@@ -1628,6 +1628,11 @@ public final class SpreadsheetMetadataTest implements BinaryTextContextTesting,
     }
 
     @Override
+    public Class<SpreadsheetMetadata> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

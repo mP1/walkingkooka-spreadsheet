@@ -194,6 +194,11 @@ public final class MissingConverterSetTest implements ImmutableSortedSetTesting<
     }
 
     @Override
+    public Class<MissingConverterSet> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

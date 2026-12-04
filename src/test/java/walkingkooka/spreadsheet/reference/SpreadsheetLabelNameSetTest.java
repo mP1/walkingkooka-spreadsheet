@@ -190,6 +190,11 @@ public final class SpreadsheetLabelNameSetTest implements ImmutableSortedSetTest
     }
 
     @Override
+    public Class<SpreadsheetLabelNameSet> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

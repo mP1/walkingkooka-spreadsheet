@@ -88,6 +88,11 @@ public abstract class SpreadsheetColumnOrRowTestCase<T extends SpreadsheetColumn
     }
 
     @Override
+    public final Class<T> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public final JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

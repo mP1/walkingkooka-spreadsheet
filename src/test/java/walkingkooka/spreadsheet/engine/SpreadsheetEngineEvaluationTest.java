@@ -109,6 +109,11 @@ public final class SpreadsheetEngineEvaluationTest implements PublicClassTesting
     }
 
     @Override
+    public Class<SpreadsheetEngineEvaluation> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public SpreadsheetEngineEvaluation unmarshall(final JsonNode node,
                                                   final JsonNodeUnmarshallContext context) {
         return SpreadsheetEngineEvaluation.unmarshall(node, context);

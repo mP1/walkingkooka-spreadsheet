@@ -280,6 +280,11 @@ public class SpreadsheetFormatterSelectorTokenListTest implements ListTesting2<S
     }
 
     @Override
+    public Class<SpreadsheetFormatterSelectorTokenList> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

@@ -268,6 +268,11 @@ public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMapTest impleme
     }
 
     @Override
+    public Class<SpreadsheetCellReferenceToDecimalNumberSymbolsMap> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

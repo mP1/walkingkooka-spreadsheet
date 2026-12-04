@@ -693,6 +693,11 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
     }
 
     @Override
+    public Class<SpreadsheetViewport> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

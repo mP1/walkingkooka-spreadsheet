@@ -1575,6 +1575,11 @@ public final class SpreadsheetErrorTest implements ParseStringTesting<Spreadshee
     }
 
     @Override
+    public Class<SpreadsheetError> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public SpreadsheetError unmarshall(final JsonNode jsonNode,
                                        final JsonNodeUnmarshallContext context) {
         return SpreadsheetError.unmarshall(jsonNode, context);

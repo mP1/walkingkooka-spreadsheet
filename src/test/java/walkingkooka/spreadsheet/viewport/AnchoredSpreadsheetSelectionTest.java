@@ -407,6 +407,11 @@ public final class AnchoredSpreadsheetSelectionTest implements PublicClassTestin
     }
 
     @Override
+    public Class<AnchoredSpreadsheetSelection> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public AnchoredSpreadsheetSelection unmarshall(final JsonNode jsonNode,
                                                    final JsonNodeUnmarshallContext context) {
         return AnchoredSpreadsheetSelection.unmarshall(

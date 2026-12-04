@@ -237,6 +237,11 @@ public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMapTest im
     }
 
     @Override
+    public Class<SpreadsheetCellReferenceToSpreadsheetParserSelectorMap> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

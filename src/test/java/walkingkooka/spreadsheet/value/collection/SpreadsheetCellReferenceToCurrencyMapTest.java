@@ -236,6 +236,11 @@ public final class SpreadsheetCellReferenceToCurrencyMapTest implements MapTesti
     }
 
     @Override
+    public Class<SpreadsheetCellReferenceToCurrencyMap> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

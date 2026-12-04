@@ -446,6 +446,11 @@ public final class SpreadsheetCellListTest implements ImmutableListTesting<Sprea
     }
 
     @Override
+    public Class<SpreadsheetCellList> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public SpreadsheetCellList unmarshall(final JsonNode jsonNode,
                                           final JsonNodeUnmarshallContext context) {
         return SpreadsheetCellList.unmarshall(jsonNode, context);

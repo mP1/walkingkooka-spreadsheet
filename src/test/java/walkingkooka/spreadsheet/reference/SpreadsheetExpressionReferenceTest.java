@@ -142,6 +142,11 @@ public final class SpreadsheetExpressionReferenceTest implements PublicClassTest
     }
 
     @Override
+    public Class<SpreadsheetExpressionReference> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

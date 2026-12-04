@@ -289,6 +289,11 @@ public class SpreadsheetComparatorNameListTest implements ListTesting2<Spreadshe
     }
 
     @Override
+    public Class<SpreadsheetComparatorNameList> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
