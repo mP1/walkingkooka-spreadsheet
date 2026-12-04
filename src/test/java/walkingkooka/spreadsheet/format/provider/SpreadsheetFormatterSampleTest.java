@@ -300,7 +300,7 @@ public final class SpreadsheetFormatterSampleTest implements HashCodeEqualsDefin
 
     @Test
     public void testMarshallUnmarshall() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             this.createJsonNodeMarshallingValue()
         );
     }

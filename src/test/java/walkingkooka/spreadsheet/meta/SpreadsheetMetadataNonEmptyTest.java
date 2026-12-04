@@ -2491,7 +2491,7 @@ public final class SpreadsheetMetadataNonEmptyTest extends SpreadsheetMetadataTe
     }
 
     @Test
-    public void testMarshallRoundtrip() {
+    public void testMarshallUnmarshall() {
         final Map<SpreadsheetMetadataPropertyName<?>, Object> properties = Maps.ordered();
 
         properties.put(
@@ -2736,7 +2736,7 @@ public final class SpreadsheetMetadataNonEmptyTest extends SpreadsheetMetadataTe
             missing,
             () -> "Several properties are missing values in " + properties);
 
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetMetadataNonEmpty.with(
                 properties,
                 SpreadsheetMetadata.EMPTY

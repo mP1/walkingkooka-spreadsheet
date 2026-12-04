@@ -597,7 +597,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
 
     @Test
     public void testJsonMarshallCell() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             HOME.viewportRectangle(WIDTH, HEIGHT)
                 .viewport()
                 .setAnchoredSelection(
@@ -611,7 +611,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
 
     @Test
     public void testJsonMarshallCellRange() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             HOME.viewportRectangle(WIDTH, HEIGHT)
                 .viewport()
                 .setAnchoredSelection(
@@ -625,7 +625,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
 
     @Test
     public void testJsonMarshallColumn() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             HOME.viewportRectangle(WIDTH, HEIGHT)
                 .viewport()
                 .setAnchoredSelection(
@@ -638,7 +638,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
 
     @Test
     public void testJsonMarshallColumnRange() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             HOME.viewportRectangle(WIDTH, HEIGHT)
                 .viewport()
                 .setAnchoredSelection(
@@ -652,7 +652,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
 
     @Test
     public void testJsonMarshallRow() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             HOME.viewportRectangle(WIDTH, HEIGHT)
                 .viewport()
                 .setAnchoredSelection(
@@ -665,7 +665,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
 
     @Test
     public void testJsonMarshallRowRange() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             HOME.viewportRectangle(WIDTH, HEIGHT)
                 .viewport()
                 .setAnchoredSelection(

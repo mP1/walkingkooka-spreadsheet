@@ -1546,8 +1546,8 @@ public final class SpreadsheetErrorTest implements ParseStringTesting<Spreadshee
     }
 
     @Test
-    public void testMarshallRoundtripKindMessageValue() {
-        this.marshallRoundTripTwiceAndCheck(
+    public void testMarshallUnmarshallKindMessageValue() {
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetError.selectionNotFound(
                 SpreadsheetSelection.A1
             )
@@ -1555,15 +1555,15 @@ public final class SpreadsheetErrorTest implements ParseStringTesting<Spreadshee
     }
 
     @Test
-    public void testMarshallRoundtripKindMessage() {
-        this.marshallRoundTripTwiceAndCheck(
+    public void testMarshallUnmarshallKindMessage() {
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetErrorKind.DIV0.setMessage("Divide by zero")
         );
     }
 
     @Test
-    public void testMarshallRoundtripOnlyKind() {
-        this.marshallRoundTripTwiceAndCheck(
+    public void testMarshallUnmarshallOnlyKind() {
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetErrorKind.ERROR.spreadsheetError()
         );
     }

@@ -354,7 +354,7 @@ public final class AnchoredSpreadsheetSelectionTest implements PublicClassTestin
 
     @Test
     public void testJsonMarshallCell() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetSelection.parseCell("B2")
                 .setDefaultAnchor()
         );
@@ -362,7 +362,7 @@ public final class AnchoredSpreadsheetSelectionTest implements PublicClassTestin
 
     @Test
     public void testJsonMarshallCellRange() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetSelection.parseCellRange("B2:C3")
                 .setAnchor(SpreadsheetViewportAnchor.TOP_LEFT)
         );
@@ -370,7 +370,7 @@ public final class AnchoredSpreadsheetSelectionTest implements PublicClassTestin
 
     @Test
     public void testJsonMarshallColumn() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetSelection.parseColumn("B")
                 .setDefaultAnchor()
         );
@@ -378,7 +378,7 @@ public final class AnchoredSpreadsheetSelectionTest implements PublicClassTestin
 
     @Test
     public void testJsonMarshallColumnRange() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetSelection.parseColumnRange("B:C")
                 .setAnchor(SpreadsheetViewportAnchor.LEFT)
         );
@@ -386,7 +386,7 @@ public final class AnchoredSpreadsheetSelectionTest implements PublicClassTestin
 
     @Test
     public void testJsonMarshallRow() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetSelection.parseColumn("B")
                 .setDefaultAnchor()
         );
@@ -394,7 +394,7 @@ public final class AnchoredSpreadsheetSelectionTest implements PublicClassTestin
 
     @Test
     public void testJsonMarshallRowRange() {
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetSelection.parseRowRange("12:34")
                 .setAnchor(SpreadsheetViewportAnchor.TOP)
         );

@@ -116,17 +116,17 @@ public final class SpreadsheetExpressionReferenceTest implements PublicClassTest
 
     @Test
     public void testJsonRoundtripCellReference() {
-        this.marshallRoundTripTwiceAndCheck(SpreadsheetSelection.A1);
+        this.marshallUnmarshallTwiceAndCheck(SpreadsheetSelection.A1);
     }
 
     @Test
     public void testJsonRoundtripLabel() {
-        this.marshallRoundTripTwiceAndCheck(SpreadsheetSelection.labelName("Label123"));
+        this.marshallUnmarshallTwiceAndCheck(SpreadsheetSelection.labelName("Label123"));
     }
 
     @Test
     public void testJsonRoundtripRange() {
-        this.marshallRoundTripTwiceAndCheck(SpreadsheetSelection.parseCellRange("B2:C3"));
+        this.marshallUnmarshallTwiceAndCheck(SpreadsheetSelection.parseCellRange("B2:C3"));
     }
 
     @Override

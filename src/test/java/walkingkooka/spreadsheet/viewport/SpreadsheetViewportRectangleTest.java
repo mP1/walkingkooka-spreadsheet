@@ -578,8 +578,8 @@ public final class SpreadsheetViewportRectangleTest implements PublicClassTestin
     }
 
     @Test
-    public void testMarshallRoundtrip() {
-        this.marshallRoundTripTwiceAndCheck(
+    public void testMarshallUnmarshall() {
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetViewportRectangle.with(
                 HOME,
                 30.5,
@@ -590,8 +590,8 @@ public final class SpreadsheetViewportRectangleTest implements PublicClassTestin
 
     @Test
     @Override
-    public void testMarshallRoundtripTwice() {
-        this.marshallRoundTripTwiceAndCheck(this.createJsonNodeMarshallingValue());
+    public void testMarshallUnmarshallTwice() {
+        this.marshallUnmarshallTwiceAndCheck(this.createJsonNodeMarshallingValue());
     }
 
     @Test

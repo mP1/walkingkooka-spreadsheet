@@ -174,13 +174,13 @@ public final class SpreadsheetIdTest implements PublicClassTesting<SpreadsheetId
     }
 
     @Test
-    public void testMarshallJsonNodeUnmarshallRoundtrip() {
-        this.marshallRoundTripTwiceAndCheck(SpreadsheetId.with(VALUE));
+    public void testMarshallJsonNodeUnmarshallUnmarshall() {
+        this.marshallUnmarshallTwiceAndCheck(SpreadsheetId.with(VALUE));
     }
 
     @Test
-    public void testMarshallJsonNodeUnmarshallRoundtrip2() {
-        this.marshallRoundTripTwiceAndCheck(
+    public void testMarshallJsonNodeUnmarshallUnmarshall2() {
+        this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetId.with(0xabcd)
         );
     }

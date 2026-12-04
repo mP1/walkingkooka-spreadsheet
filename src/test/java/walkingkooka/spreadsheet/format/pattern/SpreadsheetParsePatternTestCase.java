@@ -930,7 +930,7 @@ public abstract class SpreadsheetParsePatternTestCase<P extends SpreadsheetParse
             second
         );
 
-        this.marshallRoundTripTwiceAndCheck(
+        this.marshallUnmarshallTwiceAndCheck(
             this.createPattern(
                 ParserTokens.sequence(
                     tokens,
