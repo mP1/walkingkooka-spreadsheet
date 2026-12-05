@@ -1081,7 +1081,7 @@ public abstract class SpreadsheetMetadataTestCase<T extends SpreadsheetMetadata>
     // json.............................................................................................................
 
     @Test
-    public final void testRoundtripWithDefaults() {
+    public final void testMarshallUnmarshallWithDefaults() {
         final SpreadsheetMetadata metadata = this.createObject();
         final SpreadsheetMetadata notEmptyDefaults = SpreadsheetMetadata.EMPTY
             .set(SpreadsheetMetadataPropertyName.LOCALE, Locale.ENGLISH);
