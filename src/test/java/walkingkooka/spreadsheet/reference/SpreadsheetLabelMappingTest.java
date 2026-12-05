@@ -82,8 +82,8 @@ public final class SpreadsheetLabelMappingTest implements PublicClassTesting<Spr
     @Test
     public void testWith() {
         final SpreadsheetLabelMapping mapping = this.createObject();
-        this.checkLabel(mapping, LABEL);
-        this.checkReference(mapping, REFERENCE);
+        this.labelAndCheck(mapping, LABEL);
+        this.referenceAndCheck(mapping, REFERENCE);
     }
 
     // setLabel.......................................................................................................
@@ -121,8 +121,8 @@ public final class SpreadsheetLabelMappingTest implements PublicClassTesting<Spr
         final SpreadsheetLabelMapping different = mapping.setLabel(differentLabel);
 
         assertNotSame(mapping, different);
-        this.checkLabel(different, differentLabel);
-        this.checkReference(different, REFERENCE);
+        this.labelAndCheck(different, differentLabel);
+        this.referenceAndCheck(different, REFERENCE);
     }
 
     // setReference.....................................................................................................
@@ -166,8 +166,8 @@ public final class SpreadsheetLabelMappingTest implements PublicClassTesting<Spr
         final SpreadsheetLabelMapping different = mapping.setReference(differentTarget);
 
         assertNotSame(mapping, different);
-        this.checkLabel(different, LABEL);
-        this.checkReference(different, differentTarget);
+        this.labelAndCheck(different, LABEL);
+        this.referenceAndCheck(different, differentTarget);
     }
 
     // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
@@ -422,8 +422,8 @@ public final class SpreadsheetLabelMappingTest implements PublicClassTesting<Spr
 
     // helpers...............................................................................................
 
-    private void checkLabel(final SpreadsheetLabelMapping mapping,
-                            final SpreadsheetLabelName label) {
+    private void labelAndCheck(final SpreadsheetLabelMapping mapping,
+                               final SpreadsheetLabelName label) {
         this.checkEquals(
             label,
             mapping.label(),
@@ -431,8 +431,8 @@ public final class SpreadsheetLabelMappingTest implements PublicClassTesting<Spr
         );
     }
 
-    private void checkReference(final SpreadsheetLabelMapping mapping,
-                                final SpreadsheetExpressionReference reference) {
+    private void referenceAndCheck(final SpreadsheetLabelMapping mapping,
+                                   final SpreadsheetExpressionReference reference) {
         this.checkEquals(
             reference,
             mapping.reference(),
