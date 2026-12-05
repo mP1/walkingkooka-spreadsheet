@@ -28,8 +28,12 @@ import walkingkooka.spreadsheet.reference.SpreadsheetReferenceKind;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Optional;
 
@@ -38,6 +42,8 @@ public abstract class SpreadsheetColumnOrRowTestCase<T extends SpreadsheetColumn
     implements PublicClassTesting<T>,
     HashCodeEqualsDefinedTesting2<T>,
     HasSpreadsheetReferenceTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<T, JsonNodeMarshallContext>, T, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<T>,
     JsonNodeMarshallerUnmarshallerTesting<T, JsonNodeMarshallUnmarshallContext>,
     ToStringTesting,
     TreePrintableTesting {

@@ -23,6 +23,8 @@ import walkingkooka.spreadsheet.reference.SpreadsheetColumnReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetReferenceKind;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContexts;
 import walkingkooka.tree.json.patch.PatchableTesting;
@@ -266,7 +268,13 @@ public final class SpreadsheetColumnTest extends SpreadsheetColumnOrRowTestCase<
         return SpreadsheetColumn.class;
     }
 
-    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
+    // Json.............................................................................................................
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetColumn, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetColumn spreadsheetColumn,
+                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetColumn);
+    }
 
     @Override
     public SpreadsheetColumn unmarshall(final JsonNode jsonNode,

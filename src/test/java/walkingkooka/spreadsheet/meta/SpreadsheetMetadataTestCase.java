@@ -54,8 +54,12 @@ import walkingkooka.text.CharSequences;
 import walkingkooka.text.HasText;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.tree.text.TextStyle;
 import walkingkooka.tree.text.TextStylePropertyName;
 import walkingkooka.tree.text.WordWrap;
@@ -79,6 +83,8 @@ public abstract class SpreadsheetMetadataTestCase<T extends SpreadsheetMetadata>
     HasOptionalNameTesting,
     HashCodeEqualsDefinedTesting2<T>,
     HateosResourceTesting2<T, SpreadsheetId, JsonNodeMarshallUnmarshallContext>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<T, JsonNodeMarshallContext>, T, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<T>,
     LocaleContextTesting,
     MediaTypeDetectorTesting,
     PackagePrivateClassTesting<T>,
@@ -1081,7 +1087,15 @@ public abstract class SpreadsheetMetadataTestCase<T extends SpreadsheetMetadata>
             .set(SpreadsheetMetadataPropertyName.LOCALE, Locale.ENGLISH);
         final SpreadsheetMetadata withDefaults = metadata.setDefaults(notEmptyDefaults);
 
-        this.marshallUnmarshallTwiceAndCheck(withDefaults);
+        this.marshallUnmarshallTwiceAndCheck(
+            (T)withDefaults
+        );
+    }
+
+    @Override
+    public JsonNodeMarshaller<T, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final T spreadsheetMetadata,
+                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetMetadata);
     }
 
     @Override
@@ -1096,6 +1110,11 @@ public abstract class SpreadsheetMetadataTestCase<T extends SpreadsheetMetadata>
     @Override
     public final T createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public final Class<T> jsonNodeMarshallingValueType() {
+        return this.type();
     }
 
     @Override

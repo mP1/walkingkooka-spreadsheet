@@ -25,9 +25,13 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
 
@@ -36,6 +40,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetParserSelectorListTest implements ImmutableListTesting<SpreadsheetParserSelectorList, SpreadsheetParserSelector>,
     HasCsvStringListTsvStringListTesting2<SpreadsheetParserSelectorList>,
     HasOptionalSpreadsheetParserSelectorTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetParserSelectorList, JsonNodeMarshallContext>, SpreadsheetParserSelectorList, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<SpreadsheetParserSelectorList>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetParserSelectorList, JsonNodeMarshallUnmarshallContext> {
 
     // fromStringLikeList................................................................................................
@@ -223,6 +229,12 @@ public final class SpreadsheetParserSelectorListTest implements ImmutableListTes
                 .concat(DIFFERENT_PARSER_SELECTOR),
             "\"parser-selector-111,,different-parser-selector-222\""
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetParserSelectorList, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetParserSelectorList spreadsheetParserSelectorList,
+                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetParserSelectorList);
     }
 
     @Override

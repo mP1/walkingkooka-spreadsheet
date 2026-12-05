@@ -24,9 +24,13 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.tree.text.TextNode;
 
 import java.util.List;
@@ -37,6 +41,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class SpreadsheetFormatterSampleListTest implements ListTesting2<SpreadsheetFormatterSampleList, SpreadsheetFormatterSample>,
     PublicClassTesting<SpreadsheetFormatterSampleList>,
     ImmutableListTesting<SpreadsheetFormatterSampleList, SpreadsheetFormatterSample>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetFormatterSampleList, JsonNodeMarshallContext>, SpreadsheetFormatterSampleList, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<SpreadsheetFormatterSampleList>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormatterSampleList, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting {
 
@@ -264,6 +270,12 @@ public class SpreadsheetFormatterSampleListTest implements ListTesting2<Spreadsh
                 "]",
             this.createList()
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetFormatterSampleList, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetFormatterSampleList spreadsheetFormatterSampleList,
+                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetFormatterSampleList);
     }
 
     @Override

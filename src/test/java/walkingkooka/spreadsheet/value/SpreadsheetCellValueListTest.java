@@ -23,9 +23,13 @@ import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.tree.expression.HasExpressionNumberKindTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -34,6 +38,8 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
     IteratorTesting,
     HasExpressionNumberKindTesting,
     HasSpreadsheetCellValueKindTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellValueList, JsonNodeMarshallContext>, SpreadsheetCellValueList, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<SpreadsheetCellValueList>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellValueList, JsonNodeMarshallUnmarshallContext> {
 
     private final static Object VALUE1 = "111";
@@ -282,6 +288,12 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
                 "  }\n" +
                 "]"
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetCellValueList, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetCellValueList spreadsheetCellValueList,
+                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetCellValueList);
     }
 
     @Override

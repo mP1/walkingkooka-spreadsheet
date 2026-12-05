@@ -24,9 +24,13 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.SortedSet;
 
@@ -36,6 +40,8 @@ public final class SpreadsheetExpressionReferenceSetTest implements ImmutableSor
     HasTextTesting,
     ParseStringTesting<SpreadsheetExpressionReferenceSet>,
     TreePrintableTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetExpressionReferenceSet, JsonNodeMarshallContext>, SpreadsheetExpressionReferenceSet, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<SpreadsheetExpressionReferenceSet>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetExpressionReferenceSet, JsonNodeMarshallUnmarshallContext> {
 
     @Test
@@ -199,6 +205,12 @@ public final class SpreadsheetExpressionReferenceSetTest implements ImmutableSor
             "\"A1,$B$2,Label3\"",
             this.createJsonNodeMarshallingValue()
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetExpressionReferenceSet, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetExpressionReferenceSet set,
+                final JsonNodeMarshallContext context) -> context.marshall(set);
     }
 
     @Override

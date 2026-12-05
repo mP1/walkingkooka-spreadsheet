@@ -24,9 +24,13 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 
@@ -34,6 +38,8 @@ public final class SpreadsheetRowReferenceSetTest implements ImmutableSortedSetT
     HasTextTesting,
     ParseStringTesting<SpreadsheetRowReferenceSet>,
     TreePrintableTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetRowReferenceSet, JsonNodeMarshallContext>, SpreadsheetRowReferenceSet, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<SpreadsheetRowReferenceSet>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetRowReferenceSet, JsonNodeMarshallUnmarshallContext> {
 
     @Test
@@ -163,6 +169,12 @@ public final class SpreadsheetRowReferenceSetTest implements ImmutableSortedSetT
             this.createJsonNodeMarshallingValue(),
             "\"1,$2\""
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetRowReferenceSet, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetRowReferenceSet spreadsheetRowReferenceSet,
+                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetRowReferenceSet);
     }
 
     @Override

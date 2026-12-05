@@ -37,6 +37,8 @@ import walkingkooka.tree.expression.ExpressionNumber;
 import walkingkooka.tree.expression.ExpressionNumberKind;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonString;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.math.BigDecimal;
@@ -1110,7 +1112,13 @@ public final class SpreadsheetNumberFormatPatternTest extends SpreadsheetFormatP
         return SpreadsheetNumberFormatPattern.class;
     }
 
-    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
+    // Json.............................................................................................................
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetNumberFormatPattern, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetNumberFormatPattern pattern,
+                final JsonNodeMarshallContext context) -> context.marshall(pattern);
+    }
 
     @Override
     public SpreadsheetNumberFormatPattern unmarshall(final JsonNode jsonNode,
