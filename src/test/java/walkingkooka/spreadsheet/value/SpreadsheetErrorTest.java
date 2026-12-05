@@ -41,9 +41,13 @@ import walkingkooka.tree.expression.ExpressionFunctionName;
 import walkingkooka.tree.expression.ExpressionReference;
 import walkingkooka.tree.expression.FakeExpressionReference;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.validation.HasValidationPromptValueTesting;
 import walkingkooka.validation.ValidationCheckbox;
 import walkingkooka.validation.ValidationChoice;
@@ -61,6 +65,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetErrorTest implements ParseStringTesting<SpreadsheetError>,
     PublicClassTesting<SpreadsheetError>,
     ComparableTesting2<SpreadsheetError>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetError, JsonNodeMarshallContext>, SpreadsheetError, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<SpreadsheetError>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetError, JsonNodeMarshallUnmarshallContext>,
     HasSpreadsheetErrorTesting,
     HasSpreadsheetErrorKindTesting,
@@ -1567,6 +1573,12 @@ public final class SpreadsheetErrorTest implements ParseStringTesting<Spreadshee
         this.marshallUnmarshallTwiceAndCheck(
             SpreadsheetErrorKind.ERROR.spreadsheetError()
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetError, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetError spreadsheetError,
+                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetError);
     }
 
     @Override

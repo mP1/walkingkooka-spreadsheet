@@ -28,8 +28,12 @@ import walkingkooka.tree.expression.Expression;
 import walkingkooka.tree.expression.ExpressionEvaluationContext;
 import walkingkooka.tree.expression.ExpressionNumberKind;
 import walkingkooka.tree.expression.FakeExpressionEvaluationContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.lang.reflect.Method;
 import java.util.Arrays;
@@ -38,6 +42,8 @@ import java.util.function.Predicate;
 
 public abstract class SpreadsheetFormulaParserTokenTestCase<T extends SpreadsheetFormulaParserToken> implements PublicClassTesting<T>,
     IsMethodTesting<T>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<T, JsonNodeMarshallContext>, T, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<T>,
     JsonNodeMarshallerUnmarshallerTesting<T, JsonNodeMarshallUnmarshallContext>,
     ParserTokenTesting<T> {
 
@@ -224,6 +230,12 @@ public abstract class SpreadsheetFormulaParserTokenTestCase<T extends Spreadshee
     }
 
     // Json.............................................................................................................
+
+    @Override
+    public final JsonNodeMarshaller<T, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final T token,
+                final JsonNodeMarshallContext context) -> context.marshall(token);
+    }
 
     @Override
     public final T createJsonNodeMarshallingValue() {

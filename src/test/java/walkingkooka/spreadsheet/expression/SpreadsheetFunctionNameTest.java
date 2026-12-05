@@ -22,11 +22,17 @@ import walkingkooka.naming.NameTesting2;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.CaseSensitivity;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 final public class SpreadsheetFunctionNameTest implements NameTesting2<SpreadsheetFunctionName, SpreadsheetFunctionName>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetFunctionName, JsonNodeMarshallContext>, SpreadsheetFunctionName, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<SpreadsheetFunctionName>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFunctionName, JsonNodeMarshallUnmarshallContext>,
     PublicClassTesting<SpreadsheetFunctionName> {
 
@@ -106,6 +112,12 @@ final public class SpreadsheetFunctionNameTest implements NameTesting2<Spreadshe
     }
 
     // Json.............................................................................................................
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetFunctionName, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetFunctionName spreadsheetFunctionName,
+                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetFunctionName);
+    }
 
     @Override
     public SpreadsheetFunctionName unmarshall(final JsonNode from,

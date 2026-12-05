@@ -55,6 +55,8 @@ import walkingkooka.tree.expression.convert.TreeConverterContexts;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonString;
 import walkingkooka.tree.json.convert.JsonNodeConverterContexts;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.math.BigDecimal;
@@ -1455,7 +1457,13 @@ public final class SpreadsheetNumberParsePatternTest extends SpreadsheetParsePat
         return SpreadsheetNumberParsePattern.class;
     }
 
-    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
+    // Json.............................................................................................................
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetNumberParsePattern, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetNumberParsePattern pattern,
+                final JsonNodeMarshallContext context) -> context.marshall(pattern);
+    }
 
     @Override
     public SpreadsheetNumberParsePattern unmarshall(final JsonNode jsonNode,

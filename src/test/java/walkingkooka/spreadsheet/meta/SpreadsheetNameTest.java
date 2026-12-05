@@ -25,12 +25,18 @@ import walkingkooka.net.UrlFragment;
 import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.text.CaseSensitivity;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 public final class SpreadsheetNameTest implements NameTesting2<SpreadsheetName, SpreadsheetName>,
     ComparableTesting2<SpreadsheetName>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetName, JsonNodeMarshallContext>, SpreadsheetName, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<SpreadsheetName>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetName, JsonNodeMarshallUnmarshallContext>,
     ToStringTesting {
 
@@ -181,7 +187,13 @@ public final class SpreadsheetNameTest implements NameTesting2<SpreadsheetName, 
         return SpreadsheetName.class;
     }
 
-    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
+    // Json.............................................................................................................
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetName, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetName spreadsheetName,
+                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetName);
+    }
 
     @Override
     public SpreadsheetName createJsonNodeMarshallingValue() {

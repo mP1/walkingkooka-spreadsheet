@@ -25,8 +25,12 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -35,6 +39,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetLabelMappingTest implements PublicClassTesting<SpreadsheetLabelMapping>,
     ComparableTesting2<SpreadsheetLabelMapping>,
     HateosResourceTesting2<SpreadsheetLabelMapping, SpreadsheetLabelName, JsonNodeMarshallUnmarshallContext>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetLabelMapping, JsonNodeMarshallContext>, SpreadsheetLabelMapping, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<SpreadsheetLabelMapping>,
     ThrowableTesting,
     TreePrintableTesting,
     ToStringTesting {
@@ -209,6 +215,12 @@ public final class SpreadsheetLabelMappingTest implements PublicClassTesting<Spr
     }
 
     @Override
+    public JsonNodeMarshaller<SpreadsheetLabelMapping, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetLabelMapping spreadsheetLabelMapping,
+                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetLabelMapping);
+    }
+
+    @Override
     public SpreadsheetLabelMapping unmarshall(final JsonNode node,
                                               final JsonNodeUnmarshallContext context) {
         return SpreadsheetLabelMapping.unmarshall(
@@ -220,6 +232,11 @@ public final class SpreadsheetLabelMappingTest implements PublicClassTesting<Spr
     @Override
     public SpreadsheetLabelMapping createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public Class<SpreadsheetLabelMapping> jsonNodeMarshallingValueType() {
+        return this.type();
     }
 
     @Override

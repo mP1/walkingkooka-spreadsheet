@@ -24,9 +24,13 @@ import walkingkooka.ToStringTesting;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.tree.text.TextNode;
 
 import static org.junit.jupiter.api.Assertions.assertNotSame;
@@ -37,6 +41,8 @@ public final class SpreadsheetFormatterSampleTest implements HashCodeEqualsDefin
     PublicClassTesting<SpreadsheetFormatterSample>,
     ToStringTesting,
     TreePrintableTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetFormatterSample, JsonNodeMarshallContext>, SpreadsheetFormatterSample, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<SpreadsheetFormatterSample>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormatterSample, JsonNodeMarshallUnmarshallContext> {
 
     private final static String LABEL = "Label123";
@@ -304,6 +310,12 @@ public final class SpreadsheetFormatterSampleTest implements HashCodeEqualsDefin
         this.marshallUnmarshallTwiceAndCheck(
             this.createJsonNodeMarshallingValue()
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetFormatterSample, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetFormatterSample spreadsheetFormatterSample,
+                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetFormatterSample);
     }
 
     @Override

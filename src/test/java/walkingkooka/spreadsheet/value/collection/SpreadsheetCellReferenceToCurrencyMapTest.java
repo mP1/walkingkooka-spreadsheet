@@ -27,9 +27,13 @@ import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Currency;
 import java.util.Iterator;
@@ -42,6 +46,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetCellReferenceToCurrencyMapTest implements MapTesting2<SpreadsheetCellReferenceToCurrencyMap, SpreadsheetCellReference, Optional<Currency>>,
     PublicClassTesting<SpreadsheetCellReferenceToCurrencyMap>,
     HasCurrencyTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellReferenceToCurrencyMap, JsonNodeMarshallContext>, SpreadsheetCellReferenceToCurrencyMap, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<SpreadsheetCellReferenceToCurrencyMap>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToCurrencyMap, JsonNodeMarshallUnmarshallContext>,
     HasUrlFragmentTesting {
 
@@ -219,6 +225,12 @@ public final class SpreadsheetCellReferenceToCurrencyMapTest implements MapTesti
                 "}",
             this.createMap()
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetCellReferenceToCurrencyMap, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetCellReferenceToCurrencyMap map,
+                final JsonNodeMarshallContext context) -> context.marshall(map);
     }
 
     @Override

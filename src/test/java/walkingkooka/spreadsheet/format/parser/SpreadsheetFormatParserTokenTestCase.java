@@ -24,8 +24,12 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.PublicStaticFactoryTesting;
 import walkingkooka.text.CharSequences;
 import walkingkooka.text.cursor.parser.ParserTokenTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.lang.reflect.Method;
 import java.util.Arrays;
@@ -36,6 +40,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public abstract class SpreadsheetFormatParserTokenTestCase<T extends SpreadsheetFormatParserToken> implements PublicClassTesting<T>,
     IsMethodTesting<T>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<T, JsonNodeMarshallContext>, T, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<T>,
     JsonNodeMarshallerUnmarshallerTesting<T, JsonNodeMarshallUnmarshallContext>,
     ParserTokenTesting<T> {
 
@@ -211,6 +217,12 @@ public abstract class SpreadsheetFormatParserTokenTestCase<T extends Spreadsheet
     }
 
     // json.............................................................................................................
+
+    @Override
+    public final JsonNodeMarshaller<T, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final T token,
+                final JsonNodeMarshallContext context) -> context.marshall(token);
+    }
 
     @Override
     public final T createJsonNodeMarshallingValue() {

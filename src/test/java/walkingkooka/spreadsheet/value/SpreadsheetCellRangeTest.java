@@ -38,9 +38,13 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
 
@@ -58,6 +62,8 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     HashCodeEqualsDefinedTesting2<SpreadsheetCellRange>,
     HasSpreadsheetMetadataTesting,
     HasSpreadsheetCellValueKindTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellRange, JsonNodeMarshallContext>, SpreadsheetCellRange, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<SpreadsheetCellRange>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellRange, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting,
     TreePrintableTesting,
@@ -2365,6 +2371,12 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 "  }\n" +
                 "}"
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetCellRange, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetCellRange spreadsheetCellRange,
+                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetCellRange);
     }
 
     @Override

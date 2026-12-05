@@ -30,15 +30,21 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetViewportRectangleTest implements PublicClassTesting<SpreadsheetViewportRectangle>,
     HashCodeEqualsDefinedTesting2<SpreadsheetViewportRectangle>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetViewportRectangle, JsonNodeMarshallContext>, SpreadsheetViewportRectangle, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<SpreadsheetViewportRectangle>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetViewportRectangle, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<SpreadsheetViewportRectangle>,
     ThrowableTesting,
@@ -629,6 +635,12 @@ public final class SpreadsheetViewportRectangleTest implements PublicClassTestin
                 40
             )
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetViewportRectangle, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetViewportRectangle color,
+                final JsonNodeMarshallContext context) -> context.marshall(color);
     }
 
     @Override

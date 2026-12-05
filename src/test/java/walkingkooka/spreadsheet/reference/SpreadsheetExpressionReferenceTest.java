@@ -21,11 +21,17 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.tree.expression.function.ExpressionFunctionParameterName;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 public final class SpreadsheetExpressionReferenceTest implements PublicClassTesting<SpreadsheetExpressionReference>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetExpressionReference, JsonNodeMarshallContext>, SpreadsheetExpressionReference, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<SpreadsheetExpressionReference>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetExpressionReference, JsonNodeMarshallUnmarshallContext> {
 
     // testParameterName...............................................................................................
@@ -128,6 +134,12 @@ public final class SpreadsheetExpressionReferenceTest implements PublicClassTest
     @Test
     public void testJsonRoundtripRange() {
         this.marshallUnmarshallTwiceAndCheck(SpreadsheetSelection.parseCellRange("B2:C3"));
+    }
+
+    @Override
+    public JsonNodeMarshaller<SpreadsheetExpressionReference, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final SpreadsheetExpressionReference spreadsheetExpressionReference,
+                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetExpressionReference);
     }
 
     @Override
