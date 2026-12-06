@@ -51,8 +51,7 @@ import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
@@ -71,7 +70,7 @@ public abstract class SpreadsheetSelectionTestCase<S extends SpreadsheetSelectio
     HasUrlFragmentTesting,
     HasTextTesting,
     HasNotFoundTextTesting,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<S, JsonNodeMarshallContext>, S, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<S, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<S>,
     JsonNodeMarshallerUnmarshallerTesting<S, JsonNodeMarshallUnmarshallContext>,
     IsMethodTesting<S>,
@@ -2185,12 +2184,11 @@ public abstract class SpreadsheetSelectionTestCase<S extends SpreadsheetSelectio
         );
     }
 
-    // JsonNodeTesting..................................................................................................
+    // Json.............................................................................................................
 
     @Override
-    public final JsonNodeMarshaller<S, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final S selection,
-                final JsonNodeMarshallContext context) -> context.marshall(selection);
+    public final S createJsonMarshallable() {
+        return this.createSelection();
     }
 
     @Override
