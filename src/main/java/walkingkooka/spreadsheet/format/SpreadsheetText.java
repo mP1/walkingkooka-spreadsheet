@@ -30,6 +30,7 @@ import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.text.HasTextNode;
 import walkingkooka.tree.text.TextNode;
@@ -44,6 +45,7 @@ import java.util.Optional;
  */
 public final class SpreadsheetText implements HasText,
     HasTextNode,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable,
     UsesToStringBuilder {
 
@@ -194,7 +196,10 @@ public final class SpreadsheetText implements HasText,
             .setColor(Optional.ofNullable(color));
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         JsonObject object = JsonNode.object();
 
         final Optional<Color> color = this.color;
