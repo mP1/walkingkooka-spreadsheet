@@ -39,6 +39,7 @@ import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.MissingPropertyJsonNodeException;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.List;
@@ -56,6 +57,7 @@ import java.util.stream.Collectors;
  */
 public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
     HasValue<Map<SpreadsheetCellReference, Object>>,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable {
 
     public static SpreadsheetCellRange with(final SpreadsheetCellRangeReference range) {
@@ -628,7 +630,10 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         final SpreadsheetCellValueKind kind = this.spreadsheetCellValueKind;
         final boolean isCell = SpreadsheetCellValueKind.CELL.equals(kind);
 
