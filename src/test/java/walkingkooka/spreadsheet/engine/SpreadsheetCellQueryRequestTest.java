@@ -41,7 +41,6 @@ import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
@@ -797,9 +796,8 @@ public final class SpreadsheetCellQueryRequestTest implements HasUrlFragmentTest
     // json.............................................................................................................
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellQueryRequest, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final SpreadsheetCellQueryRequest spreadsheetCellQueryRequest,
-                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetCellQueryRequest);
+    public SpreadsheetCellQueryRequest createJsonMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
