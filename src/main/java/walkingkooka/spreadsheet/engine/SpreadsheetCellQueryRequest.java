@@ -38,6 +38,7 @@ import walkingkooka.text.cursor.parser.StringParserToken;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.validation.ValueType;
 
@@ -51,7 +52,8 @@ import java.util.OptionalInt;
  */
 public final class SpreadsheetCellQueryRequest implements HasUrlFragment,
     CanBeEmpty,
-    HasText {
+    HasText,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     /**
      * Parses the given text into a {@link SpreadsheetCellQueryRequest}.
@@ -607,7 +609,10 @@ public final class SpreadsheetCellQueryRequest implements HasUrlFragment,
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshall(this.text());
     }
 
