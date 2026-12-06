@@ -27,6 +27,7 @@ import walkingkooka.tree.json.JsonNodeException;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallException;
 import walkingkooka.visit.Visiting;
@@ -1861,7 +1862,7 @@ public abstract class SpreadsheetFormatParserToken implements ParserToken {
 
     private static <T extends SpreadsheetFormatParserToken> void register(final Class<T> type,
                                                                           final BiFunction<JsonNode, JsonNodeUnmarshallContext, T> from,
-                                                                          final BiFunction<T, JsonNodeMarshallContext, JsonNode> to) {
+                                                                          final JsonNodeMarshaller<T, JsonNodeMarshallContext> to) {
         JsonNodeContext.register(
             JsonNodeContext.computeTypeName(type),
             from,
