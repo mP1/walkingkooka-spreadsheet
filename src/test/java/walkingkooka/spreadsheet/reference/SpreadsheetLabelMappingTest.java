@@ -189,19 +189,19 @@ public final class SpreadsheetLabelMappingTest implements PublicClassTesting<Spr
     }
 
     @Test
-    public void testJsonRoundtripCellReference() {
+    public void testMarshallUnmarshallCellReference() {
         this.marshallUnmarshall2(SpreadsheetSelection.A1);
     }
 
     @Test
-    public void testJsonRoundtripLabelName() {
+    public void testMarshallUnmarshallLabelName() {
         this.marshallUnmarshall2(
             SpreadsheetLabelName.labelName("LABEL456")
         );
     }
 
     @Test
-    public void testJsonRoundtripRange() {
+    public void testMarshallUnmarshallRange() {
         this.marshallUnmarshall2(
             SpreadsheetSelection.parseCellRange("A1:B2")
         );
