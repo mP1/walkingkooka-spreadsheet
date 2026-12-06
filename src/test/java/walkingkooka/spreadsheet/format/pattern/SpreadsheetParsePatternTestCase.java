@@ -921,7 +921,7 @@ public abstract class SpreadsheetParsePatternTestCase<P extends SpreadsheetParse
     // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
 
     @Test
-    public final void testJsonRoundtripMultiplePatterns() {
+    public final void testMarshallUnmarshallMultiplePatterns() {
         final ParserToken first = this.parseFormatParserToken(this.patternText());
         final ParserToken second = this.parseFormatParserToken("\"text-literal-2\"");
 
