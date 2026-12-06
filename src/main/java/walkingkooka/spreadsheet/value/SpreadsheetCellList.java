@@ -22,18 +22,21 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.AbstractList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * An {@link walkingkooka.collect.list.ImmutableList} that may contain nullable {@link SpreadsheetCell}.
  */
 public final class SpreadsheetCellList extends AbstractList<SpreadsheetCell>
     implements ImmutableListDefaults<SpreadsheetCellList, SpreadsheetCell>,
-    HasSpreadsheetCellValueKind {
+    HasSpreadsheetCellValueKind,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     /**
      * Empty singleton
@@ -114,7 +117,10 @@ public final class SpreadsheetCellList extends AbstractList<SpreadsheetCell>
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshallCollection(this);
     }
 
