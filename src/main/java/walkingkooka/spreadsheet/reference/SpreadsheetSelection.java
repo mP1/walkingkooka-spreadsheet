@@ -72,6 +72,7 @@ import walkingkooka.tree.expression.ExpressionReference;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Collection;
@@ -95,6 +96,7 @@ import java.util.stream.Collectors;
 public abstract class SpreadsheetSelection implements HasText,
     HasUrlFragment,
     HasNotFoundText,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     Predicate<SpreadsheetSelection>,
     TreePrintable,
     UsesToStringBuilder {
@@ -1786,10 +1788,12 @@ public abstract class SpreadsheetSelection implements HasText,
         builder.value(this.toString());
     }
 
-    // JsonNodeContext..................................................................................................
+    // Json.............................................................................................................
 
+    @Override
+    public final JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
 
-    final JsonNode marshall(final JsonNodeMarshallContext context) {
         return JsonNode.string(this.toString());
     }
 
