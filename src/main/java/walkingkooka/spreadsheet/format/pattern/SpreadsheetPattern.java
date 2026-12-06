@@ -47,6 +47,7 @@ import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.text.DateFormat;
@@ -67,6 +68,7 @@ import java.util.function.Predicate;
  */
 abstract public class SpreadsheetPattern implements HasValue<ParserToken>,
     HasText,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable,
     HasUrlFragment {
 
@@ -1083,7 +1085,10 @@ abstract public class SpreadsheetPattern implements HasValue<ParserToken>,
         return node.stringOrFail();
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return JsonNode.string(
             this.value.text()
         );
