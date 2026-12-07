@@ -181,6 +181,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
 
         this.rangeAndCheck(spreadsheetCellRange);
         this.cellsAndCheck(spreadsheetCellRange);
+        this.valueAndCheck(spreadsheetCellRange);
     }
 
     @Test
@@ -202,9 +203,11 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
             different,
             SpreadsheetCellValueKind.CELL
         );
+        this.valueAndCheck(different);
 
         this.rangeAndCheck(spreadsheetCellRange);
         this.cellsAndCheck(spreadsheetCellRange);
+        this.valueAndCheck(spreadsheetCellRange);
     }
 
     // cells............................................................................................................
@@ -2400,6 +2403,18 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
+    }
+
+    private void valueAndCheck(final SpreadsheetCellRange spreadsheetCellRange) {
+        this.valueAndCheck(
+            spreadsheetCellRange,
+            Maps.of(
+                A1_CELL.reference(),
+                A1_CELL,
+                B2,
+                B2_CELL
+            )
+        );
     }
 
     // Class............................................................................................................

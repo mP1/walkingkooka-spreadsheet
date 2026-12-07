@@ -195,13 +195,11 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
 
     @Override
     public Map<SpreadsheetCellReference, Object> value() {
-        Map<SpreadsheetCellReference, Object> value = this.value;
-
-        if (null == value) {
+        if (null == this.value) {
             this.value = this.filterCells(this.spreadsheetCellValueKind);
         }
 
-        return value;
+        return this.value;
     }
 
     /**
