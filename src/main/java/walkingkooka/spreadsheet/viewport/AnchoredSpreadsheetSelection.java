@@ -27,6 +27,7 @@ import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Objects;
@@ -35,6 +36,7 @@ import java.util.Objects;
  * Holds a {@link SpreadsheetSelection} and {@link SpreadsheetViewportAnchor}.
  */
 public final class AnchoredSpreadsheetSelection implements HasUrlFragment,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable {
 
     public static AnchoredSpreadsheetSelection with(final SpreadsheetSelection selection,
@@ -214,7 +216,10 @@ public final class AnchoredSpreadsheetSelection implements HasUrlFragment,
     /**
      * Creates a JSON object to represent this {@link SpreadsheetViewport}.
      */
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         JsonObject object = JsonNode.object()
             .set(SELECTION_PROPERTY, context.marshallWithType(this.selection));
 

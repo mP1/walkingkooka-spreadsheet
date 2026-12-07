@@ -26,8 +26,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -39,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class AnchoredSpreadsheetSelectionTest implements PublicClassTesting<AnchoredSpreadsheetSelection>,
     HashCodeEqualsDefinedTesting2<AnchoredSpreadsheetSelection>,
     ToStringTesting,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<AnchoredSpreadsheetSelection, JsonNodeMarshallContext>, AnchoredSpreadsheetSelection, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<AnchoredSpreadsheetSelection, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<AnchoredSpreadsheetSelection, JsonNodeUnmarshallContext>, AnchoredSpreadsheetSelection, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<AnchoredSpreadsheetSelection, JsonNodeMarshallUnmarshallContext>,
     TreePrintableTesting,
@@ -408,9 +407,8 @@ public final class AnchoredSpreadsheetSelectionTest implements PublicClassTestin
     }
 
     @Override
-    public JsonNodeMarshaller<AnchoredSpreadsheetSelection, JsonNodeMarshallContext> createJsonNodeMarshaller() {
-        return (final AnchoredSpreadsheetSelection anchoredSpreadsheetSelection,
-                final JsonNodeMarshallContext context) -> context.marshall(anchoredSpreadsheetSelection);
+    public AnchoredSpreadsheetSelection createJsonNodeMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
