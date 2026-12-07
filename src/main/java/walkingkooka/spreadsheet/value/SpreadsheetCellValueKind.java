@@ -95,8 +95,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
-                          final JsonNodeMarshallContext context) {
+        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
+                             final JsonNodeMarshallContext context) {
             throw new UnsupportedOperationException();
         }
 
@@ -129,8 +129,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
-                          final JsonNodeMarshallContext context) {
+        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
+                             final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
         }
 
@@ -166,8 +166,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
-                          final JsonNodeMarshallContext context) {
+        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
+                             final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
         }
 
@@ -203,8 +203,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
-                          final JsonNodeMarshallContext context) {
+        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
+                             final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
         }
 
@@ -240,8 +240,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
-                          final JsonNodeMarshallContext context) {
+        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
+                             final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
         }
 
@@ -277,8 +277,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
-                          final JsonNodeMarshallContext context) {
+        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
+                             final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
         }
 
@@ -312,8 +312,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
-                          final JsonNodeMarshallContext context) {
+        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
+                             final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
         }
 
@@ -349,8 +349,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
-                          final JsonNodeMarshallContext context) {
+        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
+                             final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
         }
 
@@ -386,9 +386,9 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
-                          final JsonNodeMarshallContext context) {
-            return this.marshallWithValueType(
+        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
+                             final JsonNodeMarshallContext context) {
+            return this.marshallMapWithValueType(
                 value,
                 context
             );
@@ -426,8 +426,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
-                          final JsonNodeMarshallContext context) {
+        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
+                             final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
         }
 
@@ -462,8 +462,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
-                          final JsonNodeMarshallContext context) {
+        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
+                             final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
         }
 
@@ -499,8 +499,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
-                          final JsonNodeMarshallContext context) {
+        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
+                             final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
         }
 
@@ -536,9 +536,9 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
-                          final JsonNodeMarshallContext context) {
-            return this.marshallWithValueType(
+        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
+                             final JsonNodeMarshallContext context) {
+            return this.marshallMapWithValueType(
                 value,
                 context
             );
@@ -578,8 +578,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
-                          final JsonNodeMarshallContext context) {
+        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
+                             final JsonNodeMarshallContext context) {
             return context.marshallMap(value);
         }
 
@@ -853,11 +853,11 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     /**
      * Marshalls the given {@link Map} except if this is a {@link #CELL} which will throw a {@link UnsupportedOperationException}.
      */
-    abstract JsonNode marshall(final Map<SpreadsheetCellReference, Object> value,
-                               final JsonNodeMarshallContext context);
+    abstract JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
+                                  final JsonNodeMarshallContext context);
 
-    final JsonObject marshallWithValueType(final Map<SpreadsheetCellReference, Object> value,
-                                           final JsonNodeMarshallContext context) {
+    final JsonObject marshallMapWithValueType(final Map<SpreadsheetCellReference, Object> value,
+                                              final JsonNodeMarshallContext context) {
         return JsonNode.object()
             .setChildren(
                 value.entrySet()
