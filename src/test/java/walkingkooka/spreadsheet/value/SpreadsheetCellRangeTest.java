@@ -98,6 +98,40 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         B2_CELL
     );
 
+    // empty............................................................................................................
+
+    @Test
+    public void testEmpty() {
+        final SpreadsheetCellRange spreadsheetCellRange = SpreadsheetCellRange.EMPTY;
+
+        this.rangeAndCheck(
+            spreadsheetCellRange,
+            SpreadsheetSelection.ALL_CELLS
+        );
+
+        this.spreadsheetCellValueKindAndCheck(
+            spreadsheetCellRange,
+            SpreadsheetCellValueKind.CELL
+        );
+
+        this.cellsAndCheck(
+            spreadsheetCellRange,
+            SpreadsheetCellSet.EMPTY
+        );
+
+        this.valueAndCheck(
+            spreadsheetCellRange,
+            Maps.empty()
+        );
+
+        this.isEmptyAndCheck(
+            spreadsheetCellRange,
+            true
+        );
+    }
+
+    // with.............................................................................................................
+
     @Test
     public void testWithNullRangeFails() {
         assertThrows(

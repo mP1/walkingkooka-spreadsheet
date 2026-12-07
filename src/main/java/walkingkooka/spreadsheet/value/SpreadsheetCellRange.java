@@ -62,6 +62,13 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
     JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable {
 
+    public final static SpreadsheetCellRange EMPTY = new SpreadsheetCellRange(
+        SpreadsheetCellRangeReference.ALL_CELLS,
+        SpreadsheetCellValueKind.CELL,
+        SpreadsheetCellSet.EMPTY, // no cells
+        null // values
+    );
+
     public static SpreadsheetCellRange with(final SpreadsheetCellRangeReference range) {
         Objects.requireNonNull(range, "range");
 
