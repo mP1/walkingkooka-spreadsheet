@@ -118,6 +118,11 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
             spreadsheetCellRange,
             SpreadsheetCellValueKind.CELL
         );
+
+        this.valueAndCheck(
+            spreadsheetCellRange,
+            Maps.empty()
+        );
     }
 
 
