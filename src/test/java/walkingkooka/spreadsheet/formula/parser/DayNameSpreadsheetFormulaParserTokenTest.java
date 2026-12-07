@@ -18,8 +18,8 @@ package walkingkooka.spreadsheet.formula.parser;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -93,13 +93,12 @@ public final class DayNameSpreadsheetFormulaParserTokenTest extends NonSymbolSpr
     }
 
     @Override
-    public Class<DayNameSpreadsheetFormulaParserToken> type() {
-        return DayNameSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<DayNameSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallDayName;
     }
 
     @Override
-    public DayNameSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                           final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallDayName(from, context);
+    public Class<DayNameSpreadsheetFormulaParserToken> type() {
+        return DayNameSpreadsheetFormulaParserToken.class;
     }
 }

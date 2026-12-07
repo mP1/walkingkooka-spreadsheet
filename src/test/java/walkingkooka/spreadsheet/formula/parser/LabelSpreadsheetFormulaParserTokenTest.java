@@ -21,8 +21,8 @@ import walkingkooka.spreadsheet.reference.HasSpreadsheetReferenceTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetLabelName;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -101,14 +101,13 @@ public final class LabelSpreadsheetFormulaParserTokenTest extends NonSymbolSprea
     }
 
     @Override
-    public Class<LabelSpreadsheetFormulaParserToken> type() {
-        return LabelSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<LabelSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallLabel;
     }
 
     @Override
-    public LabelSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                         final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallLabel(from, context);
+    public Class<LabelSpreadsheetFormulaParserToken> type() {
+        return LabelSpreadsheetFormulaParserToken.class;
     }
 
     // HasSpreadsheetReference.........................................................................................

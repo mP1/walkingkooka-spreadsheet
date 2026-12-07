@@ -103,10 +103,13 @@ public final class SpreadsheetRowReferenceSet extends SpreadsheetSelectionSet<Sp
 
     // Json.............................................................................................................
 
-    static SpreadsheetRowReferenceSet unmarshall(final JsonNode node,
+    static SpreadsheetRowReferenceSet unmarshall(final JsonNode jsonNode,
                                                  final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         return parse(
-            node.stringOrFail()
+            jsonNode.stringOrFail()
         );
     }
 

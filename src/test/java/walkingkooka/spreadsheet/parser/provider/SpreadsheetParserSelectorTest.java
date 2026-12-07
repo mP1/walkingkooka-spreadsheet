@@ -25,8 +25,8 @@ import walkingkooka.spreadsheet.format.pattern.SpreadsheetParsePattern;
 import walkingkooka.spreadsheet.format.pattern.SpreadsheetPattern;
 import walkingkooka.spreadsheet.parser.SpreadsheetParser;
 import walkingkooka.text.CharSequences;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.Optional;
 
@@ -150,12 +150,8 @@ public final class SpreadsheetParserSelectorTest implements PluginSelectorLikeTe
     }
 
     @Override
-    public SpreadsheetParserSelector unmarshall(final JsonNode json,
-                                                final JsonNodeUnmarshallContext context) {
-        return SpreadsheetParserSelector.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetParserSelector, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetParserSelector::unmarshall;
     }
 
     @Override

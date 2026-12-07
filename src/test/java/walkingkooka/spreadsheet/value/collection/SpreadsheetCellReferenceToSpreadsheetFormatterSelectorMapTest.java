@@ -27,13 +27,13 @@ import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Iterator;
@@ -46,7 +46,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMapTest implements MapTesting2<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>>,
     PublicClassTesting<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, JsonNodeMarshallContext>, SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, JsonNodeUnmarshallContext>, SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, JsonNodeMarshallUnmarshallContext>,
     HasUrlFragmentTesting {
 
@@ -235,12 +235,8 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMapTest
     }
 
     @Override
-    public SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap unmarshall(final JsonNode json,
-                                                                        final JsonNodeUnmarshallContext context) {
-        return SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap::unmarshall;
     }
 
     @Override

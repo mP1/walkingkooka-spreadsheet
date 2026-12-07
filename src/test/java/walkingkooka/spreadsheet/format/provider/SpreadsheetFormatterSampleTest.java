@@ -18,18 +18,17 @@
 package walkingkooka.spreadsheet.format.provider;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.Cast;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.tree.text.TextNode;
 
@@ -42,7 +41,7 @@ public final class SpreadsheetFormatterSampleTest implements HashCodeEqualsDefin
     ToStringTesting,
     TreePrintableTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetFormatterSample, JsonNodeMarshallContext>, SpreadsheetFormatterSample, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetFormatterSample>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetFormatterSample, JsonNodeUnmarshallContext>, SpreadsheetFormatterSample, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormatterSample, JsonNodeMarshallUnmarshallContext> {
 
     private final static String LABEL = "Label123";
@@ -319,14 +318,8 @@ public final class SpreadsheetFormatterSampleTest implements HashCodeEqualsDefin
     }
 
     @Override
-    public SpreadsheetFormatterSample unmarshall(final JsonNode json,
-                                                 final JsonNodeUnmarshallContext context) {
-        return Cast.to(
-            SpreadsheetFormatterSample.unmarshall(
-                json,
-                context
-            )
-        );
+    public JsonNodeUnmarshaller<SpreadsheetFormatterSample, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormatterSample::unmarshall;
     }
 
     @Override

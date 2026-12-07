@@ -21,8 +21,8 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.text.cursor.parser.ParserToken;
 import walkingkooka.tree.expression.Expression;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.List;
@@ -129,13 +129,12 @@ public final class SubtractionSpreadsheetFormulaParserTokenTest extends Arithmet
     }
 
     @Override
-    public Class<SubtractionSpreadsheetFormulaParserToken> type() {
-        return SubtractionSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<SubtractionSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallSubtraction;
     }
 
     @Override
-    public SubtractionSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                               final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallSubtraction(from, context);
+    public Class<SubtractionSpreadsheetFormulaParserToken> type() {
+        return SubtractionSpreadsheetFormulaParserToken.class;
     }
 }

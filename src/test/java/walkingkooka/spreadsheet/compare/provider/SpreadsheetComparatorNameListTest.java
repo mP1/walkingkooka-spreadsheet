@@ -25,13 +25,13 @@ import walkingkooka.net.HasUrlFragmentTesting;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.test.ParseStringTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
@@ -44,7 +44,7 @@ public class SpreadsheetComparatorNameListTest implements ListTesting2<Spreadshe
     HasUrlFragmentTesting,
     ParseStringTesting<SpreadsheetComparatorNameList>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetComparatorNameList, JsonNodeMarshallContext>, SpreadsheetComparatorNameList, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetComparatorNameList>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetComparatorNameList, JsonNodeUnmarshallContext>, SpreadsheetComparatorNameList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetComparatorNameList, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting {
 
@@ -287,12 +287,8 @@ public class SpreadsheetComparatorNameListTest implements ListTesting2<Spreadshe
     }
 
     @Override
-    public SpreadsheetComparatorNameList unmarshall(final JsonNode json,
-                                                    final JsonNodeUnmarshallContext context) {
-        return SpreadsheetComparatorNameList.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetComparatorNameList, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetComparatorNameList::unmarshall;
     }
 
     @Override

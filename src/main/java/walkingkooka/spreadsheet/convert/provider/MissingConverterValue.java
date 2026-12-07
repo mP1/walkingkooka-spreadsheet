@@ -196,13 +196,16 @@ public final class MissingConverterValue implements HasValue<Object>,
 
     // json.............................................................................................................
 
-    static MissingConverterValue unmarshall(final JsonNode node,
+    static MissingConverterValue unmarshall(final JsonNode jsonNode,
                                             final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         Object value = null;
         String type = null;
         String message = null;
 
-        for (JsonNode child : node.objectOrFail().children()) {
+        for (JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case VALUE_PROPERTY_STRING:
@@ -221,7 +224,7 @@ public final class MissingConverterValue implements HasValue<Object>,
                     );
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }

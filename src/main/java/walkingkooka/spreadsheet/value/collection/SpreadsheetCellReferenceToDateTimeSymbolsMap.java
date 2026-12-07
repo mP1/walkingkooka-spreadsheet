@@ -71,11 +71,11 @@ public final class SpreadsheetCellReferenceToDateTimeSymbolsMap extends Spreadsh
 
     // Json.............................................................................................................
 
-    static SpreadsheetCellReferenceToDateTimeSymbolsMap unmarshall(final JsonNode node,
+    static SpreadsheetCellReferenceToDateTimeSymbolsMap unmarshall(final JsonNode jsonNode,
                                                                    final JsonNodeUnmarshallContext context) {
         return new SpreadsheetCellReferenceToDateTimeSymbolsMap(
             unmarshallMap(
-                node,
+                jsonNode,
                 (JsonNode value) -> context.unmarshallOptional(
                     value,
                     DateTimeSymbols.class

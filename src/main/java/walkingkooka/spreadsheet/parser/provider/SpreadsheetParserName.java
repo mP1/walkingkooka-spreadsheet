@@ -365,9 +365,14 @@ final public class SpreadsheetParserName implements PluginNameLike<SpreadsheetPa
 
     // Json.............................................................................................................
 
-    static SpreadsheetParserName unmarshall(final JsonNode node,
+    static SpreadsheetParserName unmarshall(final JsonNode jsonNode,
                                             final JsonNodeUnmarshallContext context) {
-        return with(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return with(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

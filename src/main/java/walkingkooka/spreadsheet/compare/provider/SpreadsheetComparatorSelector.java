@@ -188,9 +188,14 @@ public final class SpreadsheetComparatorSelector implements PluginSelectorLike<S
     /**
      * Factory that creates a {@link SpreadsheetComparatorSelector} from a {@link JsonNode}.
      */
-    static SpreadsheetComparatorSelector unmarshall(final JsonNode node,
+    static SpreadsheetComparatorSelector unmarshall(final JsonNode jsonNode,
                                                     final JsonNodeUnmarshallContext context) {
-        return parse(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return parse(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

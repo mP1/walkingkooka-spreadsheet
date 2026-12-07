@@ -39,6 +39,8 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Arrays;
@@ -54,7 +56,7 @@ public abstract class SpreadsheetPatternTestCase<P extends SpreadsheetPattern>
     SpreadsheetPatternSpreadsheetFormatterTesting,
     HashCodeEqualsDefinedTesting2<P>,
     JsonNodeMarshallableTesting2<P, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<P>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<P, JsonNodeUnmarshallContext>, P, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<P, JsonNodeMarshallUnmarshallContext>,
     IsMethodTesting<P>,
     MathTesting,

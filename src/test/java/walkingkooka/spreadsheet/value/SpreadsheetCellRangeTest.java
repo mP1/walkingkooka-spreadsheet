@@ -37,12 +37,12 @@ import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
@@ -62,7 +62,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     HasSpreadsheetMetadataTesting,
     HasSpreadsheetCellValueKindTesting,
     JsonNodeMarshallableTesting2<SpreadsheetCellRange, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetCellRange>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellRange, JsonNodeUnmarshallContext>, SpreadsheetCellRange, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellRange, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting,
     TreePrintableTesting,
@@ -2378,12 +2378,8 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     }
 
     @Override
-    public SpreadsheetCellRange unmarshall(final JsonNode jsonNode,
-                                           final JsonNodeUnmarshallContext context) {
-        return SpreadsheetCellRange.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetCellRange, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetCellRange::unmarshall;
     }
 
     @Override

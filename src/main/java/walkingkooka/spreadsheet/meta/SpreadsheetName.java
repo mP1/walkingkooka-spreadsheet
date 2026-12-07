@@ -31,6 +31,8 @@ import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
+import java.util.Objects;
+
 /**
  * The name of a spreadsheet. Only printable characters may be used.
  */
@@ -106,11 +108,16 @@ public final class SpreadsheetName implements Comparable<SpreadsheetName>,
         return UrlFragment.with(this.toString());
     }
 
-    // JsonNodeContext..................................................................................................
+    // Json..............................................................................................................
 
-    static SpreadsheetName unmarshall(final JsonNode node,
+    static SpreadsheetName unmarshall(final JsonNode jsonNode,
                                       final JsonNodeUnmarshallContext context) {
-        return with(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return with(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

@@ -21,8 +21,8 @@ import walkingkooka.spreadsheet.value.SpreadsheetError;
 import walkingkooka.spreadsheet.value.SpreadsheetErrorKind;
 import walkingkooka.text.cursor.parser.ParserToken;
 import walkingkooka.tree.expression.Expression;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -112,13 +112,12 @@ public final class ErrorSpreadsheetFormulaParserTokenTest extends NonSymbolSprea
     }
 
     @Override
-    public Class<ErrorSpreadsheetFormulaParserToken> type() {
-        return ErrorSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<ErrorSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallError;
     }
 
     @Override
-    public ErrorSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                         final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallError(from, context);
+    public Class<ErrorSpreadsheetFormulaParserToken> type() {
+        return ErrorSpreadsheetFormulaParserToken.class;
     }
 }

@@ -1666,16 +1666,19 @@ public abstract class SpreadsheetMetadata implements CanBeEmpty,
     abstract void marshallProperties(final List<JsonNode> children,
                                      final JsonNodeMarshallContext context);
 
-    static SpreadsheetMetadata unmarshall(final JsonNode node,
+    static SpreadsheetMetadata unmarshall(final JsonNode jsonNode,
                                           final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+        
         SpreadsheetMetadata metadata = EMPTY;
 
-        final Optional<JsonNode> defaults = node.objectOrFail().get(DEFAULTS);
+        final Optional<JsonNode> defaults = jsonNode.objectOrFail().get(DEFAULTS);
         if (defaults.isPresent()) {
             metadata = metadata.setDefaults(context.unmarshall(defaults.get(), SpreadsheetMetadata.class));
         }
 
-        for (final JsonNode child : node.children()) {
+        for (final JsonNode child : jsonNode.children()) {
             if (child.name().equals(DEFAULTS)) {
                 continue;
             }

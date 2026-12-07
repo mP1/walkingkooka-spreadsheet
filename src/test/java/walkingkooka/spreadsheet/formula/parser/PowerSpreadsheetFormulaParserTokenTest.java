@@ -21,8 +21,8 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.text.cursor.parser.ParserToken;
 import walkingkooka.tree.expression.Expression;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.List;
@@ -129,13 +129,12 @@ public final class PowerSpreadsheetFormulaParserTokenTest extends ArithmeticSpre
     }
 
     @Override
-    public Class<PowerSpreadsheetFormulaParserToken> type() {
-        return PowerSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<PowerSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallPower;
     }
 
     @Override
-    public PowerSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                         final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallPower(from, context);
+    public Class<PowerSpreadsheetFormulaParserToken> type() {
+        return PowerSpreadsheetFormulaParserToken.class;
     }
 }

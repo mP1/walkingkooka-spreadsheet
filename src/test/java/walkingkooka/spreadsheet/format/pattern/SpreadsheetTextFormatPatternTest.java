@@ -37,6 +37,7 @@ import walkingkooka.text.cursor.parser.ParserToken;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonString;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.Collection;
 import java.util.List;
@@ -638,9 +639,8 @@ public final class SpreadsheetTextFormatPatternTest extends SpreadsheetFormatPat
     // Json.............................................................................................................
 
     @Override
-    public SpreadsheetTextFormatPattern unmarshall(final JsonNode jsonNode,
-                                                   final JsonNodeUnmarshallContext context) {
-        return SpreadsheetTextFormatPattern.unmarshallTextFormatPattern(jsonNode, context);
+    public JsonNodeUnmarshaller<SpreadsheetTextFormatPattern, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetPattern::unmarshallTextFormatPattern;
     }
 
     // ParseStringTesting...............................................................................................

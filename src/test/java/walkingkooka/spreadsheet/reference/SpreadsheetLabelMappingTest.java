@@ -30,6 +30,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertNotSame;
@@ -40,7 +41,7 @@ public final class SpreadsheetLabelMappingTest implements PublicClassTesting<Spr
     ComparableTesting2<SpreadsheetLabelMapping>,
     HateosResourceTesting2<SpreadsheetLabelMapping, SpreadsheetLabelName, JsonNodeMarshallUnmarshallContext>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetLabelMapping, JsonNodeMarshallContext>, SpreadsheetLabelMapping, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetLabelMapping>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetLabelMapping, JsonNodeUnmarshallContext>, SpreadsheetLabelMapping, JsonNodeUnmarshallContext>,
     ThrowableTesting,
     TreePrintableTesting,
     ToStringTesting {
@@ -221,12 +222,8 @@ public final class SpreadsheetLabelMappingTest implements PublicClassTesting<Spr
     }
 
     @Override
-    public SpreadsheetLabelMapping unmarshall(final JsonNode node,
-                                              final JsonNodeUnmarshallContext context) {
-        return SpreadsheetLabelMapping.unmarshall(
-            node,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetLabelMapping, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetLabelMapping::unmarshall;
     }
 
     @Override

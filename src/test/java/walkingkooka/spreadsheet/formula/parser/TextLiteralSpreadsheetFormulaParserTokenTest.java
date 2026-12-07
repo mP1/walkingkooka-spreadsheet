@@ -18,8 +18,8 @@ package walkingkooka.spreadsheet.formula.parser;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -105,13 +105,12 @@ public final class TextLiteralSpreadsheetFormulaParserTokenTest extends NonSymbo
     }
 
     @Override
-    public Class<TextLiteralSpreadsheetFormulaParserToken> type() {
-        return TextLiteralSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<TextLiteralSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallTextLiteral;
     }
 
     @Override
-    public TextLiteralSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                               final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallTextLiteral(from, context);
+    public Class<TextLiteralSpreadsheetFormulaParserToken> type() {
+        return TextLiteralSpreadsheetFormulaParserToken.class;
     }
 }

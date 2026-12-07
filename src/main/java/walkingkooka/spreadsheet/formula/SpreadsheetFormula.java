@@ -786,12 +786,15 @@ public final class SpreadsheetFormula implements CanBeEmpty,
 
     // json.............................................................................................................
 
-    static SpreadsheetFormula unmarshall(final JsonNode node,
+    static SpreadsheetFormula unmarshall(final JsonNode jsonNode,
                                          final JsonNodeUnmarshallContext context) {
-        return node.isString() ?
-            EMPTY.setText(node.stringOrFail()) :
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+        
+        return jsonNode.isString() ?
+            EMPTY.setText(jsonNode.stringOrFail()) :
             unmarshallJsonObject(
-                node.objectOrFail(),
+                jsonNode.objectOrFail(),
                 context
             );
     }

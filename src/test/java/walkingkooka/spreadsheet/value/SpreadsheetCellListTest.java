@@ -23,12 +23,12 @@ import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
@@ -38,7 +38,7 @@ public final class SpreadsheetCellListTest implements ImmutableListTesting<Sprea
     HasSpreadsheetCellTesting,
     HasSpreadsheetCellValueKindTesting,
     JsonNodeMarshallableTesting2<SpreadsheetCellList, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetCellList>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellList, JsonNodeUnmarshallContext>, SpreadsheetCellList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellList, JsonNodeMarshallUnmarshallContext> {
 
     private final static SpreadsheetCell CELL1 = SPREADSHEET_CELL;
@@ -446,6 +446,11 @@ public final class SpreadsheetCellListTest implements ImmutableListTesting<Sprea
     }
 
     @Override
+    public JsonNodeUnmarshaller<SpreadsheetCellList, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetCellList::unmarshall;
+    }
+
+    @Override
     public SpreadsheetCellList createJsonNodeMarshallingValue() {
         return SpreadsheetCellList.EMPTY.setElements(
             Lists.of(
@@ -458,12 +463,6 @@ public final class SpreadsheetCellListTest implements ImmutableListTesting<Sprea
     @Override
     public Class<SpreadsheetCellList> jsonNodeMarshallingValueType() {
         return this.type();
-    }
-
-    @Override
-    public SpreadsheetCellList unmarshall(final JsonNode jsonNode,
-                                          final JsonNodeUnmarshallContext context) {
-        return SpreadsheetCellList.unmarshall(jsonNode, context);
     }
 
     @Override

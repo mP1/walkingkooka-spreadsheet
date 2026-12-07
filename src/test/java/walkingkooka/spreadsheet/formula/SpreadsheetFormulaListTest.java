@@ -27,13 +27,13 @@ import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.spreadsheet.value.HasSpreadsheetCellValueKindTesting;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.text.HasTextTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
@@ -46,7 +46,7 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
     HasSpreadsheetCellValueKindTesting,
     HasTextTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetFormulaList, JsonNodeMarshallContext>, SpreadsheetFormulaList, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetFormulaList>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetFormulaList, JsonNodeUnmarshallContext>, SpreadsheetFormulaList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormulaList, JsonNodeMarshallUnmarshallContext> {
 
     private final static SpreadsheetFormula SPREADSHEET_FORMULA1 = SpreadsheetFormula.EMPTY.setText("111");
@@ -565,12 +565,8 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
     }
 
     @Override
-    public SpreadsheetFormulaList unmarshall(final JsonNode jsonNode,
-                                             final JsonNodeUnmarshallContext jsonNodeUnmarshallContext) {
-        return SpreadsheetFormulaList.unmarshall(
-            jsonNode,
-            jsonNodeUnmarshallContext
-        );
+    public JsonNodeUnmarshaller<SpreadsheetFormulaList, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaList::unmarshall;
     }
 
     @Override

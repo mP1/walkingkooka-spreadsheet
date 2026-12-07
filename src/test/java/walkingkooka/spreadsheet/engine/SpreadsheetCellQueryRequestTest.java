@@ -37,12 +37,12 @@ import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReferencePath;
 import walkingkooka.spreadsheet.value.SpreadsheetValueType;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.validation.ValueType;
 
@@ -61,7 +61,7 @@ public final class SpreadsheetCellQueryRequestTest implements HasUrlFragmentTest
     ParseStringTesting<SpreadsheetCellQueryRequest>,
     PublicClassTesting<SpreadsheetCellQueryRequest>,
     JsonNodeMarshallableTesting2<SpreadsheetCellQueryRequest, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetCellQueryRequest>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellQueryRequest, JsonNodeUnmarshallContext>, SpreadsheetCellQueryRequest, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellQueryRequest, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting {
 
@@ -801,12 +801,8 @@ public final class SpreadsheetCellQueryRequestTest implements HasUrlFragmentTest
     }
 
     @Override
-    public SpreadsheetCellQueryRequest unmarshall(final JsonNode json,
-                                                  final JsonNodeUnmarshallContext context) {
-        return SpreadsheetCellQueryRequest.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetCellQueryRequest, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetCellQueryRequest::unmarshall;
     }
 
     @Override

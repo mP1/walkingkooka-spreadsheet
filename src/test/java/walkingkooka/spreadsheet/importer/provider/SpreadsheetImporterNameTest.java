@@ -24,8 +24,8 @@ import walkingkooka.collect.set.Sets;
 import walkingkooka.plugin.PluginNameTesting;
 import walkingkooka.reflect.ConstantsTesting;
 import walkingkooka.reflect.ThrowableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.Set;
 
@@ -59,13 +59,12 @@ final public class SpreadsheetImporterNameTest implements PluginNameTesting<Spre
     }
 
     @Override
-    public Class<SpreadsheetImporterName> type() {
-        return SpreadsheetImporterName.class;
+    public JsonNodeUnmarshaller<SpreadsheetImporterName, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetImporterName::unmarshall;
     }
 
     @Override
-    public SpreadsheetImporterName unmarshall(final JsonNode from,
-                                              final JsonNodeUnmarshallContext context) {
-        return SpreadsheetImporterName.unmarshall(from, context);
+    public Class<SpreadsheetImporterName> type() {
+        return SpreadsheetImporterName.class;
     }
 }

@@ -22,13 +22,13 @@ import walkingkooka.collect.iterator.IteratorTesting;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.tree.expression.HasExpressionNumberKindTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.time.LocalDate;
@@ -39,7 +39,7 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
     HasExpressionNumberKindTesting,
     HasSpreadsheetCellValueKindTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellValueList, JsonNodeMarshallContext>, SpreadsheetCellValueList, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetCellValueList>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellValueList, JsonNodeUnmarshallContext>, SpreadsheetCellValueList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellValueList, JsonNodeMarshallUnmarshallContext> {
 
     private final static Object VALUE1 = "111";
@@ -297,6 +297,11 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
     }
 
     @Override
+    public JsonNodeUnmarshaller<SpreadsheetCellValueList, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetCellValueList::unmarshall;
+    }
+
+    @Override
     public SpreadsheetCellValueList createJsonNodeMarshallingValue() {
         return SpreadsheetCellValueList.EMPTY.setElements(ELEMENTS);
     }
@@ -304,12 +309,6 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
     @Override
     public Class<SpreadsheetCellValueList> jsonNodeMarshallingValueType() {
         return this.type();
-    }
-
-    @Override
-    public SpreadsheetCellValueList unmarshall(final JsonNode jsonNode,
-                                               final JsonNodeUnmarshallContext context) {
-        return SpreadsheetCellValueList.unmarshall(jsonNode, context);
     }
 
     @Override

@@ -20,8 +20,8 @@ package walkingkooka.spreadsheet.formula.parser;
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.List;
 
@@ -121,13 +121,12 @@ public final class FunctionParametersSpreadsheetFormulaParserTokenTest extends P
     }
 
     @Override
-    public Class<FunctionParametersSpreadsheetFormulaParserToken> type() {
-        return FunctionParametersSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<FunctionParametersSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallFunctionParameters;
     }
 
     @Override
-    public FunctionParametersSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                                      final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallFunctionParameters(from, context);
+    public Class<FunctionParametersSpreadsheetFormulaParserToken> type() {
+        return FunctionParametersSpreadsheetFormulaParserToken.class;
     }
 }

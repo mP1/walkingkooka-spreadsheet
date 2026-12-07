@@ -21,8 +21,8 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.text.cursor.parser.ParserToken;
 import walkingkooka.tree.expression.Expression;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.List;
@@ -158,13 +158,12 @@ public final class NegativeSpreadsheetFormulaParserTokenTest extends ParentSprea
     }
 
     @Override
-    public Class<NegativeSpreadsheetFormulaParserToken> type() {
-        return NegativeSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<NegativeSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallNegative;
     }
 
     @Override
-    public NegativeSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                            final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallNegative(from, context);
+    public Class<NegativeSpreadsheetFormulaParserToken> type() {
+        return NegativeSpreadsheetFormulaParserToken.class;
     }
 }

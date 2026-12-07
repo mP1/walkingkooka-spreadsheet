@@ -26,13 +26,13 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Iterator;
@@ -44,7 +44,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetCellReferenceToFormulaTextMapTest implements MapTesting2<SpreadsheetCellReferenceToFormulaTextMap, SpreadsheetCellReference, String>,
     PublicClassTesting<SpreadsheetCellReferenceToFormulaTextMap>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellReferenceToFormulaTextMap, JsonNodeMarshallContext>, SpreadsheetCellReferenceToFormulaTextMap, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetCellReferenceToFormulaTextMap>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellReferenceToFormulaTextMap, JsonNodeUnmarshallContext>, SpreadsheetCellReferenceToFormulaTextMap, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToFormulaTextMap, JsonNodeMarshallUnmarshallContext>,
     HasUrlFragmentTesting {
 
@@ -231,12 +231,8 @@ public final class SpreadsheetCellReferenceToFormulaTextMapTest implements MapTe
     }
 
     @Override
-    public SpreadsheetCellReferenceToFormulaTextMap unmarshall(final JsonNode json,
-                                                               final JsonNodeUnmarshallContext context) {
-        return SpreadsheetCellReferenceToFormulaTextMap.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetCellReferenceToFormulaTextMap, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetCellReferenceToFormulaTextMap::unmarshall;
     }
 
     @Override

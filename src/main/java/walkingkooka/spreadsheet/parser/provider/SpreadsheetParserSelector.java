@@ -214,9 +214,14 @@ public final class SpreadsheetParserSelector implements PluginSelectorLike<Sprea
     /**
      * Factory that creates a {@link SpreadsheetParserSelector} from a {@link JsonNode}.
      */
-    static SpreadsheetParserSelector unmarshall(final JsonNode node,
+    static SpreadsheetParserSelector unmarshall(final JsonNode jsonNode,
                                                 final JsonNodeUnmarshallContext context) {
-        return parse(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return parse(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

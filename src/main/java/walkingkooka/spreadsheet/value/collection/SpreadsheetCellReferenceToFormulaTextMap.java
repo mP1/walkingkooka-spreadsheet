@@ -71,11 +71,11 @@ public final class SpreadsheetCellReferenceToFormulaTextMap extends SpreadsheetC
 
     // Json.............................................................................................................
 
-    static SpreadsheetCellReferenceToFormulaTextMap unmarshall(final JsonNode node,
+    static SpreadsheetCellReferenceToFormulaTextMap unmarshall(final JsonNode jsonNode,
                                                                final JsonNodeUnmarshallContext context) {
         return new SpreadsheetCellReferenceToFormulaTextMap(
             unmarshallMap(
-                node,
+                jsonNode,
                 (JsonNode value) -> context.unmarshall(
                     value,
                     String.class

@@ -26,13 +26,13 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Currency;
@@ -47,7 +47,7 @@ public final class SpreadsheetCellReferenceToCurrencyMapTest implements MapTesti
     PublicClassTesting<SpreadsheetCellReferenceToCurrencyMap>,
     HasCurrencyTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellReferenceToCurrencyMap, JsonNodeMarshallContext>, SpreadsheetCellReferenceToCurrencyMap, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetCellReferenceToCurrencyMap>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellReferenceToCurrencyMap, JsonNodeUnmarshallContext>, SpreadsheetCellReferenceToCurrencyMap, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToCurrencyMap, JsonNodeMarshallUnmarshallContext>,
     HasUrlFragmentTesting {
 
@@ -234,12 +234,8 @@ public final class SpreadsheetCellReferenceToCurrencyMapTest implements MapTesti
     }
 
     @Override
-    public SpreadsheetCellReferenceToCurrencyMap unmarshall(final JsonNode json,
-                                                                   final JsonNodeUnmarshallContext context) {
-        return SpreadsheetCellReferenceToCurrencyMap.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetCellReferenceToCurrencyMap, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetCellReferenceToCurrencyMap::unmarshall;
     }
 
     @Override

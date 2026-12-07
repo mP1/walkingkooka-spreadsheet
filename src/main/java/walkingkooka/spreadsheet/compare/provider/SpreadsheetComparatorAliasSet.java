@@ -267,10 +267,13 @@ public final class SpreadsheetComparatorAliasSet extends AbstractSet<Spreadsheet
         );
     }
 
-    static SpreadsheetComparatorAliasSet unmarshall(final JsonNode node,
+    static SpreadsheetComparatorAliasSet unmarshall(final JsonNode jsonNode,
                                                     final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         return parse(
-            node.stringOrFail()
+            jsonNode.stringOrFail()
         );
     }
 

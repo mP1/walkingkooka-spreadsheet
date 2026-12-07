@@ -669,13 +669,16 @@ public final class SpreadsheetError implements Comparable<SpreadsheetError>,
 
     // json.............................................................................................................
 
-    static SpreadsheetError unmarshall(final JsonNode node,
+    static SpreadsheetError unmarshall(final JsonNode jsonNode,
                                        final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         SpreadsheetErrorKind kind = null;
         String message = NO_MESSAGE;
         Object value = null;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case KIND_PROPERTY_STRING:
@@ -690,7 +693,7 @@ public final class SpreadsheetError implements Comparable<SpreadsheetError>,
                 default:
                     JsonNodeUnmarshallContext.unknownPropertyPresent(
                         name,
-                        node
+                        jsonNode
                     );
                     break;
             }
@@ -699,7 +702,7 @@ public final class SpreadsheetError implements Comparable<SpreadsheetError>,
         if (null == kind) {
             JsonNodeUnmarshallContext.missingProperty(
                 KIND_PROPERTY,
-                node
+                jsonNode
             );
         }
 

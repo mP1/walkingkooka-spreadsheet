@@ -18,8 +18,8 @@ package walkingkooka.spreadsheet.formula.parser;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -88,13 +88,12 @@ public final class PercentSymbolSpreadsheetFormulaParserTokenTest extends Symbol
     }
 
     @Override
-    public Class<PercentSymbolSpreadsheetFormulaParserToken> type() {
-        return PercentSymbolSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<PercentSymbolSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallPercentSymbol;
     }
 
     @Override
-    public PercentSymbolSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                                 final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallPercentSymbol(from, context);
+    public Class<PercentSymbolSpreadsheetFormulaParserToken> type() {
+        return PercentSymbolSpreadsheetFormulaParserToken.class;
     }
 }

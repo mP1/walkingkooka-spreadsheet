@@ -57,6 +57,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.validation.ValueType;
 import walkingkooka.validation.form.Form;
@@ -79,7 +80,7 @@ public abstract class SpreadsheetDeltaTestCase<D extends SpreadsheetDelta> imple
     HashCodeEqualsDefinedTesting2<D>,
     ToStringTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<D, JsonNodeMarshallContext>, D, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<D>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<D, JsonNodeUnmarshallContext>, D, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<D, JsonNodeMarshallUnmarshallContext>,
     TreePrintableTesting {
 
@@ -2449,6 +2450,17 @@ public abstract class SpreadsheetDeltaTestCase<D extends SpreadsheetDelta> imple
     public final D unmarshall(final JsonNode jsonNode,
                               final JsonNodeUnmarshallContext context) {
         return Cast.to(SpreadsheetDelta.unmarshall(jsonNode, context));
+    }
+
+    @Override
+    public JsonNodeUnmarshaller<D, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return (final JsonNode jsonNode,
+                final JsonNodeUnmarshallContext context) -> Cast.to(
+            SpreadsheetDelta.unmarshall(
+                jsonNode,
+                context
+            )
+        );
     }
 
     @Override

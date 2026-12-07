@@ -49,6 +49,7 @@ import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.text.DateFormat;
 import java.text.DecimalFormat;
@@ -59,7 +60,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
-import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
@@ -992,97 +992,120 @@ abstract public class SpreadsheetPattern implements HasValue<ParserToken>,
     /**
      * Factory that creates a {@link SpreadsheetDateFormatPattern} parse a {@link JsonNode}.
      */
-    static SpreadsheetDateFormatPattern unmarshallDateFormatPattern(final JsonNode node,
+    static SpreadsheetDateFormatPattern unmarshallDateFormatPattern(final JsonNode jsonNode,
                                                                     final JsonNodeUnmarshallContext context) {
-        return parseDateFormatPattern(
-            checkString(node)
+        return unmarshall(
+            jsonNode,
+            SpreadsheetPattern::parseDateFormatPattern,
+            context
         );
     }
 
     /**
      * Factory that creates a {@link SpreadsheetDateParsePattern} parse a {@link JsonNode}.
      */
-    static SpreadsheetDateParsePattern unmarshallDateParsePattern(final JsonNode node,
+    static SpreadsheetDateParsePattern unmarshallDateParsePattern(final JsonNode jsonNode,
                                                                   final JsonNodeUnmarshallContext context) {
-        return parseDateParsePattern(
-            checkString(node)
+        return unmarshall(
+            jsonNode,
+            SpreadsheetPattern::parseDateParsePattern,
+            context
         );
     }
 
     /**
      * Factory that creates a {@link SpreadsheetDateTimeFormatPattern} parse a {@link JsonNode}.
      */
-    static SpreadsheetDateTimeFormatPattern unmarshallDateTimeFormatPattern(final JsonNode node,
+    static SpreadsheetDateTimeFormatPattern unmarshallDateTimeFormatPattern(final JsonNode jsonNode,
                                                                             final JsonNodeUnmarshallContext context) {
-        return parseDateTimeFormatPattern(
-            checkString(node)
+        return unmarshall(
+            jsonNode,
+            SpreadsheetPattern::parseDateTimeFormatPattern,
+            context
         );
     }
 
     /**
      * Factory that creates a {@link SpreadsheetDateTimeParsePattern} parse a {@link JsonNode}.
      */
-    static SpreadsheetDateTimeParsePattern unmarshallDateTimeParsePattern(final JsonNode node,
+    static SpreadsheetDateTimeParsePattern unmarshallDateTimeParsePattern(final JsonNode jsonNode,
                                                                           final JsonNodeUnmarshallContext context) {
-        return parseDateTimeParsePattern(
-            checkString(node)
+        return unmarshall(
+            jsonNode,
+            SpreadsheetPattern::parseDateTimeParsePattern,
+            context
         );
     }
 
     /**
      * Factory that creates a {@link SpreadsheetNumberFormatPattern} parse a {@link JsonNode}.
      */
-    static SpreadsheetNumberFormatPattern unmarshallNumberFormatPattern(final JsonNode node,
+    static SpreadsheetNumberFormatPattern unmarshallNumberFormatPattern(final JsonNode jsonNode,
                                                                         final JsonNodeUnmarshallContext context) {
-        return parseNumberFormatPattern(
-            checkString(node)
+        return unmarshall(
+            jsonNode,
+            SpreadsheetPattern::parseNumberFormatPattern,
+            context
         );
     }
 
     /**
      * Factory that creates a {@link SpreadsheetNumberParsePattern} parse a {@link JsonNode}.
      */
-    static SpreadsheetNumberParsePattern unmarshallNumberParsePattern(final JsonNode node,
+    static SpreadsheetNumberParsePattern unmarshallNumberParsePattern(final JsonNode jsonNode,
                                                                       final JsonNodeUnmarshallContext context) {
-        return parseNumberParsePattern(
-            checkString(node)
+        return unmarshall(
+            jsonNode,
+            SpreadsheetPattern::parseNumberParsePattern,
+            context
         );
     }
 
     /**
      * Factory that creates a {@link SpreadsheetTextFormatPattern} parse a {@link JsonNode}.
      */
-    static SpreadsheetTextFormatPattern unmarshallTextFormatPattern(final JsonNode node,
+    static SpreadsheetTextFormatPattern unmarshallTextFormatPattern(final JsonNode jsonNode,
                                                                     final JsonNodeUnmarshallContext context) {
-        return parseTextFormatPattern(
-            checkString(node)
+        return unmarshall(
+            jsonNode,
+            SpreadsheetPattern::parseTextFormatPattern,
+            context
         );
     }
 
     /**
      * Factory that creates a {@link SpreadsheetTimeFormatPattern} parse a {@link JsonNode}.
      */
-    static SpreadsheetTimeFormatPattern unmarshallTimeFormatPattern(final JsonNode node,
+    static SpreadsheetTimeFormatPattern unmarshallTimeFormatPattern(final JsonNode jsonNode,
                                                                     final JsonNodeUnmarshallContext context) {
-        return parseTimeFormatPattern(
-            checkString(node)
+        return unmarshall(
+            jsonNode,
+            SpreadsheetPattern::parseTimeFormatPattern,
+            context
         );
     }
 
     /**
      * Factory that creates a {@link SpreadsheetTimeParsePattern} parse a {@link JsonNode}.
      */
-    static SpreadsheetTimeParsePattern unmarshallTimeParsePattern(final JsonNode node,
+    static SpreadsheetTimeParsePattern unmarshallTimeParsePattern(final JsonNode jsonNode,
                                                                   final JsonNodeUnmarshallContext context) {
-        return parseTimeParsePattern(
-            checkString(node)
+        return unmarshall(
+            jsonNode,
+            SpreadsheetPattern::parseTimeParsePattern,
+            context
         );
     }
 
-    private static String checkString(final JsonNode node) {
-        Objects.requireNonNull(node, "node");
+    private static <P extends SpreadsheetPattern> P unmarshall(final JsonNode jsonNode,
+                                                               final Function<String, P> parser,
+                                                               final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
 
-        return node.stringOrFail();
+        return parser.apply(
+            jsonNode.stringOrFail()
+        );
     }
 
     @Override
@@ -1142,7 +1165,7 @@ abstract public class SpreadsheetPattern implements HasValue<ParserToken>,
     }
 
     private static <P extends SpreadsheetPattern> void register(final Class<P> type,
-                                                                final BiFunction<JsonNode, JsonNodeUnmarshallContext, P> unmarshaller) {
+                                                                final JsonNodeUnmarshaller<P, JsonNodeUnmarshallContext> unmarshaller) {
         JsonNodeContext.register(
             JsonNodeContext.computeTypeName(type),
             unmarshaller,

@@ -53,6 +53,8 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Map;
@@ -71,7 +73,7 @@ public abstract class SpreadsheetSelectionTestCase<S extends SpreadsheetSelectio
     HasTextTesting,
     HasNotFoundTextTesting,
     JsonNodeMarshallableTesting2<S, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<S>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<S, JsonNodeUnmarshallContext>, S, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<S, JsonNodeMarshallUnmarshallContext>,
     IsMethodTesting<S>,
     ParseStringTesting<S>,

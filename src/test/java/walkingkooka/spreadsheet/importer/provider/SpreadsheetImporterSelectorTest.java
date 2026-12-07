@@ -20,8 +20,8 @@ package walkingkooka.spreadsheet.importer.provider;
 import org.junit.jupiter.api.Test;
 import walkingkooka.plugin.PluginSelectorLikeTesting;
 import walkingkooka.spreadsheet.importer.SpreadsheetImporter;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 public final class SpreadsheetImporterSelectorTest implements PluginSelectorLikeTesting<SpreadsheetImporterSelector, SpreadsheetImporterName> {
 
@@ -77,12 +77,8 @@ public final class SpreadsheetImporterSelectorTest implements PluginSelectorLike
     }
 
     @Override
-    public SpreadsheetImporterSelector unmarshall(final JsonNode json,
-                                                  final JsonNodeUnmarshallContext context) {
-        return SpreadsheetImporterSelector.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetImporterSelector, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetImporterSelector::unmarshall;
     }
 
     @Override

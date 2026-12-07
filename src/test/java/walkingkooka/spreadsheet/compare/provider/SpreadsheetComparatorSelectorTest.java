@@ -21,8 +21,8 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.plugin.PluginSelectorLikeTesting;
 import walkingkooka.spreadsheet.compare.SpreadsheetComparator;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 public final class SpreadsheetComparatorSelectorTest implements PluginSelectorLikeTesting<SpreadsheetComparatorSelector, SpreadsheetComparatorName> {
 
@@ -68,12 +68,8 @@ public final class SpreadsheetComparatorSelectorTest implements PluginSelectorLi
     }
 
     @Override
-    public SpreadsheetComparatorSelector unmarshall(final JsonNode jsonNode,
-                                                    final JsonNodeUnmarshallContext context) {
-        return SpreadsheetComparatorSelector.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetComparatorSelector, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetComparatorSelector::unmarshall;
     }
 
     @Override

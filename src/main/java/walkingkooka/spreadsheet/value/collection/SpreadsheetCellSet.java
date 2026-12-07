@@ -167,12 +167,15 @@ public final class SpreadsheetCellSet extends AbstractSet<SpreadsheetCell> imple
 
     // json.............................................................................................................
 
-    static SpreadsheetCellSet unmarshall(final JsonNode node,
+    static SpreadsheetCellSet unmarshall(final JsonNode jsonNode,
                                          final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+        
         final SortedSet<SpreadsheetCell> cells = SortedSets.tree(COMPARATOR);
 
         unmarshallCollection(
-            node,
+            jsonNode,
             context,
             cells::add
         );
@@ -180,10 +183,10 @@ public final class SpreadsheetCellSet extends AbstractSet<SpreadsheetCell> imple
         return withCopy(cells);
     }
 
-    static void unmarshallCollection(final JsonNode node,
+    static void unmarshallCollection(final JsonNode jsonNode,
                                      final JsonNodeUnmarshallContext context,
                                      final Consumer<SpreadsheetCell> builder) {
-        for (final JsonNode cell : node.children()) {
+        for (final JsonNode cell : jsonNode.children()) {
             final SpreadsheetCell spreadsheetCell = context.unmarshall(
                 JsonNode.object()
                     .set(

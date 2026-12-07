@@ -20,8 +20,8 @@ package walkingkooka.spreadsheet.format.parser;
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.List;
@@ -123,8 +123,7 @@ public final class GreaterThanSpreadsheetFormatParserTokenTest extends Condition
     }
 
     @Override
-    public GreaterThanSpreadsheetFormatParserToken unmarshall(final JsonNode node,
-                                                              final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormatParserToken.unmarshallGreaterThan(node, context);
+    public JsonNodeUnmarshaller<GreaterThanSpreadsheetFormatParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormatParserToken::unmarshallGreaterThan;
     }
 }

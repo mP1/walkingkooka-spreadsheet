@@ -22,8 +22,8 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.text.cursor.parser.ParserToken;
 import walkingkooka.tree.expression.Expression;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.List;
 
@@ -196,13 +196,12 @@ public final class TextSpreadsheetFormulaParserTokenTest extends ValueSpreadshee
     }
 
     @Override
-    public Class<TextSpreadsheetFormulaParserToken> type() {
-        return TextSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<TextSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallText;
     }
 
     @Override
-    public TextSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                        final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallText(from, context);
+    public Class<TextSpreadsheetFormulaParserToken> type() {
+        return TextSpreadsheetFormulaParserToken.class;
     }
 }

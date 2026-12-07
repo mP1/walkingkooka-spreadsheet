@@ -23,13 +23,13 @@ import walkingkooka.collect.set.SortedSets;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.SortedSet;
@@ -41,7 +41,7 @@ public final class SpreadsheetExpressionReferenceSetTest implements ImmutableSor
     ParseStringTesting<SpreadsheetExpressionReferenceSet>,
     TreePrintableTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetExpressionReferenceSet, JsonNodeMarshallContext>, SpreadsheetExpressionReferenceSet, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetExpressionReferenceSet>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetExpressionReferenceSet, JsonNodeUnmarshallContext>, SpreadsheetExpressionReferenceSet, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetExpressionReferenceSet, JsonNodeMarshallUnmarshallContext> {
 
     @Test
@@ -214,12 +214,8 @@ public final class SpreadsheetExpressionReferenceSetTest implements ImmutableSor
     }
 
     @Override
-    public SpreadsheetExpressionReferenceSet unmarshall(final JsonNode jsonNode,
-                                                        final JsonNodeUnmarshallContext context) {
-        return SpreadsheetExpressionReferenceSet.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetExpressionReferenceSet, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetExpressionReferenceSet::unmarshall;
     }
 
     @Override

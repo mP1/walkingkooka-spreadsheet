@@ -31,6 +31,7 @@ import walkingkooka.text.CaseSensitivity;
 import walkingkooka.text.CharSequences;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.Optional;
@@ -709,19 +710,18 @@ final public class SpreadsheetLabelNameTest extends SpreadsheetExpressionReferen
             CONTROL + "!@#$%^&*()";
     }
 
-    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
-
-    @Override
-    public SpreadsheetLabelName unmarshall(final JsonNode from,
-                                           final JsonNodeUnmarshallContext context) {
-        return SpreadsheetLabelName.unmarshallLabelName(from, context);
-    }
-
     // ParseStringTesting...............................................................................................
 
     @Override
     public SpreadsheetLabelName parseString(final String text) {
         return SpreadsheetSelection.labelName(text);
+    }
+
+    // Json.............................................................................................................
+
+    @Override
+    public JsonNodeUnmarshaller<SpreadsheetLabelName, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetSelection::unmarshallLabelName;
     }
 
     // Class............................................................................................................

@@ -90,6 +90,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.tree.json.patch.PatchableTesting;
 import walkingkooka.validation.HasOptionalValueTypeTesting;
@@ -122,7 +123,7 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
     HasValidationPromptValueTesting,
     HashCodeEqualsDefinedTesting2<SpreadsheetFormula>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetFormula, JsonNodeMarshallContext>, SpreadsheetFormula, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetFormula>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetFormula, JsonNodeUnmarshallContext>, SpreadsheetFormula, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormula, JsonNodeMarshallUnmarshallContext>,
     PatchableTesting<SpreadsheetFormula>,
     SpreadsheetParserContextTesting,
@@ -3736,6 +3737,11 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
     }
 
     @Override
+    public JsonNodeUnmarshaller<SpreadsheetFormula, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormula::unmarshall;
+    }
+
+    @Override
     public SpreadsheetFormula createJsonNodeMarshallingValue() {
         return this.createObject();
     }
@@ -3743,15 +3749,6 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
     @Override
     public Class<SpreadsheetFormula> jsonNodeMarshallingValueType() {
         return this.type();
-    }
-
-    @Override
-    public SpreadsheetFormula unmarshall(final JsonNode jsonNode,
-                                         final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormula.unmarshall(
-            jsonNode,
-            context
-        );
     }
 
     @Override

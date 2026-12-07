@@ -109,12 +109,15 @@ public final class SpreadsheetCellReferenceToSpreadsheetCellMap extends Abstract
         );
     }
 
-    static SpreadsheetCellReferenceToSpreadsheetCellMap unmarshall(final JsonNode node,
+    static SpreadsheetCellReferenceToSpreadsheetCellMap unmarshall(final JsonNode jsonNode,
                                                                    final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         final Map<SpreadsheetCellReference, SpreadsheetCell> referenceToCell = SpreadsheetSelectionMaps.cell();
 
         SpreadsheetCellSet.unmarshallCollection(
-            node,
+            jsonNode,
             context,
             (SpreadsheetCell spreadsheetCell) -> referenceToCell.put(
                 spreadsheetCell.reference(),

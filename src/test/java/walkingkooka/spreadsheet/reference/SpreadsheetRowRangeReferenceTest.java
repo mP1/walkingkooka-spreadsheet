@@ -29,6 +29,7 @@ import walkingkooka.spreadsheet.viewport.SpreadsheetViewportAnchor;
 import walkingkooka.spreadsheet.viewport.SpreadsheetViewportWindows;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.Map;
@@ -1551,9 +1552,8 @@ public final class SpreadsheetRowRangeReferenceTest extends SpreadsheetColumnOrR
     }
 
     @Override
-    public SpreadsheetRowRangeReference unmarshall(final JsonNode node,
-                                                   final JsonNodeUnmarshallContext context) {
-        return SpreadsheetSelection.unmarshallRowRange(node, context);
+    public JsonNodeUnmarshaller<SpreadsheetRowRangeReference, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetSelection::unmarshallRowRange;
     }
 
     // equals...........................................................................................................

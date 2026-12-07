@@ -18,8 +18,8 @@ package walkingkooka.spreadsheet.format.parser;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -99,8 +99,7 @@ public final class BracketOpenSymbolSpreadsheetFormatParserTokenTest extends Sym
     }
 
     @Override
-    public BracketOpenSymbolSpreadsheetFormatParserToken unmarshall(final JsonNode node,
-                                                                    final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormatParserToken.unmarshallBracketOpenSymbol(node, context);
+    public JsonNodeUnmarshaller<BracketOpenSymbolSpreadsheetFormatParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormatParserToken::unmarshallBracketOpenSymbol;
     }
 }

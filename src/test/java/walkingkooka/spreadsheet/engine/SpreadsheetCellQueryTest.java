@@ -39,12 +39,12 @@ import walkingkooka.spreadsheet.formula.parser.SpreadsheetFormulaParserToken;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Map;
@@ -61,7 +61,7 @@ public final class SpreadsheetCellQueryTest implements HasUrlFragmentTesting,
     PublicClassTesting<SpreadsheetCellQuery>,
     TreePrintableTesting,
     JsonNodeMarshallableTesting2<SpreadsheetCellQuery, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetCellQuery>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellQuery, JsonNodeUnmarshallContext>, SpreadsheetCellQuery, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellQuery, JsonNodeMarshallUnmarshallContext> {
 
     // with.............................................................................................................
@@ -343,12 +343,8 @@ public final class SpreadsheetCellQueryTest implements HasUrlFragmentTesting,
     }
 
     @Override
-    public SpreadsheetCellQuery unmarshall(final JsonNode json,
-                                           final JsonNodeUnmarshallContext context) {
-        return SpreadsheetCellQuery.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetCellQuery, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetCellQuery::unmarshall;
     }
 
     @Override

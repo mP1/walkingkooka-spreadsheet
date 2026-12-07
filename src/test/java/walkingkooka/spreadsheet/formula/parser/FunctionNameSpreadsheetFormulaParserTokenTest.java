@@ -19,8 +19,8 @@ package walkingkooka.spreadsheet.formula.parser;
 import org.junit.jupiter.api.Test;
 import walkingkooka.spreadsheet.expression.SpreadsheetFunctionName;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -100,13 +100,12 @@ public final class FunctionNameSpreadsheetFormulaParserTokenTest extends NonSymb
     }
 
     @Override
-    public Class<FunctionNameSpreadsheetFormulaParserToken> type() {
-        return FunctionNameSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<FunctionNameSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallFunctionName;
     }
 
     @Override
-    public FunctionNameSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                                final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallFunctionName(from, context);
+    public Class<FunctionNameSpreadsheetFormulaParserToken> type() {
+        return FunctionNameSpreadsheetFormulaParserToken.class;
     }
 }

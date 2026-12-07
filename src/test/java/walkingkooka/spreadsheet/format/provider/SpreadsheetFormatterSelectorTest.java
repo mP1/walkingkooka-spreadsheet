@@ -25,8 +25,8 @@ import walkingkooka.spreadsheet.format.SpreadsheetFormatter;
 import walkingkooka.spreadsheet.format.pattern.SpreadsheetFormatPattern;
 import walkingkooka.spreadsheet.format.pattern.SpreadsheetPattern;
 import walkingkooka.text.CharSequences;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.Optional;
 
@@ -161,12 +161,8 @@ public final class SpreadsheetFormatterSelectorTest implements PluginSelectorLik
     }
 
     @Override
-    public SpreadsheetFormatterSelector unmarshall(final JsonNode json,
-                                                   final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormatterSelector.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetFormatterSelector, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormatterSelector::unmarshall;
     }
 
     @Override

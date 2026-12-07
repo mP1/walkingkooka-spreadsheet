@@ -18,8 +18,8 @@ package walkingkooka.spreadsheet.formula.parser;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -94,13 +94,12 @@ public final class WhitespaceSpreadsheetFormulaParserTokenTest extends SymbolSpr
     }
 
     @Override
-    public Class<WhitespaceSpreadsheetFormulaParserToken> type() {
-        return WhitespaceSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<WhitespaceSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallWhitespace;
     }
 
     @Override
-    public WhitespaceSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                              final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallWhitespace(from, context);
+    public Class<WhitespaceSpreadsheetFormulaParserToken> type() {
+        return WhitespaceSpreadsheetFormulaParserToken.class;
     }
 }

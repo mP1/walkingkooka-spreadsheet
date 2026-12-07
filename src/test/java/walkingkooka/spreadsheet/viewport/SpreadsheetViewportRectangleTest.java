@@ -36,6 +36,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -44,7 +45,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetViewportRectangleTest implements PublicClassTesting<SpreadsheetViewportRectangle>,
     HashCodeEqualsDefinedTesting2<SpreadsheetViewportRectangle>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetViewportRectangle, JsonNodeMarshallContext>, SpreadsheetViewportRectangle, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetViewportRectangle>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetViewportRectangle, JsonNodeUnmarshallContext>, SpreadsheetViewportRectangle, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetViewportRectangle, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<SpreadsheetViewportRectangle>,
     ThrowableTesting,
@@ -644,9 +645,8 @@ public final class SpreadsheetViewportRectangleTest implements PublicClassTestin
     }
 
     @Override
-    public SpreadsheetViewportRectangle unmarshall(final JsonNode node,
-                                                   final JsonNodeUnmarshallContext context) {
-        return SpreadsheetViewportRectangle.unmarshall(node, context);
+    public JsonNodeUnmarshaller<SpreadsheetViewportRectangle, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetViewportRectangle::unmarshall;
     }
 
     @Override

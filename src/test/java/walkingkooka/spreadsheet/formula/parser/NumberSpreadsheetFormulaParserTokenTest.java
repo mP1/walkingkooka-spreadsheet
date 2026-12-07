@@ -25,8 +25,8 @@ import walkingkooka.tree.expression.ExpressionEvaluationContext;
 import walkingkooka.tree.expression.ExpressionNumber;
 import walkingkooka.tree.expression.ExpressionNumberKind;
 import walkingkooka.tree.expression.FakeExpressionEvaluationContext;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.math.MathContext;
 import java.util.List;
@@ -460,13 +460,12 @@ public final class NumberSpreadsheetFormulaParserTokenTest extends ValueSpreadsh
     }
 
     @Override
-    public Class<NumberSpreadsheetFormulaParserToken> type() {
-        return NumberSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<NumberSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallNumber;
     }
 
     @Override
-    public NumberSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                          final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallNumber(from, context);
+    public Class<NumberSpreadsheetFormulaParserToken> type() {
+        return NumberSpreadsheetFormulaParserToken.class;
     }
 }

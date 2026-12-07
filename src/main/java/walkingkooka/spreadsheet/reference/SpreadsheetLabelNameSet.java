@@ -123,10 +123,13 @@ public final class SpreadsheetLabelNameSet extends SpreadsheetSelectionSet<Sprea
 
     // Json.............................................................................................................
 
-    static SpreadsheetLabelNameSet unmarshall(final JsonNode node,
+    static SpreadsheetLabelNameSet unmarshall(final JsonNode jsonNode,
                                               final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         return parse(
-            node.stringOrFail()
+            jsonNode.stringOrFail()
         );
     }
 

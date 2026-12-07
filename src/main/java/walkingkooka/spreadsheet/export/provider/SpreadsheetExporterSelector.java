@@ -98,9 +98,14 @@ public final class SpreadsheetExporterSelector implements PluginSelectorLike<Spr
     /**
      * Factory that creates a {@link SpreadsheetExporterSelector} from a {@link JsonNode}.
      */
-    static SpreadsheetExporterSelector unmarshall(final JsonNode node,
+    static SpreadsheetExporterSelector unmarshall(final JsonNode jsonNode,
                                                   final JsonNodeUnmarshallContext context) {
-        return parse(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return parse(
+            jsonNode.stringOrFail()
+        );
     }
 
     @Override

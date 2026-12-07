@@ -17,10 +17,9 @@
 
 package walkingkooka.spreadsheet.format.provider;
 
-import walkingkooka.plugin.PluginSelectorTokenLike;
 import walkingkooka.plugin.PluginSelectorTokenLikeTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.List;
 
@@ -46,14 +45,8 @@ public final class SpreadsheetFormatterSelectorTokenTest implements PluginSelect
     }
 
     @Override
-    public SpreadsheetFormatterSelectorToken unmarshall(final JsonNode json,
-                                                        final JsonNodeUnmarshallContext context) {
-        return PluginSelectorTokenLike.unmarshall(
-            json,
-            context,
-            SpreadsheetFormatterSelectorToken::with,
-            SpreadsheetFormatterSelectorTokenAlternative.class
-        );
+    public JsonNodeUnmarshaller<SpreadsheetFormatterSelectorToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormatterSelectorToken::unmarshall;
     }
 
     @Override

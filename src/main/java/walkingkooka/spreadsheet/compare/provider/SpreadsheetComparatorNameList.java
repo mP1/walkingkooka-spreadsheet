@@ -147,9 +147,14 @@ public final class SpreadsheetComparatorNameList extends AbstractList<Spreadshee
 
     // json.............................................................................................................
 
-    static SpreadsheetComparatorNameList unmarshall(final JsonNode node,
+    static SpreadsheetComparatorNameList unmarshall(final JsonNode jsonNode,
                                                     final JsonNodeUnmarshallContext context) {
-        return parse(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return parse(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

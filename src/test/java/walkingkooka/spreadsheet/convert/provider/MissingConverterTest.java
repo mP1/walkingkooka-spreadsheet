@@ -27,13 +27,13 @@ import walkingkooka.compare.ComparableTesting2;
 import walkingkooka.convert.provider.ConverterName;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.time.LocalDate;
@@ -49,7 +49,7 @@ public final class MissingConverterTest implements PublicClassTesting<MissingCon
     ToStringTesting,
     TreePrintableTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<MissingConverter, JsonNodeMarshallContext>, MissingConverter, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<MissingConverter>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<MissingConverter, JsonNodeUnmarshallContext>, MissingConverter, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<MissingConverter, JsonNodeMarshallUnmarshallContext> {
 
     private final static ConverterName NAME = ConverterName.BOOLEAN_TO_NUMBER;
@@ -280,12 +280,8 @@ public final class MissingConverterTest implements PublicClassTesting<MissingCon
     }
 
     @Override
-    public MissingConverter unmarshall(final JsonNode json,
-                                       final JsonNodeUnmarshallContext context) {
-        return MissingConverter.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<MissingConverter, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return MissingConverter::unmarshall;
     }
 
     @Override

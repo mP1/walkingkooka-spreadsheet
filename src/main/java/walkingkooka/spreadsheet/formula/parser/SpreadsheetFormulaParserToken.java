@@ -37,6 +37,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallException;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.List;
@@ -1788,209 +1789,209 @@ public abstract class SpreadsheetFormulaParserToken implements ParserToken {
         );
     }
 
-    static ApostropheSymbolSpreadsheetFormulaParserToken unmarshallApostropheSymbol(final JsonNode node,
+    static ApostropheSymbolSpreadsheetFormulaParserToken unmarshallApostropheSymbol(final JsonNode jsonNode,
                                                                                     final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::apostropheSymbol
         );
     }
 
-    static BetweenSymbolSpreadsheetFormulaParserToken unmarshallBetweenSymbol(final JsonNode node,
+    static BetweenSymbolSpreadsheetFormulaParserToken unmarshallBetweenSymbol(final JsonNode jsonNode,
                                                                               final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::betweenSymbol
         );
     }
 
-    static CurrencySymbolSpreadsheetFormulaParserToken unmarshallCurrencySymbol(final JsonNode node,
+    static CurrencySymbolSpreadsheetFormulaParserToken unmarshallCurrencySymbol(final JsonNode jsonNode,
                                                                                 final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::currencySymbol
         );
     }
 
-    static DecimalSeparatorSymbolSpreadsheetFormulaParserToken unmarshallDecimalSeparatorSymbol(final JsonNode node,
+    static DecimalSeparatorSymbolSpreadsheetFormulaParserToken unmarshallDecimalSeparatorSymbol(final JsonNode jsonNode,
                                                                                                 final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::decimalSeparatorSymbol
         );
     }
 
-    static DivideSymbolSpreadsheetFormulaParserToken unmarshallDivideSymbol(final JsonNode node,
+    static DivideSymbolSpreadsheetFormulaParserToken unmarshallDivideSymbol(final JsonNode jsonNode,
                                                                             final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::divideSymbol
         );
     }
 
-    static DoubleQuoteSymbolSpreadsheetFormulaParserToken unmarshallDoubleQuoteSymbol(final JsonNode node,
+    static DoubleQuoteSymbolSpreadsheetFormulaParserToken unmarshallDoubleQuoteSymbol(final JsonNode jsonNode,
                                                                                       final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::doubleQuoteSymbol
         );
     }
 
-    static EqualsSymbolSpreadsheetFormulaParserToken unmarshallEqualsSymbol(final JsonNode node,
+    static EqualsSymbolSpreadsheetFormulaParserToken unmarshallEqualsSymbol(final JsonNode jsonNode,
                                                                             final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::equalsSymbol
         );
     }
 
-    static ExponentSymbolSpreadsheetFormulaParserToken unmarshallExponentSymbol(final JsonNode node,
+    static ExponentSymbolSpreadsheetFormulaParserToken unmarshallExponentSymbol(final JsonNode jsonNode,
                                                                                 final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::exponentSymbol
         );
     }
 
-    static GreaterThanEqualsSymbolSpreadsheetFormulaParserToken unmarshallGreaterThanEqualsSymbol(final JsonNode node,
+    static GreaterThanEqualsSymbolSpreadsheetFormulaParserToken unmarshallGreaterThanEqualsSymbol(final JsonNode jsonNode,
                                                                                                   final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::greaterThanEqualsSymbol
         );
     }
 
 
-    static GreaterThanSymbolSpreadsheetFormulaParserToken unmarshallGreaterThanSymbol(final JsonNode node,
+    static GreaterThanSymbolSpreadsheetFormulaParserToken unmarshallGreaterThanSymbol(final JsonNode jsonNode,
                                                                                       final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::greaterThanSymbol
         );
     }
 
-    static GroupSeparatorSymbolSpreadsheetFormulaParserToken unmarshallGroupSeparatorSymbol(final JsonNode node,
+    static GroupSeparatorSymbolSpreadsheetFormulaParserToken unmarshallGroupSeparatorSymbol(final JsonNode jsonNode,
                                                                                             final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::groupSeparatorSymbol
         );
     }
 
-    static LessThanEqualsSymbolSpreadsheetFormulaParserToken unmarshallLessThanEqualsSymbol(final JsonNode node,
+    static LessThanEqualsSymbolSpreadsheetFormulaParserToken unmarshallLessThanEqualsSymbol(final JsonNode jsonNode,
                                                                                             final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::lessThanEqualsSymbol
         );
     }
 
-    static LessThanSymbolSpreadsheetFormulaParserToken unmarshallLessThanSymbol(final JsonNode node,
+    static LessThanSymbolSpreadsheetFormulaParserToken unmarshallLessThanSymbol(final JsonNode jsonNode,
                                                                                 final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::lessThanSymbol
         );
     }
 
-    static MinusSymbolSpreadsheetFormulaParserToken unmarshallMinusSymbol(final JsonNode node,
+    static MinusSymbolSpreadsheetFormulaParserToken unmarshallMinusSymbol(final JsonNode jsonNode,
                                                                           final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::minusSymbol
         );
     }
 
-    static MultiplySymbolSpreadsheetFormulaParserToken unmarshallMultiplySymbol(final JsonNode node,
+    static MultiplySymbolSpreadsheetFormulaParserToken unmarshallMultiplySymbol(final JsonNode jsonNode,
                                                                                 final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::multiplySymbol
         );
     }
 
-    static NotEqualsSymbolSpreadsheetFormulaParserToken unmarshallNotEqualsSymbol(final JsonNode node,
+    static NotEqualsSymbolSpreadsheetFormulaParserToken unmarshallNotEqualsSymbol(final JsonNode jsonNode,
                                                                                   final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::notEqualsSymbol
         );
     }
 
-    static ParenthesisCloseSymbolSpreadsheetFormulaParserToken unmarshallParenthesisCloseSymbol(final JsonNode node,
+    static ParenthesisCloseSymbolSpreadsheetFormulaParserToken unmarshallParenthesisCloseSymbol(final JsonNode jsonNode,
                                                                                                 final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::parenthesisCloseSymbol
         );
     }
 
-    static ParenthesisOpenSymbolSpreadsheetFormulaParserToken unmarshallParenthesisOpenSymbol(final JsonNode node,
+    static ParenthesisOpenSymbolSpreadsheetFormulaParserToken unmarshallParenthesisOpenSymbol(final JsonNode jsonNode,
                                                                                               final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::parenthesisOpenSymbol
         );
     }
 
-    static PercentSymbolSpreadsheetFormulaParserToken unmarshallPercentSymbol(final JsonNode node,
+    static PercentSymbolSpreadsheetFormulaParserToken unmarshallPercentSymbol(final JsonNode jsonNode,
                                                                               final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::percentSymbol
         );
     }
 
-    static PlusSymbolSpreadsheetFormulaParserToken unmarshallPlusSymbol(final JsonNode node,
+    static PlusSymbolSpreadsheetFormulaParserToken unmarshallPlusSymbol(final JsonNode jsonNode,
                                                                         final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::plusSymbol
         );
     }
 
-    static PowerSymbolSpreadsheetFormulaParserToken unmarshallPowerSymbol(final JsonNode node,
+    static PowerSymbolSpreadsheetFormulaParserToken unmarshallPowerSymbol(final JsonNode jsonNode,
                                                                           final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::powerSymbol
         );
     }
 
-    static ValueSeparatorSymbolSpreadsheetFormulaParserToken unmarshallValueSeparatorSymbol(final JsonNode node,
+    static ValueSeparatorSymbolSpreadsheetFormulaParserToken unmarshallValueSeparatorSymbol(final JsonNode jsonNode,
                                                                                             final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::valueSeparatorSymbol
         );
     }
 
-    static WhitespaceSpreadsheetFormulaParserToken unmarshallWhitespace(final JsonNode node,
+    static WhitespaceSpreadsheetFormulaParserToken unmarshallWhitespace(final JsonNode jsonNode,
                                                                         final JsonNodeUnmarshallContext context) {
         return unmarshallSymbol(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::whitespace
         );
@@ -1999,11 +2000,11 @@ public abstract class SpreadsheetFormulaParserToken implements ParserToken {
     /**
      * Helper that knows how to unmarshall a subclass of {@link LeafSpreadsheetFormulaParserToken}
      */
-    static <T extends SymbolSpreadsheetFormulaParserToken> T unmarshallSymbol(final JsonNode node,
+    static <T extends SymbolSpreadsheetFormulaParserToken> T unmarshallSymbol(final JsonNode jsonNode,
                                                                               final JsonNodeUnmarshallContext context,
                                                                               final BiFunction<String, String, T> factory) {
         return unmarshallLeaf(
-            node,
+            jsonNode,
             String.class,
             context,
             factory
@@ -2013,14 +2014,17 @@ public abstract class SpreadsheetFormulaParserToken implements ParserToken {
     /**
      * Helper that knows how to unmarshall a subclass of {@link SpreadsheetFormulaParserToken}
      */
-    private static <V, T extends LeafSpreadsheetFormulaParserToken<V>> T unmarshallLeaf(final JsonNode node,
+    private static <V, T extends LeafSpreadsheetFormulaParserToken<V>> T unmarshallLeaf(final JsonNode jsonNode,
                                                                                         final Class<V> valueType,
                                                                                         final JsonNodeUnmarshallContext context,
                                                                                         final BiFunction<V, String, T> factory) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+        
         V value = null;
         String text = null;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
 
             switch (name.value()) {
@@ -2031,30 +2035,30 @@ public abstract class SpreadsheetFormulaParserToken implements ParserToken {
                     try {
                         text = child.stringOrFail();
                     } catch (final JsonNodeException cause) {
-                        throw new JsonNodeUnmarshallException("Node " + TEXT_PROPERTY + " is not a string=" + child, node);
+                        throw new JsonNodeUnmarshallException("Node " + TEXT_PROPERTY + " is not a string=" + child, jsonNode);
                     }
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }
 
         if (null == value) {
-            JsonNodeUnmarshallContext.missingProperty(VALUE_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(VALUE_PROPERTY, jsonNode);
         }
         if (null == text) {
-            JsonNodeUnmarshallContext.missingProperty(TEXT_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(TEXT_PROPERTY, jsonNode);
         }
 
         return factory.apply(value, text);
     }
 
     private static <T extends LeafSpreadsheetFormulaParserToken<?>> void registerLeaf(final Class<T> type,
-                                                                                      final BiFunction<JsonNode, JsonNodeUnmarshallContext, T> from) {
+                                                                                      final JsonNodeUnmarshaller<T, JsonNodeUnmarshallContext> unmarshaller) {
         register(
             type,
-            from,
+            unmarshaller,
             SpreadsheetFormulaParserToken::marshallLeaf
         );
     }
@@ -2218,280 +2222,280 @@ public abstract class SpreadsheetFormulaParserToken implements ParserToken {
         );
     }
 
-    static AdditionSpreadsheetFormulaParserToken unmarshallAddition(final JsonNode node,
+    static AdditionSpreadsheetFormulaParserToken unmarshallAddition(final JsonNode jsonNode,
                                                                     final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::addition
         );
     }
 
-    static BooleanSpreadsheetFormulaParserToken unmarshallBoolean(final JsonNode node,
+    static BooleanSpreadsheetFormulaParserToken unmarshallBoolean(final JsonNode jsonNode,
                                                                   final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::booleanValue
         );
     }
 
-    static CellSpreadsheetFormulaParserToken unmarshallCell(final JsonNode node,
+    static CellSpreadsheetFormulaParserToken unmarshallCell(final JsonNode jsonNode,
                                                             final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::cell
         );
     }
 
-    static CellRangeSpreadsheetFormulaParserToken unmarshallCellRange(final JsonNode node,
+    static CellRangeSpreadsheetFormulaParserToken unmarshallCellRange(final JsonNode jsonNode,
                                                                       final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::cellRange
         );
     }
 
-    static ConditionRightEqualsSpreadsheetFormulaParserToken unmarshallConditionRightEquals(final JsonNode node,
+    static ConditionRightEqualsSpreadsheetFormulaParserToken unmarshallConditionRightEquals(final JsonNode jsonNode,
                                                                                             final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::conditionRightEquals
         );
     }
 
-    static ConditionRightGreaterThanSpreadsheetFormulaParserToken unmarshallConditionRightGreaterThan(final JsonNode node,
+    static ConditionRightGreaterThanSpreadsheetFormulaParserToken unmarshallConditionRightGreaterThan(final JsonNode jsonNode,
                                                                                                       final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::conditionRightGreaterThan
         );
     }
 
-    static ConditionRightGreaterThanEqualsSpreadsheetFormulaParserToken unmarshallConditionRightGreaterThanEquals(final JsonNode node,
+    static ConditionRightGreaterThanEqualsSpreadsheetFormulaParserToken unmarshallConditionRightGreaterThanEquals(final JsonNode jsonNode,
                                                                                                                   final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::conditionRightGreaterThanEquals
         );
     }
 
-    static ConditionRightLessThanSpreadsheetFormulaParserToken unmarshallConditionRightLessThan(final JsonNode node,
+    static ConditionRightLessThanSpreadsheetFormulaParserToken unmarshallConditionRightLessThan(final JsonNode jsonNode,
                                                                                                 final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::conditionRightLessThan
         );
     }
 
-    static ConditionRightLessThanEqualsSpreadsheetFormulaParserToken unmarshallConditionRightLessThanEquals(final JsonNode node,
+    static ConditionRightLessThanEqualsSpreadsheetFormulaParserToken unmarshallConditionRightLessThanEquals(final JsonNode jsonNode,
                                                                                                             final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::conditionRightLessThanEquals
         );
     }
 
-    static ConditionRightNotEqualsSpreadsheetFormulaParserToken unmarshallConditionRightNotEquals(final JsonNode node,
+    static ConditionRightNotEqualsSpreadsheetFormulaParserToken unmarshallConditionRightNotEquals(final JsonNode jsonNode,
                                                                                                   final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::conditionRightNotEquals
         );
     }
 
-    static DateSpreadsheetFormulaParserToken unmarshallDate(final JsonNode node,
+    static DateSpreadsheetFormulaParserToken unmarshallDate(final JsonNode jsonNode,
                                                             final JsonNodeUnmarshallContext condate) {
         return unmarshallParent(
-            node,
+            jsonNode,
             condate,
             SpreadsheetFormulaParserToken::date
         );
     }
 
-    static DateTimeSpreadsheetFormulaParserToken unmarshallDateTime(final JsonNode node,
+    static DateTimeSpreadsheetFormulaParserToken unmarshallDateTime(final JsonNode jsonNode,
                                                                     final JsonNodeUnmarshallContext condateTime) {
         return unmarshallParent(
-            node,
+            jsonNode,
             condateTime,
             SpreadsheetFormulaParserToken::dateTime
         );
     }
 
-    static DivisionSpreadsheetFormulaParserToken unmarshallDivision(final JsonNode node,
+    static DivisionSpreadsheetFormulaParserToken unmarshallDivision(final JsonNode jsonNode,
                                                                     final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::division
         );
     }
 
-    static EqualsSpreadsheetFormulaParserToken unmarshallEquals(final JsonNode node,
+    static EqualsSpreadsheetFormulaParserToken unmarshallEquals(final JsonNode jsonNode,
                                                                 final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::equalsSpreadsheetFormulaParserToken
         );
     }
 
-    static ExpressionSpreadsheetFormulaParserToken unmarshallExpression(final JsonNode node,
+    static ExpressionSpreadsheetFormulaParserToken unmarshallExpression(final JsonNode jsonNode,
                                                                         final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::expression
         );
     }
 
-    static FunctionParametersSpreadsheetFormulaParserToken unmarshallFunctionParameters(final JsonNode node,
+    static FunctionParametersSpreadsheetFormulaParserToken unmarshallFunctionParameters(final JsonNode jsonNode,
                                                                                         final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::functionParameters
         );
     }
 
-    static GreaterThanEqualsSpreadsheetFormulaParserToken unmarshallGreaterThanEquals(final JsonNode node,
+    static GreaterThanEqualsSpreadsheetFormulaParserToken unmarshallGreaterThanEquals(final JsonNode jsonNode,
                                                                                       final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::greaterThanEquals
         );
     }
 
-    static GreaterThanSpreadsheetFormulaParserToken unmarshallGreaterThan(final JsonNode node,
+    static GreaterThanSpreadsheetFormulaParserToken unmarshallGreaterThan(final JsonNode jsonNode,
                                                                           final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::greaterThan
         );
     }
 
-    static GroupSpreadsheetFormulaParserToken unmarshallGroup(final JsonNode node,
+    static GroupSpreadsheetFormulaParserToken unmarshallGroup(final JsonNode jsonNode,
                                                               final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::group
         );
     }
 
-    static LambdaFunctionSpreadsheetFormulaParserToken unmarshallLambdaFunction(final JsonNode node,
+    static LambdaFunctionSpreadsheetFormulaParserToken unmarshallLambdaFunction(final JsonNode jsonNode,
                                                                                 final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::lambdaFunction
         );
     }
 
-    static LessThanEqualsSpreadsheetFormulaParserToken unmarshallLessThanEquals(final JsonNode node,
+    static LessThanEqualsSpreadsheetFormulaParserToken unmarshallLessThanEquals(final JsonNode jsonNode,
                                                                                 final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::lessThanEquals
         );
     }
 
-    static LessThanSpreadsheetFormulaParserToken unmarshallLessThan(final JsonNode node,
+    static LessThanSpreadsheetFormulaParserToken unmarshallLessThan(final JsonNode jsonNode,
                                                                     final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::lessThan
         );
     }
 
-    static MultiplicationSpreadsheetFormulaParserToken unmarshallMultiplication(final JsonNode node,
+    static MultiplicationSpreadsheetFormulaParserToken unmarshallMultiplication(final JsonNode jsonNode,
                                                                                 final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::multiplication
         );
     }
 
-    static NamedFunctionSpreadsheetFormulaParserToken unmarshallNamedFunction(final JsonNode node,
+    static NamedFunctionSpreadsheetFormulaParserToken unmarshallNamedFunction(final JsonNode jsonNode,
                                                                               final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::namedFunction
         );
     }
 
-    static NegativeSpreadsheetFormulaParserToken unmarshallNegative(final JsonNode node,
+    static NegativeSpreadsheetFormulaParserToken unmarshallNegative(final JsonNode jsonNode,
                                                                     final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::negative
         );
     }
 
-    static NotEqualsSpreadsheetFormulaParserToken unmarshallNotEquals(final JsonNode node,
+    static NotEqualsSpreadsheetFormulaParserToken unmarshallNotEquals(final JsonNode jsonNode,
                                                                       final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::notEquals
         );
     }
 
-    static NumberSpreadsheetFormulaParserToken unmarshallNumber(final JsonNode node,
+    static NumberSpreadsheetFormulaParserToken unmarshallNumber(final JsonNode jsonNode,
                                                                 final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::number
         );
     }
 
-    static PowerSpreadsheetFormulaParserToken unmarshallPower(final JsonNode node,
+    static PowerSpreadsheetFormulaParserToken unmarshallPower(final JsonNode jsonNode,
                                                               final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::power
         );
     }
 
-    static SubtractionSpreadsheetFormulaParserToken unmarshallSubtraction(final JsonNode node,
+    static SubtractionSpreadsheetFormulaParserToken unmarshallSubtraction(final JsonNode jsonNode,
                                                                           final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::subtraction
         );
     }
 
-    static TextSpreadsheetFormulaParserToken unmarshallText(final JsonNode node,
+    static TextSpreadsheetFormulaParserToken unmarshallText(final JsonNode jsonNode,
                                                             final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::text
         );
     }
 
-    static TimeSpreadsheetFormulaParserToken unmarshallTime(final JsonNode node,
+    static TimeSpreadsheetFormulaParserToken unmarshallTime(final JsonNode jsonNode,
                                                             final JsonNodeUnmarshallContext context) {
         return unmarshallParent(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormulaParserToken::time
         );
@@ -2500,13 +2504,16 @@ public abstract class SpreadsheetFormulaParserToken implements ParserToken {
     /**
      * Helper that knows how to unmarshall a subclass of {@link ParentSpreadsheetFormulaParserToken}
      */
-    private static <T extends ParentSpreadsheetFormulaParserToken> T unmarshallParent(final JsonNode node,
+    private static <T extends ParentSpreadsheetFormulaParserToken> T unmarshallParent(final JsonNode jsonNode,
                                                                                       final JsonNodeUnmarshallContext context,
                                                                                       final BiFunction<List<ParserToken>, String, T> factory) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         List<ParserToken> value = null;
         String text = null;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
 
             switch (name.value()) {
@@ -2517,20 +2524,20 @@ public abstract class SpreadsheetFormulaParserToken implements ParserToken {
                     try {
                         text = child.stringOrFail();
                     } catch (final JsonNodeException cause) {
-                        throw new JsonNodeUnmarshallException("Node " + TEXT_PROPERTY + " is not a string=" + child, node);
+                        throw new JsonNodeUnmarshallException("Node " + TEXT_PROPERTY + " is not a string=" + child, jsonNode);
                     }
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }
 
         if (null == value) {
-            JsonNodeUnmarshallContext.missingProperty(VALUE_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(VALUE_PROPERTY, jsonNode);
         }
         if (null == text) {
-            JsonNodeUnmarshallContext.missingProperty(TEXT_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(TEXT_PROPERTY, jsonNode);
         }
 
         return factory.apply(value, text);
@@ -2554,20 +2561,20 @@ public abstract class SpreadsheetFormulaParserToken implements ParserToken {
     }
 
     private static <T extends ParentSpreadsheetFormulaParserToken> void registerParent(final Class<T> type,
-                                                                                       final BiFunction<JsonNode, JsonNodeUnmarshallContext, T> from) {
+                                                                                       final JsonNodeUnmarshaller<T, JsonNodeUnmarshallContext> unmarshaller) {
         register(
             type,
-            from,
+            unmarshaller,
             SpreadsheetFormulaParserToken::marshallParent
         );
     }
 
     private static <T extends SpreadsheetFormulaParserToken> void register(final Class<T> type,
-                                                                           final BiFunction<JsonNode, JsonNodeUnmarshallContext, T> from,
+                                                                           final JsonNodeUnmarshaller<T, JsonNodeUnmarshallContext> unmarshaller,
                                                                            final JsonNodeMarshaller<T, JsonNodeMarshallContext> marshaller) {
         JsonNodeContext.register(
             JsonNodeContext.computeTypeName(type),
-            from,
+            unmarshaller,
             marshaller,
             type
         );

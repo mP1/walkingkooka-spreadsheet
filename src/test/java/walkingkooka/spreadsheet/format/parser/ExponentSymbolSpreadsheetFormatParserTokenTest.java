@@ -18,8 +18,8 @@ package walkingkooka.spreadsheet.format.parser;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -99,8 +99,7 @@ public final class ExponentSymbolSpreadsheetFormatParserTokenTest extends Symbol
     }
 
     @Override
-    public ExponentSymbolSpreadsheetFormatParserToken unmarshall(final JsonNode node,
-                                                                 final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormatParserToken.unmarshallExponentSymbol(node, context);
+    public JsonNodeUnmarshaller<ExponentSymbolSpreadsheetFormatParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormatParserToken::unmarshallExponentSymbol;
     }
 }

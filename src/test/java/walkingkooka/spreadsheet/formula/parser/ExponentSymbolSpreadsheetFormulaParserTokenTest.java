@@ -18,8 +18,8 @@ package walkingkooka.spreadsheet.formula.parser;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -88,13 +88,12 @@ public final class ExponentSymbolSpreadsheetFormulaParserTokenTest extends Symbo
     }
 
     @Override
-    public Class<ExponentSymbolSpreadsheetFormulaParserToken> type() {
-        return ExponentSymbolSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<ExponentSymbolSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallExponentSymbol;
     }
 
     @Override
-    public ExponentSymbolSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                                  final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallExponentSymbol(from, context);
+    public Class<ExponentSymbolSpreadsheetFormulaParserToken> type() {
+        return ExponentSymbolSpreadsheetFormulaParserToken.class;
     }
 }

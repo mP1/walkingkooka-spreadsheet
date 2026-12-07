@@ -363,9 +363,14 @@ public final class SpreadsheetViewportWindows implements CanBeEmpty,
 
     // Json.............................................................................................................
 
-    static SpreadsheetViewportWindows unmarshall(final JsonNode node,
+    static SpreadsheetViewportWindows unmarshall(final JsonNode jsonNode,
                                                  final JsonNodeUnmarshallContext context) {
-        return parse(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return parse(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

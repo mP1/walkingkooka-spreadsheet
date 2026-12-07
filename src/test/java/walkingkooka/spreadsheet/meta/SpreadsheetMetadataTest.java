@@ -100,6 +100,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContexts;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.tree.json.patch.PatchableTesting;
 import walkingkooka.tree.text.FontFamily;
@@ -146,7 +147,7 @@ public final class SpreadsheetMetadataTest implements BinaryTextContextTesting,
     HasSpreadsheetMetadataTesting,
     HasUrlFragmentTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetMetadata, JsonNodeMarshallContext>, SpreadsheetMetadata, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetMetadata>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetMetadata, JsonNodeUnmarshallContext>, SpreadsheetMetadata, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetMetadata, JsonNodeMarshallUnmarshallContext>,
     LocaleContextTesting,
     MediaTypeDetectorTesting,
@@ -1628,9 +1629,8 @@ public final class SpreadsheetMetadataTest implements BinaryTextContextTesting,
     }
 
     @Override
-    public SpreadsheetMetadata unmarshall(final JsonNode from,
-                                          final JsonNodeUnmarshallContext context) {
-        return SpreadsheetMetadata.unmarshall(from, context);
+    public JsonNodeUnmarshaller<SpreadsheetMetadata, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetMetadata::unmarshall;
     }
 
     @Override

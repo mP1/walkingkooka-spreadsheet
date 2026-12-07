@@ -24,8 +24,8 @@ import walkingkooka.spreadsheet.expression.SpreadsheetFunctionName;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.text.cursor.parser.ParserToken;
 import walkingkooka.tree.expression.Expression;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.List;
 
@@ -219,13 +219,12 @@ public final class LambdaFunctionSpreadsheetFormulaParserTokenTest extends Funct
     }
 
     @Override
-    public Class<LambdaFunctionSpreadsheetFormulaParserToken> type() {
-        return LambdaFunctionSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<LambdaFunctionSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallLambdaFunction;
     }
 
     @Override
-    public LambdaFunctionSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                                  final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallLambdaFunction(from, context);
+    public Class<LambdaFunctionSpreadsheetFormulaParserToken> type() {
+        return LambdaFunctionSpreadsheetFormulaParserToken.class;
     }
 }

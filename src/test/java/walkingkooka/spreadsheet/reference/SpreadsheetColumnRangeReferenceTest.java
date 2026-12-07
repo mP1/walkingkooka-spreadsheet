@@ -29,6 +29,7 @@ import walkingkooka.spreadsheet.viewport.SpreadsheetViewportAnchor;
 import walkingkooka.spreadsheet.viewport.SpreadsheetViewportWindows;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -1542,9 +1543,8 @@ public final class SpreadsheetColumnRangeReferenceTest extends SpreadsheetColumn
     }
 
     @Override
-    public SpreadsheetColumnRangeReference unmarshall(final JsonNode node,
-                                                      final JsonNodeUnmarshallContext context) {
-        return SpreadsheetSelection.unmarshallColumnRange(node, context);
+    public JsonNodeUnmarshaller<SpreadsheetColumnRangeReference, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetSelection::unmarshallColumnRange;
     }
 
     // equals...........................................................................................................

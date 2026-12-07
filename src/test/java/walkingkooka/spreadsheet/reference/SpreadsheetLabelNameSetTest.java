@@ -22,13 +22,13 @@ import walkingkooka.collect.set.SortedSets;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -38,7 +38,7 @@ public final class SpreadsheetLabelNameSetTest implements ImmutableSortedSetTest
     ParseStringTesting<SpreadsheetLabelNameSet>,
     TreePrintableTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetLabelNameSet, JsonNodeMarshallContext>, SpreadsheetLabelNameSet, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetLabelNameSet>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetLabelNameSet, JsonNodeUnmarshallContext>, SpreadsheetLabelNameSet, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetLabelNameSet, JsonNodeMarshallUnmarshallContext> {
 
     @Test
@@ -188,12 +188,8 @@ public final class SpreadsheetLabelNameSetTest implements ImmutableSortedSetTest
     }
 
     @Override
-    public SpreadsheetLabelNameSet unmarshall(final JsonNode jsonNode,
-                                              final JsonNodeUnmarshallContext context) {
-        return SpreadsheetLabelNameSet.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetLabelNameSet, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetLabelNameSet::unmarshall;
     }
 
     @Override

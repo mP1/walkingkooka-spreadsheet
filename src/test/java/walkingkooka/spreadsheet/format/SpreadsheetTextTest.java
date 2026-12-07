@@ -26,12 +26,12 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.CharSequences;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.tree.text.HasTextNodeTesting;
 import walkingkooka.tree.text.TextNode;
@@ -48,7 +48,7 @@ public final class SpreadsheetTextTest implements PublicClassTesting<Spreadsheet
     HasTextTesting,
     HasTextNodeTesting,
     JsonNodeMarshallableTesting2<SpreadsheetText, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetText>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetText, JsonNodeUnmarshallContext>, SpreadsheetText, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetText, JsonNodeMarshallUnmarshallContext>,
     ToStringTesting,
     TreePrintableTesting {
@@ -223,9 +223,8 @@ public final class SpreadsheetTextTest implements PublicClassTesting<Spreadsheet
     }
 
     @Override
-    public SpreadsheetText unmarshall(final JsonNode from,
-                                      final JsonNodeUnmarshallContext context) {
-        return SpreadsheetText.unmarshall(from, context);
+    public JsonNodeUnmarshaller<SpreadsheetText, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetText::unmarshall;
     }
 
     @Override

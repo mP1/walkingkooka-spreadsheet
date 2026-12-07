@@ -18,8 +18,8 @@ package walkingkooka.spreadsheet.formula.parser;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -88,13 +88,12 @@ public final class DivideSymbolSpreadsheetFormulaParserTokenTest extends SymbolS
     }
 
     @Override
-    public Class<DivideSymbolSpreadsheetFormulaParserToken> type() {
-        return DivideSymbolSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<DivideSymbolSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallDivideSymbol;
     }
 
     @Override
-    public DivideSymbolSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                                final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallDivideSymbol(from, context);
+    public Class<DivideSymbolSpreadsheetFormulaParserToken> type() {
+        return DivideSymbolSpreadsheetFormulaParserToken.class;
     }
 }

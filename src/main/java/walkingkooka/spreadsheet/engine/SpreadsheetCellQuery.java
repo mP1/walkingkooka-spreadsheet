@@ -178,9 +178,14 @@ public final class SpreadsheetCellQuery implements HasUrlFragment,
         return context.marshall(this.text());
     }
 
-    static SpreadsheetCellQuery unmarshall(final JsonNode node,
+    static SpreadsheetCellQuery unmarshall(final JsonNode jsonNode,
                                            final JsonNodeUnmarshallContext context) {
-        return parse(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return parse(
+            jsonNode.stringOrFail()
+        );
     }
 
     // TreePrintable....................................................................................................

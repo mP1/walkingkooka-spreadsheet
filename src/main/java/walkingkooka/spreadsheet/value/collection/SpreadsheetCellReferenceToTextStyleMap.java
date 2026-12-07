@@ -72,11 +72,11 @@ public final class SpreadsheetCellReferenceToTextStyleMap extends SpreadsheetCel
 
     // Json.............................................................................................................
 
-    static SpreadsheetCellReferenceToTextStyleMap unmarshall(final JsonNode node,
+    static SpreadsheetCellReferenceToTextStyleMap unmarshall(final JsonNode jsonNode,
                                                              final JsonNodeUnmarshallContext context) {
         return new SpreadsheetCellReferenceToTextStyleMap(
             unmarshallMap(
-                node,
+                jsonNode,
                 (JsonNode value) -> context.unmarshall(
                     value,
                     TextStyle.class

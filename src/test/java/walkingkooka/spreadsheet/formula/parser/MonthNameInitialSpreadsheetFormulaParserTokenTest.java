@@ -18,8 +18,8 @@ package walkingkooka.spreadsheet.formula.parser;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -93,13 +93,12 @@ public final class MonthNameInitialSpreadsheetFormulaParserTokenTest extends Non
     }
 
     @Override
-    public Class<MonthNameInitialSpreadsheetFormulaParserToken> type() {
-        return MonthNameInitialSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<MonthNameInitialSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallMonthNameInitial;
     }
 
     @Override
-    public MonthNameInitialSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                                    final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallMonthNameInitial(from, context);
+    public Class<MonthNameInitialSpreadsheetFormulaParserToken> type() {
+        return MonthNameInitialSpreadsheetFormulaParserToken.class;
     }
 }

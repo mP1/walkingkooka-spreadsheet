@@ -39,6 +39,7 @@ import walkingkooka.tree.expression.convert.TreeConverters;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonString;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.math.MathContext;
 import java.time.LocalTime;
@@ -793,9 +794,8 @@ public final class SpreadsheetTimeFormatPatternTest extends SpreadsheetFormatPat
     // Json.............................................................................................................
 
     @Override
-    public SpreadsheetTimeFormatPattern unmarshall(final JsonNode jsonNode,
-                                                   final JsonNodeUnmarshallContext context) {
-        return SpreadsheetTimeFormatPattern.unmarshallTimeFormatPattern(jsonNode, context);
+    public JsonNodeUnmarshaller<SpreadsheetTimeFormatPattern, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetPattern::unmarshallTimeFormatPattern;
     }
 
     // ParseStringTesting...............................................................................................

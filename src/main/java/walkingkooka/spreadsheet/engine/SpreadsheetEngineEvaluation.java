@@ -30,6 +30,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Arrays;
+import java.util.Objects;
 import java.util.Optional;
 
 public enum SpreadsheetEngineEvaluation {
@@ -185,9 +186,14 @@ public enum SpreadsheetEngineEvaluation {
 
     // JsonNodeContext..................................................................................................
 
-    static SpreadsheetEngineEvaluation unmarshall(final JsonNode node,
+    static SpreadsheetEngineEvaluation unmarshall(final JsonNode jsonNode,
                                                   final JsonNodeUnmarshallContext context) {
-        return valueOf(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return valueOf(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {
