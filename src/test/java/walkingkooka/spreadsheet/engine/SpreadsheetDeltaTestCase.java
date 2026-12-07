@@ -2424,7 +2424,7 @@ public abstract class SpreadsheetDeltaTestCase<D extends SpreadsheetDelta> imple
     }
 
     @Override
-    public final JsonNodeMarshaller<D, JsonNodeMarshallContext> createJsonMarshaller() {
+    public final JsonNodeMarshaller<D, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final D spreadsheetDelta,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetDelta);
     }

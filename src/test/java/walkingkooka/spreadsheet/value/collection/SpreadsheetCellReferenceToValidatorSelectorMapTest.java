@@ -229,7 +229,7 @@ public final class SpreadsheetCellReferenceToValidatorSelectorMapTest implements
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellReferenceToValidatorSelectorMap, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetCellReferenceToValidatorSelectorMap, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetCellReferenceToValidatorSelectorMap map,
                 final JsonNodeMarshallContext context) -> context.marshall(map);
     }

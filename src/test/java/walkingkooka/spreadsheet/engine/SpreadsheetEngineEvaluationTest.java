@@ -111,7 +111,7 @@ public final class SpreadsheetEngineEvaluationTest implements PublicClassTesting
     // json.............................................................................................................
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetEngineEvaluation, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetEngineEvaluation, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetEngineEvaluation spreadsheetEngineEvaluation,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetEngineEvaluation);
     }

@@ -478,7 +478,7 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellSet, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetCellSet, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetCellSet spreadsheetCellSet,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetCellSet);
     }

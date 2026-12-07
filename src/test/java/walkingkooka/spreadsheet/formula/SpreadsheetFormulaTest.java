@@ -3731,7 +3731,7 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetFormula, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetFormula, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetFormula spreadsheetFormula,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetFormula);
     }

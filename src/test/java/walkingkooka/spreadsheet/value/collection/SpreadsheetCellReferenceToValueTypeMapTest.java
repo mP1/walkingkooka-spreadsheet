@@ -229,7 +229,7 @@ public final class SpreadsheetCellReferenceToValueTypeMapTest implements MapTest
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellReferenceToValueTypeMap, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetCellReferenceToValueTypeMap, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetCellReferenceToValueTypeMap map,
                 final JsonNodeMarshallContext context) -> context.marshall(map);
     }

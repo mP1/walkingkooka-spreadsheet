@@ -225,7 +225,7 @@ public final class SpreadsheetCellReferenceToFormulaTextMapTest implements MapTe
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellReferenceToFormulaTextMap, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetCellReferenceToFormulaTextMap, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetCellReferenceToFormulaTextMap map,
                 final JsonNodeMarshallContext context) -> context.marshall(map);
     }

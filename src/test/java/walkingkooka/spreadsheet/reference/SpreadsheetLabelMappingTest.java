@@ -216,7 +216,7 @@ public final class SpreadsheetLabelMappingTest implements PublicClassTesting<Spr
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetLabelMapping, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetLabelMapping, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetLabelMapping spreadsheetLabelMapping,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetLabelMapping);
     }

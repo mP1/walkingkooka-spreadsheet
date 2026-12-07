@@ -380,7 +380,7 @@ public final class MissingConverterValueTest implements PublicClassTesting<Missi
     }
 
     @Override
-    public JsonNodeMarshaller<MissingConverterValue, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<MissingConverterValue, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final MissingConverterValue missingConverterValue,
                 final JsonNodeMarshallContext context) -> context.marshall(missingConverterValue);
     }

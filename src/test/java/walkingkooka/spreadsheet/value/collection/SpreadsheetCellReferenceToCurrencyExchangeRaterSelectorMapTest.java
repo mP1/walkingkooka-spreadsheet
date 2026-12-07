@@ -229,7 +229,7 @@ public final class SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMapTes
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap map,
                 final JsonNodeMarshallContext context) -> context.marshall(map);
     }

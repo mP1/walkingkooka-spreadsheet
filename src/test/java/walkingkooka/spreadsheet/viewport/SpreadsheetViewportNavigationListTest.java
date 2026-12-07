@@ -825,7 +825,7 @@ public final class SpreadsheetViewportNavigationListTest implements ImmutableLis
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetViewportNavigationList, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetViewportNavigationList, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetViewportNavigationList list,
                 final JsonNodeMarshallContext context) -> context.marshall(list);
     }

@@ -1577,7 +1577,7 @@ public final class SpreadsheetErrorTest implements ParseStringTesting<Spreadshee
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetError, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetError, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetError spreadsheetError,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetError);
     }

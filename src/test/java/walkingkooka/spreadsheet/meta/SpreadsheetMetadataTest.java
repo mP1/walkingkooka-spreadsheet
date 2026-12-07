@@ -1623,7 +1623,7 @@ public final class SpreadsheetMetadataTest implements BinaryTextContextTesting,
     // json.............................................................................................................
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetMetadata, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetMetadata, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetMetadata spreadsheetMetadata,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetMetadata);
     }

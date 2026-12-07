@@ -267,7 +267,7 @@ public final class SpreadsheetRowTest extends SpreadsheetColumnOrRowTestCase<Spr
     // Json.............................................................................................................
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetRow, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetRow, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetRow spreadsheetRow,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetRow);
     }

@@ -260,7 +260,7 @@ public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMapTest impleme
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellReferenceToDecimalNumberSymbolsMap, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetCellReferenceToDecimalNumberSymbolsMap, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetCellReferenceToDecimalNumberSymbolsMap map,
                 final JsonNodeMarshallContext context) -> context.marshall(map);
     }

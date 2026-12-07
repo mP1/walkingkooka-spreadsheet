@@ -291,7 +291,7 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellValueList, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetCellValueList, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetCellValueList spreadsheetCellValueList,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetCellValueList);
     }

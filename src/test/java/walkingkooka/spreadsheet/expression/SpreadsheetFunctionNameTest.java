@@ -114,7 +114,7 @@ final public class SpreadsheetFunctionNameTest implements NameTesting2<Spreadshe
     // Json.............................................................................................................
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetFunctionName, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetFunctionName, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetFunctionName spreadsheetFunctionName,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetFunctionName);
     }

@@ -274,7 +274,7 @@ public final class MissingConverterTest implements PublicClassTesting<MissingCon
     }
 
     @Override
-    public JsonNodeMarshaller<MissingConverter, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<MissingConverter, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final MissingConverter missingConverter,
                 final JsonNodeMarshallContext context) -> context.marshall(missingConverter);
     }

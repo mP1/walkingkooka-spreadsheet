@@ -231,7 +231,7 @@ public final class SpreadsheetCellReferenceToTextStyleMapTest implements MapTest
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellReferenceToTextStyleMap, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetCellReferenceToTextStyleMap, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetCellReferenceToTextStyleMap map,
                 final JsonNodeMarshallContext context) -> context.marshall(map);
     }

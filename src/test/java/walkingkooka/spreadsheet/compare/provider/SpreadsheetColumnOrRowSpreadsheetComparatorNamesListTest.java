@@ -726,7 +726,7 @@ public final class SpreadsheetColumnOrRowSpreadsheetComparatorNamesListTest impl
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetColumnOrRowSpreadsheetComparatorNamesList, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetColumnOrRowSpreadsheetComparatorNamesList, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetColumnOrRowSpreadsheetComparatorNamesList list,
                 final JsonNodeMarshallContext context) -> context.marshall(list);
     }

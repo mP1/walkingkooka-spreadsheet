@@ -559,7 +559,7 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetFormulaList, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetFormulaList, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetFormulaList spreadsheetFormulaList,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetFormulaList);
     }

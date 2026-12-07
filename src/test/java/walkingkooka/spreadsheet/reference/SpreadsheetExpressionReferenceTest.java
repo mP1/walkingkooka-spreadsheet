@@ -138,7 +138,7 @@ public final class SpreadsheetExpressionReferenceTest implements PublicClassTest
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetExpressionReference, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetExpressionReference, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetExpressionReference spreadsheetExpressionReference,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetExpressionReference);
     }

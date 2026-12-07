@@ -408,7 +408,7 @@ public final class AnchoredSpreadsheetSelectionTest implements PublicClassTestin
     }
 
     @Override
-    public JsonNodeMarshaller<AnchoredSpreadsheetSelection, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<AnchoredSpreadsheetSelection, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final AnchoredSpreadsheetSelection anchoredSpreadsheetSelection,
                 final JsonNodeMarshallContext context) -> context.marshall(anchoredSpreadsheetSelection);
     }
