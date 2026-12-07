@@ -2189,7 +2189,7 @@ public abstract class SpreadsheetSelectionTestCase<S extends SpreadsheetSelectio
     // Json.............................................................................................................
 
     @Override
-    public final S createJsonMarshallable() {
+    public final S createJsonNodeMarshallable() {
         return this.createSelection();
     }
 

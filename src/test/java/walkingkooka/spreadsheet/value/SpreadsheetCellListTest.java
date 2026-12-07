@@ -441,7 +441,7 @@ public final class SpreadsheetCellListTest implements ImmutableListTesting<Sprea
     }
 
     @Override
-    public SpreadsheetCellList createJsonMarshallable() {
+    public SpreadsheetCellList createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

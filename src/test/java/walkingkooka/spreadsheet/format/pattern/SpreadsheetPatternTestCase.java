@@ -514,7 +514,7 @@ public abstract class SpreadsheetPatternTestCase<P extends SpreadsheetPattern>
     // json.............................................................................................................
 
     @Override
-    public final P createJsonMarshallable() {
+    public final P createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

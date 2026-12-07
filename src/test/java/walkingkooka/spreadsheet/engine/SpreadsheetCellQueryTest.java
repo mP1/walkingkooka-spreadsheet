@@ -338,7 +338,7 @@ public final class SpreadsheetCellQueryTest implements HasUrlFragmentTesting,
     // json.............................................................................................................
 
     @Override
-    public SpreadsheetCellQuery createJsonMarshallable() {
+    public SpreadsheetCellQuery createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

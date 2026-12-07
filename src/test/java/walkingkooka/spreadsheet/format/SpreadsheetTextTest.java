@@ -218,7 +218,7 @@ public final class SpreadsheetTextTest implements PublicClassTesting<Spreadsheet
     }
 
     @Override
-    public SpreadsheetText createJsonMarshallable() {
+    public SpreadsheetText createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 
