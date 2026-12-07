@@ -25,8 +25,7 @@ import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -38,7 +37,7 @@ public final class SpreadsheetColumnReferenceSetTest implements ImmutableSortedS
     HasTextTesting,
     ParseStringTesting<SpreadsheetColumnReferenceSet>,
     TreePrintableTesting,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetColumnReferenceSet, JsonNodeMarshallContext>, SpreadsheetColumnReferenceSet, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<SpreadsheetColumnReferenceSet, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetColumnReferenceSet, JsonNodeUnmarshallContext>, SpreadsheetColumnReferenceSet, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetColumnReferenceSet, JsonNodeMarshallUnmarshallContext> {
 
@@ -180,9 +179,8 @@ public final class SpreadsheetColumnReferenceSetTest implements ImmutableSortedS
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetColumnReferenceSet, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final SpreadsheetColumnReferenceSet spreadsheetColumnReferenceSet,
-                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetColumnReferenceSet);
+    public SpreadsheetColumnReferenceSet createJsonNodeMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override

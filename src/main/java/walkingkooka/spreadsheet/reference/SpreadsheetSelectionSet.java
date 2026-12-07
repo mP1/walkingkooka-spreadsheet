@@ -27,10 +27,12 @@ import walkingkooka.text.printer.IndentingPrinter;
 import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 
 import java.util.AbstractSet;
 import java.util.Comparator;
 import java.util.Iterator;
+import java.util.Objects;
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
@@ -41,6 +43,7 @@ import java.util.TreeSet;
 abstract class SpreadsheetSelectionSet<E extends SpreadsheetSelection, S extends SpreadsheetSelectionSet<E, S>> extends AbstractSet<E>
     implements ImmutableSortedSetDefaults<S, E>,
     HasText,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable {
 
     /**
@@ -142,7 +145,10 @@ abstract class SpreadsheetSelectionSet<E extends SpreadsheetSelection, S extends
     /**
      * Returns a CSV string with references separated by commas.
      */
-    final JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public final JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return JsonNode.string(
             this.text()
         );
