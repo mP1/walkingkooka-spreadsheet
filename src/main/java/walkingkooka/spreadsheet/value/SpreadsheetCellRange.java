@@ -17,6 +17,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.CanBeEmpty;
 import walkingkooka.Cast;
 import walkingkooka.HasValue;
 import walkingkooka.collect.list.Lists;
@@ -55,7 +56,8 @@ import java.util.stream.Collectors;
 /**
  * A container for cells within a {@link SpreadsheetCellRangeReference}.
  */
-public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
+public final class SpreadsheetCellRange implements CanBeEmpty,
+    HasSpreadsheetCellValueKind,
     HasValue<Map<SpreadsheetCellReference, Object>>,
     JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable {
@@ -508,6 +510,22 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
     @Override
     public String toString() {
         return this.range + " " + this.spreadsheetCellValueKind + " " + this.cells;
+    }
+
+    // CanBeEmpty.......................................................................................................
+
+    @Override
+    public boolean isEmpty() {
+        boolean empty;
+
+        final Set<SpreadsheetCell> cells = this.cells;
+        if (null != cells) {
+            empty = cells.isEmpty();
+        } else {
+            empty = this.value.isEmpty();
+        }
+
+        return empty;
     }
 
     // TreePrintable....................................................................................................

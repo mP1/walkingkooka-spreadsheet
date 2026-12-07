@@ -18,6 +18,7 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.CanBeEmptyTesting;
 import walkingkooka.HasValueTesting;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.collect.list.Lists;
@@ -58,6 +59,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetCellRangeTest implements PublicClassTesting<SpreadsheetCellRange>,
+    CanBeEmptyTesting,
     HashCodeEqualsDefinedTesting2<SpreadsheetCellRange>,
     HasSpreadsheetMetadataTesting,
     HasSpreadsheetCellValueKindTesting,
@@ -122,6 +124,11 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.valueAndCheck(
             spreadsheetCellRange,
             Maps.empty()
+        );
+
+        this.isEmptyAndCheck(
+            spreadsheetCellRange,
+            true
         );
     }
 
@@ -603,6 +610,36 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
 
         this.rangeAndCheck(spreadsheetCellRange);
         this.cellsAndCheck(spreadsheetCellRange);
+
+        this.isEmptyAndCheck(
+            spreadsheetCellRange,
+            false
+        );
+
+        this.isEmptyAndCheck(
+            different,
+            false
+        );
+    }
+
+    @Test
+    public void testSetCellsWithEmpty() {
+        final SpreadsheetCellRange spreadsheetCellRange = this.createObject();
+        final Set<SpreadsheetCell> differentCells = Sets.empty();
+
+        final SpreadsheetCellRange different = spreadsheetCellRange.setCells(differentCells);
+
+        this.rangeAndCheck(different);
+        this.cellsAndCheck(different, differentCells);
+        this.spreadsheetCellValueKindAndCheck(
+            different,
+            SpreadsheetCellValueKind.CELL
+        );
+
+        this.isEmptyAndCheck(
+            different,
+            true
+        );
     }
 
     // helpers..........................................................................................................
