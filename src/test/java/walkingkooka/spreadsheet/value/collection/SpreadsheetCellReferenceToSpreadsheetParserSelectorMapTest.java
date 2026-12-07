@@ -229,7 +229,7 @@ public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMapTest im
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellReferenceToSpreadsheetParserSelectorMap, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetCellReferenceToSpreadsheetParserSelectorMap, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetCellReferenceToSpreadsheetParserSelectorMap map,
                 final JsonNodeMarshallContext context) -> context.marshall(map);
     }

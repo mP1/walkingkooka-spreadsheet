@@ -230,7 +230,7 @@ public final class SpreadsheetCellReferenceToSpreadsheetCellMapTest implements M
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellReferenceToSpreadsheetCellMap, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetCellReferenceToSpreadsheetCellMap, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetCellReferenceToSpreadsheetCellMap map,
                 final JsonNodeMarshallContext context) -> context.marshall(map);
     }

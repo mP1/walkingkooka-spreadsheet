@@ -234,7 +234,7 @@ public abstract class SpreadsheetFormulaParserTokenTestCase<T extends Spreadshee
     // Json.............................................................................................................
 
     @Override
-    public final JsonNodeMarshaller<T, JsonNodeMarshallContext> createJsonMarshaller() {
+    public final JsonNodeMarshaller<T, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final T token,
                 final JsonNodeMarshallContext context) -> context.marshall(token);
     }

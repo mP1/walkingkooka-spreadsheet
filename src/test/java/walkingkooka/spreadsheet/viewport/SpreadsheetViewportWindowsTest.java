@@ -1018,7 +1018,7 @@ public final class SpreadsheetViewportWindowsTest implements CanBeEmptyTesting,
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetViewportWindows, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetViewportWindows, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetViewportWindows spreadsheetViewportWindows,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetViewportWindows);
     }

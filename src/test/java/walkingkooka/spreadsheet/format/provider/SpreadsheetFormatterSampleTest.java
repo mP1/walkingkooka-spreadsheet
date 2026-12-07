@@ -312,7 +312,7 @@ public final class SpreadsheetFormatterSampleTest implements HashCodeEqualsDefin
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetFormatterSample, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetFormatterSample, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetFormatterSample spreadsheetFormatterSample,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetFormatterSample);
     }

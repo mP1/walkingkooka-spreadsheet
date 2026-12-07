@@ -194,7 +194,7 @@ public final class SpreadsheetIdTest implements PublicClassTesting<SpreadsheetId
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetId, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetId, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetId spreadsheetId,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetId);
     }

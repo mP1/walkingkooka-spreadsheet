@@ -273,7 +273,7 @@ public class SpreadsheetFormatterSampleListTest implements ListTesting2<Spreadsh
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetFormatterSampleList, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetFormatterSampleList, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetFormatterSampleList spreadsheetFormatterSampleList,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetFormatterSampleList);
     }

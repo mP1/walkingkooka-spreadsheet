@@ -685,7 +685,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetViewport, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetViewport, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetViewport spreadsheetViewport,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetViewport);
     }

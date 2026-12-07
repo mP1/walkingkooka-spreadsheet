@@ -639,7 +639,7 @@ public final class SpreadsheetViewportRectangleTest implements PublicClassTestin
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetViewportRectangle, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetViewportRectangle, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetViewportRectangle color,
                 final JsonNodeMarshallContext context) -> context.marshall(color);
     }

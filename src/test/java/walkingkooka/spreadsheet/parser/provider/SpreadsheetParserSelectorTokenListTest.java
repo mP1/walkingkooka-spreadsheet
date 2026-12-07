@@ -272,7 +272,7 @@ public class SpreadsheetParserSelectorTokenListTest implements ListTesting2<Spre
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetParserSelectorTokenList, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetParserSelectorTokenList, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetParserSelectorTokenList list,
                 final JsonNodeMarshallContext context) -> context.marshall(list);
     }

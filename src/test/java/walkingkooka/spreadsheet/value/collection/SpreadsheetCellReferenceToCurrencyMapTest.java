@@ -228,7 +228,7 @@ public final class SpreadsheetCellReferenceToCurrencyMapTest implements MapTesti
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellReferenceToCurrencyMap, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetCellReferenceToCurrencyMap, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetCellReferenceToCurrencyMap map,
                 final JsonNodeMarshallContext context) -> context.marshall(map);
     }

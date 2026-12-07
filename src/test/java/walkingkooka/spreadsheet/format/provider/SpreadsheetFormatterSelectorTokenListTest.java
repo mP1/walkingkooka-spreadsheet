@@ -272,7 +272,7 @@ public class SpreadsheetFormatterSelectorTokenListTest implements ListTesting2<S
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetFormatterSelectorTokenList, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetFormatterSelectorTokenList, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetFormatterSelectorTokenList list,
                 final JsonNodeMarshallContext context) -> context.marshall(list);
     }

@@ -233,7 +233,7 @@ public final class SpreadsheetParserSelectorListTest implements ImmutableListTes
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetParserSelectorList, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetParserSelectorList, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetParserSelectorList spreadsheetParserSelectorList,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetParserSelectorList);
     }

@@ -229,7 +229,7 @@ public final class SpreadsheetCellReferenceToLocaleMapTest implements MapTesting
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellReferenceToLocaleMap, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetCellReferenceToLocaleMap, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetCellReferenceToLocaleMap map,
                 final JsonNodeMarshallContext context) -> context.marshall(map);
     }

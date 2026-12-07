@@ -290,7 +290,7 @@ public final class SpreadsheetFormatterSelectorListTest implements ImmutableList
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetFormatterSelectorList, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetFormatterSelectorList, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetFormatterSelectorList list,
                 final JsonNodeMarshallContext context) -> context.marshall(list);
     }

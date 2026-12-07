@@ -334,7 +334,7 @@ public final class SpreadsheetCellReferenceToDateTimeSymbolsMapTest implements M
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellReferenceToDateTimeSymbolsMap, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<SpreadsheetCellReferenceToDateTimeSymbolsMap, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final SpreadsheetCellReferenceToDateTimeSymbolsMap map,
                 final JsonNodeMarshallContext context) -> context.marshall(map);
     }

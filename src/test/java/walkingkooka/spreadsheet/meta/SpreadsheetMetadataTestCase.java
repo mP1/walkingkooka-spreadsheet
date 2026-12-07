@@ -1094,7 +1094,7 @@ public abstract class SpreadsheetMetadataTestCase<T extends SpreadsheetMetadata>
     }
 
     @Override
-    public JsonNodeMarshaller<T, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<T, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final T spreadsheetMetadata,
                 final JsonNodeMarshallContext context) -> context.marshall(spreadsheetMetadata);
     }
