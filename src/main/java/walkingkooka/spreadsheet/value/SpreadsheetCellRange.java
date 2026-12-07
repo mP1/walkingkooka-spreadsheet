@@ -622,7 +622,7 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
             cells,
             null != value ?
                 Cast.to(
-                    kind.unmarshall(
+                    kind.unmarshallMap(
                         value,
                         context
                     )

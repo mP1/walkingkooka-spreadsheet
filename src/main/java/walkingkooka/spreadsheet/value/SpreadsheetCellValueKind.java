@@ -101,8 +101,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
-                                                         final JsonNodeUnmarshallContext context) {
+        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
+                                                            final JsonNodeUnmarshallContext context) {
             throw new UnsupportedOperationException();
         }
     },
@@ -135,9 +135,9 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
-                                                         final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMap(
+        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
+                                                            final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMapWithCellValueType(
                 jsonNode,
                 context
             );
@@ -172,9 +172,9 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
-                                                         final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMap(
+        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
+                                                            final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMapWithCellValueType(
                 jsonNode,
                 context
             );
@@ -209,9 +209,9 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
-                                                         final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMap(
+        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
+                                                            final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMapWithCellValueType(
                 jsonNode,
                 context
             );
@@ -246,9 +246,9 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
-                                                         final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMap(
+        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
+                                                            final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMapWithCellValueType(
                 jsonNode,
                 context
             );
@@ -283,9 +283,9 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
-                                                         final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMap(
+        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
+                                                            final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMapWithCellValueType(
                 jsonNode,
                 context
             );
@@ -318,9 +318,9 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
-                                                         final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMap(
+        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
+                                                            final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMapWithCellValueType(
                 jsonNode,
                 context
             );
@@ -355,9 +355,9 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
-                                                         final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMap(
+        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
+                                                            final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMapWithCellValueType(
                 jsonNode,
                 context
             );
@@ -395,8 +395,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
-                                                         final JsonNodeUnmarshallContext context) {
+        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
+                                                            final JsonNodeUnmarshallContext context) {
             return this.unmarshallMapWithValueType(
                 jsonNode,
                 context
@@ -432,9 +432,9 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
-                                                         final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMap(
+        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
+                                                            final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMapWithCellValueType(
                 jsonNode,
                 context
             );
@@ -468,9 +468,9 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
-                                                         final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMap(
+        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
+                                                            final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMapWithCellValueType(
                 jsonNode,
                 context
             );
@@ -505,9 +505,9 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
-                                                         final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMap(
+        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
+                                                            final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMapWithCellValueType(
                 jsonNode,
                 context
             );
@@ -545,8 +545,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
-                                                         final JsonNodeUnmarshallContext context) {
+        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
+                                                            final JsonNodeUnmarshallContext context) {
             return this.unmarshallMapWithValueType(
                 jsonNode,
                 context
@@ -584,9 +584,9 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
-                                                         final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMap(
+        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
+                                                            final JsonNodeUnmarshallContext context) {
+            return this.unmarshallMapWithCellValueType(
                 jsonNode,
                 context
             );
@@ -875,13 +875,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
             );
     }
 
-    // unmarshall.......................................................................................................
+    // unmarshallMap....................................................................................................
 
-    abstract Map<SpreadsheetCellReference, Object> unmarshall(final JsonNode jsonNode,
-                                                              final JsonNodeUnmarshallContext context);
+    abstract Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
+                                                                 final JsonNodeUnmarshallContext context);
 
-    final Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
-                                                              final JsonNodeUnmarshallContext context) {
+    final Map<SpreadsheetCellReference, Object> unmarshallMapWithCellValueType(final JsonNode jsonNode,
+                                                                               final JsonNodeUnmarshallContext context) {
         return Cast.to(
             context.unmarshallMap(
                 jsonNode,

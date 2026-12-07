@@ -1832,13 +1832,13 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         );
     }
 
-    // unmarshall.......................................................................................................
+    // unmarshallMap....................................................................................................
 
     @Test
-    public void testUnmarshallWhenSpreadsheetCellValueKindCellFails() {
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindCellFails() {
         assertThrows(
             UnsupportedOperationException.class,
-            () -> SpreadsheetCellValueKind.CELL.unmarshall(
+            () -> SpreadsheetCellValueKind.CELL.unmarshallMap(
                 JsonNode.object(),
                 JSON_NODE_UNMARSHALL_CONTEXT
             )
@@ -1846,7 +1846,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testUnmarshallWhenSpreadsheetCellValueKindCurrency() {
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindCurrency() {
         this.unmarshallAndCheck(
             SpreadsheetCellValueKind.CURRENCY,
             "{\n" +
@@ -1859,7 +1859,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testUnmarshallWhenSpreadsheetCellValueKindCurrencyExchangeRater() {
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindCurrencyExchangeRater() {
         this.unmarshallAndCheck(
             SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
             "{\n" +
@@ -1872,7 +1872,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testUnmarshallWhenSpreadsheetCellValueKindDateTimeSymbols() {
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindDateTimeSymbols() {
         this.unmarshallAndCheck(
             SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
             "{\n" +
@@ -1936,7 +1936,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testUnmarshallWhenSpreadsheetCellValueKindDecimalNumberSymbols() {
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindDecimalNumberSymbols() {
         this.unmarshallAndCheck(
             SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
             "{\n" +
@@ -1962,7 +1962,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testUnmarshallWhenSpreadsheetCellValueKindFormatter() {
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindFormatter() {
         this.unmarshallAndCheck(
             SpreadsheetCellValueKind.FORMATTER,
             "{\n" +
@@ -1975,7 +1975,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testUnmarshallWhenSpreadsheetCellValueKindFormula() {
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindFormula() {
         this.unmarshallAndCheck(
             SpreadsheetCellValueKind.FORMULA,
             "{\n" +
@@ -1988,7 +1988,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testUnmarshallWhenSpreadsheetCellValueKindLocale() {
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindLocale() {
         this.unmarshallAndCheck(
             SpreadsheetCellValueKind.LOCALE,
             "{\n" +
@@ -2001,7 +2001,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testUnmarshallWhenSpreadsheetCellValueKindOutput() {
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindOutput() {
         this.unmarshallAndCheck(
             SpreadsheetCellValueKind.OUTPUT,
             "{\n" +
@@ -2017,7 +2017,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testUnmarshallWhenSpreadsheetCellValueKindOutput2() {
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindOutput2() {
         this.unmarshallAndCheck(
             SpreadsheetCellValueKind.OUTPUT,
             "{\n" +
@@ -2047,7 +2047,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testUnmarshallWhenSpreadsheetCellValueKindParser() {
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindParser() {
         this.unmarshallAndCheck(
             SpreadsheetCellValueKind.PARSER,
             "{\n" +
@@ -2060,7 +2060,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testUnmarshallWhenSpreadsheetCellValueKindStyle() {
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindStyle() {
         this.unmarshallAndCheck(
             SpreadsheetCellValueKind.STYLE,
             "{\n" +
@@ -2073,7 +2073,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testUnmarshallWhenSpreadsheetCellValueKindValidator() {
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindValidator() {
         this.unmarshallAndCheck(
             SpreadsheetCellValueKind.VALIDATOR,
             "{\n" +
@@ -2086,7 +2086,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testUnmarshallWhenSpreadsheetCellValueKindValue() {
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindValue() {
         this.unmarshallAndCheck(
             SpreadsheetCellValueKind.VALUE,
             "{\n" +
@@ -2102,7 +2102,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testUnmarshallWhenSpreadsheetCellValueKindValueType() {
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindValueType() {
         this.unmarshallAndCheck(
             SpreadsheetCellValueKind.VALUE_TYPE,
             "{\n" +
@@ -2145,7 +2145,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                                     final Map<SpreadsheetCellReference, Object> expected) {
         this.checkEquals(
             expected,
-            spreadsheetCellValueKind.unmarshall(
+            spreadsheetCellValueKind.unmarshallMap(
                 jsonNode,
                 JSON_NODE_UNMARSHALL_CONTEXT
             ),
