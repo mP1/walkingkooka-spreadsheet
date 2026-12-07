@@ -107,20 +107,41 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
         } else {
             Objects.requireNonNull(range, "range");
 
-            final Set<SpreadsheetCell> cells = this.cells;
+            Set<SpreadsheetCell> cells = this.cells;
+            Map<SpreadsheetCellReference, Object> value = this.value;
 
             if (false == range.containsAll(this.range)) {
-                checkCellsWithinBounds(
-                    range,
-                    cells
-                );
+                if (null != cells) {
+                    cells = SpreadsheetCellSet.EMPTY.setElements(
+                        cells.stream()
+                            .filter(
+                                (SpreadsheetCell spreadsheetCell) -> range.testCell(spreadsheetCell.reference())
+                            ).collect(Collectors.toList())
+                    );
+                    value = null;
+                } else {
+                    value = Maps.sorted(SpreadsheetSelection.IGNORES_REFERENCE_KIND_COMPARATOR);
+
+                    for (final Entry<SpreadsheetCellReference, Object> cellAndValue : this.value.entrySet()) {
+                        final SpreadsheetCellReference spreadsheetCellReference = cellAndValue.getKey();
+
+                        if (range.testCell(spreadsheetCellReference)) {
+                            value.put(
+                                spreadsheetCellReference,
+                                cellAndValue.getValue()
+                            );
+                        }
+                    }
+
+                    cells = null;
+                }
             }
 
             return new SpreadsheetCellRange(
                 range,
                 this.spreadsheetCellValueKind,
-                this.cells,
-                this.value
+                cells,
+                value
             );
         }
 
@@ -158,10 +179,11 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
     public SpreadsheetCellRange setCells(final Set<SpreadsheetCell> cells) {
         Objects.requireNonNull(cells, "cells");
 
-        final SpreadsheetCellSet copy = SpreadsheetCellSet.EMPTY.setElements(cells);
-        checkCellsWithinBounds(
-            this.range,
-            copy
+        final SpreadsheetCellSet copy = SpreadsheetCellSet.EMPTY.setElements(
+            cells.stream()
+                .filter(
+                    (final SpreadsheetCell spreadsheetCell) -> this.range.testCell(spreadsheetCell.reference())
+                ).collect(Collectors.toList())
         );
 
         return this.cells.equals(copy) ?
@@ -175,30 +197,6 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
     }
 
     private Set<SpreadsheetCell> cells;
-
-    /**
-     * Verifies that each {@link SpreadsheetCell} is within the {@link SpreadsheetCellRangeReference}.
-     */
-    private static void checkCellsWithinBounds(final SpreadsheetCellRangeReference range,
-                                               final Set<SpreadsheetCell> cells) {
-        final Set<SpreadsheetCellReference> outOfBounds = cells.stream()
-            .map(SpreadsheetCell::reference)
-            .filter(c -> false == range.testCell(c))
-            .collect(Collectors.toCollection(SortedSets::tree));
-
-        if (false == outOfBounds.isEmpty()) {
-            throw new IllegalArgumentException(
-                "Found " +
-                    outOfBounds.size() +
-                    " cells out of range " +
-                    range +
-                    " got " +
-                    outOfBounds.stream()
-                        .map(Object::toString)
-                        .collect(Collectors.joining(", "))
-            );
-        }
-    }
 
     // HasValue.........................................................................................................
 
