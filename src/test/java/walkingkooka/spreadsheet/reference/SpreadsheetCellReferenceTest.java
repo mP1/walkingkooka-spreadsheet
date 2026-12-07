@@ -56,23 +56,52 @@ public final class SpreadsheetCellReferenceTest extends SpreadsheetCellReference
     ValidationReferenceTesting,
     ThrowableTesting {
 
-    private final static int COLUMN = 123;
-    private final static int ROW = 456;
+    private final static SpreadsheetColumnReference COLUMN = SpreadsheetSelection.column(
+        1,
+        SpreadsheetReferenceKind.ABSOLUTE
+    );
+
+    private final static SpreadsheetColumnReference DIFFERENT_COLUMN = SpreadsheetSelection.column(
+        2,
+        SpreadsheetReferenceKind.ABSOLUTE
+    );
+
+    private final static SpreadsheetRowReference ROW = SpreadsheetSelection.row(
+        1,
+        SpreadsheetReferenceKind.ABSOLUTE
+    );
+
+    private final static SpreadsheetRowReference DIFFERENT_ROW = SpreadsheetSelection.row(
+        2,
+        SpreadsheetReferenceKind.ABSOLUTE
+    );
 
     @Test
     public void testWithNullColumnFails() {
-        assertThrows(NullPointerException.class, () -> SpreadsheetCellReference.with(null, row()));
+        assertThrows(
+            NullPointerException.class,
+            () -> SpreadsheetCellReference.with(
+                null,
+                ROW
+            )
+        );
     }
 
     @Test
     public void testWithNullRowFails() {
-        assertThrows(NullPointerException.class, () -> SpreadsheetCellReference.with(column(), null));
+        assertThrows(
+            NullPointerException.class,
+            () -> SpreadsheetCellReference.with(
+                COLUMN,
+                null
+            )
+        );
     }
 
     @Test
     public void testWith() {
-        final SpreadsheetColumnReference column = this.column();
-        final SpreadsheetRowReference row = this.row();
+        final SpreadsheetColumnReference column = COLUMN;
+        final SpreadsheetRowReference row = ROW;
         final SpreadsheetCellReference cell = SpreadsheetCellReference.with(column, row);
         this.columnAndCheck(cell, column);
         this.rowAndCheck(cell, row);
@@ -105,16 +134,25 @@ public final class SpreadsheetCellReferenceTest extends SpreadsheetCellReference
     @Test
     public void testSetColumnSame() {
         final SpreadsheetCellReference cell = this.createSelection();
-        assertSame(cell, cell.setColumn(this.column(COLUMN)));
+        assertSame(
+            cell,
+            cell.setColumn(COLUMN)
+        );
     }
 
     @Test
     public void testSetColumnDifferent() {
         final SpreadsheetCellReference cell = this.createSelection();
-        final SpreadsheetColumnReference differentColumn = this.column(99);
-        final SpreadsheetCellReference different = cell.setColumn(differentColumn);
-        this.rowAndCheck(different, this.row());
-        this.columnAndCheck(different, differentColumn);
+        final SpreadsheetCellReference different = cell.setColumn(DIFFERENT_COLUMN);
+
+        this.rowAndCheck(
+            different,
+            ROW
+        );
+        this.columnAndCheck(
+            different,
+            DIFFERENT_COLUMN
+        );
     }
 
     // setRow..................................................................................................
@@ -127,16 +165,21 @@ public final class SpreadsheetCellReferenceTest extends SpreadsheetCellReference
     @Test
     public void testSetRowSame() {
         final SpreadsheetCellReference cell = this.createSelection();
-        assertSame(cell, cell.setRow(this.row(ROW)));
+        assertSame(
+            cell,
+            cell.setRow(ROW)
+        );
     }
 
     @Test
     public void testSetRowDifferent() {
         final SpreadsheetCellReference cell = this.createSelection();
-        final SpreadsheetRowReference differentRow = this.row(99);
-        final SpreadsheetCellReference different = cell.setRow(differentRow);
-        this.columnAndCheck(different, this.column());
-        this.rowAndCheck(different, differentRow);
+        final SpreadsheetCellReference different = cell.setRow(DIFFERENT_ROW);
+        this.columnAndCheck(different, COLUMN);
+        this.rowAndCheck(
+            different,
+            DIFFERENT_ROW
+        );
     }
 
     // count............................................................................................................
@@ -612,8 +655,16 @@ public final class SpreadsheetCellReferenceTest extends SpreadsheetCellReference
         final int delta = 10;
 
         final SpreadsheetCellReference different = cell.addColumn(delta);
-        this.columnAndCheck(different, this.column().setValue(COLUMN + delta));
-        this.rowAndCheck(different, this.row());
+        this.columnAndCheck(
+            different,
+            COLUMN.setValue(
+                COLUMN.value() + delta
+            )
+        );
+        this.rowAndCheck(
+            different,
+            ROW
+        );
     }
 
     // addColumnSaturated................................................................................................
@@ -662,8 +713,16 @@ public final class SpreadsheetCellReferenceTest extends SpreadsheetCellReference
         final int delta = 10;
 
         final SpreadsheetCellReference different = cell.addRow(delta);
-        this.rowAndCheck(different, this.row().setValue(ROW + delta));
-        this.columnAndCheck(different, this.column());
+        this.rowAndCheck(
+            different,
+            ROW.setValue(
+                ROW.value + delta
+            )
+        );
+        this.columnAndCheck(
+            different,
+            COLUMN
+        );
     }
 
     // addRowSaturated................................................................................................
@@ -697,12 +756,18 @@ public final class SpreadsheetCellReferenceTest extends SpreadsheetCellReference
         );
     }
 
-    // add .............................................................................................
+    // add .............................................................................................................
 
     @Test
     public void testAddColumnRowColumnZeroAndRowZero() {
         final SpreadsheetCellReference cell = this.createSelection();
-        assertSame(cell, cell.add(0, 0));
+        assertSame(
+            cell,
+            cell.add(
+                0,
+                0
+            )
+        );
     }
 
     @Test
@@ -711,9 +776,22 @@ public final class SpreadsheetCellReferenceTest extends SpreadsheetCellReference
         final int column = 10;
         final int row = 100;
 
-        final SpreadsheetCellReference different = cell.add(column, row);
-        this.columnAndCheck(different, this.column().setValue(COLUMN + column));
-        this.rowAndCheck(different, this.row().setValue(ROW + row));
+        final SpreadsheetCellReference different = cell.add(
+            column,
+            row
+        );
+        this.columnAndCheck(
+            different,
+            COLUMN.setValue(
+                COLUMN.value() + column
+            )
+        );
+        this.rowAndCheck(
+            different,
+            ROW.setValue(
+                ROW.value() + row
+            )
+        );
     }
 
     @Test
@@ -721,9 +799,20 @@ public final class SpreadsheetCellReferenceTest extends SpreadsheetCellReference
         final SpreadsheetCellReference cell = this.createSelection();
         final int column = 10;
 
-        final SpreadsheetCellReference different = cell.add(column, 0);
-        this.columnAndCheck(different, this.column().setValue(COLUMN + column));
-        this.rowAndCheck(different, this.row());
+        final SpreadsheetCellReference different = cell.add(
+            column,
+            0
+        );
+        this.columnAndCheck(
+            different,
+            COLUMN.setValue(
+                COLUMN.value() + column
+            )
+        );
+        this.rowAndCheck(
+            different,
+            ROW
+        );
     }
 
     @Test
@@ -731,9 +820,15 @@ public final class SpreadsheetCellReferenceTest extends SpreadsheetCellReference
         final SpreadsheetCellReference cell = this.createSelection();
         final int row = 100;
 
-        final SpreadsheetCellReference different = cell.add(0, row);
-        this.columnAndCheck(different, this.column());
-        this.rowAndCheck(different, this.row().setValue(ROW + row));
+        final SpreadsheetCellReference different = cell.add(
+            0,
+            row
+        );
+        this.columnAndCheck(different, COLUMN);
+        this.rowAndCheck(
+            different,
+            ROW.setValue(ROW.value + row)
+        );
     }
 
     // addIfRelative....................................................................................................
@@ -2148,43 +2243,95 @@ public final class SpreadsheetCellReferenceTest extends SpreadsheetCellReference
     @Test
     public void testCompareToSameColumnSameRowDifferentReferenceKinds() {
         this.compareToAndCheckEquals(
-            this.cell(SpreadsheetReferenceKind.ABSOLUTE, COLUMN, SpreadsheetReferenceKind.ABSOLUTE, ROW),
-            this.cell(SpreadsheetReferenceKind.RELATIVE, COLUMN, SpreadsheetReferenceKind.RELATIVE, ROW));
+            this.cell(
+                SpreadsheetReferenceKind.ABSOLUTE,
+                COLUMN.value(),
+                SpreadsheetReferenceKind.ABSOLUTE,
+                ROW.value()
+            ),
+            this.cell(
+                SpreadsheetReferenceKind.RELATIVE,
+                COLUMN.value(),
+                SpreadsheetReferenceKind.RELATIVE,
+                ROW.value()
+            )
+        );
     }
 
     @Test
     public void testCompareToSameColumnDifferentRow() {
         this.compareToAndCheckLess(
-            this.cell(SpreadsheetReferenceKind.ABSOLUTE, COLUMN, SpreadsheetReferenceKind.ABSOLUTE, ROW),
-            this.cell(COLUMN, ROW + 10));
+            this.cell(
+                SpreadsheetReferenceKind.ABSOLUTE,
+                COLUMN.value(),
+                SpreadsheetReferenceKind.ABSOLUTE,
+                ROW.value()
+            ),
+            this.cell(
+                COLUMN.value(),
+                ROW.value() + 10
+            )
+        );
     }
 
     @Test
     public void testCompareToSameColumnDifferentReferenceKindDifferentRow() {
         this.compareToAndCheckLess(
-            this.cell(SpreadsheetReferenceKind.ABSOLUTE, COLUMN, SpreadsheetReferenceKind.ABSOLUTE, ROW),
-            this.cell(SpreadsheetReferenceKind.RELATIVE, COLUMN, SpreadsheetReferenceKind.ABSOLUTE, ROW + 10));
+            this.cell(
+                SpreadsheetReferenceKind.ABSOLUTE,
+                COLUMN.value(),
+                SpreadsheetReferenceKind.ABSOLUTE,
+                ROW.value()
+            ),
+            this.cell(
+                SpreadsheetReferenceKind.RELATIVE,
+                COLUMN.value(),
+                SpreadsheetReferenceKind.ABSOLUTE,
+                ROW.value() + 10
+            )
+        );
     }
 
     @Test
     public void testCompareToDifferentColumnSameRow() {
-        this.compareToAndCheckLess(this.cell(COLUMN + 10, ROW));
+        this.compareToAndCheckLess(
+            this.cell(
+                COLUMN.value() + 10,
+                ROW.value()
+            )
+        );
     }
 
     @Test
     public void testCompareToDifferentColumnDifferentReferenceKindDifferentRow() {
-        this.compareToAndCheckLess(this.cell(SpreadsheetReferenceKind.RELATIVE, COLUMN + 10, SpreadsheetReferenceKind.ABSOLUTE, ROW));
+        this.compareToAndCheckLess(
+            this.cell(
+                SpreadsheetReferenceKind.RELATIVE,
+                COLUMN.value + 10,
+                SpreadsheetReferenceKind.ABSOLUTE,
+                ROW.value
+            )
+        );
     }
 
-    private SpreadsheetCellReference cell(final int column, final int row) {
-        return this.cell(SpreadsheetReferenceKind.ABSOLUTE, column, SpreadsheetReferenceKind.ABSOLUTE, row);
+    private SpreadsheetCellReference cell(final int column,
+                                          final int row) {
+        return this.cell(
+            SpreadsheetReferenceKind.ABSOLUTE,
+            column,
+            SpreadsheetReferenceKind.ABSOLUTE,
+            row
+        );
     }
 
     private SpreadsheetCellReference cell(final SpreadsheetReferenceKind columnKind,
                                           final int column,
                                           final SpreadsheetReferenceKind rowKind,
                                           final int row) {
-        return columnKind.column(column).setRow(rowKind.row(row));
+        return columnKind.column(column)
+            .setRow(
+                rowKind.row(row)
+            );
     }
 
     @Test
@@ -2247,7 +2394,7 @@ public final class SpreadsheetCellReferenceTest extends SpreadsheetCellReference
     public void testToString() {
         this.toStringAndCheck(
             this.createSelection(),
-            "$DS$456"
+            "$A$1"
         );
     }
 
@@ -2262,28 +2409,9 @@ public final class SpreadsheetCellReferenceTest extends SpreadsheetCellReference
 
     @Override
     SpreadsheetCellReference createSelection() {
-        return SpreadsheetCellReference.with(column(), row());
-    }
-
-    private SpreadsheetColumnReference column() {
-        return this.column(COLUMN);
-    }
-
-    private SpreadsheetColumnReference column(final int value) {
-        return SpreadsheetSelection.column(
-            value,
-            SpreadsheetReferenceKind.ABSOLUTE
-        );
-    }
-
-    private SpreadsheetRowReference row() {
-        return this.row(ROW);
-    }
-
-    private SpreadsheetRowReference row(final int value) {
-        return SpreadsheetSelection.row(
-            value,
-            SpreadsheetReferenceKind.ABSOLUTE
+        return SpreadsheetCellReference.with(
+            COLUMN,
+            ROW
         );
     }
 
