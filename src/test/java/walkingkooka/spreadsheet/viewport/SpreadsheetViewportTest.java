@@ -565,7 +565,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
     // json.............................................................................................................
 
     @Test
-    public void testJsonMarshall() {
+    public void testMarshall() {
         this.marshallAndCheck(
             this.createJsonNodeMarshallingValue(),
             "{\n" +
@@ -583,7 +583,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
     }
 
     @Test
-    public void testJsonMarshallIncludeFrozenColumnsRowsTrue() {
+    public void testMarshallIncludeFrozenColumnsRowsTrue() {
         this.marshallAndCheck(
             this.createJsonNodeMarshallingValue()
                 .setIncludeFrozenColumnsRows(true),
@@ -603,7 +603,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
     }
 
     @Test
-    public void testJsonMarshallCell() {
+    public void testMarshallCell() {
         this.marshallUnmarshallTwiceAndCheck(
             HOME.viewportRectangle(WIDTH, HEIGHT)
                 .viewport()
@@ -617,7 +617,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
     }
 
     @Test
-    public void testJsonMarshallCellRange() {
+    public void testMarshallCellRange() {
         this.marshallUnmarshallTwiceAndCheck(
             HOME.viewportRectangle(WIDTH, HEIGHT)
                 .viewport()
@@ -631,7 +631,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
     }
 
     @Test
-    public void testJsonMarshallColumn() {
+    public void testMarshallColumn() {
         this.marshallUnmarshallTwiceAndCheck(
             HOME.viewportRectangle(WIDTH, HEIGHT)
                 .viewport()
@@ -644,7 +644,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
     }
 
     @Test
-    public void testJsonMarshallColumnRange() {
+    public void testMarshallColumnRange() {
         this.marshallUnmarshallTwiceAndCheck(
             HOME.viewportRectangle(WIDTH, HEIGHT)
                 .viewport()
@@ -658,7 +658,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
     }
 
     @Test
-    public void testJsonMarshallRow() {
+    public void testMarshallRow() {
         this.marshallUnmarshallTwiceAndCheck(
             HOME.viewportRectangle(WIDTH, HEIGHT)
                 .viewport()
@@ -671,7 +671,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
     }
 
     @Test
-    public void testJsonMarshallRowRange() {
+    public void testMarshallRowRange() {
         this.marshallUnmarshallTwiceAndCheck(
             HOME.viewportRectangle(WIDTH, HEIGHT)
                 .viewport()
