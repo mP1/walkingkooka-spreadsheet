@@ -224,9 +224,14 @@ public final class SpreadsheetFormatterSelector implements PluginSelectorLike<Sp
     /**
      * Factory that creates a {@link SpreadsheetFormatterSelector} from a {@link JsonNode}.
      */
-    static SpreadsheetFormatterSelector unmarshall(final JsonNode node,
+    static SpreadsheetFormatterSelector unmarshall(final JsonNode jsonNode,
                                                    final JsonNodeUnmarshallContext context) {
-        return parse(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return parse(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

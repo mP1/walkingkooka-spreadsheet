@@ -27,13 +27,13 @@ import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Iterator;
@@ -45,7 +45,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetCellReferenceToSpreadsheetCellMapTest implements MapTesting2<SpreadsheetCellReferenceToSpreadsheetCellMap, SpreadsheetCellReference, SpreadsheetCell>,
     PublicClassTesting<SpreadsheetCellReferenceToSpreadsheetCellMap>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellReferenceToSpreadsheetCellMap, JsonNodeMarshallContext>, SpreadsheetCellReferenceToSpreadsheetCellMap, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetCellReferenceToSpreadsheetCellMap>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellReferenceToSpreadsheetCellMap, JsonNodeUnmarshallContext>, SpreadsheetCellReferenceToSpreadsheetCellMap, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToSpreadsheetCellMap, JsonNodeMarshallUnmarshallContext>,
     HasUrlFragmentTesting {
 
@@ -236,12 +236,8 @@ public final class SpreadsheetCellReferenceToSpreadsheetCellMapTest implements M
     }
 
     @Override
-    public SpreadsheetCellReferenceToSpreadsheetCellMap unmarshall(final JsonNode json,
-                                                                   final JsonNodeUnmarshallContext context) {
-        return SpreadsheetCellReferenceToSpreadsheetCellMap.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetCellReferenceToSpreadsheetCellMap, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetCellReferenceToSpreadsheetCellMap::unmarshall;
     }
 
     @Override

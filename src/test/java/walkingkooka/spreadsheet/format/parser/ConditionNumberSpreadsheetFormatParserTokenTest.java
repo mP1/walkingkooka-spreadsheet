@@ -18,8 +18,8 @@ package walkingkooka.spreadsheet.format.parser;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.math.BigDecimal;
@@ -106,8 +106,7 @@ public final class ConditionNumberSpreadsheetFormatParserTokenTest extends NonSy
     }
 
     @Override
-    public ConditionNumberSpreadsheetFormatParserToken unmarshall(final JsonNode node,
-                                                                  final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormatParserToken.unmarshallConditionNumber(node, context);
+    public JsonNodeUnmarshaller<ConditionNumberSpreadsheetFormatParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormatParserToken::unmarshallConditionNumber;
     }
 }

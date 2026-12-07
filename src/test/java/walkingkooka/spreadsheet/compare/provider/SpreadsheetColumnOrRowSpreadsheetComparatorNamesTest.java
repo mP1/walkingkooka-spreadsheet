@@ -35,13 +35,13 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.CharSequences;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
@@ -58,7 +58,7 @@ public final class SpreadsheetColumnOrRowSpreadsheetComparatorNamesTest implemen
     ToStringTesting,
     ParseStringTesting<SpreadsheetColumnOrRowSpreadsheetComparatorNames>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetColumnOrRowSpreadsheetComparatorNames, JsonNodeMarshallContext>, SpreadsheetColumnOrRowSpreadsheetComparatorNames, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetColumnOrRowSpreadsheetComparatorNames>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetColumnOrRowSpreadsheetComparatorNames, JsonNodeUnmarshallContext>, SpreadsheetColumnOrRowSpreadsheetComparatorNames, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetColumnOrRowSpreadsheetComparatorNames, JsonNodeMarshallUnmarshallContext>,
     TreePrintableTesting,
     ThrowableTesting {
@@ -1144,12 +1144,8 @@ public final class SpreadsheetColumnOrRowSpreadsheetComparatorNamesTest implemen
     }
 
     @Override
-    public SpreadsheetColumnOrRowSpreadsheetComparatorNames unmarshall(final JsonNode json,
-                                                                       final JsonNodeUnmarshallContext context) {
-        return SpreadsheetColumnOrRowSpreadsheetComparatorNames.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetColumnOrRowSpreadsheetComparatorNames, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetColumnOrRowSpreadsheetComparatorNames::unmarshall;
     }
 
     @Override

@@ -24,13 +24,13 @@ import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.collect.list.StringList;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
@@ -41,7 +41,8 @@ public final class SpreadsheetParserSelectorListTest implements ImmutableListTes
     HasCsvStringListTsvStringListTesting2<SpreadsheetParserSelectorList>,
     HasOptionalSpreadsheetParserSelectorTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetParserSelectorList, JsonNodeMarshallContext>, SpreadsheetParserSelectorList, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetParserSelectorList>,
+
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetParserSelectorList, JsonNodeUnmarshallContext>, SpreadsheetParserSelectorList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetParserSelectorList, JsonNodeMarshallUnmarshallContext> {
 
     // fromStringLikeList................................................................................................
@@ -238,12 +239,8 @@ public final class SpreadsheetParserSelectorListTest implements ImmutableListTes
     }
 
     @Override
-    public SpreadsheetParserSelectorList unmarshall(final JsonNode jsonNode,
-                                                    final JsonNodeUnmarshallContext context) {
-        return SpreadsheetParserSelectorList.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetParserSelectorList, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetParserSelectorList::unmarshall;
     }
 
     @Override

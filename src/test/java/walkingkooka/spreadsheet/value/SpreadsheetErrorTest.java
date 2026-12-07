@@ -47,6 +47,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.validation.HasValidationPromptValueTesting;
 import walkingkooka.validation.ValidationCheckbox;
@@ -66,7 +67,7 @@ public final class SpreadsheetErrorTest implements ParseStringTesting<Spreadshee
     PublicClassTesting<SpreadsheetError>,
     ComparableTesting2<SpreadsheetError>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetError, JsonNodeMarshallContext>, SpreadsheetError, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetError>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetError, JsonNodeUnmarshallContext>, SpreadsheetError, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetError, JsonNodeMarshallUnmarshallContext>,
     HasSpreadsheetErrorTesting,
     HasSpreadsheetErrorKindTesting,
@@ -1582,6 +1583,11 @@ public final class SpreadsheetErrorTest implements ParseStringTesting<Spreadshee
     }
 
     @Override
+    public JsonNodeUnmarshaller<SpreadsheetError, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetError::unmarshall;
+    }
+
+    @Override
     public SpreadsheetError createJsonNodeMarshallingValue() {
         return this.createObject();
     }
@@ -1589,12 +1595,6 @@ public final class SpreadsheetErrorTest implements ParseStringTesting<Spreadshee
     @Override
     public Class<SpreadsheetError> jsonNodeMarshallingValueType() {
         return this.type();
-    }
-
-    @Override
-    public SpreadsheetError unmarshall(final JsonNode jsonNode,
-                                       final JsonNodeUnmarshallContext context) {
-        return SpreadsheetError.unmarshall(jsonNode, context);
     }
 
     @Override

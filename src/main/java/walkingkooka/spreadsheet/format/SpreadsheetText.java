@@ -166,14 +166,15 @@ public final class SpreadsheetText implements HasText,
     /**
      * Factory that creates a {@link SpreadsheetText} parse a {@link JsonNode}.
      */
-    static SpreadsheetText unmarshall(final JsonNode node,
+    static SpreadsheetText unmarshall(final JsonNode jsonNode,
                                       final JsonNodeUnmarshallContext context) {
-        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
 
         Color color = null;
         String text = null;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case COLOR_PROPERTY_STRING:
@@ -183,13 +184,13 @@ public final class SpreadsheetText implements HasText,
                     text = child.stringOrFail();
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }
 
         if (null == text) {
-            JsonNodeUnmarshallContext.missingProperty(TEXT_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(TEXT_PROPERTY, jsonNode);
         }
 
         return EMPTY.setText(text)

@@ -146,13 +146,16 @@ public final class SpreadsheetFormatterSample implements TreePrintable,
 
     // json.............................................................................................................
 
-    static SpreadsheetFormatterSample unmarshall(final JsonNode node,
+    static SpreadsheetFormatterSample unmarshall(final JsonNode jsonNode,
                                                  final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         String label = null;
         SpreadsheetFormatterSelector selector = null;
         TextNode value = null;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case LABEL_PROPERTY_STRING:
@@ -168,19 +171,19 @@ public final class SpreadsheetFormatterSample implements TreePrintable,
                     value = context.unmarshallWithType(child);
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }
 
         if (null == label) {
-            JsonNodeUnmarshallContext.missingProperty(LABEL_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(LABEL_PROPERTY, jsonNode);
         }
         if (null == selector) {
-            JsonNodeUnmarshallContext.missingProperty(SELECTOR_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(SELECTOR_PROPERTY, jsonNode);
         }
         if (null == value) {
-            JsonNodeUnmarshallContext.missingProperty(SELECTOR_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(SELECTOR_PROPERTY, jsonNode);
         }
 
         return SpreadsheetFormatterSample.with(

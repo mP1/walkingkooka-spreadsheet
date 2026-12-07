@@ -71,11 +71,11 @@ public final class SpreadsheetCellReferenceToValueTypeMap extends SpreadsheetCel
 
     // Json.............................................................................................................
 
-    static SpreadsheetCellReferenceToValueTypeMap unmarshall(final JsonNode node,
+    static SpreadsheetCellReferenceToValueTypeMap unmarshall(final JsonNode jsonNode,
                                                              final JsonNodeUnmarshallContext context) {
         return new SpreadsheetCellReferenceToValueTypeMap(
             unmarshallMap(
-                node,
+                jsonNode,
                 (JsonNode value) -> context.unmarshallOptional(
                     value,
                     ValueType.class

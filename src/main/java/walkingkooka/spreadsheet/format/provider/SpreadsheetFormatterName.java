@@ -500,9 +500,14 @@ final public class SpreadsheetFormatterName implements PluginNameLike<Spreadshee
 
     // Json.............................................................................................................
 
-    static SpreadsheetFormatterName unmarshall(final JsonNode node,
+    static SpreadsheetFormatterName unmarshall(final JsonNode jsonNode,
                                                final JsonNodeUnmarshallContext context) {
-        return with(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return with(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

@@ -170,12 +170,15 @@ public final class MissingConverter implements Comparable<MissingConverter>,
 
     // json.............................................................................................................
 
-    static MissingConverter unmarshall(final JsonNode node,
+    static MissingConverter unmarshall(final JsonNode jsonNode,
                                        final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         ConverterName converterName = null;
         Set<MissingConverterValue> values = null;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case NAME_PROPERTY_STRING:
@@ -191,7 +194,7 @@ public final class MissingConverter implements Comparable<MissingConverter>,
                     );
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }
@@ -199,13 +202,13 @@ public final class MissingConverter implements Comparable<MissingConverter>,
         if (converterName == null) {
             JsonNodeUnmarshallContext.missingProperty(
                 NAME_PROPERTY,
-                node
+                jsonNode
             );
         }
         if (values == null) {
             JsonNodeUnmarshallContext.missingProperty(
                 VALUES_PROPERTY,
-                node
+                jsonNode
             );
         }
 

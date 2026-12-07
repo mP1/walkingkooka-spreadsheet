@@ -18,8 +18,8 @@ package walkingkooka.spreadsheet.formula.parser;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -116,12 +116,8 @@ public final class BooleanLiteralSpreadsheetFormulaParserTokenTest extends NonSy
     // json.............................................................................................................
 
     @Override
-    public BooleanLiteralSpreadsheetFormulaParserToken unmarshall(final JsonNode json,
-                                                                  final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallBooleanLiteral(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<BooleanLiteralSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallBooleanLiteral;
     }
 
     // class............................................................................................................

@@ -702,9 +702,14 @@ public final class SpreadsheetViewportNavigationList extends AbstractList<Spread
 
     // Json.............................................................................................................
 
-    static SpreadsheetViewportNavigationList unmarshall(final JsonNode node,
+    static SpreadsheetViewportNavigationList unmarshall(final JsonNode jsonNode,
                                                         final JsonNodeUnmarshallContext context) {
-        return parse(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return parse(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

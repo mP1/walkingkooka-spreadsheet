@@ -68,12 +68,12 @@ import walkingkooka.text.cursor.parser.ParserToken;
 import walkingkooka.text.printer.IndentingPrinter;
 import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.tree.expression.ExpressionNumberContexts;
-import walkingkooka.tree.expression.ExpressionReference;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.Collection;
 import java.util.Comparator;
@@ -83,7 +83,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.SortedSet;
-import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 import java.util.function.Predicate;
@@ -1800,38 +1799,49 @@ public abstract class SpreadsheetSelection implements HasText,
     /**
      * Accepts a json string and returns a {@link SpreadsheetCellRangeReference} or fails.
      */
-    static SpreadsheetCellRangeReference unmarshallCellRange(final JsonNode node,
+    static SpreadsheetCellRangeReference unmarshallCellRange(final JsonNode jsonNode,
                                                              final JsonNodeUnmarshallContext context) {
         return unmarshall(
-            node, SpreadsheetExpressionReference::parseCellRange
+            jsonNode,
+            SpreadsheetExpressionReference::parseCellRange,
+            context
         );
     }
 
     /**
      * Accepts a json string and returns a {@link SpreadsheetCellReference} or fails.
      */
-    static SpreadsheetCellReference unmarshallCellReference(final JsonNode node,
+    static SpreadsheetCellReference unmarshallCellReference(final JsonNode jsonNode,
                                                             final JsonNodeUnmarshallContext context) {
         return unmarshall(
-            node,
-            SpreadsheetSelection::parseCell
+            jsonNode,
+            SpreadsheetSelection::parseCell,
+            context
         );
     }
 
     /**
      * Expects a {@link JsonNode} and returns a {@link SpreadsheetColumnReference}.
      */
-    static SpreadsheetColumnReference unmarshallColumn(final JsonNode from,
+    static SpreadsheetColumnReference unmarshallColumn(final JsonNode jsonNode,
                                                        final JsonNodeUnmarshallContext context) {
-        return SpreadsheetSelection.parseColumn(from.stringOrFail());
+        return unmarshall(
+            jsonNode,
+            SpreadsheetSelection::parseColumn,
+            context
+        );
     }
 
     /**
      * Expects a {@link JsonNode} and returns a {@link SpreadsheetColumnRangeReference}.
      */
-    static SpreadsheetColumnRangeReference unmarshallColumnRange(final JsonNode from,
+    static SpreadsheetColumnRangeReference unmarshallColumnRange(final JsonNode jsonNode,
                                                                  final JsonNodeUnmarshallContext context) {
-        return SpreadsheetSelection.parseColumnRange(from.stringOrFail());
+        return unmarshall(
+            jsonNode,
+            SpreadsheetSelection::parseColumnRange,
+            context
+        );
     }
 
     /**
@@ -1841,45 +1851,59 @@ public abstract class SpreadsheetSelection implements HasText,
                                                                         final JsonNodeUnmarshallContext context) {
         return unmarshall(
             node,
-            SpreadsheetExpressionReference::parseExpressionReference
+            SpreadsheetSelection::parseExpressionReference,
+            context
         );
     }
 
     /**
      * Accepts a json string and returns a {@link SpreadsheetLabelName} or fails.
      */
-    static SpreadsheetLabelName unmarshallLabelName(final JsonNode node,
+    static SpreadsheetLabelName unmarshallLabelName(final JsonNode jsonNode,
                                                     final JsonNodeUnmarshallContext context) {
         return unmarshall(
-            node,
-            SpreadsheetExpressionReference::labelName
+            jsonNode,
+            SpreadsheetSelection::labelName,
+            context
         );
     }
 
     /**
      * Expects a {@link JsonNode} and returns a {@link SpreadsheetRowReference}.
      */
-    static SpreadsheetRowReference unmarshallRow(final JsonNode from,
+    static SpreadsheetRowReference unmarshallRow(final JsonNode jsonNode,
                                                  final JsonNodeUnmarshallContext context) {
-        return SpreadsheetSelection.parseRow(from.stringOrFail());
+        return unmarshall(
+            jsonNode,
+            SpreadsheetSelection::parseRow,
+            context
+        );
     }
 
     /**
      * Expects a {@link JsonNode} and returns a {@link SpreadsheetRowReference}.
      */
-    static SpreadsheetRowRangeReference unmarshallRowRange(final JsonNode from,
+    static SpreadsheetRowRangeReference unmarshallRowRange(final JsonNode jsonNode,
                                                            final JsonNodeUnmarshallContext context) {
-        return SpreadsheetSelection.parseRowRange(from.stringOrFail());
+        return unmarshall(
+            jsonNode,
+            SpreadsheetSelection::parseRowRange,
+            context
+        );
     }
 
     /**
      * Generic helper that tries to convert the node into a string and call a parse method.
      */
-    private static <R extends ExpressionReference> R unmarshall(final JsonNode node,
-                                                                final Function<String, R> parse) {
-        Objects.requireNonNull(node, "node");
+    private static <SS> SS unmarshall(final JsonNode jsonNode,
+                                      final Function<String, SS> parse,
+                                      final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
 
-        return parse.apply(node.stringOrFail());
+        return parse.apply(
+            jsonNode.stringOrFail()
+        );
     }
 
     static {
@@ -1926,11 +1950,11 @@ public abstract class SpreadsheetSelection implements HasText,
         );
     }
 
-    private static <T extends SpreadsheetSelection> void register(final BiFunction<JsonNode, JsonNodeUnmarshallContext, T> from,
+    private static <T extends SpreadsheetSelection> void register(final JsonNodeUnmarshaller<T, JsonNodeUnmarshallContext> unmarshaller,
                                                                   final Class<T> type) {
         JsonNodeContext.register(
             JsonNodeContext.computeTypeName(type),
-            from,
+            unmarshaller,
             SpreadsheetSelection::marshall,
             type
         );

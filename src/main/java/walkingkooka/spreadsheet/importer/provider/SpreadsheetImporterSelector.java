@@ -98,9 +98,14 @@ public final class SpreadsheetImporterSelector implements PluginSelectorLike<Spr
     /**
      * Factory that creates a {@link SpreadsheetImporterSelector} from a {@link JsonNode}.
      */
-    static SpreadsheetImporterSelector unmarshall(final JsonNode node,
+    static SpreadsheetImporterSelector unmarshall(final JsonNode jsonNode,
                                                   final JsonNodeUnmarshallContext context) {
-        return parse(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return parse(
+            jsonNode.stringOrFail()
+        );
     }
 
     // HasName..........................................................................................................

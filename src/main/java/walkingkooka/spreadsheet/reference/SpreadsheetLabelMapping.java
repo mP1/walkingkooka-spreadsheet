@@ -145,14 +145,15 @@ public final class SpreadsheetLabelMapping implements HateosResource<Spreadsheet
     /**
      * Factory that creates a {@link SpreadsheetLabelMapping} parse a {@link JsonNode}.
      */
-    static SpreadsheetLabelMapping unmarshall(final JsonNode node,
+    static SpreadsheetLabelMapping unmarshall(final JsonNode jsonNode,
                                               final JsonNodeUnmarshallContext context) {
-        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
 
         SpreadsheetLabelName labelName = null;
         SpreadsheetExpressionReference reference = null;
 
-        for (JsonNode child : node.objectOrFail().children()) {
+        for (JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case LABEL_PROPERTY_STRING:
@@ -168,16 +169,16 @@ public final class SpreadsheetLabelMapping implements HateosResource<Spreadsheet
                     );
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }
 
         if (null == labelName) {
-            JsonNodeUnmarshallContext.missingProperty(LABEL_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(LABEL_PROPERTY, jsonNode);
         }
         if (null == reference) {
-            JsonNodeUnmarshallContext.missingProperty(REFERENCE_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(REFERENCE_PROPERTY, jsonNode);
         }
 
         return new SpreadsheetLabelMapping(labelName, reference);

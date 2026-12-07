@@ -27,11 +27,12 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 public final class SpreadsheetExpressionReferenceTest implements PublicClassTesting<SpreadsheetExpressionReference>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetExpressionReference, JsonNodeMarshallContext>, SpreadsheetExpressionReference, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetExpressionReference>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetExpressionReference, JsonNodeUnmarshallContext>, SpreadsheetExpressionReference, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetExpressionReference, JsonNodeMarshallUnmarshallContext> {
 
     // testParameterName...............................................................................................
@@ -143,9 +144,8 @@ public final class SpreadsheetExpressionReferenceTest implements PublicClassTest
     }
 
     @Override
-    public SpreadsheetExpressionReference unmarshall(final JsonNode node,
-                                                     final JsonNodeUnmarshallContext context) {
-        return SpreadsheetExpressionReference.unmarshallExpressionReference(node, context);
+    public JsonNodeUnmarshaller<SpreadsheetExpressionReference, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetExpressionReference::unmarshallExpressionReference;
     }
 
     @Override

@@ -20,8 +20,8 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.spreadsheet.reference.SpreadsheetReferenceKind;
 import walkingkooka.spreadsheet.reference.SpreadsheetRowReference;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -107,13 +107,12 @@ public final class RowSpreadsheetFormulaParserTokenTest extends NonSymbolSpreads
     }
 
     @Override
-    public Class<RowSpreadsheetFormulaParserToken> type() {
-        return RowSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<RowSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallRow;
     }
 
     @Override
-    public RowSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                       final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallRow(from, context);
+    public Class<RowSpreadsheetFormulaParserToken> type() {
+        return RowSpreadsheetFormulaParserToken.class;
     }
 }

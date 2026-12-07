@@ -29,6 +29,8 @@ import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
+import java.util.Objects;
+
 /**
  * The {@link Name} of a function within a spreadsheet formula expression.
  */
@@ -148,9 +150,14 @@ final public class SpreadsheetFunctionName implements Name, Comparable<Spreadshe
 
     // Json.............................................................................................................
 
-    static SpreadsheetFunctionName unmarshall(final JsonNode node,
+    static SpreadsheetFunctionName unmarshall(final JsonNode jsonNode,
                                               final JsonNodeUnmarshallContext context) {
-        return with(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return with(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

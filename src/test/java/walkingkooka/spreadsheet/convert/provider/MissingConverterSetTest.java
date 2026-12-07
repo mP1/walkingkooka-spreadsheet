@@ -23,13 +23,13 @@ import walkingkooka.collect.set.Sets;
 import walkingkooka.collect.set.SortedSets;
 import walkingkooka.convert.provider.ConverterName;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.TreeSet;
@@ -39,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 public final class MissingConverterSetTest implements ImmutableSortedSetTesting<MissingConverterSet, MissingConverter>,
     TreePrintableTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<MissingConverterSet, JsonNodeMarshallContext>, MissingConverterSet, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<MissingConverterSet>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<MissingConverterSet, JsonNodeUnmarshallContext>, MissingConverterSet, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<MissingConverterSet, JsonNodeMarshallUnmarshallContext> {
 
     @Test
@@ -192,12 +192,8 @@ public final class MissingConverterSetTest implements ImmutableSortedSetTesting<
     }
 
     @Override
-    public MissingConverterSet unmarshall(final JsonNode jsonNode,
-                                          final JsonNodeUnmarshallContext context) {
-        return MissingConverterSet.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<MissingConverterSet, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return MissingConverterSet::unmarshall;
     }
 
     @Override

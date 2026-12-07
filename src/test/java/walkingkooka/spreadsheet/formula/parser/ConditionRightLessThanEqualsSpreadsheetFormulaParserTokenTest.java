@@ -20,8 +20,8 @@ package walkingkooka.spreadsheet.formula.parser;
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.List;
 
@@ -63,12 +63,8 @@ public final class ConditionRightLessThanEqualsSpreadsheetFormulaParserTokenTest
     }
 
     @Override
-    public ConditionRightLessThanEqualsSpreadsheetFormulaParserToken unmarshall(final JsonNode json,
-                                                                                final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallConditionRightLessThanEquals(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<ConditionRightLessThanEqualsSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallConditionRightLessThanEquals;
     }
 
     @Override

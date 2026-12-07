@@ -1373,16 +1373,17 @@ public final class SpreadsheetCell implements CanBeEmpty,
     /**
      * Factory that creates a {@link SpreadsheetCell} parse a {@link JsonNode}.
      */
-    static SpreadsheetCell unmarshall(final JsonNode node,
+    static SpreadsheetCell unmarshall(final JsonNode jsonNode,
                                       final JsonNodeUnmarshallContext context) {
-        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
 
         SpreadsheetCell cell = null;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             if (null != cell) {
-                JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
             }
 
             cell = unmarshallProperties(
@@ -1393,7 +1394,7 @@ public final class SpreadsheetCell implements CanBeEmpty,
         }
 
         if (null == cell) {
-            throw new JsonNodeUnmarshallException("Missing cell reference", node);
+            throw new JsonNodeUnmarshallException("Missing cell reference", jsonNode);
         }
 
         return cell;

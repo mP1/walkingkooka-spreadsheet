@@ -155,9 +155,14 @@ final public class SpreadsheetImporterName implements PluginNameLike<Spreadsheet
 
     // Json.............................................................................................................
 
-    static SpreadsheetImporterName unmarshall(final JsonNode node,
+    static SpreadsheetImporterName unmarshall(final JsonNode jsonNode,
                                               final JsonNodeUnmarshallContext context) {
-        return with(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return with(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

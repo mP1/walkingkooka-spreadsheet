@@ -27,6 +27,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContexts;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.patch.PatchableTesting;
 
 import static org.junit.jupiter.api.Assertions.assertNotSame;
@@ -277,9 +278,8 @@ public final class SpreadsheetColumnTest extends SpreadsheetColumnOrRowTestCase<
     }
 
     @Override
-    public SpreadsheetColumn unmarshall(final JsonNode jsonNode,
-                                        final JsonNodeUnmarshallContext context) {
-        return SpreadsheetColumn.unmarshall(jsonNode, context);
+    public JsonNodeUnmarshaller<SpreadsheetColumn, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetColumn::unmarshall;
     }
 
     // PatchableTesting.................................................................................................

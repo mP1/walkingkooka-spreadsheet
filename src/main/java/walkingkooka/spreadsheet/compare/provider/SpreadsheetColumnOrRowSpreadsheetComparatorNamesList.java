@@ -177,9 +177,14 @@ public final class SpreadsheetColumnOrRowSpreadsheetComparatorNamesList extends 
 
     // Json.............................................................................................................
 
-    static SpreadsheetColumnOrRowSpreadsheetComparatorNamesList unmarshall(final JsonNode node,
+    static SpreadsheetColumnOrRowSpreadsheetComparatorNamesList unmarshall(final JsonNode jsonNode,
                                                                            final JsonNodeUnmarshallContext context) {
-        return parse(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return parse(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

@@ -22,8 +22,8 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.text.cursor.parser.ParserToken;
 import walkingkooka.tree.expression.Expression;
 import walkingkooka.tree.expression.ExpressionEvaluationContext;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -394,13 +394,12 @@ public final class DateTimeSpreadsheetFormulaParserTokenTest extends ValueSpread
     }
 
     @Override
-    public Class<DateTimeSpreadsheetFormulaParserToken> type() {
-        return DateTimeSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<DateTimeSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallDateTime;
     }
 
     @Override
-    public DateTimeSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                            final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallDateTime(from, context);
+    public Class<DateTimeSpreadsheetFormulaParserToken> type() {
+        return DateTimeSpreadsheetFormulaParserToken.class;
     }
 }

@@ -122,12 +122,15 @@ abstract class SpreadsheetCellReferenceToMap<T> extends AbstractMap<SpreadsheetC
     abstract JsonNode marshallValue(final T value,
                                     final JsonNodeMarshallContext context);
 
-    static <T> Map<SpreadsheetCellReference, T> unmarshallMap(final JsonNode node,
+    static <T> Map<SpreadsheetCellReference, T> unmarshallMap(final JsonNode jsonNode,
                                                               final Function<JsonNode, T> valueUnmarshaller,
                                                               final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         final Map<SpreadsheetCellReference, T> cellToValue = SpreadsheetSelectionMaps.cell();
 
-        for (final JsonNode cell : node.children()) {
+        for (final JsonNode cell : jsonNode.children()) {
             cellToValue.put(
                 SpreadsheetSelection.parseCell(
                     cell.name()

@@ -17,10 +17,9 @@
 
 package walkingkooka.spreadsheet.parser.provider;
 
-import walkingkooka.plugin.PluginSelectorTokenLike;
 import walkingkooka.plugin.PluginSelectorTokenLikeTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.List;
 
@@ -46,14 +45,8 @@ public final class SpreadsheetParserSelectorTokenTest implements PluginSelectorT
     }
 
     @Override
-    public SpreadsheetParserSelectorToken unmarshall(final JsonNode json,
-                                                     final JsonNodeUnmarshallContext context) {
-        return PluginSelectorTokenLike.unmarshall(
-            json,
-            context,
-            SpreadsheetParserSelectorToken::with,
-            SpreadsheetParserSelectorTokenAlternative.class
-        );
+    public JsonNodeUnmarshaller<SpreadsheetParserSelectorToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetParserSelectorToken::unmarshall;
     }
 
     @Override

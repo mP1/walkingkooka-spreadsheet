@@ -27,13 +27,13 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.text.DecimalFormatSymbols;
@@ -48,7 +48,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMapTest implements MapTesting2<SpreadsheetCellReferenceToDecimalNumberSymbolsMap, SpreadsheetCellReference, Optional<DecimalNumberSymbols>>,
     PublicClassTesting<SpreadsheetCellReferenceToDecimalNumberSymbolsMap>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellReferenceToDecimalNumberSymbolsMap, JsonNodeMarshallContext>, SpreadsheetCellReferenceToDecimalNumberSymbolsMap, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetCellReferenceToDecimalNumberSymbolsMap>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellReferenceToDecimalNumberSymbolsMap, JsonNodeUnmarshallContext>, SpreadsheetCellReferenceToDecimalNumberSymbolsMap, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToDecimalNumberSymbolsMap, JsonNodeMarshallUnmarshallContext>,
     HasUrlFragmentTesting {
 
@@ -266,12 +266,8 @@ public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMapTest impleme
     }
 
     @Override
-    public SpreadsheetCellReferenceToDecimalNumberSymbolsMap unmarshall(final JsonNode json,
-                                                                        final JsonNodeUnmarshallContext context) {
-        return SpreadsheetCellReferenceToDecimalNumberSymbolsMap.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetCellReferenceToDecimalNumberSymbolsMap, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetCellReferenceToDecimalNumberSymbolsMap::unmarshall;
     }
 
     @Override

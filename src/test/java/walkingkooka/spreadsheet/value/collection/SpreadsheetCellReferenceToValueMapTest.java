@@ -33,6 +33,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.time.LocalDate;
@@ -46,7 +47,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetCellReferenceToValueMapTest implements MapTesting2<SpreadsheetCellReferenceToValueMap, SpreadsheetCellReference, Optional<Object>>,
     PublicClassTesting<SpreadsheetCellReferenceToValueMap>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellReferenceToValueMap, JsonNodeMarshallContext>, SpreadsheetCellReferenceToValueMap, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetCellReferenceToValueMap>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellReferenceToValueMap, JsonNodeUnmarshallContext>, SpreadsheetCellReferenceToValueMap, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToValueMap, JsonNodeMarshallUnmarshallContext>,
     HasUrlFragmentTesting {
 
@@ -270,12 +271,8 @@ public final class SpreadsheetCellReferenceToValueMapTest implements MapTesting2
     }
 
     @Override
-    public SpreadsheetCellReferenceToValueMap unmarshall(final JsonNode json,
-                                                         final JsonNodeUnmarshallContext context) {
-        return SpreadsheetCellReferenceToValueMap.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetCellReferenceToValueMap, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetCellReferenceToValueMap::unmarshall;
     }
 
     @Override

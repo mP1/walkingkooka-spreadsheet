@@ -83,11 +83,11 @@ public final class SpreadsheetCellReferenceToValueMap extends SpreadsheetCellRef
 
     // Json.............................................................................................................
 
-    static SpreadsheetCellReferenceToValueMap unmarshall(final JsonNode node,
+    static SpreadsheetCellReferenceToValueMap unmarshall(final JsonNode jsonNode,
                                                          final JsonNodeUnmarshallContext context) {
         return withCopy(
             unmarshallMap(
-                node,
+                jsonNode,
                 context::unmarshallOptionalWithType,
                 context
             )

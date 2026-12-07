@@ -71,11 +71,11 @@ public final class SpreadsheetCellReferenceToCurrencyMap extends SpreadsheetCell
 
     // Json.............................................................................................................
 
-    static SpreadsheetCellReferenceToCurrencyMap unmarshall(final JsonNode node,
+    static SpreadsheetCellReferenceToCurrencyMap unmarshall(final JsonNode jsonNode,
                                                             final JsonNodeUnmarshallContext context) {
         return new SpreadsheetCellReferenceToCurrencyMap(
             unmarshallMap(
-                node,
+                jsonNode,
                 (JsonNode value) -> context.unmarshallOptional(
                     value,
                     Currency.class

@@ -407,14 +407,17 @@ public final class SpreadsheetViewport implements HasUrlFragment,
     /**
      * Unmarshalls a json object back into a {@link SpreadsheetViewport}.
      */
-    static SpreadsheetViewport unmarshall(final JsonNode node,
+    static SpreadsheetViewport unmarshall(final JsonNode jsonNode,
                                           final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         SpreadsheetViewportRectangle rectangle = null;
         boolean includeFrozenColumnsRows = DEFAULT_INCLUDE_FROZEN_COLUMNS_ROWS;
         Optional<AnchoredSpreadsheetSelection> anchoredSelection = NO_ANCHORED_SELECTION;
         SpreadsheetViewportNavigationList navigations = NO_NAVIGATION;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case RECTANGLE_PROPERTY_STRING:
@@ -442,7 +445,7 @@ public final class SpreadsheetViewport implements HasUrlFragment,
                     );
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }

@@ -20,8 +20,8 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.spreadsheet.reference.HasSpreadsheetReferenceTesting;
 import walkingkooka.template.TemplateValueName;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -107,14 +107,13 @@ public final class TemplateValueNameSpreadsheetFormulaParserTokenTest extends No
     }
 
     @Override
-    public Class<TemplateValueNameSpreadsheetFormulaParserToken> type() {
-        return TemplateValueNameSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<TemplateValueNameSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallTemplateValueName;
     }
 
     @Override
-    public TemplateValueNameSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                                     final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallTemplateValueName(from, context);
+    public Class<TemplateValueNameSpreadsheetFormulaParserToken> type() {
+        return TemplateValueNameSpreadsheetFormulaParserToken.class;
     }
 
     // HasSpreadsheetReference.........................................................................................

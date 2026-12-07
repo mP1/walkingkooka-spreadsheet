@@ -71,11 +71,11 @@ public final class SpreadsheetCellReferenceToLocaleMap extends SpreadsheetCellRe
 
     // Json.............................................................................................................
 
-    static SpreadsheetCellReferenceToLocaleMap unmarshall(final JsonNode node,
+    static SpreadsheetCellReferenceToLocaleMap unmarshall(final JsonNode jsonNode,
                                                           final JsonNodeUnmarshallContext context) {
         return new SpreadsheetCellReferenceToLocaleMap(
             unmarshallMap(
-                node,
+                jsonNode,
                 (JsonNode value) -> context.unmarshallOptional(
                     value,
                     Locale.class

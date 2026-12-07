@@ -180,12 +180,15 @@ public final class AnchoredSpreadsheetSelection implements HasUrlFragment,
     /**
      * Unmarshalls a json object back into a {@link SpreadsheetViewport}.
      */
-    static AnchoredSpreadsheetSelection unmarshall(final JsonNode node,
+    static AnchoredSpreadsheetSelection unmarshall(final JsonNode jsonNode,
                                                    final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         SpreadsheetSelection selection = null;
         SpreadsheetViewportAnchor anchor = SpreadsheetViewportAnchor.NONE;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case SELECTION_PROPERTY_STRING:
@@ -197,7 +200,7 @@ public final class AnchoredSpreadsheetSelection implements HasUrlFragment,
                     );
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }

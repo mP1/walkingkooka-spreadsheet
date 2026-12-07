@@ -28,11 +28,12 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 public final class SpreadsheetEngineEvaluationTest implements PublicClassTesting<SpreadsheetEngineEvaluation>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetEngineEvaluation, JsonNodeMarshallContext>, SpreadsheetEngineEvaluation, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetEngineEvaluation>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetEngineEvaluation, JsonNodeUnmarshallContext>, SpreadsheetEngineEvaluation, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetEngineEvaluation, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<SpreadsheetEngineEvaluation> {
 
@@ -126,9 +127,8 @@ public final class SpreadsheetEngineEvaluationTest implements PublicClassTesting
     }
 
     @Override
-    public SpreadsheetEngineEvaluation unmarshall(final JsonNode node,
-                                                  final JsonNodeUnmarshallContext context) {
-        return SpreadsheetEngineEvaluation.unmarshall(node, context);
+    public JsonNodeUnmarshaller<SpreadsheetEngineEvaluation, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetEngineEvaluation::unmarshall;
     }
 
     @Override

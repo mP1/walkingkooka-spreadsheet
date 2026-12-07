@@ -39,6 +39,7 @@ import walkingkooka.text.cursor.parser.ParserToken;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.validation.ValidationReferenceTesting;
 import walkingkooka.visit.Visiting;
 
@@ -1402,7 +1403,7 @@ public final class SpreadsheetCellReferenceTest extends SpreadsheetCellReference
         return SpreadsheetSelection.parseCell(text);
     }
 
-    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
+    // Json............................................................................................................
 
     @Test
     public void testUnmarshallString() {
@@ -1411,9 +1412,8 @@ public final class SpreadsheetCellReferenceTest extends SpreadsheetCellReference
     }
 
     @Override
-    public SpreadsheetCellReference unmarshall(final JsonNode from,
-                                               final JsonNodeUnmarshallContext context) {
-        return SpreadsheetCellReference.unmarshallCellReference(from, context);
+    public JsonNodeUnmarshaller<SpreadsheetCellReference, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetSelection::unmarshallCellReference;
     }
 
     // isHidden.........................................................................................................

@@ -34,6 +34,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 public final class SpreadsheetIdTest implements PublicClassTesting<SpreadsheetId>,
@@ -42,7 +43,7 @@ public final class SpreadsheetIdTest implements PublicClassTesting<SpreadsheetId
     HasTextTesting,
     HasUrlFragmentTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetId, JsonNodeMarshallContext>, SpreadsheetId, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetId>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetId, JsonNodeUnmarshallContext>, SpreadsheetId, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetId, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<SpreadsheetId>,
     TreePrintableTesting,
@@ -199,6 +200,11 @@ public final class SpreadsheetIdTest implements PublicClassTesting<SpreadsheetId
     }
 
     @Override
+    public JsonNodeUnmarshaller<SpreadsheetId, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetId::unmarshall;
+    }
+
+    @Override
     public SpreadsheetId createJsonNodeMarshallingValue() {
         return this.createObject();
     }
@@ -206,12 +212,6 @@ public final class SpreadsheetIdTest implements PublicClassTesting<SpreadsheetId
     @Override
     public Class<SpreadsheetId> jsonNodeMarshallingValueType() {
         return this.type();
-    }
-
-    @Override
-    public SpreadsheetId unmarshall(final JsonNode node,
-                                    final JsonNodeUnmarshallContext context) {
-        return SpreadsheetId.unmarshall(node, context);
     }
 
     @Override

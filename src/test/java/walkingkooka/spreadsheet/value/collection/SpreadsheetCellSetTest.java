@@ -31,13 +31,13 @@ import walkingkooka.spreadsheet.value.HasSpreadsheetCellValueKindTesting;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Arrays;
@@ -49,7 +49,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<SpreadsheetCellSet, SpreadsheetCell>,
     TreePrintableTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellSet, JsonNodeMarshallContext>, SpreadsheetCellSet, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetCellSet>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellSet, JsonNodeUnmarshallContext>, SpreadsheetCellSet, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellSet, JsonNodeMarshallUnmarshallContext>,
     HasCsvStringListTesting,
     HasSpreadsheetCellTesting,
@@ -484,12 +484,8 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     }
 
     @Override
-    public SpreadsheetCellSet unmarshall(final JsonNode jsonNode,
-                                         final JsonNodeUnmarshallContext context) {
-        return SpreadsheetCellSet.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetCellSet, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetCellSet::unmarshall;
     }
 
     @Override

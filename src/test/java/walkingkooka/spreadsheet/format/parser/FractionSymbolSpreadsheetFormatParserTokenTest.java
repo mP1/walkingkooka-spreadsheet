@@ -18,8 +18,8 @@ package walkingkooka.spreadsheet.format.parser;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -99,8 +99,7 @@ public final class FractionSymbolSpreadsheetFormatParserTokenTest extends Symbol
     }
 
     @Override
-    public FractionSymbolSpreadsheetFormatParserToken unmarshall(final JsonNode node,
-                                                                 final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormatParserToken.unmarshallFractionSymbol(node, context);
+    public JsonNodeUnmarshaller<FractionSymbolSpreadsheetFormatParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormatParserToken::unmarshallFractionSymbol;
     }
 }

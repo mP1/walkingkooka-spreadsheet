@@ -31,13 +31,13 @@ import walkingkooka.spreadsheet.reference.SpreadsheetColumnReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetRowReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
@@ -51,7 +51,7 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
     HasUrlFragmentTesting,
     HashCodeEqualsDefinedTesting2<SpreadsheetViewport>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetViewport, JsonNodeMarshallContext>, SpreadsheetViewport, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetViewport>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetViewport, JsonNodeUnmarshallContext>, SpreadsheetViewport, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetViewport, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting,
     ToStringTesting,
@@ -691,12 +691,8 @@ public final class SpreadsheetViewportTest implements PublicClassTesting<Spreads
     }
 
     @Override
-    public SpreadsheetViewport unmarshall(final JsonNode json,
-                                          final JsonNodeUnmarshallContext context) {
-        return SpreadsheetViewport.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetViewport, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetViewport::unmarshall;
     }
 
     @Override

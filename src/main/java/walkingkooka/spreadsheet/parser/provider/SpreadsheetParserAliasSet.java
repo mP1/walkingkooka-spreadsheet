@@ -267,10 +267,13 @@ public final class SpreadsheetParserAliasSet extends AbstractSet<SpreadsheetPars
         );
     }
 
-    static SpreadsheetParserAliasSet unmarshall(final JsonNode node,
+    static SpreadsheetParserAliasSet unmarshall(final JsonNode jsonNode,
                                                 final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         return parse(
-            node.stringOrFail()
+            jsonNode.stringOrFail()
         );
     }
 

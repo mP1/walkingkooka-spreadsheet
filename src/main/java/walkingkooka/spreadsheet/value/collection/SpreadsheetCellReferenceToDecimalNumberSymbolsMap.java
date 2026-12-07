@@ -71,11 +71,11 @@ public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMap extends Spr
 
     // Json.............................................................................................................
 
-    static SpreadsheetCellReferenceToDecimalNumberSymbolsMap unmarshall(final JsonNode node,
+    static SpreadsheetCellReferenceToDecimalNumberSymbolsMap unmarshall(final JsonNode jsonNode,
                                                                         final JsonNodeUnmarshallContext context) {
         return new SpreadsheetCellReferenceToDecimalNumberSymbolsMap(
             unmarshallMap(
-                node,
+                jsonNode,
                 (JsonNode value) -> context.unmarshallOptional(
                     value,
                     DecimalNumberSymbols.class

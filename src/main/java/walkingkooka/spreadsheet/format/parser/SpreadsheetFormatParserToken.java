@@ -30,6 +30,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallException;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.math.BigDecimal;
@@ -1332,128 +1333,128 @@ public abstract class SpreadsheetFormatParserToken implements ParserToken {
         );
     }
 
-    static BracketCloseSymbolSpreadsheetFormatParserToken unmarshallBracketCloseSymbol(final JsonNode node,
+    static BracketCloseSymbolSpreadsheetFormatParserToken unmarshallBracketCloseSymbol(final JsonNode jsonNode,
                                                                                        final JsonNodeUnmarshallContext context) {
         return unmarshallSymbolParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::bracketCloseSymbol
         );
     }
 
-    static BracketOpenSymbolSpreadsheetFormatParserToken unmarshallBracketOpenSymbol(final JsonNode node,
+    static BracketOpenSymbolSpreadsheetFormatParserToken unmarshallBracketOpenSymbol(final JsonNode jsonNode,
                                                                                      final JsonNodeUnmarshallContext context) {
         return unmarshallSymbolParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::bracketOpenSymbol
         );
     }
 
-    static ColorLiteralSymbolSpreadsheetFormatParserToken unmarshallColorLiteralSymbol(final JsonNode node,
+    static ColorLiteralSymbolSpreadsheetFormatParserToken unmarshallColorLiteralSymbol(final JsonNode jsonNode,
                                                                                        final JsonNodeUnmarshallContext context) {
         return unmarshallSymbolParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::colorLiteralSymbol
         );
     }
 
-    static EqualsSymbolSpreadsheetFormatParserToken unmarshallEqualsSymbol(final JsonNode node,
+    static EqualsSymbolSpreadsheetFormatParserToken unmarshallEqualsSymbol(final JsonNode jsonNode,
                                                                            final JsonNodeUnmarshallContext context) {
         return unmarshallSymbolParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::equalsSymbol
         );
     }
 
-    static ExponentSymbolSpreadsheetFormatParserToken unmarshallExponentSymbol(final JsonNode node,
+    static ExponentSymbolSpreadsheetFormatParserToken unmarshallExponentSymbol(final JsonNode jsonNode,
                                                                                final JsonNodeUnmarshallContext context) {
         return unmarshallSymbolParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::exponentSymbol
         );
     }
 
-    static FractionSymbolSpreadsheetFormatParserToken unmarshallFractionSymbol(final JsonNode node,
+    static FractionSymbolSpreadsheetFormatParserToken unmarshallFractionSymbol(final JsonNode jsonNode,
                                                                                final JsonNodeUnmarshallContext context) {
         return unmarshallSymbolParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::fractionSymbol
         );
     }
 
-    static GeneralSymbolSpreadsheetFormatParserToken unmarshallGeneralSymbol(final JsonNode node,
+    static GeneralSymbolSpreadsheetFormatParserToken unmarshallGeneralSymbol(final JsonNode jsonNode,
                                                                              final JsonNodeUnmarshallContext context) {
         return unmarshallSymbolParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::generalSymbol
         );
     }
 
-    static GreaterThanEqualsSymbolSpreadsheetFormatParserToken unmarshallGreaterThanEqualsSymbol(final JsonNode node,
+    static GreaterThanEqualsSymbolSpreadsheetFormatParserToken unmarshallGreaterThanEqualsSymbol(final JsonNode jsonNode,
                                                                                                  final JsonNodeUnmarshallContext context) {
         return unmarshallSymbolParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::greaterThanEqualsSymbol
         );
     }
 
 
-    static GreaterThanSymbolSpreadsheetFormatParserToken unmarshallGreaterThanSymbol(final JsonNode node,
+    static GreaterThanSymbolSpreadsheetFormatParserToken unmarshallGreaterThanSymbol(final JsonNode jsonNode,
                                                                                      final JsonNodeUnmarshallContext context) {
         return unmarshallSymbolParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::greaterThanSymbol
         );
     }
 
-    static LessThanEqualsSymbolSpreadsheetFormatParserToken unmarshallLessThanEqualsSymbol(final JsonNode node,
+    static LessThanEqualsSymbolSpreadsheetFormatParserToken unmarshallLessThanEqualsSymbol(final JsonNode jsonNode,
                                                                                            final JsonNodeUnmarshallContext context) {
         return unmarshallSymbolParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::lessThanEqualsSymbol
         );
     }
 
-    static LessThanSymbolSpreadsheetFormatParserToken unmarshallLessThanSymbol(final JsonNode node,
+    static LessThanSymbolSpreadsheetFormatParserToken unmarshallLessThanSymbol(final JsonNode jsonNode,
                                                                                final JsonNodeUnmarshallContext context) {
         return unmarshallSymbolParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::lessThanSymbol
         );
     }
 
-    static NotEqualsSymbolSpreadsheetFormatParserToken unmarshallNotEqualsSymbol(final JsonNode node,
+    static NotEqualsSymbolSpreadsheetFormatParserToken unmarshallNotEqualsSymbol(final JsonNode jsonNode,
                                                                                  final JsonNodeUnmarshallContext context) {
         return unmarshallSymbolParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::notEqualsSymbol
         );
     }
 
-    static SeparatorSymbolSpreadsheetFormatParserToken unmarshallSeparatorSymbol(final JsonNode node,
+    static SeparatorSymbolSpreadsheetFormatParserToken unmarshallSeparatorSymbol(final JsonNode jsonNode,
                                                                                  final JsonNodeUnmarshallContext context) {
         return unmarshallSymbolParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::separatorSymbol
         );
     }
 
-    static WhitespaceSpreadsheetFormatParserToken unmarshallWhitespace(final JsonNode node,
+    static WhitespaceSpreadsheetFormatParserToken unmarshallWhitespace(final JsonNode jsonNode,
                                                                        final JsonNodeUnmarshallContext context) {
         return unmarshallSymbolParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::whitespace
         );
@@ -1462,32 +1463,32 @@ public abstract class SpreadsheetFormatParserToken implements ParserToken {
     /**
      * Helper that knows how to unmarshall a subclass of {@link SpreadsheetFormatLeafParserToken}
      */
-    static <T extends SymbolSpreadsheetFormatParserToken> T unmarshallSymbolParserToken(final JsonNode node,
+    static <T extends SymbolSpreadsheetFormatParserToken> T unmarshallSymbolParserToken(final JsonNode jsonNode,
                                                                                         final JsonNodeUnmarshallContext context,
                                                                                         final BiFunction<String, String, T> factory) {
         return unmarshallStringLeafParserToken(
-            node,
+            jsonNode,
             context,
             factory
         );
     }
 
-    private static <T extends SpreadsheetFormatLeafParserToken<Character>> T unmarshallCharacterLeafParserToken(final JsonNode node,
+    private static <T extends SpreadsheetFormatLeafParserToken<Character>> T unmarshallCharacterLeafParserToken(final JsonNode jsonNode,
                                                                                                                 final JsonNodeUnmarshallContext context,
                                                                                                                 final BiFunction<Character, String, T> factory) {
         return unmarshallLeafParserToken(
-            node,
+            jsonNode,
             Character.class,
             context,
             factory
         );
     }
 
-    private static <T extends SpreadsheetFormatLeafParserToken<String>> T unmarshallStringLeafParserToken(final JsonNode node,
+    private static <T extends SpreadsheetFormatLeafParserToken<String>> T unmarshallStringLeafParserToken(final JsonNode jsonNode,
                                                                                                           final JsonNodeUnmarshallContext context,
                                                                                                           final BiFunction<String, String, T> factory) {
         return unmarshallLeafParserToken(
-            node,
+            jsonNode,
             String.class,
             context,
             factory
@@ -1497,14 +1498,17 @@ public abstract class SpreadsheetFormatParserToken implements ParserToken {
     /**
      * Helper that knows how to unmarshall a subclass of {@link SpreadsheetFormatLeafParserToken}
      */
-    private static <V, T extends SpreadsheetFormatLeafParserToken<V>> T unmarshallLeafParserToken(final JsonNode node,
+    private static <V, T extends SpreadsheetFormatLeafParserToken<V>> T unmarshallLeafParserToken(final JsonNode jsonNode,
                                                                                                   final Class<V> valueType,
                                                                                                   final JsonNodeUnmarshallContext context,
                                                                                                   final BiFunction<V, String, T> factory) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+        
         V value = null;
         String text = null;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
 
             switch (name.value()) {
@@ -1515,30 +1519,30 @@ public abstract class SpreadsheetFormatParserToken implements ParserToken {
                     try {
                         text = child.stringOrFail();
                     } catch (final JsonNodeException cause) {
-                        throw new JsonNodeUnmarshallException("Node " + TEXT_PROPERTY + " is not a string=" + child, node);
+                        throw new JsonNodeUnmarshallException("Node " + TEXT_PROPERTY + " is not a string=" + child, jsonNode);
                     }
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }
 
         if (null == value) {
-            JsonNodeUnmarshallContext.missingProperty(VALUE_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(VALUE_PROPERTY, jsonNode);
         }
         if (null == text) {
-            JsonNodeUnmarshallContext.missingProperty(TEXT_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(TEXT_PROPERTY, jsonNode);
         }
 
         return factory.apply(value, text);
     }
 
     private static <T extends SpreadsheetFormatLeafParserToken<?>> void registerLeafParserToken(final Class<T> type,
-                                                                                                final BiFunction<JsonNode, JsonNodeUnmarshallContext, T> from) {
+                                                                                                final JsonNodeUnmarshaller<T, JsonNodeUnmarshallContext> unmarshaller) {
         register(
             type,
-            from,
+            unmarshaller,
             SpreadsheetFormatParserToken::marshallLeafParserToken
         );
     }
@@ -1627,145 +1631,145 @@ public abstract class SpreadsheetFormatParserToken implements ParserToken {
         );
     }
 
-    static ColorSpreadsheetFormatParserToken unmarshallColor(final JsonNode node,
+    static ColorSpreadsheetFormatParserToken unmarshallColor(final JsonNode jsonNode,
                                                              final JsonNodeUnmarshallContext context) {
         return unmarshallParentParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::color
         );
     }
 
-    static DateSpreadsheetFormatParserToken unmarshallDate(final JsonNode node,
+    static DateSpreadsheetFormatParserToken unmarshallDate(final JsonNode jsonNode,
                                                            final JsonNodeUnmarshallContext context) {
         return unmarshallParentParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::date
         );
     }
 
-    static DateTimeSpreadsheetFormatParserToken unmarshallDateTime(final JsonNode node,
+    static DateTimeSpreadsheetFormatParserToken unmarshallDateTime(final JsonNode jsonNode,
                                                                    final JsonNodeUnmarshallContext context) {
         return unmarshallParentParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::dateTime
         );
     }
 
-    static EqualsSpreadsheetFormatParserToken unmarshallEquals(final JsonNode node,
+    static EqualsSpreadsheetFormatParserToken unmarshallEquals(final JsonNode jsonNode,
                                                                final JsonNodeUnmarshallContext context) {
         return unmarshallParentParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::equalsSpreadsheetFormatParserToken
         );
     }
 
-    static ExponentSpreadsheetFormatParserToken unmarshallExponent(final JsonNode node,
+    static ExponentSpreadsheetFormatParserToken unmarshallExponent(final JsonNode jsonNode,
                                                                    final JsonNodeUnmarshallContext context) {
         return unmarshallParentParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::exponent
         );
     }
 
-    static ExpressionSpreadsheetFormatParserToken unmarshallExpression(final JsonNode node,
+    static ExpressionSpreadsheetFormatParserToken unmarshallExpression(final JsonNode jsonNode,
                                                                        final JsonNodeUnmarshallContext context) {
         return unmarshallParentParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::expression
         );
     }
 
-    static FractionSpreadsheetFormatParserToken unmarshallFraction(final JsonNode node,
+    static FractionSpreadsheetFormatParserToken unmarshallFraction(final JsonNode jsonNode,
                                                                    final JsonNodeUnmarshallContext context) {
         return unmarshallParentParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::fraction
         );
     }
 
-    static GeneralSpreadsheetFormatParserToken unmarshallGeneral(final JsonNode node,
+    static GeneralSpreadsheetFormatParserToken unmarshallGeneral(final JsonNode jsonNode,
                                                                  final JsonNodeUnmarshallContext context) {
         return unmarshallParentParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::general
         );
     }
 
-    static GreaterThanSpreadsheetFormatParserToken unmarshallGreaterThan(final JsonNode node,
+    static GreaterThanSpreadsheetFormatParserToken unmarshallGreaterThan(final JsonNode jsonNode,
                                                                          final JsonNodeUnmarshallContext context) {
         return unmarshallParentParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::greaterThan
         );
     }
 
-    static GreaterThanEqualsSpreadsheetFormatParserToken unmarshallGreaterThanEquals(final JsonNode node,
+    static GreaterThanEqualsSpreadsheetFormatParserToken unmarshallGreaterThanEquals(final JsonNode jsonNode,
                                                                                      final JsonNodeUnmarshallContext context) {
         return unmarshallParentParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::greaterThanEquals
         );
     }
 
-    static LessThanSpreadsheetFormatParserToken unmarshallLessThan(final JsonNode node,
+    static LessThanSpreadsheetFormatParserToken unmarshallLessThan(final JsonNode jsonNode,
                                                                    final JsonNodeUnmarshallContext context) {
         return unmarshallParentParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::lessThan
         );
     }
 
-    static LessThanEqualsSpreadsheetFormatParserToken unmarshallLessThanEquals(final JsonNode node,
+    static LessThanEqualsSpreadsheetFormatParserToken unmarshallLessThanEquals(final JsonNode jsonNode,
                                                                                final JsonNodeUnmarshallContext context) {
         return unmarshallParentParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::lessThanEquals
         );
     }
 
-    static NotEqualsSpreadsheetFormatParserToken unmarshallNotEquals(final JsonNode node,
+    static NotEqualsSpreadsheetFormatParserToken unmarshallNotEquals(final JsonNode jsonNode,
                                                                      final JsonNodeUnmarshallContext context) {
         return unmarshallParentParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::notEquals
         );
     }
 
-    static NumberSpreadsheetFormatParserToken unmarshallNumber(final JsonNode node,
+    static NumberSpreadsheetFormatParserToken unmarshallNumber(final JsonNode jsonNode,
                                                                final JsonNodeUnmarshallContext context) {
         return unmarshallParentParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::number
         );
     }
 
-    static TextSpreadsheetFormatParserToken unmarshallText(final JsonNode node,
+    static TextSpreadsheetFormatParserToken unmarshallText(final JsonNode jsonNode,
                                                            final JsonNodeUnmarshallContext context) {
         return unmarshallParentParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::text
         );
     }
 
-    static TimeSpreadsheetFormatParserToken unmarshallTime(final JsonNode node,
+    static TimeSpreadsheetFormatParserToken unmarshallTime(final JsonNode jsonNode,
                                                            final JsonNodeUnmarshallContext context) {
         return unmarshallParentParserToken(
-            node,
+            jsonNode,
             context,
             SpreadsheetFormatParserToken::time
         );
@@ -1774,13 +1778,16 @@ public abstract class SpreadsheetFormatParserToken implements ParserToken {
     /**
      * Helper that knows how to unmarshall a subclass of {@link SpreadsheetFormatLeafParserToken}
      */
-    private static <T extends ParentSpreadsheetFormatParserToken> T unmarshallParentParserToken(final JsonNode node,
+    private static <T extends ParentSpreadsheetFormatParserToken> T unmarshallParentParserToken(final JsonNode jsonNode,
                                                                                                 final JsonNodeUnmarshallContext context,
                                                                                                 final BiFunction<List<ParserToken>, String, T> factory) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         List<ParserToken> value = null;
         String text = null;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
 
             switch (name.value()) {
@@ -1791,20 +1798,20 @@ public abstract class SpreadsheetFormatParserToken implements ParserToken {
                     try {
                         text = child.stringOrFail();
                     } catch (final JsonNodeException cause) {
-                        throw new JsonNodeUnmarshallException("Node " + TEXT_PROPERTY + " is not a string=" + child, node);
+                        throw new JsonNodeUnmarshallException("Node " + TEXT_PROPERTY + " is not a string=" + child, jsonNode);
                     }
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }
 
         if (null == value) {
-            JsonNodeUnmarshallContext.missingProperty(VALUE_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(VALUE_PROPERTY, jsonNode);
         }
         if (null == text) {
-            JsonNodeUnmarshallContext.missingProperty(TEXT_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(TEXT_PROPERTY, jsonNode);
         }
 
         return factory.apply(value, text);
@@ -1828,10 +1835,10 @@ public abstract class SpreadsheetFormatParserToken implements ParserToken {
     }
 
     private static <T extends ParentSpreadsheetFormatParserToken> void registerParentParserToken(final Class<T> type,
-                                                                                                 final BiFunction<JsonNode, JsonNodeUnmarshallContext, T> from) {
+                                                                                                 final JsonNodeUnmarshaller<T, JsonNodeUnmarshallContext> unmarshaller) {
         register(
             type,
-            from,
+            unmarshaller,
             SpreadsheetFormatParserToken::marshallParentParserToken
         );
     }
@@ -1861,11 +1868,11 @@ public abstract class SpreadsheetFormatParserToken implements ParserToken {
     }
 
     private static <T extends SpreadsheetFormatParserToken> void register(final Class<T> type,
-                                                                          final BiFunction<JsonNode, JsonNodeUnmarshallContext, T> from,
+                                                                          final JsonNodeUnmarshaller<T, JsonNodeUnmarshallContext> unmarshaller,
                                                                           final JsonNodeMarshaller<T, JsonNodeMarshallContext> to) {
         JsonNodeContext.register(
             JsonNodeContext.computeTypeName(type),
-            from,
+            unmarshaller,
             to,
             type
         );

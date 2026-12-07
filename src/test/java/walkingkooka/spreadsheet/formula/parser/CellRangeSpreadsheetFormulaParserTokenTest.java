@@ -22,8 +22,8 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.spreadsheet.reference.HasSpreadsheetReferenceTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.List;
@@ -172,14 +172,13 @@ public final class CellRangeSpreadsheetFormulaParserTokenTest extends BinarySpre
     }
 
     @Override
-    public Class<CellRangeSpreadsheetFormulaParserToken> type() {
-        return CellRangeSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<CellRangeSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallCellRange;
     }
 
     @Override
-    public CellRangeSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                             final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallCellRange(from, context);
+    public Class<CellRangeSpreadsheetFormulaParserToken> type() {
+        return CellRangeSpreadsheetFormulaParserToken.class;
     }
 
     // HasSpreadsheetReference..........................................................................................

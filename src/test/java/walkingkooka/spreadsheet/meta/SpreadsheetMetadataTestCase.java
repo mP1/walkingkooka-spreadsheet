@@ -59,6 +59,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.tree.text.TextStyle;
 import walkingkooka.tree.text.TextStylePropertyName;
@@ -84,7 +85,7 @@ public abstract class SpreadsheetMetadataTestCase<T extends SpreadsheetMetadata>
     HashCodeEqualsDefinedTesting2<T>,
     HateosResourceTesting2<T, SpreadsheetId, JsonNodeMarshallUnmarshallContext>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<T, JsonNodeMarshallContext>, T, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<T>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<T, JsonNodeUnmarshallContext>, T, JsonNodeUnmarshallContext>,
     LocaleContextTesting,
     MediaTypeDetectorTesting,
     PackagePrivateClassTesting<T>,
@@ -1099,10 +1100,10 @@ public abstract class SpreadsheetMetadataTestCase<T extends SpreadsheetMetadata>
     }
 
     @Override
-    public final T unmarshall(final JsonNode from,
-                              final JsonNodeUnmarshallContext context) {
-        return (T) SpreadsheetMetadata.unmarshall(
-            from,
+    public final JsonNodeUnmarshaller<T, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return (final JsonNode jsonNode,
+        final JsonNodeUnmarshallContext context) -> (T) SpreadsheetMetadata.unmarshall(
+            jsonNode,
             context
         );
     }

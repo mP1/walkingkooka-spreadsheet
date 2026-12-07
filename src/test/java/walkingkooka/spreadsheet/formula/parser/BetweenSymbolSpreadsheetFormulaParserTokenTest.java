@@ -18,8 +18,8 @@ package walkingkooka.spreadsheet.formula.parser;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -88,13 +88,12 @@ public final class BetweenSymbolSpreadsheetFormulaParserTokenTest extends Symbol
     }
 
     @Override
-    public Class<BetweenSymbolSpreadsheetFormulaParserToken> type() {
-        return BetweenSymbolSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<BetweenSymbolSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallBetweenSymbol;
     }
 
     @Override
-    public BetweenSymbolSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                                 final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallBetweenSymbol(from, context);
+    public Class<BetweenSymbolSpreadsheetFormulaParserToken> type() {
+        return BetweenSymbolSpreadsheetFormulaParserToken.class;
     }
 }

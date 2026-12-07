@@ -267,10 +267,13 @@ public final class SpreadsheetExporterAliasSet extends AbstractSet<SpreadsheetEx
         );
     }
 
-    static SpreadsheetExporterAliasSet unmarshall(final JsonNode node,
+    static SpreadsheetExporterAliasSet unmarshall(final JsonNode jsonNode,
                                                   final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         return parse(
-            node.stringOrFail()
+            jsonNode.stringOrFail()
         );
     }
 

@@ -21,8 +21,8 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.text.cursor.parser.ParserToken;
 import walkingkooka.tree.expression.Expression;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.List;
@@ -188,13 +188,12 @@ public final class NotEqualsSpreadsheetFormulaParserTokenTest extends ConditionS
     }
 
     @Override
-    public Class<NotEqualsSpreadsheetFormulaParserToken> type() {
-        return NotEqualsSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<NotEqualsSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallNotEquals;
     }
 
     @Override
-    public NotEqualsSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                             final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallNotEquals(from, context);
+    public Class<NotEqualsSpreadsheetFormulaParserToken> type() {
+        return NotEqualsSpreadsheetFormulaParserToken.class;
     }
 }

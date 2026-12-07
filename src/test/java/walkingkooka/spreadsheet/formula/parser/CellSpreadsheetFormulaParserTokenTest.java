@@ -24,8 +24,8 @@ import walkingkooka.spreadsheet.reference.SpreadsheetReferenceKind;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.text.cursor.parser.ParserToken;
 import walkingkooka.tree.expression.Expression;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.List;
 
@@ -126,14 +126,13 @@ public final class CellSpreadsheetFormulaParserTokenTest extends ParentSpreadshe
     }
 
     @Override
-    public Class<CellSpreadsheetFormulaParserToken> type() {
-        return CellSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<CellSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallCell;
     }
 
     @Override
-    public CellSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                        final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallCell(from, context);
+    public Class<CellSpreadsheetFormulaParserToken> type() {
+        return CellSpreadsheetFormulaParserToken.class;
     }
 
     // HasSpreadsheetReference..........................................................................................

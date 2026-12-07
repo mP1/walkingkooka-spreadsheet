@@ -23,13 +23,13 @@ import walkingkooka.collect.set.SortedSets;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -39,7 +39,7 @@ public final class SpreadsheetColumnReferenceSetTest implements ImmutableSortedS
     ParseStringTesting<SpreadsheetColumnReferenceSet>,
     TreePrintableTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetColumnReferenceSet, JsonNodeMarshallContext>, SpreadsheetColumnReferenceSet, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetColumnReferenceSet>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetColumnReferenceSet, JsonNodeUnmarshallContext>, SpreadsheetColumnReferenceSet, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetColumnReferenceSet, JsonNodeMarshallUnmarshallContext> {
 
     @Test
@@ -186,12 +186,8 @@ public final class SpreadsheetColumnReferenceSetTest implements ImmutableSortedS
     }
 
     @Override
-    public SpreadsheetColumnReferenceSet unmarshall(final JsonNode jsonNode,
-                                                    final JsonNodeUnmarshallContext context) {
-        return SpreadsheetColumnReferenceSet.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetColumnReferenceSet, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetColumnReferenceSet::unmarshall;
     }
 
     @Override

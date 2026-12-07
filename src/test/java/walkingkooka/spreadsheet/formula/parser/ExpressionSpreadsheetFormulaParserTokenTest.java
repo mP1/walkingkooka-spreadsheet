@@ -21,8 +21,8 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.text.cursor.parser.ParserToken;
 import walkingkooka.tree.expression.Expression;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.List;
 
@@ -160,13 +160,12 @@ public final class ExpressionSpreadsheetFormulaParserTokenTest extends ParentSpr
     }
 
     @Override
-    public Class<ExpressionSpreadsheetFormulaParserToken> type() {
-        return ExpressionSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<ExpressionSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallExpression;
     }
 
     @Override
-    public ExpressionSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                              final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallExpression(from, context);
+    public Class<ExpressionSpreadsheetFormulaParserToken> type() {
+        return ExpressionSpreadsheetFormulaParserToken.class;
     }
 }

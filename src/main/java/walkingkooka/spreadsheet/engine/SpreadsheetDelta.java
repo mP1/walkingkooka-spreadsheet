@@ -2656,11 +2656,14 @@ public abstract class SpreadsheetDelta implements Patchable<SpreadsheetDelta>,
     // JsonNodeContext..................................................................................................
 
     // @VisibleForTesting
-    static SpreadsheetDelta unmarshall(final JsonNode node,
+    static SpreadsheetDelta unmarshall(final JsonNode jsonNode,
                                        final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         SpreadsheetDelta unmarshalled = EMPTY;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
 
             switch (name.value()) {
@@ -2819,7 +2822,7 @@ public abstract class SpreadsheetDelta implements Patchable<SpreadsheetDelta>,
                     );
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }

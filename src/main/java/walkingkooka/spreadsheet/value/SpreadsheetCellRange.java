@@ -550,16 +550,17 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
 
     // json.............................................................................................................
 
-    static SpreadsheetCellRange unmarshall(final JsonNode node,
+    static SpreadsheetCellRange unmarshall(final JsonNode jsonNode,
                                            final JsonNodeUnmarshallContext context) {
-        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
 
         SpreadsheetCellRangeReference range = null;
         SpreadsheetCellValueKind kind = null;
         Set<SpreadsheetCell> cells = null;
         JsonNode value = null;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case RANGE_PROPERTY_STRING:
@@ -588,7 +589,7 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
                 default:
                     JsonNodeUnmarshallContext.unknownPropertyPresent(
                         name,
-                        node
+                        jsonNode
                     );
                     break;
             }
@@ -597,21 +598,21 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
         if(null == range) {
             throw new MissingPropertyJsonNodeException(
                 RANGE_PROPERTY,
-                node
+                jsonNode
             );
         }
 
         if(null == kind) {
             throw new MissingPropertyJsonNodeException(
                 SPREADSHEET_CELL_VALUE_KIND_PROPERTY,
-                node
+                jsonNode
             );
         }
 
         if(null == cells && null == value) {
             throw new MissingPropertyJsonNodeException(
                 CELLS_PROPERTY,
-                node
+                jsonNode
             );
         }
 

@@ -40,6 +40,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Arrays;
@@ -54,7 +55,7 @@ public final class SpreadsheetViewportWindowsTest implements CanBeEmptyTesting,
     PublicClassTesting<SpreadsheetViewportWindows>,
     HashCodeEqualsDefinedTesting2<SpreadsheetViewportWindows>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetViewportWindows, JsonNodeMarshallContext>, SpreadsheetViewportWindows, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetViewportWindows>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetViewportWindows, JsonNodeUnmarshallContext>, SpreadsheetViewportWindows, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetViewportWindows, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<SpreadsheetViewportWindows>,
     PredicateTesting,
@@ -1023,12 +1024,8 @@ public final class SpreadsheetViewportWindowsTest implements CanBeEmptyTesting,
     }
 
     @Override
-    public SpreadsheetViewportWindows unmarshall(final JsonNode node,
-                                                 final JsonNodeUnmarshallContext context) {
-        return SpreadsheetViewportWindows.unmarshall(
-            node,
-            context
-        );
+    public JsonNodeUnmarshaller<SpreadsheetViewportWindows, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetViewportWindows::unmarshall;
     }
 
     @Override

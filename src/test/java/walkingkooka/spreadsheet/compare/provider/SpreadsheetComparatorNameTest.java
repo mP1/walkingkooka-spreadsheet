@@ -26,8 +26,8 @@ import walkingkooka.plugin.PluginNameTesting;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetColumnOrRowReferenceOrRange;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.Arrays;
 import java.util.Set;
@@ -218,16 +218,17 @@ final public class SpreadsheetComparatorNameTest implements PluginNameTesting<Sp
         );
     }
 
+    // json.............................................................................................................
+
+    @Override
+    public JsonNodeUnmarshaller<SpreadsheetComparatorName, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetComparatorName::unmarshall;
+    }
+
     // class............................................................................................................
 
     @Override
     public Class<SpreadsheetComparatorName> type() {
         return SpreadsheetComparatorName.class;
-    }
-
-    @Override
-    public SpreadsheetComparatorName unmarshall(final JsonNode from,
-                                                final JsonNodeUnmarshallContext context) {
-        return SpreadsheetComparatorName.unmarshall(from, context);
     }
 }

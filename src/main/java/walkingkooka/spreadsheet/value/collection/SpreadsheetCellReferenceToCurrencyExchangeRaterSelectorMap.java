@@ -72,11 +72,11 @@ public final class SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap ex
 
     // Json.............................................................................................................
 
-    static SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap unmarshall(final JsonNode node,
+    static SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap unmarshall(final JsonNode jsonNode,
                                                                                  final JsonNodeUnmarshallContext context) {
         return new SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap(
             unmarshallMap(
-                node,
+                jsonNode,
                 (JsonNode value) -> context.unmarshallOptional(
                     value,
                     CurrencyExchangeRaterSelector.class

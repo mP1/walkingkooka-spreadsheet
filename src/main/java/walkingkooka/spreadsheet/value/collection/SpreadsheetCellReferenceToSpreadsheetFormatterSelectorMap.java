@@ -71,11 +71,11 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap ext
 
     // Json.............................................................................................................
 
-    static SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap unmarshall(final JsonNode node,
+    static SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap unmarshall(final JsonNode jsonNode,
                                                                                 final JsonNodeUnmarshallContext context) {
         return new SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap(
             unmarshallMap(
-                node,
+                jsonNode,
                 (JsonNode value) -> context.unmarshallOptional(
                     value,
                     SpreadsheetFormatterSelector.class

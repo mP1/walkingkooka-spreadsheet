@@ -18,8 +18,8 @@ package walkingkooka.spreadsheet.format.parser;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -99,8 +99,7 @@ public final class LessThanSymbolSpreadsheetFormatParserTokenTest extends Symbol
     }
 
     @Override
-    public LessThanSymbolSpreadsheetFormatParserToken unmarshall(final JsonNode node,
-                                                                 final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormatParserToken.unmarshallLessThanSymbol(node, context);
+    public JsonNodeUnmarshaller<LessThanSymbolSpreadsheetFormatParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormatParserToken::unmarshallLessThanSymbol;
     }
 }

@@ -21,18 +21,18 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.naming.NameTesting2;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.CaseSensitivity;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 final public class SpreadsheetFunctionNameTest implements NameTesting2<SpreadsheetFunctionName, SpreadsheetFunctionName>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetFunctionName, JsonNodeMarshallContext>, SpreadsheetFunctionName, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetFunctionName>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetFunctionName, JsonNodeUnmarshallContext>, SpreadsheetFunctionName, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFunctionName, JsonNodeMarshallUnmarshallContext>,
     PublicClassTesting<SpreadsheetFunctionName> {
 
@@ -120,9 +120,8 @@ final public class SpreadsheetFunctionNameTest implements NameTesting2<Spreadshe
     }
 
     @Override
-    public SpreadsheetFunctionName unmarshall(final JsonNode from,
-                                              final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFunctionName.unmarshall(from, context);
+    public JsonNodeUnmarshaller<SpreadsheetFunctionName, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFunctionName::unmarshall;
     }
 
     @Override

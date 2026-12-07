@@ -56,6 +56,7 @@ import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonString;
 import walkingkooka.tree.json.convert.JsonNodeConverterContexts;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.math.BigDecimal;
 import java.math.MathContext;
@@ -1458,9 +1459,8 @@ public final class SpreadsheetNumberParsePatternTest extends SpreadsheetParsePat
     // Json.............................................................................................................
 
     @Override
-    public SpreadsheetNumberParsePattern unmarshall(final JsonNode jsonNode,
-                                                    final JsonNodeUnmarshallContext context) {
-        return SpreadsheetNumberParsePattern.unmarshallNumberParsePattern(jsonNode, context);
+    public JsonNodeUnmarshaller<SpreadsheetNumberParsePattern, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetPattern::unmarshallNumberParsePattern;
     }
 
     // ParseStringTesting...............................................................................................

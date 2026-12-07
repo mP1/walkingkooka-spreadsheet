@@ -28,6 +28,7 @@ import walkingkooka.spreadsheet.viewport.SpreadsheetViewportNavigation;
 import walkingkooka.spreadsheet.viewport.SpreadsheetViewportWindows;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.Map;
 
@@ -1708,12 +1709,11 @@ public final class SpreadsheetRowReferenceTest extends SpreadsheetColumnOrRowRef
         return IllegalRowArgumentException.class;
     }
 
-    // JsonNodeMarshallerUnmarshallerTesting.......................................................................................
+    // Json.............................................................................................................
 
     @Override
-    public SpreadsheetRowReference unmarshall(final JsonNode from,
-                                              final JsonNodeUnmarshallContext context) {
-        return SpreadsheetRowReference.unmarshallRow(from, context);
+    public JsonNodeUnmarshaller<SpreadsheetRowReference, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetSelection::unmarshallRow;
     }
 
     // ParseStringTesting............................................................................................

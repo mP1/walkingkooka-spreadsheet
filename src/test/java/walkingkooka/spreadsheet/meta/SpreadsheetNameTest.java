@@ -31,12 +31,13 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 public final class SpreadsheetNameTest implements NameTesting2<SpreadsheetName, SpreadsheetName>,
     ComparableTesting2<SpreadsheetName>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetName, JsonNodeMarshallContext>, SpreadsheetName, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetName>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetName, JsonNodeUnmarshallContext>, SpreadsheetName, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetName, JsonNodeMarshallUnmarshallContext>,
     ToStringTesting {
 
@@ -206,9 +207,8 @@ public final class SpreadsheetNameTest implements NameTesting2<SpreadsheetName, 
     }
 
     @Override
-    public SpreadsheetName unmarshall(final JsonNode node,
-                                      final JsonNodeUnmarshallContext context) {
-        return SpreadsheetName.unmarshall(node, context);
+    public JsonNodeUnmarshaller<SpreadsheetName, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetName::unmarshall;
     }
 
     @Override

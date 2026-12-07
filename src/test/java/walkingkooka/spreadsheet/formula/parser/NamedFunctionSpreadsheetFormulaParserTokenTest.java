@@ -23,8 +23,8 @@ import walkingkooka.spreadsheet.expression.SpreadsheetExpressionFunctions;
 import walkingkooka.spreadsheet.expression.SpreadsheetFunctionName;
 import walkingkooka.text.cursor.parser.ParserToken;
 import walkingkooka.tree.expression.Expression;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.List;
@@ -263,13 +263,12 @@ public final class NamedFunctionSpreadsheetFormulaParserTokenTest extends Functi
     }
 
     @Override
-    public Class<NamedFunctionSpreadsheetFormulaParserToken> type() {
-        return NamedFunctionSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<NamedFunctionSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallNamedFunction;
     }
 
     @Override
-    public NamedFunctionSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                                 final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallNamedFunction(from, context);
+    public Class<NamedFunctionSpreadsheetFormulaParserToken> type() {
+        return NamedFunctionSpreadsheetFormulaParserToken.class;
     }
 }

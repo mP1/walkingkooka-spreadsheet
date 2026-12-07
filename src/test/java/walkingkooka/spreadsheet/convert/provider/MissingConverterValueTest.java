@@ -25,13 +25,13 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.IndentingPrinter;
 import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Optional;
@@ -43,7 +43,7 @@ public final class MissingConverterValueTest implements PublicClassTesting<Missi
     ToStringTesting,
     TreePrintableTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<MissingConverterValue, JsonNodeMarshallContext>, MissingConverterValue, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<MissingConverterValue>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<MissingConverterValue, JsonNodeUnmarshallContext>, MissingConverterValue, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<MissingConverterValue, JsonNodeMarshallUnmarshallContext> {
 
     private final static Object VALUE = "Hello";
@@ -386,12 +386,8 @@ public final class MissingConverterValueTest implements PublicClassTesting<Missi
     }
 
     @Override
-    public MissingConverterValue unmarshall(final JsonNode json,
-                                            final JsonNodeUnmarshallContext context) {
-        return MissingConverterValue.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<MissingConverterValue, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return MissingConverterValue::unmarshall;
     }
 
     @Override

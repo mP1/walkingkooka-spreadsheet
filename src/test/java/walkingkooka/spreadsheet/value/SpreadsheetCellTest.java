@@ -64,6 +64,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.tree.json.patch.PatchableTesting;
 import walkingkooka.tree.text.HasTextNodeTesting;
@@ -115,7 +116,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
     HasValidationPromptValueTesting,
     HateosResourceTesting2<SpreadsheetCell, SpreadsheetCellReference, JsonNodeMarshallUnmarshallContext>,
     JsonNodeMarshallableTesting2<SpreadsheetCell, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<SpreadsheetCell>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCell, JsonNodeUnmarshallContext>, SpreadsheetCell, JsonNodeUnmarshallContext>,
     ParseStringTesting<SpreadsheetCell>,
     PatchableTesting<SpreadsheetCell>,
     HasSpreadsheetMetadataTesting,
@@ -2333,6 +2334,11 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
     }
 
     @Override
+    public JsonNodeUnmarshaller<SpreadsheetCell, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetCell::unmarshall;
+    }
+
+    @Override
     public SpreadsheetCell createJsonNodeMarshallingValue() {
         return this.createObject();
     }
@@ -2340,12 +2346,6 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
     @Override
     public Class<SpreadsheetCell> jsonNodeMarshallingValueType() {
         return this.type();
-    }
-
-    @Override
-    public SpreadsheetCell unmarshall(final JsonNode jsonNode,
-                                      final JsonNodeUnmarshallContext context) {
-        return SpreadsheetCell.unmarshall(jsonNode, context);
     }
 
     @Override

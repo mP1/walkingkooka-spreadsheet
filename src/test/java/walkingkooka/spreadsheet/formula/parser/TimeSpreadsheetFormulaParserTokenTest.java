@@ -21,8 +21,8 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.text.cursor.parser.ParserToken;
 import walkingkooka.tree.expression.Expression;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.time.LocalTime;
 import java.util.List;
@@ -166,13 +166,12 @@ public final class TimeSpreadsheetFormulaParserTokenTest extends ValueSpreadshee
     }
 
     @Override
-    public Class<TimeSpreadsheetFormulaParserToken> type() {
-        return TimeSpreadsheetFormulaParserToken.class;
+    public JsonNodeUnmarshaller<TimeSpreadsheetFormulaParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormulaParserToken::unmarshallTime;
     }
 
     @Override
-    public TimeSpreadsheetFormulaParserToken unmarshall(final JsonNode from,
-                                                        final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormulaParserToken.unmarshallTime(from, context);
+    public Class<TimeSpreadsheetFormulaParserToken> type() {
+        return TimeSpreadsheetFormulaParserToken.class;
     }
 }

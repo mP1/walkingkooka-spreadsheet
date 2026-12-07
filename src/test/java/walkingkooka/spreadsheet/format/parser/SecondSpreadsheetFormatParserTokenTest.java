@@ -18,8 +18,8 @@ package walkingkooka.spreadsheet.format.parser;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -113,8 +113,7 @@ public final class SecondSpreadsheetFormatParserTokenTest extends NonSymbolSprea
     }
 
     @Override
-    public SecondSpreadsheetFormatParserToken unmarshall(final JsonNode node,
-                                                         final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormatParserToken.unmarshallSecond(node, context);
+    public JsonNodeUnmarshaller<SecondSpreadsheetFormatParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormatParserToken::unmarshallSecond;
     }
 }

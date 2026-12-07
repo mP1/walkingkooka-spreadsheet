@@ -20,8 +20,8 @@ package walkingkooka.spreadsheet.format.parser;
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.text.cursor.parser.ParserToken;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.visit.Visiting;
 
 import java.util.List;
@@ -171,8 +171,7 @@ public final class TextSpreadsheetFormatParserTokenTest extends ParentSpreadshee
     }
 
     @Override
-    public TextSpreadsheetFormatParserToken unmarshall(final JsonNode node,
-                                                       final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormatParserToken.unmarshallText(node, context);
+    public JsonNodeUnmarshaller<TextSpreadsheetFormatParserToken, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormatParserToken::unmarshallText;
     }
 }

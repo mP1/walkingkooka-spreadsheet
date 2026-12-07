@@ -83,16 +83,17 @@ public final class SpreadsheetColumn extends SpreadsheetColumnOrRow<SpreadsheetC
 
     // Json.............................................................................................................
 
-    static SpreadsheetColumn unmarshall(final JsonNode node,
+    static SpreadsheetColumn unmarshall(final JsonNode jsonNode,
                                         final JsonNodeUnmarshallContext context) {
-        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
 
         SpreadsheetColumn column = null;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             if (null != column) {
-                JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
             }
 
             column = unmarshall0(
@@ -102,7 +103,7 @@ public final class SpreadsheetColumn extends SpreadsheetColumnOrRow<SpreadsheetC
         }
 
         if (null == column) {
-            throw new JsonNodeUnmarshallException("Missing column reference", node);
+            throw new JsonNodeUnmarshallException("Missing column reference", jsonNode);
         }
 
         return column;

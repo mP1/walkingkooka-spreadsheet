@@ -24,13 +24,13 @@ import walkingkooka.net.HasUrlFragmentTesting;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -40,7 +40,7 @@ public final class AnchoredSpreadsheetSelectionTest implements PublicClassTestin
     HashCodeEqualsDefinedTesting2<AnchoredSpreadsheetSelection>,
     ToStringTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<AnchoredSpreadsheetSelection, JsonNodeMarshallContext>, AnchoredSpreadsheetSelection, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<AnchoredSpreadsheetSelection>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<AnchoredSpreadsheetSelection, JsonNodeUnmarshallContext>, AnchoredSpreadsheetSelection, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<AnchoredSpreadsheetSelection, JsonNodeMarshallUnmarshallContext>,
     TreePrintableTesting,
     HasUrlFragmentTesting {
@@ -414,6 +414,11 @@ public final class AnchoredSpreadsheetSelectionTest implements PublicClassTestin
     }
 
     @Override
+    public JsonNodeUnmarshaller<AnchoredSpreadsheetSelection, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return AnchoredSpreadsheetSelection::unmarshall;
+    }
+
+    @Override
     public AnchoredSpreadsheetSelection createJsonNodeMarshallingValue() {
         return this.createObject();
     }
@@ -421,15 +426,6 @@ public final class AnchoredSpreadsheetSelectionTest implements PublicClassTestin
     @Override
     public Class<AnchoredSpreadsheetSelection> jsonNodeMarshallingValueType() {
         return this.type();
-    }
-
-    @Override
-    public AnchoredSpreadsheetSelection unmarshall(final JsonNode jsonNode,
-                                                   final JsonNodeUnmarshallContext context) {
-        return AnchoredSpreadsheetSelection.unmarshall(
-            jsonNode,
-            context
-        );
     }
 
     @Override

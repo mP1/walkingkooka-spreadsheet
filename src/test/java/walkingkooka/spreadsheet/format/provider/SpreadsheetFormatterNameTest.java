@@ -26,8 +26,8 @@ import walkingkooka.reflect.ConstantsTesting;
 import walkingkooka.reflect.FieldAttributes;
 import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.reflect.ThrowableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.lang.reflect.Field;
 import java.util.Set;
@@ -302,14 +302,13 @@ final public class SpreadsheetFormatterNameTest implements PluginNameTesting<Spr
     }
 
     @Override
-    public Class<SpreadsheetFormatterName> type() {
-        return SpreadsheetFormatterName.class;
+    public JsonNodeUnmarshaller<SpreadsheetFormatterName, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetFormatterName::unmarshall;
     }
 
     @Override
-    public SpreadsheetFormatterName unmarshall(final JsonNode from,
-                                               final JsonNodeUnmarshallContext context) {
-        return SpreadsheetFormatterName.unmarshall(from, context);
+    public Class<SpreadsheetFormatterName> type() {
+        return SpreadsheetFormatterName.class;
     }
 
     // setText..........................................................................................................

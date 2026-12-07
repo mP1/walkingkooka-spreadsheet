@@ -289,9 +289,14 @@ public final class SpreadsheetViewportRectangle implements Comparable<Spreadshee
         );
     }
 
-    static SpreadsheetViewportRectangle unmarshall(final JsonNode node,
+    static SpreadsheetViewportRectangle unmarshall(final JsonNode jsonNode,
                                                    final JsonNodeUnmarshallContext context) {
-        return parse(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return parse(
+            jsonNode.stringOrFail()
+        );
     }
 
 
