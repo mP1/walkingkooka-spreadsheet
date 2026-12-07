@@ -2329,7 +2329,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
     }
 
     @Override
-    public SpreadsheetCell createJsonMarshallable() {
+    public SpreadsheetCell createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

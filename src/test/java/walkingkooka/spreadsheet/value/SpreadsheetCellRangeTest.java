@@ -2373,7 +2373,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     }
 
     @Override
-    public SpreadsheetCellRange createJsonMarshallable() {
+    public SpreadsheetCellRange createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 
