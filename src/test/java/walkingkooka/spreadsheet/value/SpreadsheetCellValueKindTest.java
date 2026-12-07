@@ -1514,10 +1514,10 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     // marshall.........................................................................................................
 
     @Test
-    public void testMarshallWhenSpreadsheetCellValueKindCellFails() {
+    public void testMarshallMapWhenSpreadsheetCellValueKindCellFails() {
         assertThrows(
             UnsupportedOperationException.class,
-            () -> SpreadsheetCellValueKind.CELL.marshall(
+            () -> SpreadsheetCellValueKind.CELL.marshallMap(
                 Maps.empty(),
                 JSON_NODE_MARSHALL_CONTEXT
             )
@@ -1525,8 +1525,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testMarshallWhenSpreadsheetCellValueKindCurrency() {
-        this.marshallAndCheck(
+    public void testMarshallMapWhenSpreadsheetCellValueKindCurrency() {
+        this.marshallMapAndCheck(
             SpreadsheetCellValueKind.CURRENCY,
             CURRENCY,
             null,
@@ -1538,8 +1538,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testMarshallWhenSpreadsheetCellValueKindCurrencyExchangeRater() {
-        this.marshallAndCheck(
+    public void testMarshallMapWhenSpreadsheetCellValueKindCurrencyExchangeRater() {
+        this.marshallMapAndCheck(
             SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
             CURRENCY_EXCHANGE_RATER_SELECTOR,
             null,
@@ -1551,8 +1551,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testMarshallWhenSpreadsheetCellValueKindDateTimeSymbols() {
-        this.marshallAndCheck(
+    public void testMarshallMapWhenSpreadsheetCellValueKindDateTimeSymbols() {
+        this.marshallMapAndCheck(
             SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
             DATE_TIME_SYMBOLS,
             null,
@@ -1615,8 +1615,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testMarshallWhenSpreadsheetCellValueKindDecimalNumberSymbols() {
-        this.marshallAndCheck(
+    public void testMarshallMapWhenSpreadsheetCellValueKindDecimalNumberSymbols() {
+        this.marshallMapAndCheck(
             SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
             DECIMAL_NUMBER_SYMBOLS,
             null,
@@ -1641,8 +1641,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testMarshallWhenSpreadsheetCellValueKindFormatter() {
-        this.marshallAndCheck(
+    public void testMarshallMapWhenSpreadsheetCellValueKindFormatter() {
+        this.marshallMapAndCheck(
             SpreadsheetCellValueKind.FORMATTER,
             FORMATTER_SELECTOR,
             null,
@@ -1654,8 +1654,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testMarshallWhenSpreadsheetCellValueKindFormula() {
-        this.marshallAndCheck(
+    public void testMarshallMapWhenSpreadsheetCellValueKindFormula() {
+        this.marshallMapAndCheck(
             SpreadsheetCellValueKind.FORMULA,
             SpreadsheetFormula.EMPTY.setText("=1+2"),
             null,
@@ -1667,8 +1667,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testMarshallWhenSpreadsheetCellValueKindLocale() {
-        this.marshallAndCheck(
+    public void testMarshallMapWhenSpreadsheetCellValueKindLocale() {
+        this.marshallMapAndCheck(
             SpreadsheetCellValueKind.LOCALE,
             LOCALE,
             null,
@@ -1680,8 +1680,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testMarshallWhenSpreadsheetCellValueKindOutput() {
-        this.marshallAndCheck(
+    public void testMarshallMapWhenSpreadsheetCellValueKindOutput() {
+        this.marshallMapAndCheck(
             SpreadsheetCellValueKind.OUTPUT,
             TextNode.text("Hello"),
             null,
@@ -1696,8 +1696,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testMarshallWhenSpreadsheetCellValueKindOutput2() {
-        this.marshallAndCheck(
+    public void testMarshallMapWhenSpreadsheetCellValueKindOutput2() {
+        this.marshallMapAndCheck(
             SpreadsheetCellValueKind.OUTPUT,
             TextNode.text("Hello"),
             TextNode.text("World")
@@ -1726,8 +1726,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testMarshallWhenSpreadsheetCellValueKindParser() {
-        this.marshallAndCheck(
+    public void testMarshallMapWhenSpreadsheetCellValueKindParser() {
+        this.marshallMapAndCheck(
             SpreadsheetCellValueKind.PARSER,
             PARSER_SELECTOR,
             null,
@@ -1739,8 +1739,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testMarshallWhenSpreadsheetCellValueKindStyle() {
-        this.marshallAndCheck(
+    public void testMarshallMapWhenSpreadsheetCellValueKindStyle() {
+        this.marshallMapAndCheck(
             SpreadsheetCellValueKind.PARSER,
             TEXT_STYLE,
             null,
@@ -1752,8 +1752,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testMarshallWhenSpreadsheetCellValueKindValidator() {
-        this.marshallAndCheck(
+    public void testMarshallMapWhenSpreadsheetCellValueKindValidator() {
+        this.marshallMapAndCheck(
             SpreadsheetCellValueKind.VALIDATOR,
             VALIDATOR_SELECTOR,
             null,
@@ -1765,8 +1765,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testMarshallWhenSpreadsheetCellValueKindValue() {
-        this.marshallAndCheck(
+    public void testMarshallMapWhenSpreadsheetCellValueKindValue() {
+        this.marshallMapAndCheck(
             SpreadsheetCellValueKind.VALUE,
             EXPRESSION_NUMBER_KIND.create(123.5),
             null,
@@ -1781,8 +1781,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testMarshallWhenSpreadsheetCellValueKindValueType() {
-        this.marshallAndCheck(
+    public void testMarshallMapWhenSpreadsheetCellValueKindValueType() {
+        this.marshallMapAndCheck(
             SpreadsheetCellValueKind.VALUE_TYPE,
             VALUE_TYPE,
             null,
@@ -1793,11 +1793,11 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         );
     }
 
-    private void marshallAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
-                                  final Object value1,
-                                  final Object value2,
-                                  final String expected) {
-        this.marshallAndCheck(
+    private void marshallMapAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
+                                     final Object value1,
+                                     final Object value2,
+                                     final String expected) {
+        this.marshallMapAndCheck(
             spreadsheetCellValueKind,
             Maps.of(
                 SpreadsheetSelection.A1,
@@ -1809,22 +1809,22 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         );
     }
 
-    private void marshallAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
-                                  final Map<SpreadsheetCellReference, Object> map,
-                                  final String expected) {
-        this.marshallAndCheck(
+    private void marshallMapAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
+                                     final Map<SpreadsheetCellReference, Object> map,
+                                     final String expected) {
+        this.marshallMapAndCheck(
             spreadsheetCellValueKind,
             map,
             JsonNode.parse(expected)
         );
     }
 
-    private void marshallAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
-                                  final Map<SpreadsheetCellReference, Object> map,
-                                  final JsonNode expected) {
+    private void marshallMapAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
+                                     final Map<SpreadsheetCellReference, Object> map,
+                                     final JsonNode expected) {
         this.checkEquals(
             expected,
-            spreadsheetCellValueKind.marshall(
+            spreadsheetCellValueKind.marshallMap(
                 map,
                 JSON_NODE_MARSHALL_CONTEXT
             ),

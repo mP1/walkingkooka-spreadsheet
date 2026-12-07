@@ -651,7 +651,7 @@ public final class SpreadsheetCellRange implements HasSpreadsheetCellValueKind,
                     VALUE_PROPERTY,
                 isCell ?
                     context.marshall(this.cells()) :
-                    kind.marshall(
+                    kind.marshallMap(
                         this.value(),
                         context
                     )
