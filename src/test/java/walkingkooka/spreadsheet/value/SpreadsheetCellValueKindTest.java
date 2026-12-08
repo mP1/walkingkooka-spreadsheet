@@ -2374,11 +2374,27 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindFormula() {
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindFormulaOnlyText() {
         this.unmarshallMapAndCheck(
             SpreadsheetCellValueKind.FORMULA,
             "{\n" +
                 "  \"A1\": \"=1+2\",\n" +
+                "  \"B2\": null\n" +
+                "}",
+            SpreadsheetFormula.EMPTY.setText("=1+2"),
+            null
+        );
+    }
+
+    @Test
+    public void testUnmarshallMapWhenSpreadsheetCellValueKindFormula() {
+        this.unmarshallMapAndCheck(
+            SpreadsheetCellValueKind.FORMULA,
+            "{\n" +
+                "  \"A1\": {\n" +
+                "    \"text\": \"=1+2\",\n" +
+                "    \"valueType\": \"Text\"\n" +
+                "  },\n" +
                 "  \"B2\": null\n" +
                 "}",
             SpreadsheetFormula.EMPTY.setText("=1+2"),
@@ -2927,6 +2943,29 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
             SpreadsheetCellValueKind.FORMULA,
             "{\n" +
                 "  \"A1\": \"=1+2\",\n" +
+                "  \"B2\": null\n" +
+                "}",
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMULA)
+                .setValue(
+                    Maps.of(
+                        SpreadsheetSelection.A1,
+                        SpreadsheetFormula.EMPTY.setText("=1+2"),
+                        B2,
+                        null
+                    )
+                )
+        );
+    }
+
+    @Test
+    public void testUnmarshallWhenSpreadsheetCellValueKindFormulaWithTextAndOtherProperties() {
+        this.unmarshallAndCheck(
+            SpreadsheetCellValueKind.FORMULA,
+            "{\n" +
+                "  \"A1\": {\n" +
+                "    \"text\": \"=1+2\",\n" +
+                "    \"valueType\": \"text\"\n" +
+                "  },\n" +
                 "  \"B2\": null\n" +
                 "}",
             SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMULA)
