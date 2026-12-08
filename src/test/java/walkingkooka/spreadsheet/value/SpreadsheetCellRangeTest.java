@@ -1173,6 +1173,63 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     }
 
     @Test
+    public void testSetValueWithDifferentFormulaWithOnlyText() {
+        final SpreadsheetFormula spreadsheetFormula = SpreadsheetFormula.EMPTY.setText("=1+2");
+
+        final Map<SpreadsheetCellReference, Object> value = Map.of(
+            B2,
+            spreadsheetFormula
+        );
+
+        this.setValueAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMULA)
+                .setCells(
+                    Sets.of(
+                        SpreadsheetSelection.A1.setFormula(spreadsheetFormula),
+                        B2.setFormula(SpreadsheetFormula.EMPTY)
+                    )
+                ),
+            value,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.FORMULA,
+                null,
+                value
+            )
+        );
+    }
+
+    @Test
+    public void testSetValueWithDifferentFormulaWithManyProperties() {
+        final SpreadsheetFormula spreadsheetFormula = SpreadsheetFormula.EMPTY.setText("=1+2")
+            .setValueType(OPTIONAL_DIFFERENT_VALUE_TYPE);
+
+        final Map<SpreadsheetCellReference, Object> value = Map.of(
+            B2,
+            spreadsheetFormula
+        );
+
+        this.setValueAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMULA)
+                .setCells(
+                    Sets.of(
+                        SpreadsheetSelection.A1.setFormula(spreadsheetFormula),
+                        B2.setFormula(SpreadsheetFormula.EMPTY)
+                    )
+                ),
+            value,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.FORMULA,
+                null,
+                value
+            )
+        );
+    }
+
+    @Test
     public void testSetValueWithDifferentLocale() {
         final Map<SpreadsheetCellReference, Object> value = Map.of(
             B2_CELL.reference(),
