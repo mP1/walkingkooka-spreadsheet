@@ -215,6 +215,36 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
         return value;
     }
 
+    public SpreadsheetCellRange setValue(final Map<SpreadsheetCellReference, Object> value) {
+        Objects.requireNonNull(value, "value");
+
+        final SpreadsheetCellValueKind kind = this.spreadsheetCellValueKind;
+
+        final Map<SpreadsheetCellReference, Object> copy = Maps.sorted(SpreadsheetSelection.IGNORES_REFERENCE_KIND_COMPARATOR);
+
+        for (final Entry<SpreadsheetCellReference, Object> cellAndValue : value.entrySet()) {
+            final SpreadsheetCellReference cell = cellAndValue.getKey()
+                .toRelative();
+
+            final Object cellValue = cellAndValue.getValue();
+            kind.checkMapValue(cellValue);
+
+            copy.put(
+                cell,
+                cellValue
+            );
+        }
+
+        return copy.equals(this.value()) ?
+            this :
+            new SpreadsheetCellRange(
+                this.range,
+                kind,
+                null, // cells
+                copy
+            );
+    }
+
     private Map<SpreadsheetCellReference, Object> value;
 
     // move.............................................................................................................

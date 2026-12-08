@@ -1012,6 +1012,323 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         );
     }
 
+    // setValue.........................................................................................................
+
+    @Test
+    public void testSetValueWithNullFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> SpreadsheetCellRange.EMPTY.setValue(null)
+        );
+    }
+
+    @Test
+    public void testSetValueWithInvalidValue() {
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CELL)
+                    .setValue(
+                        Maps.of(
+                            A1_CELL.reference(),
+                            (Object) "***Not SpreadsheetCell ***"
+                        )
+                    )
+            ),
+            "Required SpreadsheetCell got String"
+        );
+    }
+
+    @Test
+    public void testSetValueWithSame() {
+        final SpreadsheetCellRange spreadsheetCellRange = this.createObject();
+
+        this.setValueAndCheck(
+            spreadsheetCellRange,
+            spreadsheetCellRange.value(),
+            spreadsheetCellRange
+        );
+    }
+
+    @Test
+    public void testSetValueWithDifferent() {
+        final Map<SpreadsheetCellReference, Object> value = Map.of(
+            B2_CELL.reference(),
+            B2_CELL
+        );
+
+        this.setValueAndCheck(
+            this.createObject(),
+            value,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.CELL,
+                null,
+                value
+            )
+        );
+    }
+
+    @Test
+    public void testSetValueWithDifferentCurrency() {
+        final Map<SpreadsheetCellReference, Object> value = Map.of(
+            B2_CELL.reference(),
+            DIFFERENT_CURRENCY
+        );
+
+        this.setValueAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY),
+            value,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.CURRENCY,
+                null,
+                value
+            )
+        );
+    }
+
+    @Test
+    public void testSetValueWithDifferentCurrencyExchangeRater() {
+        final Map<SpreadsheetCellReference, Object> value = Map.of(
+            B2_CELL.reference(),
+            DIFFERENT_CURRENCY_EXCHANGE_RATER_SELECTOR
+        );
+
+        this.setValueAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER),
+            value,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+                null,
+                value
+            )
+        );
+    }
+
+    @Test
+    public void testSetValueWithDifferentDateTimeSymbol() {
+        final Map<SpreadsheetCellReference, Object> value = Map.of(
+            B2_CELL.reference(),
+            DIFFERENT_DATE_TIME_SYMBOLS
+        );
+
+        this.setValueAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.DATE_TIME_SYMBOLS),
+            value,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
+                null,
+                value
+            )
+        );
+    }
+
+    @Test
+    public void testSetValueWithDifferentDecimalNumberSymbol() {
+        final Map<SpreadsheetCellReference, Object> value = Map.of(
+            B2_CELL.reference(),
+            DIFFERENT_DECIMAL_NUMBER_SYMBOLS
+        );
+
+        this.setValueAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS),
+            value,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
+                null,
+                value
+            )
+        );
+    }
+
+    @Test
+    public void testSetValueWithDifferentFormatter() {
+        final Map<SpreadsheetCellReference, Object> value = Map.of(
+            B2_CELL.reference(),
+            DIFFERENT_FORMATTER_SELECTOR
+        );
+
+        this.setValueAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMATTER),
+            value,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.FORMATTER,
+                null,
+                value
+            )
+        );
+    }
+
+    @Test
+    public void testSetValueWithDifferentLocale() {
+        final Map<SpreadsheetCellReference, Object> value = Map.of(
+            B2_CELL.reference(),
+            DIFFERENT_LOCALE
+        );
+
+        this.setValueAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.LOCALE),
+            value,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.LOCALE,
+                null,
+                value
+            )
+        );
+    }
+
+    @Test
+    public void testSetValueWithDifferentOutput() {
+        final Map<SpreadsheetCellReference, Object> value = Map.of(
+            B2_CELL.reference(),
+            TextNode.text("*** Different Output ***")
+        );
+
+        this.setValueAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.OUTPUT),
+            value,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.OUTPUT,
+                null,
+                value
+            )
+        );
+    }
+
+    @Test
+    public void testSetValueWithDifferentParser() {
+        final Map<SpreadsheetCellReference, Object> value = Map.of(
+            B2_CELL.reference(),
+            DIFFERENT_PARSER_SELECTOR
+        );
+
+        this.setValueAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.PARSER),
+            value,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.PARSER,
+                null,
+                value
+            )
+        );
+    }
+
+    @Test
+    public void testSetValueWithDifferentStyle() {
+        final Map<SpreadsheetCellReference, Object> value = Map.of(
+            B2_CELL.reference(),
+            DIFFERENT_TEXT_STYLE
+        );
+
+        this.setValueAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.STYLE),
+            value,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.STYLE,
+                null,
+                value
+            )
+        );
+    }
+
+    @Test
+    public void testSetValueWithDifferentValidator() {
+        final Map<SpreadsheetCellReference, Object> value = Map.of(
+            B2_CELL.reference(),
+            DIFFERENT_VALIDATOR_SELECTOR
+        );
+
+        this.setValueAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALIDATOR),
+            value,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.VALIDATOR,
+                null,
+                value
+            )
+        );
+    }
+
+    @Test
+    public void testSetValueWithDifferentValue() {
+        final Map<SpreadsheetCellReference, Object> value = Map.of(
+            B2_CELL.reference(),
+            "*** Different Value ***"
+        );
+
+        this.setValueAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE),
+            value,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.VALUE,
+                null,
+                value
+            )
+        );
+    }
+
+    @Test
+    public void testSetValueTypeWithDifferentValueType() {
+        final Map<SpreadsheetCellReference, Object> valueType = Map.of(
+            B2_CELL.reference(),
+            DIFFERENT_VALUE_TYPE
+        );
+
+        this.setValueAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE_TYPE),
+            valueType,
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.VALUE_TYPE,
+                null,
+                valueType
+            )
+        );
+    }
+
+    private void setValueAndCheck(final SpreadsheetCellRange spreadsheetCellRange,
+                                  final Map<SpreadsheetCellReference, Object> value,
+                                  final SpreadsheetCellRange expected) {
+        final SpreadsheetCellRange actual = spreadsheetCellRange.setValue(value);
+
+        if (expected.equals(spreadsheetCellRange)) {
+            assertSame(
+                expected,
+                actual,
+                () -> "setValue " + value
+            );
+        } else {
+            this.checkEquals(
+                expected,
+                actual,
+                () -> "setValue " + value
+            );
+        }
+    }
+
     // move.............................................................................................................
 
     @Test
