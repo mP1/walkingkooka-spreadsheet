@@ -21,13 +21,14 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.set.Sets;
 import walkingkooka.net.WebEntity;
 import walkingkooka.net.header.MediaType;
 import walkingkooka.reflect.PackagePrivateClassTesting;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 
-import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -65,8 +66,8 @@ public final class SpreadsheetImporterCollectionTest implements SpreadsheetImpor
         );
     }
 
-    private final static List<SpreadsheetImporterCellValue> IMPORTED = Lists.of(
-        SpreadsheetImporterCellValue.cell(
+    private final static SpreadsheetCellRange IMPORTED = SpreadsheetCellRange.EMPTY.setCells(
+        Sets.of(
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
         )
     );
@@ -99,8 +100,8 @@ public final class SpreadsheetImporterCollectionTest implements SpreadsheetImpor
                         }
 
                         @Override
-                        public List<SpreadsheetImporterCellValue> doImport(final WebEntity cells,
-                                                                           final SpreadsheetImporterContext context) {
+                        public SpreadsheetCellRange doImport(final WebEntity cells,
+                                                             final SpreadsheetImporterContext context) {
                             checkEquals(WEB_ENTITY, cells, "cells");
                             return IMPORTED;
                         }

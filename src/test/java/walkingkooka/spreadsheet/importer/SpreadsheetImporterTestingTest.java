@@ -18,20 +18,20 @@
 package walkingkooka.spreadsheet.importer;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.set.Sets;
 import walkingkooka.net.WebEntity;
 import walkingkooka.net.header.MediaType;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
 public final class SpreadsheetImporterTestingTest implements SpreadsheetImporterTesting<SpreadsheetImporterTestingTest.TestSpreadsheetImporter> {
 
-    private final static List<SpreadsheetImporterCellValue> IMPORTED = Lists.of(
-        SpreadsheetImporterCellValue.cell(
+    private final static SpreadsheetCellRange IMPORTED = SpreadsheetCellRange.EMPTY.setCells(
+        Sets.of(
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
         )
     );
@@ -47,8 +47,8 @@ public final class SpreadsheetImporterTestingTest implements SpreadsheetImporter
         this.doImportAndCheck(
             new TestSpreadsheetImporter() {
                 @Override
-                public List<SpreadsheetImporterCellValue> doImport(final WebEntity w,
-                                                                   final SpreadsheetImporterContext context) {
+                public SpreadsheetCellRange doImport(final WebEntity w,
+                                                     final SpreadsheetImporterContext context) {
                     checkEquals(webEntity, w);
                     return IMPORTED;
                 }
@@ -65,8 +65,8 @@ public final class SpreadsheetImporterTestingTest implements SpreadsheetImporter
         this.doImportFails(
             new TestSpreadsheetImporter() {
                 @Override
-                public List<SpreadsheetImporterCellValue> doImport(final WebEntity cells,
-                                                                   final SpreadsheetImporterContext context) {
+                public SpreadsheetCellRange doImport(final WebEntity cells,
+                                                     final SpreadsheetImporterContext context) {
                     throw new IllegalArgumentException(message);
                 }
             },
@@ -97,8 +97,8 @@ public final class SpreadsheetImporterTestingTest implements SpreadsheetImporter
         }
 
         @Override
-        public List<SpreadsheetImporterCellValue> doImport(final WebEntity cells,
-                                                           final SpreadsheetImporterContext context) {
+        public SpreadsheetCellRange doImport(final WebEntity cells,
+                                             final SpreadsheetImporterContext context) {
             Objects.requireNonNull(cells, "cells");
             Objects.requireNonNull(context, "context");
 

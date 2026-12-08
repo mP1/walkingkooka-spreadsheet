@@ -18,8 +18,7 @@
 package walkingkooka.spreadsheet.importer;
 
 import walkingkooka.net.WebEntity;
-
-import java.util.List;
+import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 
 public class FakeSpreadsheetImporter implements SpreadsheetImporter {
 
@@ -30,8 +29,8 @@ public class FakeSpreadsheetImporter implements SpreadsheetImporter {
     }
 
     @Override
-    public List<SpreadsheetImporterCellValue> doImport(final WebEntity cells,
-                                                       final SpreadsheetImporterContext context) {
+    public SpreadsheetCellRange doImport(final WebEntity cells,
+                                         final SpreadsheetImporterContext context) {
         throw new UnsupportedOperationException();
     }
 }

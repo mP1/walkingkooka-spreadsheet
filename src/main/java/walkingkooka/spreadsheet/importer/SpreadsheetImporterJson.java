@@ -17,29 +17,16 @@
 
 package walkingkooka.spreadsheet.importer;
 
-import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
-import walkingkooka.datetime.DateTimeSymbols;
-import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.net.WebEntity;
 import walkingkooka.net.header.MediaType;
-import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
-import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
-import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
-import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
-import walkingkooka.spreadsheet.value.SpreadsheetCell;
+import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.text.TextStyle;
-import walkingkooka.validation.ValueType;
-import walkingkooka.validation.provider.ValidatorSelector;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
-import java.util.Currency;
-import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
-import java.util.function.Function;
-import java.util.stream.Collectors;
+import java.util.function.BiFunction;
 
 /**
  * The {@link SpreadsheetImporter} half that consumes a {@link WebEntity} holding the output of JsonSpreadsheetExporter.
@@ -69,127 +56,52 @@ final class SpreadsheetImporterJson implements SpreadsheetImporter {
     }
 
     @Override
-    public List<SpreadsheetImporterCellValue> doImport(final WebEntity cells,
-                                                       final SpreadsheetImporterContext context) {
+    public SpreadsheetCellRange doImport(final WebEntity cells,
+                                         final SpreadsheetImporterContext context) {
         Objects.requireNonNull(cells, "cells");
         Objects.requireNonNull(context, "context");
 
-        final Function<JsonNode, SpreadsheetImporterCellValue> value;
-
         final MediaType contentType = cells.contentTypeOrFail();
+        final BiFunction<JsonNode, JsonNodeUnmarshallContext, SpreadsheetCellRange> unmarshaller;
 
         if (SpreadsheetMediaTypes.JSON_CELL.equals(contentType)) {
-            value = (j) -> SpreadsheetImporterCellValue.cell(
-                context.unmarshall(
-                    JsonNode.object()
-                        .appendChild(j),
-                    SpreadsheetCell.class
-                )
-            );
+            unmarshaller = SpreadsheetCellValueKind.CELL::unmarshall;
         } else {
             if (SpreadsheetMediaTypes.JSON_CURRENCY.equals(contentType)) {
-                value = (j) -> SpreadsheetImporterCellValue.currency(
-                    cell(j),
-                    context.unmarshallOptional(
-                        j,
-                        Currency.class
-                    ).orElse(null)
-                );
+                unmarshaller = SpreadsheetCellValueKind.CURRENCY::unmarshall;
             } else {
                 if (SpreadsheetMediaTypes.JSON_CURRENCY_EXCHANGE_RATER.equals(contentType)) {
-                    value = (j) -> SpreadsheetImporterCellValue.currencyExchangeRater(
-                        cell(j),
-                        context.unmarshallOptional(
-                            j,
-                            CurrencyExchangeRaterSelector.class
-                        ).orElse(null)
-                    );
+                    unmarshaller = SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER::unmarshall;
                 } else {
                     if (SpreadsheetMediaTypes.JSON_DATE_TIME_SYMBOLS.equals(contentType)) {
-                        value = (j) -> SpreadsheetImporterCellValue.dateTimeSymbols(
-                            cell(j),
-                                context.unmarshallOptional(
-                                    j,
-                                    DateTimeSymbols.class
-                                ).orElse(null)
-                        );
+                        unmarshaller = SpreadsheetCellValueKind.DATE_TIME_SYMBOLS::unmarshall;
                     } else {
                         if (SpreadsheetMediaTypes.JSON_DECIMAL_NUMBER_SYMBOLS.equals(contentType)) {
-                            value = (j) -> SpreadsheetImporterCellValue.decimalNumberSymbols(
-                                cell(j),
-                                context.unmarshallOptional(
-                                    j,
-                                    DecimalNumberSymbols.class
-                                ).orElse(null)
-                            );
+                            unmarshaller = SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS::unmarshall;
                         } else {
                             if (SpreadsheetMediaTypes.JSON_FORMATTER.equals(contentType)) {
-                                value = (j) -> SpreadsheetImporterCellValue.formatter(
-                                    cell(j),
-                                    context.unmarshallOptional(
-                                        j,
-                                        SpreadsheetFormatterSelector.class
-                                    ).orElse(null)
-                                );
+                                unmarshaller = SpreadsheetCellValueKind.FORMATTER::unmarshall;
                             } else {
                                 if (SpreadsheetMediaTypes.JSON_FORMULA.equals(contentType)) {
-                                    value = (j) -> SpreadsheetImporterCellValue.formula(
-                                        cell(j),
-                                        SpreadsheetFormula.EMPTY.setText(
-                                            j.stringOrFail()
-                                        )
-                                    );
+                                    unmarshaller = SpreadsheetCellValueKind.FORMULA::unmarshall;
                                 } else {
                                     if (SpreadsheetMediaTypes.JSON_LOCALE.equals(contentType)) {
-                                        value = (j) -> SpreadsheetImporterCellValue.locale(
-                                            cell(j),
-                                            context.unmarshallOptional(
-                                                j,
-                                                Locale.class
-                                            ).orElse(null)
-                                        );
+                                        unmarshaller = SpreadsheetCellValueKind.LOCALE::unmarshall;
                                     } else {
                                         if (SpreadsheetMediaTypes.JSON_PARSER.equals(contentType)) {
-                                            value = (j) -> SpreadsheetImporterCellValue.parser(
-                                                cell(j),
-                                                context.unmarshallOptional(
-                                                    j,
-                                                    SpreadsheetParserSelector.class
-                                                ).orElse(null)
-                                            );
+                                            unmarshaller = SpreadsheetCellValueKind.PARSER::unmarshall;
                                         } else {
                                             if (SpreadsheetMediaTypes.JSON_STYLE.equals(contentType)) {
-                                                value = (j) -> SpreadsheetImporterCellValue.style(
-                                                    cell(j),
-                                                    context.unmarshall(
-                                                        j,
-                                                        TextStyle.class
-                                                    )
-                                                );
+                                                unmarshaller = SpreadsheetCellValueKind.STYLE::unmarshall;
                                             } else {
                                                 if (SpreadsheetMediaTypes.JSON_VALIDATOR.equals(contentType)) {
-                                                    value = (j) -> SpreadsheetImporterCellValue.validator(
-                                                        cell(j),
-                                                        context.unmarshallOptional(
-                                                            j,
-                                                            ValidatorSelector.class
-                                                        ).orElse(null)
-                                                    );
+                                                    unmarshaller = SpreadsheetCellValueKind.VALIDATOR::unmarshall;
                                                 } else {
                                                     if (SpreadsheetMediaTypes.JSON_VALUE.equals(contentType)) {
-                                                        value = (j) -> SpreadsheetImporterCellValue.value(
-                                                            cell(j),
-                                                            context.unmarshallOptionalWithType(j)
-                                                        );
+                                                        unmarshaller = SpreadsheetCellValueKind.VALUE::unmarshall;
                                                     } else {
                                                         if (SpreadsheetMediaTypes.JSON_VALUE_TYPE.equals(contentType)) {
-                                                            value = (j) -> SpreadsheetImporterCellValue.valueType(
-                                                                cell(j),
-                                                                context.unmarshallOptional(
-                                                                    j,
-                                                                    ValueType.class
-                                                                ).orElse(null)
-                                                            );
+                                                            unmarshaller = SpreadsheetCellValueKind.VALUE_TYPE::unmarshall;
                                                         } else {
                                                             throw new IllegalArgumentException("Unknown contentType " + contentType);
                                                         }
@@ -206,18 +118,11 @@ final class SpreadsheetImporterJson implements SpreadsheetImporter {
             }
         }
 
-        return JsonNode.parse(
+        return unmarshaller.apply(
+            JsonNode.parse(
                 cells.text()
-            ).children()
-            .stream()
-            .map(value)
-            .collect(Collectors.toList());
-    }
-
-    private static SpreadsheetCellReference cell(final JsonNode json) {
-        return SpreadsheetSelection.parseCell(
-            json.name()
-                .value()
+            ),
+            context
         );
     }
 

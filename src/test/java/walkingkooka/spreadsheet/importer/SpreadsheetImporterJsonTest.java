@@ -19,7 +19,7 @@ package walkingkooka.spreadsheet.importer;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.ToStringTesting;
-import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.map.Maps;
 import walkingkooka.collect.set.Sets;
 import walkingkooka.reflect.PackagePrivateClassTesting;
 import walkingkooka.spreadsheet.export.SpreadsheetExporterContexts;
@@ -36,7 +36,6 @@ import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
 
-import java.util.List;
 import java.util.Optional;
 
 public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTesting<SpreadsheetImporterJson>,
@@ -44,9 +43,7 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
     ToStringTesting,
     PackagePrivateClassTesting<SpreadsheetImporterJson> {
 
-    private final static Optional<Object> VALUE = Optional.of(
-        EXPRESSION_NUMBER_KIND.create(123)
-    );
+    private final static Object VALUE = EXPRESSION_NUMBER_KIND.create(123);
 
     private final static Optional<TextNode> OUTPUT = Optional.of(
         TextNode.text("***OUTPUT***")
@@ -56,7 +53,9 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
 
     private final static SpreadsheetFormula FORMULA_A1 = SpreadsheetFormula.EMPTY.setText("=1")
         .setValueType(OPTIONAL_VALUE_TYPE)
-        .setValue(VALUE); // setValue AFTER setValueType otherwise value gets cleared
+        .setValue(
+            Optional.of(VALUE)
+        ); // setValue AFTER setValueType otherwise value gets cleared
 
     private final static SpreadsheetCell SPREADSHEET_CELL = HasSpreadsheetCellTesting.SPREADSHEET_CELL.setFormula(FORMULA_A1)
         .setOutput(OUTPUT);
@@ -71,22 +70,11 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
     public void testDoImportWithCells() {
         this.doImportAndCheck(
             SpreadsheetCellValueKind.CELL,
-            SpreadsheetImporterCellValue.cell(SPREADSHEET_CELL),
-            SpreadsheetImporterCellValue.cell(CELL_A2)
-        );
-    }
-
-    @Test
-    public void testDoImportWithFormula() {
-        this.doImportAndCheck(
-            SpreadsheetCellValueKind.FORMULA,
-            SpreadsheetImporterCellValue.formula(
-                A1,
-                FORMULA_A1.setValueType(SpreadsheetFormula.NO_VALUE_TYPE)
-            ),
-            SpreadsheetImporterCellValue.formula(
-                A2,
-                FORMULA_A2
+            SpreadsheetCellRange.EMPTY.setCells(
+                Sets.of(
+                    SPREADSHEET_CELL,
+                    CELL_A2
+                )
             )
         );
     }
@@ -95,14 +83,15 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
     public void testDoImportWithCurrency() {
         this.doImportAndCheck(
             SpreadsheetCellValueKind.CURRENCY,
-            SpreadsheetImporterCellValue.currency(
-                A1,
-                CURRENCY
-            ),
-            SpreadsheetImporterCellValue.currency(
-                A2,
-                null
-            )
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY)
+                .setValue(
+                    Maps.of(
+                        A1,
+                        CURRENCY,
+                        A2,
+                        null
+                    )
+                )
         );
     }
 
@@ -110,14 +99,15 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
     public void testDoImportWithCurrencyExchangeRaterSelector() {
         this.doImportAndCheck(
             SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
-            SpreadsheetImporterCellValue.currencyExchangeRater(
-                A1,
-                CURRENCY_EXCHANGE_RATER_SELECTOR
-            ),
-            SpreadsheetImporterCellValue.currencyExchangeRater(
-                A2,
-                null
-            )
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY.CURRENCY_EXCHANGE_RATER)
+                .setValue(
+                    Maps.of(
+                        A1,
+                        CURRENCY_EXCHANGE_RATER_SELECTOR,
+                        A2,
+                        null
+                    )
+                )
         );
     }
 
@@ -125,14 +115,15 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
     public void testDoImportWithDateTimeSymbols() {
         this.doImportAndCheck(
             SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
-            SpreadsheetImporterCellValue.dateTimeSymbols(
-                A1,
-                DATE_TIME_SYMBOLS
-            ),
-            SpreadsheetImporterCellValue.dateTimeSymbols(
-                A2,
-                null
-            )
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.DATE_TIME_SYMBOLS)
+                .setValue(
+                    Maps.of(
+                        A1,
+                        DATE_TIME_SYMBOLS,
+                        A2,
+                        null
+                    )
+                )
         );
     }
 
@@ -140,14 +131,15 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
     public void testDoImportWithDecimalNumberSymbols() {
         this.doImportAndCheck(
             SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
-            SpreadsheetImporterCellValue.decimalNumberSymbols(
-                A1,
-                DECIMAL_NUMBER_SYMBOLS
-            ),
-            SpreadsheetImporterCellValue.decimalNumberSymbols(
-                A2,
-                null
-            )
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS)
+                .setValue(
+                    Maps.of(
+                        A1,
+                        DECIMAL_NUMBER_SYMBOLS,
+                        A2,
+                        null
+                    )
+                )
         );
     }
 
@@ -155,14 +147,31 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
     public void testDoImportWithFormatter() {
         this.doImportAndCheck(
             SpreadsheetCellValueKind.FORMATTER,
-            SpreadsheetImporterCellValue.formatter(
-                A1,
-                FORMATTER_SELECTOR
-            ),
-            SpreadsheetImporterCellValue.formatter(
-                A2,
-                null
-            )
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMATTER)
+                .setValue(
+                    Maps.of(
+                        A1,
+                        FORMATTER_SELECTOR,
+                        A2,
+                        null
+                    )
+                )
+        );
+    }
+
+    @Test
+    public void testDoImportWithFormula() {
+        this.doImportAndCheck(
+            SpreadsheetCellValueKind.FORMULA,
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMULA)
+                .setValue(
+                    Maps.of(
+                        A1,
+                        FORMULA_A1.setValueType(SpreadsheetFormula.NO_VALUE_TYPE),
+                        A2,
+                        FORMULA_A2
+                    )
+                )
         );
     }
 
@@ -170,14 +179,15 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
     public void testDoImportWithLocale() {
         this.doImportAndCheck(
             SpreadsheetCellValueKind.LOCALE,
-            SpreadsheetImporterCellValue.locale(
-                A1,
-                LOCALE
-            ),
-            SpreadsheetImporterCellValue.locale(
-                A2,
-                null
-            )
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.LOCALE)
+                .setValue(
+                    Maps.of(
+                        A1,
+                        LOCALE,
+                        A2,
+                        null
+                    )
+                )
         );
     }
 
@@ -185,14 +195,15 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
     public void testDoImportWithParser() {
         this.doImportAndCheck(
             SpreadsheetCellValueKind.PARSER,
-            SpreadsheetImporterCellValue.parser(
-                A1,
-                PARSER_SELECTOR
-            ),
-            SpreadsheetImporterCellValue.parser(
-                A2,
-                null
-            )
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.PARSER)
+                .setValue(
+                    Maps.of(
+                        A1,
+                        PARSER_SELECTOR,
+                        A2,
+                        null
+                    )
+                )
         );
     }
 
@@ -200,14 +211,15 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
     public void testDoImportWithStyle() {
         this.doImportAndCheck(
             SpreadsheetCellValueKind.STYLE,
-            SpreadsheetImporterCellValue.style(
-                A1,
-                TEXT_STYLE
-            ),
-            SpreadsheetImporterCellValue.style(
-                A2,
-                TextStyle.EMPTY
-            )
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.STYLE)
+                .setValue(
+                    Maps.of(
+                        A1,
+                        TEXT_STYLE,
+                        A2,
+                        TextStyle.EMPTY
+                    )
+                )
         );
     }
 
@@ -215,14 +227,15 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
     public void testDoImportWithValidator() {
         this.doImportAndCheck(
             SpreadsheetCellValueKind.VALIDATOR,
-            SpreadsheetImporterCellValue.validator(
-                A1,
-                VALIDATOR_SELECTOR
-            ),
-            SpreadsheetImporterCellValue.validator(
-                A2,
-                null
-            )
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALIDATOR)
+                .setValue(
+                    Maps.of(
+                        A1,
+                        VALIDATOR_SELECTOR,
+                        A2,
+                        null
+                    )
+                )
         );
     }
 
@@ -230,14 +243,15 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
     public void testDoImportWithValue() {
         this.doImportAndCheck(
             SpreadsheetCellValueKind.VALUE,
-            SpreadsheetImporterCellValue.value(
-                A1,
-                VALUE
-            ),
-            SpreadsheetImporterCellValue.value(
-                A2,
-                null
-            )
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE)
+                .setValue(
+                    Maps.of(
+                        A1,
+                        VALUE,
+                        A2,
+                        null
+                    )
+                )
         );
     }
 
@@ -245,19 +259,20 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
     public void testDoImportWithValueType() {
         this.doImportAndCheck(
             SpreadsheetCellValueKind.VALUE_TYPE,
-            SpreadsheetImporterCellValue.valueType(
-                A1,
-                VALUE_TYPE
-            ),
-            SpreadsheetImporterCellValue.valueType(
-                A2,
-                null
-            )
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE_TYPE)
+                .setValue(
+                    Maps.of(
+                        A1,
+                        VALUE_TYPE,
+                        A2,
+                        null
+                    )
+                )
         );
     }
 
     private void doImportAndCheck(final SpreadsheetCellValueKind valueKind,
-                                  final SpreadsheetImporterCellValue... values) {
+                                  final SpreadsheetCellRange expected) {
         this.doImportAndCheck(
             SpreadsheetCellRange.EMPTY
                 .setCells(
@@ -267,23 +282,13 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
                     )
                 ),
             valueKind,
-            values
+            expected
         );
     }
 
     private void doImportAndCheck(final SpreadsheetCellRange cells,
                                   final SpreadsheetCellValueKind valueKind,
-                                  final SpreadsheetImporterCellValue... values) {
-        this.doImportAndCheck(
-            cells,
-            valueKind,
-            Lists.of(values)
-        );
-    }
-
-    private void doImportAndCheck(final SpreadsheetCellRange cells,
-                                  final SpreadsheetCellValueKind valueKind,
-                                  final List<SpreadsheetImporterCellValue> values) {
+                                  final SpreadsheetCellRange expected) {
         this.doImportAndCheck(
             SpreadsheetExporters.json()
                 .export(
@@ -294,7 +299,7 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
                         JSON_NODE_MARSHALL_CONTEXT
                     )
                 ),
-            values
+            expected
         );
     }
 
