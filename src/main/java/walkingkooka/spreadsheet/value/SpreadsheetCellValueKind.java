@@ -398,7 +398,21 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         @Override
         JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
                              final JsonNodeMarshallContext context) {
-            return context.marshallMap(value);
+            final Map<SpreadsheetCellReference, Object> map = Maps.sorted(SpreadsheetSelection.IGNORES_REFERENCE_KIND_COMPARATOR);
+
+            // only want to marshall SpreadsheetFormula#text not other properties
+            for (final Entry<SpreadsheetCellReference, Object> cellAndValue : value.entrySet()) {
+                final SpreadsheetFormula spreadsheetFormula = (SpreadsheetFormula) cellAndValue.getValue();
+
+                map.put(
+                    cellAndValue.getKey(),
+                    null != spreadsheetFormula ?
+                        SpreadsheetFormula.EMPTY.setText(spreadsheetFormula.text()) :
+                        null
+                );
+            }
+
+            return context.marshallMap(map);
         }
 
         @Override
