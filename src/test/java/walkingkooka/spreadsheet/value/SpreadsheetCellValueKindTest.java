@@ -3636,7 +3636,105 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
             () -> kind + " " + spreadsheetCellRange
         );
     }
-    
+
+    // marshallUnmarshall...............................................................................................
+
+    @Test
+    public void testMarshallUnmarshallCell() {
+        this.marshallUnmarshallAndCheck(SpreadsheetCellValueKind.CELL);
+    }
+
+    @Test
+    public void testMarshallUnmarshallCurrency() {
+        this.marshallUnmarshallAndCheck(SpreadsheetCellValueKind.CURRENCY);
+    }
+
+    @Test
+    public void testMarshallUnmarshallCurrencyExchangeRater() {
+        this.marshallUnmarshallAndCheck(SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER);
+    }
+
+    @Test
+    public void testMarshallUnmarshallDateTimeSymbols() {
+        this.marshallUnmarshallAndCheck(SpreadsheetCellValueKind.DATE_TIME_SYMBOLS);
+    }
+
+    @Test
+    public void testMarshallUnmarshallDecimalNumberSymbols() {
+        this.marshallUnmarshallAndCheck(SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS);
+    }
+
+    @Test
+    public void testMarshallUnmarshallFormatter() {
+        this.marshallUnmarshallAndCheck(SpreadsheetCellValueKind.FORMATTER);
+    }
+
+    @Test
+    public void testMarshallUnmarshallFormula() {
+        this.marshallUnmarshallAndCheck(SpreadsheetCellValueKind.FORMULA);
+    }
+
+    @Test
+    public void testMarshallUnmarshallLocale() {
+        this.marshallUnmarshallAndCheck(SpreadsheetCellValueKind.LOCALE);
+    }
+
+    @Test
+    public void testMarshallUnmarshallOutput() {
+        this.marshallUnmarshallAndCheck(SpreadsheetCellValueKind.OUTPUT);
+    }
+
+    @Test
+    public void testMarshallUnmarshallParser() {
+        this.marshallUnmarshallAndCheck(SpreadsheetCellValueKind.PARSER);
+    }
+
+    @Test
+    public void testMarshallUnmarshallStyle() {
+        this.marshallUnmarshallAndCheck(SpreadsheetCellValueKind.STYLE);
+    }
+
+    @Test
+    public void testMarshallUnmarshallValidator() {
+        this.marshallUnmarshallAndCheck(SpreadsheetCellValueKind.VALIDATOR);
+    }
+
+    @Test
+    public void testMarshallUnmarshallValue() {
+        this.marshallUnmarshallAndCheck(SpreadsheetCellValueKind.VALUE);
+    }
+
+    @Test
+    public void testMarshallUnmarshallValueType() {
+        this.marshallUnmarshallAndCheck(SpreadsheetCellValueKind.VALUE_TYPE);
+    }
+
+    private void marshallUnmarshallAndCheck(final SpreadsheetCellValueKind kind) {
+        this.marshallUnmarshallAndCheck(
+            kind,
+            SpreadsheetCellRange.EMPTY.setCells(
+                Sets.of(
+                    SPREADSHEET_CELL,
+                    DIFFERENT_SPREADSHEET_CELL
+                )
+            ).setSpreadsheetCellValueKind(kind)
+        );
+    }
+
+    private void marshallUnmarshallAndCheck(final SpreadsheetCellValueKind kind,
+                                            final SpreadsheetCellRange spreadsheetCellRange) {
+        this.checkEquals(
+            spreadsheetCellRange,
+            kind.unmarshall(
+                kind.marshall(
+                    spreadsheetCellRange,
+                    JSON_NODE_MARSHALL_CONTEXT
+                ),
+                JSON_NODE_UNMARSHALL_CONTEXT
+            )
+        );
+    }
+
     // class............................................................................................................
 
     @Override
