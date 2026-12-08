@@ -18,11 +18,9 @@
 package walkingkooka.spreadsheet.importer;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.collect.list.Lists;
 import walkingkooka.net.WebEntity;
+import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 import walkingkooka.text.printer.TreePrintableTesting;
-
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -90,15 +88,7 @@ public interface SpreadsheetImporterTesting<I extends SpreadsheetImporter> exten
     // doImportAndCheck.................................................................................................
 
     default void doImportAndCheck(final WebEntity cells,
-                                  final SpreadsheetImporterCellValue... expected) {
-        this.doImportAndCheck(
-            cells,
-            Lists.of(expected)
-        );
-    }
-
-    default void doImportAndCheck(final WebEntity cells,
-                                  final List<SpreadsheetImporterCellValue> expected) {
+                                  final SpreadsheetCellRange expected) {
         this.doImportAndCheck(
             cells,
             this.createContext(),
@@ -108,17 +98,7 @@ public interface SpreadsheetImporterTesting<I extends SpreadsheetImporter> exten
 
     default void doImportAndCheck(final WebEntity cells,
                                   final SpreadsheetImporterContext context,
-                                  final SpreadsheetImporterCellValue... expected) {
-        this.doImportAndCheck(
-            cells,
-            context,
-            Lists.of(expected)
-        );
-    }
-
-    default void doImportAndCheck(final WebEntity cells,
-                                  final SpreadsheetImporterContext context,
-                                  final List<SpreadsheetImporterCellValue> expected) {
+                                  final SpreadsheetCellRange expected) {
         this.doImportAndCheck(
             this.createSpreadsheetImporter(),
             cells,
@@ -129,17 +109,7 @@ public interface SpreadsheetImporterTesting<I extends SpreadsheetImporter> exten
 
     default void doImportAndCheck(final I importer,
                                   final WebEntity cells,
-                                  final SpreadsheetImporterCellValue... expected) {
-        this.doImportAndCheck(
-            importer,
-            cells,
-            Lists.of(expected)
-        );
-    }
-
-    default void doImportAndCheck(final I importer,
-                                  final WebEntity cells,
-                                  final List<SpreadsheetImporterCellValue> expected) {
+                                  final SpreadsheetCellRange expected) {
         this.doImportAndCheck(
             importer,
             cells,
@@ -151,21 +121,7 @@ public interface SpreadsheetImporterTesting<I extends SpreadsheetImporter> exten
     default void doImportAndCheck(final I importer,
                                   final WebEntity cells,
                                   final SpreadsheetImporterContext context,
-                                  final SpreadsheetImporterCellValue... expected) {
-        this.doImportAndCheck(
-            importer,
-            cells,
-            context,
-            Lists.of(
-                expected
-            )
-        );
-    }
-
-    default void doImportAndCheck(final I importer,
-                                  final WebEntity cells,
-                                  final SpreadsheetImporterContext context,
-                                  final List<SpreadsheetImporterCellValue> expected) {
+                                  final SpreadsheetCellRange expected) {
         this.canImportAndCheck(
             importer,
             cells,

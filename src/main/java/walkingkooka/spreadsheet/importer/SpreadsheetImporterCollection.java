@@ -21,6 +21,7 @@ import walkingkooka.Cast;
 import walkingkooka.collect.iterable.Iterables;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.net.WebEntity;
+import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 import walkingkooka.text.CharacterConstant;
 
 import java.util.List;
@@ -77,8 +78,8 @@ final class SpreadsheetImporterCollection implements SpreadsheetImporter {
     }
 
     @Override
-    public List<SpreadsheetImporterCellValue> doImport(final WebEntity cells,
-                                                       final SpreadsheetImporterContext context) {
+    public SpreadsheetCellRange doImport(final WebEntity cells,
+                                         final SpreadsheetImporterContext context) {
         return this.importers.stream()
             .filter(e -> e.canImport(cells, context))
             .map(e -> e.doImport(cells, context))

@@ -18,8 +18,7 @@
 package walkingkooka.spreadsheet.importer;
 
 import walkingkooka.net.WebEntity;
-
-import java.util.List;
+import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 
 /**
  * Imports a range of cells from the given {@link WebEntity} which may hold JSON, HTML or more.
@@ -31,6 +30,6 @@ public interface SpreadsheetImporter {
     boolean canImport(final WebEntity cells,
                       final SpreadsheetImporterContext context);
 
-    List<SpreadsheetImporterCellValue> doImport(final WebEntity cells,
-                                                final SpreadsheetImporterContext context);
+    SpreadsheetCellRange doImport(final WebEntity cells,
+                                  final SpreadsheetImporterContext context);
 }
