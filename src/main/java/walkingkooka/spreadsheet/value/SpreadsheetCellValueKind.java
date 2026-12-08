@@ -358,7 +358,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
         @Override
         public void checkMapValue(final Object value) {
-            this.requireMapValue(
+            this.requireMaybeNullableMapValue(
                 (v) -> v instanceof SpreadsheetFormula,
                 value,
                 SpreadsheetFormula.class

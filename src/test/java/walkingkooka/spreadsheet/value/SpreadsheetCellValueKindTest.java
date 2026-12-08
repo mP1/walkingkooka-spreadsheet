@@ -727,6 +727,31 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
+    public void testCheckMapValueFormulaWithStringFails() {
+        this.checkMapValueFails(
+            SpreadsheetCellValueKind.FORMULA,
+            "String123",
+            "Required SpreadsheetFormula got String"
+        );
+    }
+
+    @Test
+    public void testCheckMapValueFormulaWithNull() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.FORMULA,
+            null
+        );
+    }
+
+    @Test
+    public void testCheckMapValueFormulaWithSpreadsheetFormula() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.FORMULA,
+            SpreadsheetFormula.EMPTY
+        );
+    }
+
+    @Test
     public void testCheckMapValueLocaleWithStringFails() {
         this.checkMapValueFails(
             SpreadsheetCellValueKind.LOCALE,
