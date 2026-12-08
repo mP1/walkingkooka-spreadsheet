@@ -34,7 +34,6 @@ import walkingkooka.tree.json.JsonPropertyName;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
-import java.util.stream.Collectors;
 
 /**
  * Uses the given {@link SpreadsheetCellValueKind} to determine which parts of each {@link SpreadsheetCell} to convert to JSON.
@@ -204,13 +203,15 @@ final class SpreadsheetExporterJson implements SpreadsheetExporter {
             .setContentType(
                 Optional.of(contentType)
             ).setText(
-                JsonNode.object()
-                    .setChildren(
-                        cells.cells()
-                            .stream()
-                            .map(value)
-                            .collect(Collectors.toList())
-                    ).toString()
+//                JsonNode.object()
+//                    .setChildren(
+//                        cells.cells()
+//                            .stream()
+//                            .map(value)
+//                            .collect(Collectors.toList())
+//                    ).toString()
+                valueKind.marshall(cells, context)
+                    .toString()
             ).setFilename(
                 Optional.of(
                     WebEntityFileName.with(filename)
