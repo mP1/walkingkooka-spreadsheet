@@ -19,9 +19,11 @@ package walkingkooka.spreadsheet.value.collection;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.Cast;
+import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.HasCsvStringListTesting;
 import walkingkooka.collect.set.ImmutableSortedSetTesting;
+import walkingkooka.collect.set.Sets;
 import walkingkooka.collect.set.SortedSets;
 import walkingkooka.net.HasUrlFragmentTesting;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
@@ -41,6 +43,7 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.SortedSet;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -52,6 +55,7 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellSet, JsonNodeUnmarshallContext>, SpreadsheetCellSet, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellSet, JsonNodeMarshallUnmarshallContext>,
     HasCsvStringListTesting,
+    HashCodeEqualsDefinedTesting2<SpreadsheetCellSet>,
     HasSpreadsheetCellTesting,
     HasSpreadsheetCellValueKindTesting,
     HasUrlFragmentTesting {
@@ -707,6 +711,31 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
                     "\"B2,,NZD,test-different-currency-exchange-rater-222,\"\"\"\"\"\"AM,PM\"\"\"\",\"\"\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\"\"\",\"\"\"\"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\"\"\"\",\"\"\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\"\"\",\"\"\"\"Sun,Mon,Tue,Wed,Thu,Fri,Sat\"\"\"\"\"\",\"\"-,+,0,$,.,E,\"\"\"\",\"\"\"\",∞,.,NaN,%,‰\"\",different-formatter-selector-222,en-NZ,\"\"{\"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\"\"\"\"value\"\"\"\": \"\"\"\"*different-output*\"\"\"\"}\"\",different-parser-selector-222,color: white,email-address,,Number\""
             )
         );
+    }
+
+    // hashCode/equals...................................................................................................
+
+    @Test
+    public void testEqualsEmptySet() {
+        this.checkEquals(
+            SpreadsheetCellSet.EMPTY,
+            Sets.empty()
+        );
+    }
+
+    @Test
+    public void testEqualsNonEmptySet() {
+        final SpreadsheetCellSet spreadsheetCellSet = this.createSet();
+
+        this.checkEquals(
+            spreadsheetCellSet,
+            new HashSet<>(spreadsheetCellSet)
+        );
+    }
+
+    @Override
+    public SpreadsheetCellSet createObject() {
+        return this.createSet();
     }
 
     // class............................................................................................................
