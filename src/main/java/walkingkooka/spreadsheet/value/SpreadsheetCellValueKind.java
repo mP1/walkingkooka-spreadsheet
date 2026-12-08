@@ -786,7 +786,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     final void requireMaybeNullableMapValue(final Predicate<Object> predicate,
                                             final Object value,
                                             final Class<?> requiredType) {
-        if(null != value) {
+        if (null != value) {
             this.requireMapValue(
                 predicate,
                 value,
@@ -799,7 +799,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                                final Object value,
                                final Class<?> requiredType) {
         if (false == predicate.test(value)) {
-            if(null == value) {
+            if (null == value) {
                 throw new NullPointerException("Missing " + requiredType.getSimpleName());
             }
             throw new IllegalArgumentException("Required " + requiredType.getSimpleName() + " got " + value.getClass().getSimpleName());
@@ -813,7 +813,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
      * Note for {@link #CELL} does not allow null {@link SpreadsheetCell}.
      */
     public final SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                                    final Object value) {
+                                                 final Object value) {
         Objects.requireNonNull(reference, "reference");
 
         return spreadsheetCell0(
