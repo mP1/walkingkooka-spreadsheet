@@ -407,10 +407,38 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueWithFormula() {
+    public void testCellValueWithFormulaWithOnlyText() {
+        final SpreadsheetFormula spreadsheetFormula = SpreadsheetFormula.EMPTY.setText("=1+2");
+
         this.cellValueAndCheck(
             SpreadsheetCellValueKind.FORMULA,
-            SPREADSHEET_CELL.formula()
+            SpreadsheetSelection.A1.setFormula(spreadsheetFormula),
+            spreadsheetFormula
+        );
+    }
+
+    @Test
+    public void testCellValueWithFormulaWithMoreThanText() {
+        final SpreadsheetFormula spreadsheetFormula = SPREADSHEET_CELL.formula();
+
+        // must have value/valuetype etc...
+        this.checkNotEquals(
+            spreadsheetFormula,
+            SpreadsheetFormula.EMPTY.setText(
+                spreadsheetFormula.text()
+            )
+        );
+
+        this.valueTypeAndCheck(
+            spreadsheetFormula,
+            VALUE_TYPE
+        );
+
+        this.cellValueAndCheck(
+            SpreadsheetCellValueKind.FORMULA,
+            SpreadsheetFormula.EMPTY.setText(
+                spreadsheetFormula.text()
+            )
         );
     }
 

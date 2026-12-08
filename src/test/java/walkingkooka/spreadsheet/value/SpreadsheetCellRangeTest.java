@@ -830,7 +830,10 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 CELLS,
                 Maps.of(
                     SpreadsheetSelection.A1,
-                    A1_CELL.formula(),
+                    SpreadsheetFormula.EMPTY.setText(
+                        A1_CELL.formula()
+                            .text()
+                    ),
                     B2,
                     B2_CELL.formula()
                 )
@@ -2576,10 +2579,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 "  \"range\": \"A1:B2\",\n" +
                 "  \"spreadsheetCellValueKind\": \"FORMULA\",\n" +
                 "  \"value\": {\n" +
-                "    \"A1\": {\n" +
-                "      \"value\": \"***value***\",\n" +
-                "      \"valueType\": \"Text\"\n" +
-                "    },\n" +
+                "    \"A1\": \"\",\n" +
                 "    \"B2\": \"=22\"\n" +
                 "  }\n" +
                 "}"
