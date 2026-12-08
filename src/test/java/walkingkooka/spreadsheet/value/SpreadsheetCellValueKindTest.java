@@ -2053,10 +2053,26 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindFormula() {
+    public void testMarshallMapWhenSpreadsheetCellValueKindFormulaWithOnlyText() {
         this.marshallMapAndCheck(
             SpreadsheetCellValueKind.FORMULA,
             SpreadsheetFormula.EMPTY.setText("=1+2"),
+            null,
+            "{\n" +
+                "  \"A1\": \"=1+2\",\n" +
+                "  \"B2\": null\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testMarshallMapWhenSpreadsheetCellValueKindFormulaWithManyProperties() {
+        this.marshallMapAndCheck(
+            SpreadsheetCellValueKind.FORMULA,
+            SpreadsheetFormula.EMPTY.setText("=1+2")
+                .setValue(
+                    Optional.of("*** VALUE ***")
+                ).setValueType(OPTIONAL_VALUE_TYPE),
             null,
             "{\n" +
                 "  \"A1\": \"=1+2\",\n" +
