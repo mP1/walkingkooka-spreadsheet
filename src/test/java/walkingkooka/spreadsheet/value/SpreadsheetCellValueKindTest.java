@@ -574,6 +574,352 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         );
     }
 
+    // checkValue.......................................................................................................
+
+    @Test
+    public void testCheckMapValueCellWithNullFails() {
+        this.checkNullValueFails(
+            SpreadsheetCellValueKind.CELL,
+            "Missing SpreadsheetCell"
+        );
+    }
+
+    @Test
+    public void testCheckMapValueCellWithStringFails() {
+        this.checkMapValueFails(
+            SpreadsheetCellValueKind.CELL,
+            "String123",
+            "Required SpreadsheetCell got String"
+        );
+    }
+
+    @Test
+    public void testCheckMapValueCellWithCell() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.CELL,
+            SPREADSHEET_CELL
+        );
+    }
+
+    @Test
+    public void testCheckMapValueCurrencyWithStringFails() {
+        this.checkMapValueFails(
+            SpreadsheetCellValueKind.CURRENCY,
+            "String123",
+            "Required Currency got String"
+        );
+    }
+
+    @Test
+    public void testCheckMapValueCurrencyWithNull() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.CURRENCY,
+            null
+        );
+    }
+
+    @Test
+    public void testCheckMapValueCurrencyWithCurrency() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.CURRENCY,
+            CURRENCY
+        );
+    }
+
+    @Test
+    public void testCheckMapValueCurrencyExchangeRateWithStringFails() {
+        this.checkMapValueFails(
+            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+            "String123",
+            "Required CurrencyExchangeRaterSelector got String"
+        );
+    }
+
+    @Test
+    public void testCheckMapValueCurrencyExchangeRateWithNull() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+            null
+        );
+    }
+
+    @Test
+    public void testCheckMapValueCurrencyExchangeRateWithCurrencyExchangeRateSelector() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+            CURRENCY_EXCHANGE_RATER_SELECTOR
+        );
+    }
+
+    @Test
+    public void testCheckMapValueDateTimeSymbolsWithStringFails() {
+        this.checkMapValueFails(
+            SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
+            "String123",
+            "Required DateTimeSymbols got String"
+        );
+    }
+
+    @Test
+    public void testCheckMapValueDateTimeSymbolsWithNull() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
+            null
+        );
+    }
+
+    @Test
+    public void testCheckMapValueDateTimeSymbolsWithDateTimeSymbols() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
+            DATE_TIME_SYMBOLS
+        );
+    }
+
+    @Test
+    public void testCheckMapValueDecimalNumberSymbolsWithStringFails() {
+        this.checkMapValueFails(
+            SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
+            "String123",
+            "Required DecimalNumberSymbols got String"
+        );
+    }
+
+    @Test
+    public void testCheckMapValueDecimalNumberSymbolsWithNull() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
+            null
+        );
+    }
+
+    @Test
+    public void testCheckMapValueDecimalNumberSymbolsWithDecimalNumberSymbols() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
+            DECIMAL_NUMBER_SYMBOLS
+        );
+    }
+
+    @Test
+    public void testCheckMapValueFormatterWithStringFails() {
+        this.checkMapValueFails(
+            SpreadsheetCellValueKind.FORMATTER,
+            "String123",
+            "Required SpreadsheetFormatterSelector got String"
+        );
+    }
+
+    @Test
+    public void testCheckMapValueFormatterWithNull() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.FORMATTER,
+            null
+        );
+    }
+
+    @Test
+    public void testCheckMapValueFormatterWithSpreadsheetFormatterSelector() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.FORMATTER,
+            FORMATTER_SELECTOR
+        );
+    }
+
+    @Test
+    public void testCheckMapValueLocaleWithStringFails() {
+        this.checkMapValueFails(
+            SpreadsheetCellValueKind.LOCALE,
+            "String123",
+            "Required Locale got String"
+        );
+    }
+
+    @Test
+    public void testCheckMapValueLocaleWithNull() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.LOCALE,
+            null
+        );
+    }
+
+    @Test
+    public void testCheckMapValueLocaleWithLocale() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.LOCALE,
+            LOCALE
+        );
+    }
+
+    @Test
+    public void testCheckMapValueOutputWithStringFails() {
+        this.checkMapValueFails(
+            SpreadsheetCellValueKind.OUTPUT,
+            "String123",
+            "Required TextNode got String"
+        );
+    }
+
+    @Test
+    public void testCheckMapValueOutputWithNull() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.OUTPUT,
+            null
+        );
+    }
+
+    @Test
+    public void testCheckMapValueOutputWithTextNode() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.OUTPUT,
+            TextNode.text("***OUTPUT***")
+        );
+    }
+
+    @Test
+    public void testCheckMapValueParserWithStringFails() {
+        this.checkMapValueFails(
+            SpreadsheetCellValueKind.PARSER,
+            "String123",
+            "Required SpreadsheetParserSelector got String"
+        );
+    }
+
+    @Test
+    public void testCheckMapValueParserWithNull() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.PARSER,
+            null
+        );
+    }
+
+    @Test
+    public void testCheckMapValueParserWithSpreadsheetParserSelector() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.PARSER,
+            PARSER_SELECTOR
+        );
+    }
+
+    @Test
+    public void testCheckMapValueStyleWithStringFails() {
+        this.checkMapValueFails(
+            SpreadsheetCellValueKind.STYLE,
+            "String123",
+            "Required TextStyle got String"
+        );
+    }
+
+    @Test
+    public void testCheckMapValueStyleWithNull() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.STYLE,
+            null
+        );
+    }
+
+    @Test
+    public void testCheckMapValueStyleWithSpreadsheetStyleSelector() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.STYLE,
+            TEXT_STYLE
+        );
+    }
+
+    @Test
+    public void testCheckMapValueValidatorWithStringFails() {
+        this.checkMapValueFails(
+            SpreadsheetCellValueKind.VALIDATOR,
+            "String123",
+            "Required ValidatorSelector got String"
+        );
+    }
+
+    @Test
+    public void testCheckMapValueValidatorWithNull() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.VALIDATOR,
+            null
+        );
+    }
+
+    @Test
+    public void testCheckMapValueValidatorWithSpreadsheetValidatorSelector() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.VALIDATOR,
+            VALIDATOR_SELECTOR
+        );
+    }
+
+    @Test
+    public void testCheckMapValueValueWithNull() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.VALUE,
+            null
+        );
+    }
+
+    @Test
+    public void testCheckMapValueValueWithNonNull() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.VALUE,
+            "***VALUE***"
+        );
+    }
+
+    @Test
+    public void testCheckMapValueValueTypeWithStringFails() {
+        this.checkMapValueFails(
+            SpreadsheetCellValueKind.VALUE_TYPE,
+            "String123",
+            "Required ValueType got String"
+        );
+    }
+
+    @Test
+    public void testCheckMapValueValueTypeWithNull() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.VALUE_TYPE,
+            null
+        );
+    }
+
+    @Test
+    public void testCheckMapValueValueTypeWithValueType() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.VALUE_TYPE,
+            VALUE_TYPE
+        );
+    }
+
+    private void checkNullValueFails(final SpreadsheetCellValueKind kind,
+                                     final String expected) {
+        this.getMessageAndCheck(
+            assertThrows(
+                NullPointerException.class,
+                () -> kind.checkMapValue(null)
+            ),
+            expected
+        );
+    }
+
+    private void checkMapValueFails(final SpreadsheetCellValueKind kind,
+                                    final Object value,
+                                    final String expected) {
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> kind.checkMapValue(value)
+            ),
+            expected
+        );
+    }
+
+    private void checkMapValueAndCheck(final SpreadsheetCellValueKind kind,
+                                       final Object value) {
+        kind.checkMapValue(value);
+    }
+
     // spreadsheetCell..................................................................................................
 
     @Test
