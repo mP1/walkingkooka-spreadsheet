@@ -36,6 +36,7 @@ import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
 import walkingkooka.text.printer.IndentingPrinter;
 import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.MissingPropertyJsonNodeException;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
@@ -576,7 +577,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
         Objects.requireNonNull(jsonNode, "jsonNode");
         Objects.requireNonNull(context, "context");
 
-        SpreadsheetCellRangeReference range = null;
+        SpreadsheetCellRangeReference range = SpreadsheetSelection.ALL_CELLS;
         SpreadsheetCellValueKind kind = null;
         Set<SpreadsheetCell> cells = null;
         JsonNode value = null;
@@ -616,13 +617,6 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
             }
         }
 
-        if(null == range) {
-            throw new MissingPropertyJsonNodeException(
-                RANGE_PROPERTY,
-                jsonNode
-            );
-        }
-
         if(null == kind) {
             throw new MissingPropertyJsonNodeException(
                 SPREADSHEET_CELL_VALUE_KIND_PROPERTY,
@@ -659,11 +653,17 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
         final SpreadsheetCellValueKind kind = this.spreadsheetCellValueKind;
         final boolean isCell = SpreadsheetCellValueKind.CELL.equals(kind);
 
-        return JsonNode.object()
-            .set(
+        JsonObject jsonObject = JsonNode.object();
+
+        SpreadsheetCellRangeReference range = this.range;
+        if (false == range.isAll()) {
+            jsonObject = jsonObject.set(
                 RANGE_PROPERTY,
-                context.marshall(this.range)
-            ).set(
+                context.marshall(range)
+            );
+        }
+
+        return jsonObject.set(
                 SPREADSHEET_CELL_VALUE_KIND_PROPERTY,
                 context.marshall(kind.name())
             ).set(
