@@ -188,20 +188,6 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     }
 
     @Test
-    public void testSetRangeOutOfBoundsFails() {
-        final IllegalArgumentException thrown = assertThrows(
-            IllegalArgumentException.class,
-            () -> this.createObject()
-                .setRange(SpreadsheetSelection.parseCellRange("A1"))
-        );
-
-        this.getMessageAndCheck(
-            thrown,
-            "Found 1 cells out of range A1 got B2"
-        );
-    }
-
-    @Test
     public void testSetRangeDifferentLarger() {
         final SpreadsheetCellRange spreadsheetCellRange = this.createObject();
         final SpreadsheetCellRangeReference differentRange = SpreadsheetSelection.parseCellRange("A1:C3");
@@ -245,6 +231,80 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
             SpreadsheetCellValueKind.CELL
         );
         this.valueAndCheck(different);
+
+        this.rangeAndCheck(spreadsheetCellRange);
+        this.cellsAndCheck(spreadsheetCellRange);
+        this.valueAndCheck(spreadsheetCellRange);
+    }
+
+    @Test
+    public void testSetRangeDifferentSmaller2() {
+        final SpreadsheetCellRange spreadsheetCellRange = this.createObject();
+        final SpreadsheetCellRangeReference differentRange = SpreadsheetSelection.parseCellRange("A1");
+
+        final SpreadsheetCellRange different = spreadsheetCellRange.setRange(differentRange);
+
+        assertNotSame(
+            spreadsheetCellRange,
+            different
+        );
+
+        this.rangeAndCheck(
+            different,
+            differentRange
+        );
+        this.cellsAndCheck(
+            different,
+            A1_CELL
+        );
+        this.spreadsheetCellValueKindAndCheck(
+            different,
+            SpreadsheetCellValueKind.CELL
+        );
+        this.valueAndCheck(
+            different,
+            Maps.of(
+                A1_CELL.reference(),
+                A1_CELL
+            )
+        );
+
+        this.rangeAndCheck(spreadsheetCellRange);
+        this.cellsAndCheck(spreadsheetCellRange);
+        this.valueAndCheck(spreadsheetCellRange);
+    }
+
+    @Test
+    public void testSetRangeDifferentSmaller3() {
+        final SpreadsheetCellRange spreadsheetCellRange = this.createObject();
+        final SpreadsheetCellRangeReference differentRange = SpreadsheetSelection.parseCellRange("B2");
+
+        final SpreadsheetCellRange different = spreadsheetCellRange.setRange(differentRange);
+
+        assertNotSame(
+            spreadsheetCellRange,
+            different
+        );
+
+        this.rangeAndCheck(
+            different,
+            differentRange
+        );
+        this.cellsAndCheck(
+            different,
+            B2_CELL
+        );
+        this.spreadsheetCellValueKindAndCheck(
+            different,
+            SpreadsheetCellValueKind.CELL
+        );
+        this.valueAndCheck(
+            different,
+            Maps.of(
+                B2_CELL.reference(),
+                B2_CELL
+            )
+        );
 
         this.rangeAndCheck(spreadsheetCellRange);
         this.cellsAndCheck(spreadsheetCellRange);
@@ -570,52 +630,6 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         assertSame(
             spreadsheetCellRange,
             spreadsheetCellRange.setCells(CELLS)
-        );
-    }
-
-    @Test
-    public void testSetCellsOutOfBoundsFails() {
-        final SpreadsheetCellReference c3 = SpreadsheetSelection.parseCell("C3");
-
-        final IllegalArgumentException thrown = assertThrows(
-            IllegalArgumentException.class,
-            () -> this.createObject()
-                .setCells(
-                    Sets.of(
-                        SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY),
-                        c3.setFormula(SpreadsheetFormula.EMPTY.setText("=1"))
-                    )
-                )
-        );
-
-        this.getMessageAndCheck(
-            thrown,
-            "Found 1 cells out of range A1:B2 got C3"
-        );
-    }
-
-
-    @Test
-    public void testSetCellsOutOfBoundsFails2() {
-        final SpreadsheetCellReference c3 = SpreadsheetSelection.parseCell("$C$3");
-        final SpreadsheetCellReference d4 = SpreadsheetSelection.parseCell("D4");
-
-        final IllegalArgumentException thrown = assertThrows(
-            IllegalArgumentException.class,
-            () -> SpreadsheetCellRange.with(
-                RANGE
-            ).setCells(
-                Sets.of(
-                    SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY),
-                    c3.setFormula(SpreadsheetFormula.EMPTY),
-                    d4.setFormula(SpreadsheetFormula.EMPTY)
-                )
-            )
-        );
-
-        this.getMessageAndCheck(
-            thrown,
-            "Found 2 cells out of range A1:B2 got C3, D4"
         );
     }
 
