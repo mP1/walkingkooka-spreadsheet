@@ -1202,29 +1202,24 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
 
     @Test
     public void testSetValueWithDifferentFormulaWithManyProperties() {
-        final SpreadsheetFormula spreadsheetFormula = SpreadsheetFormula.EMPTY.setText("=1+2")
-            .setValueType(OPTIONAL_DIFFERENT_VALUE_TYPE);
-
-        final Map<SpreadsheetCellReference, Object> value = Map.of(
-            B2,
-            spreadsheetFormula
-        );
+        final String formulaText = "=1+2";
 
         this.setValueAndCheck(
             this.createObject()
-                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMULA)
-                .setCells(
-                    Sets.of(
-                        SpreadsheetSelection.A1.setFormula(spreadsheetFormula),
-                        B2.setFormula(SpreadsheetFormula.EMPTY)
-                    )
-                ),
-            value,
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMULA),
+            Map.of(
+                B2,
+                SpreadsheetFormula.EMPTY.setText(formulaText)
+                    .setValueType(OPTIONAL_DIFFERENT_VALUE_TYPE)
+            ),
             new SpreadsheetCellRange(
                 RANGE,
                 SpreadsheetCellValueKind.FORMULA,
                 null,
-                value
+                Map.of(
+                    B2,
+                    SpreadsheetFormula.EMPTY.setText(formulaText)
+                )
             )
         );
     }
