@@ -2465,6 +2465,204 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         );
     }
 
+    @Test
+    public void testMarshallWhenSpreadsheetCellRangeAllCells() {
+        this.marshallAndCheck(
+            this.createObject()
+                .setRange(SpreadsheetSelection.ALL_CELLS),
+            "{\n" +
+                "  \"spreadsheetCellValueKind\": \"CELL\",\n" +
+                "  \"cells\": {\n" +
+                "    \"A1\": {\n" +
+                "      \"formula\": {\n" +
+                "        \"value\": \"***value***\",\n" +
+                "        \"valueType\": \"Text\"\n" +
+                "      },\n" +
+                "      \"currency\": \"AUD\",\n" +
+                "      \"currencyExchangeRater\": \"test-currency-exchange-rater-111\",\n" +
+                "      \"dateTimeSymbols\": {\n" +
+                "        \"ampms\": [\n" +
+                "          \"am\",\n" +
+                "          \"pm\"\n" +
+                "        ],\n" +
+                "        \"monthNames\": [\n" +
+                "          \"January\",\n" +
+                "          \"February\",\n" +
+                "          \"March\",\n" +
+                "          \"April\",\n" +
+                "          \"May\",\n" +
+                "          \"June\",\n" +
+                "          \"July\",\n" +
+                "          \"August\",\n" +
+                "          \"September\",\n" +
+                "          \"October\",\n" +
+                "          \"November\",\n" +
+                "          \"December\"\n" +
+                "        ],\n" +
+                "        \"monthNameAbbreviations\": [\n" +
+                "          \"Jan.\",\n" +
+                "          \"Feb.\",\n" +
+                "          \"Mar.\",\n" +
+                "          \"Apr.\",\n" +
+                "          \"May\",\n" +
+                "          \"Jun.\",\n" +
+                "          \"Jul.\",\n" +
+                "          \"Aug.\",\n" +
+                "          \"Sep.\",\n" +
+                "          \"Oct.\",\n" +
+                "          \"Nov.\",\n" +
+                "          \"Dec.\"\n" +
+                "        ],\n" +
+                "        \"weekDayNames\": [\n" +
+                "          \"Sunday\",\n" +
+                "          \"Monday\",\n" +
+                "          \"Tuesday\",\n" +
+                "          \"Wednesday\",\n" +
+                "          \"Thursday\",\n" +
+                "          \"Friday\",\n" +
+                "          \"Saturday\"\n" +
+                "        ],\n" +
+                "        \"weekDayNameAbbreviations\": [\n" +
+                "          \"Sun.\",\n" +
+                "          \"Mon.\",\n" +
+                "          \"Tue.\",\n" +
+                "          \"Wed.\",\n" +
+                "          \"Thu.\",\n" +
+                "          \"Fri.\",\n" +
+                "          \"Sat.\"\n" +
+                "        ]\n" +
+                "      },\n" +
+                "      \"decimalNumberSymbols\": {\n" +
+                "        \"negativeSign\": \"-\",\n" +
+                "        \"positiveSign\": \"+\",\n" +
+                "        \"zeroDigit\": \"0\",\n" +
+                "        \"currencySymbol\": \"$\",\n" +
+                "        \"decimalSeparator\": \".\",\n" +
+                "        \"exponentSymbol\": \"e\",\n" +
+                "        \"groupSeparator\": \",\",\n" +
+                "        \"infinitySymbol\": \"∞\",\n" +
+                "        \"monetaryDecimalSeparator\": \".\",\n" +
+                "        \"nanSymbol\": \"NaN\",\n" +
+                "        \"percentSymbol\": \"%\",\n" +
+                "        \"permillSymbol\": \"‰\"\n" +
+                "      },\n" +
+                "      \"formatter\": \"formatter-selector-111\",\n" +
+                "      \"locale\": \"en-AU\",\n" +
+                "      \"output\": {\n" +
+                "        \"type\": \"text\",\n" +
+                "        \"value\": \"***output***\"\n" +
+                "      },\n" +
+                "      \"parser\": \"parser-selector-111\",\n" +
+                "      \"style\": \"color: black\",\n" +
+                "      \"validator\": \"absolute-url\"\n" +
+                "    },\n" +
+                "    \"B2\": {\n" +
+                "      \"formula\": \"=22\"\n" +
+                "    }\n" +
+                "  }\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testUnmarshallWhenMissingSpreadsheetCellRange() {
+        this.unmarshallAndCheck(
+            "{\n" +
+                "  \"spreadsheetCellValueKind\": \"CELL\",\n" +
+                "  \"cells\": {\n" +
+                "    \"A1\": {\n" +
+                "      \"formula\": {\n" +
+                "        \"value\": \"***value***\",\n" +
+                "        \"valueType\": \"Text\"\n" +
+                "      },\n" +
+                "      \"currency\": \"AUD\",\n" +
+                "      \"currencyExchangeRater\": \"test-currency-exchange-rater-111\",\n" +
+                "      \"dateTimeSymbols\": {\n" +
+                "        \"ampms\": [\n" +
+                "          \"am\",\n" +
+                "          \"pm\"\n" +
+                "        ],\n" +
+                "        \"monthNames\": [\n" +
+                "          \"January\",\n" +
+                "          \"February\",\n" +
+                "          \"March\",\n" +
+                "          \"April\",\n" +
+                "          \"May\",\n" +
+                "          \"June\",\n" +
+                "          \"July\",\n" +
+                "          \"August\",\n" +
+                "          \"September\",\n" +
+                "          \"October\",\n" +
+                "          \"November\",\n" +
+                "          \"December\"\n" +
+                "        ],\n" +
+                "        \"monthNameAbbreviations\": [\n" +
+                "          \"Jan.\",\n" +
+                "          \"Feb.\",\n" +
+                "          \"Mar.\",\n" +
+                "          \"Apr.\",\n" +
+                "          \"May\",\n" +
+                "          \"Jun.\",\n" +
+                "          \"Jul.\",\n" +
+                "          \"Aug.\",\n" +
+                "          \"Sep.\",\n" +
+                "          \"Oct.\",\n" +
+                "          \"Nov.\",\n" +
+                "          \"Dec.\"\n" +
+                "        ],\n" +
+                "        \"weekDayNames\": [\n" +
+                "          \"Sunday\",\n" +
+                "          \"Monday\",\n" +
+                "          \"Tuesday\",\n" +
+                "          \"Wednesday\",\n" +
+                "          \"Thursday\",\n" +
+                "          \"Friday\",\n" +
+                "          \"Saturday\"\n" +
+                "        ],\n" +
+                "        \"weekDayNameAbbreviations\": [\n" +
+                "          \"Sun.\",\n" +
+                "          \"Mon.\",\n" +
+                "          \"Tue.\",\n" +
+                "          \"Wed.\",\n" +
+                "          \"Thu.\",\n" +
+                "          \"Fri.\",\n" +
+                "          \"Sat.\"\n" +
+                "        ]\n" +
+                "      },\n" +
+                "      \"decimalNumberSymbols\": {\n" +
+                "        \"negativeSign\": \"-\",\n" +
+                "        \"positiveSign\": \"+\",\n" +
+                "        \"zeroDigit\": \"0\",\n" +
+                "        \"currencySymbol\": \"$\",\n" +
+                "        \"decimalSeparator\": \".\",\n" +
+                "        \"exponentSymbol\": \"e\",\n" +
+                "        \"groupSeparator\": \",\",\n" +
+                "        \"infinitySymbol\": \"∞\",\n" +
+                "        \"monetaryDecimalSeparator\": \".\",\n" +
+                "        \"nanSymbol\": \"NaN\",\n" +
+                "        \"percentSymbol\": \"%\",\n" +
+                "        \"permillSymbol\": \"‰\"\n" +
+                "      },\n" +
+                "      \"formatter\": \"formatter-selector-111\",\n" +
+                "      \"locale\": \"en-AU\",\n" +
+                "      \"output\": {\n" +
+                "        \"type\": \"text\",\n" +
+                "        \"value\": \"***output***\"\n" +
+                "      },\n" +
+                "      \"parser\": \"parser-selector-111\",\n" +
+                "      \"style\": \"color: black\",\n" +
+                "      \"validator\": \"absolute-url\"\n" +
+                "    },\n" +
+                "    \"B2\": {\n" +
+                "      \"formula\": \"=22\"\n" +
+                "    }\n" +
+                "  }\n" +
+                "}",
+            this.createObject()
+                .setRange(SpreadsheetSelection.ALL_CELLS)
+        );
+    }
+
     @Override
     public SpreadsheetCellRange createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
