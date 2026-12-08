@@ -352,9 +352,16 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         SpreadsheetMediaTypes.MEMORY_FORMULA,
         SpreadsheetFormula.class
     ) {
+        /**
+         * Only returns a {@link SpreadsheetFormula} with text, all other properties will be cleared/missing.
+         */
+
         @Override
         public SpreadsheetFormula cellValue(final SpreadsheetCell cell) {
-            return cell.formula();
+            return SpreadsheetFormula.EMPTY.setText(
+                cell.formula()
+                    .text()
+            );
         }
 
         @Override
