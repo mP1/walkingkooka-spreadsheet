@@ -21,7 +21,6 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.net.WebEntity;
 import walkingkooka.net.header.MediaType;
 import walkingkooka.spreadsheet.export.SpreadsheetExporterTesting2Test.TestSpreadsheetExporter;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 
@@ -47,7 +46,7 @@ public final class SpreadsheetExporterTesting2Test implements SpreadsheetExporte
                     throw new IllegalArgumentException(message);
                 }
             },
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS),
+            SpreadsheetCellRange.EMPTY,
             SpreadsheetCellValueKind.CELL,
             new IllegalArgumentException(message)
         );
@@ -61,7 +60,7 @@ public final class SpreadsheetExporterTesting2Test implements SpreadsheetExporte
             .setContentType(
                 Optional.of(MediaType.TEXT_PLAIN)
             );
-        final SpreadsheetCellRange cells = SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS);
+        final SpreadsheetCellRange cells = SpreadsheetCellRange.EMPTY;
 
         this.exportAndCheck(
             new SpreadsheetExporterTesting2Test.TestSpreadsheetExporter() {

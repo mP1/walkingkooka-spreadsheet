@@ -20,7 +20,6 @@ package walkingkooka.spreadsheet.export;
 import org.junit.jupiter.api.Test;
 import walkingkooka.ToStringTesting;
 import walkingkooka.reflect.PackagePrivateClassTesting;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 
@@ -31,7 +30,7 @@ public final class SpreadsheetExporterEmptyTest implements SpreadsheetExporterTe
     @Test
     public void testCanExportFalse() {
         this.canExportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS),
+            SpreadsheetCellRange.EMPTY,
             SpreadsheetCellValueKind.CELL,
             false
         );
@@ -40,11 +39,9 @@ public final class SpreadsheetExporterEmptyTest implements SpreadsheetExporterTe
     @Test
     public void testExportFails() {
         this.exportFails(
-            SpreadsheetCellRange.with(
-                SpreadsheetSelection.parseCellRange("A1:B2")
-            ),
+            SpreadsheetCellRange.EMPTY,
             SpreadsheetCellValueKind.CELL,
-            new IllegalArgumentException("Cannot export A1:B2")
+            new IllegalArgumentException("Cannot export A1:XFD1048576")
         );
     }
 

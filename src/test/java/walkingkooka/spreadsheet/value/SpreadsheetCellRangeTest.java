@@ -93,9 +93,11 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
 
     private final static SpreadsheetCellReference C3 = SpreadsheetSelection.parseCell("C3");
 
-    private final static Set<SpreadsheetCell> CELLS = Sets.of(
-        A1_CELL,
-        B2_CELL
+    private final static SpreadsheetCellSet CELLS = SpreadsheetCellSet.EMPTY.setElements(
+        Sets.of(
+            A1_CELL,
+            B2_CELL
+        )
     );
 
     // empty............................................................................................................
@@ -129,43 +131,6 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
             true
         );
     }
-
-    // with.............................................................................................................
-
-    @Test
-    public void testWithNullRangeFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetCellRange.with(
-                null
-            )
-        );
-    }
-
-    @Test
-    public void testWith() {
-        final SpreadsheetCellRange spreadsheetCellRange = SpreadsheetCellRange.with(RANGE);
-        this.rangeAndCheck(spreadsheetCellRange);
-        this.cellsAndCheck(
-            spreadsheetCellRange,
-            Sets.empty()
-        );
-        this.spreadsheetCellValueKindAndCheck(
-            spreadsheetCellRange,
-            SpreadsheetCellValueKind.CELL
-        );
-
-        this.valueAndCheck(
-            spreadsheetCellRange,
-            Maps.empty()
-        );
-
-        this.isEmptyAndCheck(
-            spreadsheetCellRange,
-            true
-        );
-    }
-
 
     // setRange.........................................................................................................
 
@@ -1098,19 +1063,18 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         final SpreadsheetCellRangeReference moveTo = SpreadsheetSelection.parseCellRange("B2:C3");
 
         this.moveAndCheck(
-            SpreadsheetCellRange.with(
-                RANGE
-            ).setCells(
-                Sets.of(
-                    SpreadsheetSelection.A1
-                        .setFormula(
-                            HasSpreadsheetMetadataTesting.parseFormula("=100+B2")
-                        ),
-                    B2.setFormula(
-                        HasSpreadsheetMetadataTesting.parseFormula("=200+B3")
+            SpreadsheetCellRange.EMPTY.setRange(RANGE)
+                .setCells(
+                    Sets.of(
+                        SpreadsheetSelection.A1
+                            .setFormula(
+                                HasSpreadsheetMetadataTesting.parseFormula("=100+B2")
+                            ),
+                        B2.setFormula(
+                            HasSpreadsheetMetadataTesting.parseFormula("=200+B3")
+                        )
                     )
-                )
-            ),
+                ),
             moveTo,
             moveTo.setCells(
                 Sets.of(
@@ -1130,19 +1094,18 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         final SpreadsheetCellRangeReference moveTo = B2.toCellRange();
 
         this.moveAndCheck(
-            SpreadsheetCellRange.with(
-                RANGE
-            ).setCells(
-                Sets.of(
-                    SpreadsheetSelection.A1
-                        .setFormula(
-                            HasSpreadsheetMetadataTesting.parseFormula("=100+B2")
-                        ),
-                    B2.setFormula(
-                        HasSpreadsheetMetadataTesting.parseFormula("=200+B3")
+            SpreadsheetCellRange.EMPTY.setRange(RANGE)
+                .setCells(
+                    Sets.of(
+                        SpreadsheetSelection.A1
+                            .setFormula(
+                                HasSpreadsheetMetadataTesting.parseFormula("=100+B2")
+                            ),
+                        B2.setFormula(
+                            HasSpreadsheetMetadataTesting.parseFormula("=200+B3")
+                        )
                     )
-                )
-            ),
+                ),
             moveTo,
             moveTo.setCells(
                 Sets.of(
@@ -2325,7 +2288,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     @Test
     public void testMarshallWhenSpreadsheetCellValueKindOutput() {
         this.marshallAndCheck(
-            SpreadsheetCellRange.with(
+            SpreadsheetCellRange.EMPTY.setRange(
                 SpreadsheetSelection.parseCellRange("A1:C3")
             ).setCells(
                 Sets.of(
@@ -2419,7 +2382,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     @Test
     public void testMarshallWhenSpreadsheetCellValueKindValue() {
         this.marshallAndCheck(
-            SpreadsheetCellRange.with(
+            SpreadsheetCellRange.EMPTY.setRange(
                 SpreadsheetSelection.parseCellRange("A1:C3")
             ).setCells(
                 Sets.of(
@@ -2711,7 +2674,11 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
 
     @Override
     public SpreadsheetCellRange createObject() {
-        return SpreadsheetCellRange.with(RANGE)
-            .setCells(CELLS);
+        return new SpreadsheetCellRange(
+            RANGE,
+            SpreadsheetCellValueKind.CELL,
+            CELLS,
+            null
+        );
     }
 }
