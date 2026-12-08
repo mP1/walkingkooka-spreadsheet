@@ -82,12 +82,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public void checkMapValue(final Object value) {
+        public SpreadsheetCell checkMapValue(final Object value) {
             this.requireMapValue(
                 (v) -> v instanceof SpreadsheetCell,
                 value,
                 SpreadsheetCell.class
             );
+            return (SpreadsheetCell) value;
         }
 
         @Override
@@ -129,12 +130,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public void checkMapValue(final Object value) {
+        public Currency checkMapValue(final Object value) {
             this.requireMaybeNullableMapValue(
                 (v) -> v instanceof Currency,
                 value,
                 Currency.class
             );
+            return (Currency) value;
         }
 
         @Override
@@ -175,12 +177,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public void checkMapValue(final Object value) {
+        public CurrencyExchangeRaterSelector checkMapValue(final Object value) {
             this.requireMaybeNullableMapValue(
                 (v) -> v instanceof CurrencyExchangeRaterSelector,
                 value,
                 CurrencyExchangeRaterSelector.class
             );
+            return (CurrencyExchangeRaterSelector) value;
         }
 
         @Override
@@ -221,12 +224,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public void checkMapValue(final Object value) {
+        public DateTimeSymbols checkMapValue(final Object value) {
             this.requireMaybeNullableMapValue(
                 (v) -> v instanceof DateTimeSymbols,
                 value,
                 DateTimeSymbols.class
             );
+            return (DateTimeSymbols) value;
         }
 
         @Override
@@ -267,12 +271,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public void checkMapValue(final Object value) {
+        public DecimalNumberSymbols checkMapValue(final Object value) {
             this.requireMaybeNullableMapValue(
                 (v) -> v instanceof DecimalNumberSymbols,
                 value,
                 DecimalNumberSymbols.class
             );
+            return (DecimalNumberSymbols) value;
         }
 
         @Override
@@ -313,12 +318,14 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public void checkMapValue(final Object value) {
+        public SpreadsheetFormatterSelector checkMapValue(final Object value) {
             this.requireMaybeNullableMapValue(
                 (v) -> v instanceof SpreadsheetFormatterSelector,
                 value,
                 SpreadsheetFormatterSelector.class
             );
+
+            return (SpreadsheetFormatterSelector) value;
         }
 
         @Override
@@ -365,12 +372,17 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public void checkMapValue(final Object value) {
+        public SpreadsheetFormula checkMapValue(final Object value) {
             this.requireMaybeNullableMapValue(
                 (v) -> v instanceof SpreadsheetFormula,
                 value,
                 SpreadsheetFormula.class
             );
+            return null != value ?
+                SpreadsheetFormula.EMPTY.setText(
+                    ((SpreadsheetFormula) value).text()
+                ) :
+                null;
         }
 
         @Override
@@ -410,12 +422,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public void checkMapValue(final Object value) {
+        public Locale checkMapValue(final Object value) {
             this.requireMaybeNullableMapValue(
                 (v) -> v instanceof Locale,
                 value,
                 Locale.class
             );
+            return (Locale) value;
         }
 
         @Override
@@ -456,12 +469,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public void checkMapValue(final Object value) {
+        public TextNode checkMapValue(final Object value) {
             this.requireMaybeNullableMapValue(
                 (v) -> v instanceof TextNode,
                 value,
                 TextNode.class
             );
+            return (TextNode) value;
         }
 
         @Override
@@ -505,12 +519,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public void checkMapValue(final Object value) {
+        public SpreadsheetParserSelector checkMapValue(final Object value) {
             this.requireMaybeNullableMapValue(
                 (v) -> v instanceof SpreadsheetParserSelector,
                 value,
                 SpreadsheetParserSelector.class
             );
+            return (SpreadsheetParserSelector) value;
         }
 
         @Override
@@ -550,12 +565,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public void checkMapValue(final Object value) {
+        public TextStyle checkMapValue(final Object value) {
             this.requireMaybeNullableMapValue(
                 (v) -> v instanceof TextStyle,
                 value,
                 TextStyle.class
             );
+            return (TextStyle) value;
         }
 
         @Override
@@ -596,12 +612,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public void checkMapValue(final Object value) {
+        public ValidatorSelector checkMapValue(final Object value) {
             this.requireMaybeNullableMapValue(
                 (v) -> v instanceof ValidatorSelector,
                 value,
                 ValidatorSelector.class
             );
+            return (ValidatorSelector) value;
         }
 
         @Override
@@ -643,8 +660,9 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public void checkMapValue(final Object value) {
+        public Object checkMapValue(final Object value) {
             // any value can be null
+            return value;
         }
 
         @Override
@@ -688,12 +706,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public void checkMapValue(final Object value) {
+        public ValueType checkMapValue(final Object value) {
             this.requireMaybeNullableMapValue(
                 (v) -> v instanceof ValueType,
                 value,
                 ValueType.class
             );
+            return (ValueType) value;
         }
 
         @Override
@@ -786,9 +805,9 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     // checkValue.......................................................................................................
 
     /**
-     * Checks the nullability and type of the value is correct, throwing an exception on failures.
+     * Checks the nullability and type of the value is correct, throwing an exception on failures.}
      */
-    public abstract void checkMapValue(final Object value);
+    public abstract Object checkMapValue(final Object value);
 
     final void requireMaybeNullableMapValue(final Predicate<Object> predicate,
                                             final Object value,

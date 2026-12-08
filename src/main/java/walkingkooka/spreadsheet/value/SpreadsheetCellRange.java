@@ -226,12 +226,11 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
             final SpreadsheetCellReference cell = cellAndValue.getKey()
                 .toRelative();
 
-            final Object cellValue = cellAndValue.getValue();
-            kind.checkMapValue(cellValue);
-
             copy.put(
                 cell,
-                cellValue
+                kind.checkMapValue(
+                    cellAndValue.getValue()
+                )
             );
         }
 
