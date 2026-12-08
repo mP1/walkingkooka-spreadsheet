@@ -1002,6 +1002,30 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         return this;
     }
 
+    // marshall.........................................................................................................
+
+    public final JsonNode marshall(final SpreadsheetCellRange spreadsheetCellRange,
+                                   final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(spreadsheetCellRange, "spreadsheetCellRange");
+        Objects.requireNonNull(context, "context");
+
+        final SpreadsheetCellRange spreadsheetCellRange2 = spreadsheetCellRange.setSpreadsheetCellValueKind(this);
+
+        final JsonNode jsonNode;
+        if (CELL == this) {
+            jsonNode = context.marshall(
+                spreadsheetCellRange2.cells()
+            );
+        } else {
+            jsonNode = this.marshallMap(
+                spreadsheetCellRange2.value(),
+                context
+            );
+        }
+
+        return jsonNode;
+    }
+
     // unmarshall.......................................................................................................
 
     /**
