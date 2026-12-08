@@ -37,6 +37,7 @@ import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
 import walkingkooka.text.CaseKind;
 import walkingkooka.text.CharSequences;
 import walkingkooka.tree.json.JsonNode;
@@ -999,6 +1000,34 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     @Override
     public final SpreadsheetCellValueKind spreadsheetCellValueKind() {
         return this;
+    }
+
+    // unmarshall.......................................................................................................
+
+    /**
+     * Unmarshalls the given {@link JsonNode} returning a {@link SpreadsheetCellRange} with {@link SpreadsheetSelection#ALL_CELLS},
+     * and this {@link SpreadsheetCellValueKind}.
+     */
+    public final SpreadsheetCellRange unmarshall(final JsonNode jsonNode,
+                                                 final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        final SpreadsheetCellRange spreadsheetCellRange = SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(this);
+
+        return CELL == this ?
+            spreadsheetCellRange.setCells(
+                context.unmarshall(
+                    jsonNode,
+                    SpreadsheetCellSet.class
+                )
+            ) :
+            spreadsheetCellRange.setValue(
+                this.unmarshallMap(
+                    jsonNode,
+                    context
+                )
+            );
     }
 
     // marshallMap......................................................................................................

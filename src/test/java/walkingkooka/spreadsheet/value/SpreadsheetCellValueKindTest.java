@@ -2523,7 +2523,564 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
             () -> spreadsheetCellValueKind + " " + jsonNode
         );
     }
-    
+
+    // unmarshall.......................................................................................................
+
+    @Test
+    public void testUnmarshallWithNullJsonNodeFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> SpreadsheetCellValueKind.CELL.unmarshall(
+                null,
+                JSON_NODE_UNMARSHALL_CONTEXT
+            )
+        );
+    }
+
+    @Test
+    public void testUnmarshallWithNullContextFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> SpreadsheetCellValueKind.CELL.unmarshall(
+                JsonNode.nullNode(),
+                null
+            )
+        );
+    }
+
+    @Test
+    public void testUnmarshallCell() {
+        this.unmarshallAndCheck(
+            SpreadsheetCellValueKind.CELL,
+            "{\n" +
+                "  \"A1\": {\n" +
+                "    \"formula\": {\n" +
+                "      \"valueType\": \"Text\"\n" +
+                "    },\n" +
+                "    \"currency\": \"AUD\",\n" +
+                "    \"currencyExchangeRater\": \"test-currency-exchange-rater-111\",\n" +
+                "    \"dateTimeSymbols\": {\n" +
+                "      \"ampms\": [\n" +
+                "        \"am\",\n" +
+                "        \"pm\"\n" +
+                "      ],\n" +
+                "      \"monthNames\": [\n" +
+                "        \"January\",\n" +
+                "        \"February\",\n" +
+                "        \"March\",\n" +
+                "        \"April\",\n" +
+                "        \"May\",\n" +
+                "        \"June\",\n" +
+                "        \"July\",\n" +
+                "        \"August\",\n" +
+                "        \"September\",\n" +
+                "        \"October\",\n" +
+                "        \"November\",\n" +
+                "        \"December\"\n" +
+                "      ],\n" +
+                "      \"monthNameAbbreviations\": [\n" +
+                "        \"Jan.\",\n" +
+                "        \"Feb.\",\n" +
+                "        \"Mar.\",\n" +
+                "        \"Apr.\",\n" +
+                "        \"May\",\n" +
+                "        \"Jun.\",\n" +
+                "        \"Jul.\",\n" +
+                "        \"Aug.\",\n" +
+                "        \"Sep.\",\n" +
+                "        \"Oct.\",\n" +
+                "        \"Nov.\",\n" +
+                "        \"Dec.\"\n" +
+                "      ],\n" +
+                "      \"weekDayNames\": [\n" +
+                "        \"Sunday\",\n" +
+                "        \"Monday\",\n" +
+                "        \"Tuesday\",\n" +
+                "        \"Wednesday\",\n" +
+                "        \"Thursday\",\n" +
+                "        \"Friday\",\n" +
+                "        \"Saturday\"\n" +
+                "      ],\n" +
+                "      \"weekDayNameAbbreviations\": [\n" +
+                "        \"Sun.\",\n" +
+                "        \"Mon.\",\n" +
+                "        \"Tue.\",\n" +
+                "        \"Wed.\",\n" +
+                "        \"Thu.\",\n" +
+                "        \"Fri.\",\n" +
+                "        \"Sat.\"\n" +
+                "      ]\n" +
+                "    },\n" +
+                "    \"decimalNumberSymbols\": {\n" +
+                "      \"negativeSign\": \"-\",\n" +
+                "      \"positiveSign\": \"+\",\n" +
+                "      \"zeroDigit\": \"0\",\n" +
+                "      \"currencySymbol\": \"$\",\n" +
+                "      \"decimalSeparator\": \".\",\n" +
+                "      \"exponentSymbol\": \"e\",\n" +
+                "      \"groupSeparator\": \",\",\n" +
+                "      \"infinitySymbol\": \"∞\",\n" +
+                "      \"monetaryDecimalSeparator\": \".\",\n" +
+                "      \"nanSymbol\": \"NaN\",\n" +
+                "      \"percentSymbol\": \"%\",\n" +
+                "      \"permillSymbol\": \"‰\"\n" +
+                "    },\n" +
+                "    \"formatter\": \"formatter-selector-111\",\n" +
+                "    \"locale\": \"en-AU\",\n" +
+                "    \"output\": {\n" +
+                "      \"type\": \"text\",\n" +
+                "      \"value\": \"*output*\"\n" +
+                "    },\n" +
+                "    \"parser\": \"parser-selector-111\",\n" +
+                "    \"style\": \"color: black\",\n" +
+                "    \"validator\": \"absolute-url\"\n" +
+                "  },\n" +
+                "  \"B2\": {\n" +
+                "    \"formula\": {\n" +
+                "      \"valueType\": \"Number\"\n" +
+                "    },\n" +
+                "    \"currency\": \"NZD\",\n" +
+                "    \"currencyExchangeRater\": \"test-different-currency-exchange-rater-222\",\n" +
+                "    \"dateTimeSymbols\": {\n" +
+                "      \"ampms\": [\n" +
+                "        \"AM\",\n" +
+                "        \"PM\"\n" +
+                "      ],\n" +
+                "      \"monthNames\": [\n" +
+                "        \"January\",\n" +
+                "        \"February\",\n" +
+                "        \"March\",\n" +
+                "        \"April\",\n" +
+                "        \"May\",\n" +
+                "        \"June\",\n" +
+                "        \"July\",\n" +
+                "        \"August\",\n" +
+                "        \"September\",\n" +
+                "        \"October\",\n" +
+                "        \"November\",\n" +
+                "        \"December\"\n" +
+                "      ],\n" +
+                "      \"monthNameAbbreviations\": [\n" +
+                "        \"Jan\",\n" +
+                "        \"Feb\",\n" +
+                "        \"Mar\",\n" +
+                "        \"Apr\",\n" +
+                "        \"May\",\n" +
+                "        \"Jun\",\n" +
+                "        \"Jul\",\n" +
+                "        \"Aug\",\n" +
+                "        \"Sep\",\n" +
+                "        \"Oct\",\n" +
+                "        \"Nov\",\n" +
+                "        \"Dec\"\n" +
+                "      ],\n" +
+                "      \"weekDayNames\": [\n" +
+                "        \"Sunday\",\n" +
+                "        \"Monday\",\n" +
+                "        \"Tuesday\",\n" +
+                "        \"Wednesday\",\n" +
+                "        \"Thursday\",\n" +
+                "        \"Friday\",\n" +
+                "        \"Saturday\"\n" +
+                "      ],\n" +
+                "      \"weekDayNameAbbreviations\": [\n" +
+                "        \"Sun\",\n" +
+                "        \"Mon\",\n" +
+                "        \"Tue\",\n" +
+                "        \"Wed\",\n" +
+                "        \"Thu\",\n" +
+                "        \"Fri\",\n" +
+                "        \"Sat\"\n" +
+                "      ]\n" +
+                "    },\n" +
+                "    \"decimalNumberSymbols\": {\n" +
+                "      \"negativeSign\": \"-\",\n" +
+                "      \"positiveSign\": \"+\",\n" +
+                "      \"zeroDigit\": \"0\",\n" +
+                "      \"currencySymbol\": \"$\",\n" +
+                "      \"decimalSeparator\": \".\",\n" +
+                "      \"exponentSymbol\": \"E\",\n" +
+                "      \"groupSeparator\": \",\",\n" +
+                "      \"infinitySymbol\": \"∞\",\n" +
+                "      \"monetaryDecimalSeparator\": \".\",\n" +
+                "      \"nanSymbol\": \"NaN\",\n" +
+                "      \"percentSymbol\": \"%\",\n" +
+                "      \"permillSymbol\": \"‰\"\n" +
+                "    },\n" +
+                "    \"formatter\": \"different-formatter-selector-222\",\n" +
+                "    \"locale\": \"en-NZ\",\n" +
+                "    \"output\": {\n" +
+                "      \"type\": \"text\",\n" +
+                "      \"value\": \"*different-output*\"\n" +
+                "    },\n" +
+                "    \"parser\": \"different-parser-selector-222\",\n" +
+                "    \"style\": \"color: white\",\n" +
+                "    \"validator\": \"email-address\"\n" +
+                "  }\n" +
+                "}",
+            SpreadsheetCellRange.EMPTY.setCells(
+                Sets.of(
+                    SPREADSHEET_CELL,
+                    DIFFERENT_SPREADSHEET_CELL
+                )
+            )
+        );
+    }
+
+    private final static SpreadsheetCellReference B2 = SpreadsheetSelection.parseCell("B2");
+
+    @Test
+    public void testUnmarshallWhenSpreadsheetCellValueKindCurrency() {
+        this.unmarshallAndCheck(
+            SpreadsheetCellValueKind.CURRENCY,
+            "{\n" +
+                "  \"A1\": \"AUD\",\n" +
+                "  \"B2\": null\n" +
+                "}",
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY)
+                .setValue(
+                    Maps.of(
+                        SpreadsheetSelection.A1,
+                        CURRENCY,
+                        B2,
+                        null
+                    )
+                )
+        );
+    }
+
+    @Test
+    public void testUnmarshallWhenSpreadsheetCellValueKindCurrencyExchangeRater() {
+        this.unmarshallAndCheck(
+            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+            "{\n" +
+                "  \"A1\": \"test-currency-exchange-rater-111\",\n" +
+                "  \"B2\": null\n" +
+                "}",
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER)
+                .setValue(
+                    Maps.of(
+                        SpreadsheetSelection.A1,
+                        CURRENCY_EXCHANGE_RATER_SELECTOR,
+                        B2,
+                        null
+                    )
+                )
+        );
+    }
+
+    @Test
+    public void testUnmarshallWhenSpreadsheetCellValueKindDateTimeSymbols() {
+        this.unmarshallAndCheck(
+            SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
+            "{\n" +
+                "  \"A1\": {\n" +
+                "    \"ampms\": [\n" +
+                "      \"am\",\n" +
+                "      \"pm\"\n" +
+                "    ],\n" +
+                "    \"monthNames\": [\n" +
+                "      \"January\",\n" +
+                "      \"February\",\n" +
+                "      \"March\",\n" +
+                "      \"April\",\n" +
+                "      \"May\",\n" +
+                "      \"June\",\n" +
+                "      \"July\",\n" +
+                "      \"August\",\n" +
+                "      \"September\",\n" +
+                "      \"October\",\n" +
+                "      \"November\",\n" +
+                "      \"December\"\n" +
+                "    ],\n" +
+                "    \"monthNameAbbreviations\": [\n" +
+                "      \"Jan.\",\n" +
+                "      \"Feb.\",\n" +
+                "      \"Mar.\",\n" +
+                "      \"Apr.\",\n" +
+                "      \"May\",\n" +
+                "      \"Jun.\",\n" +
+                "      \"Jul.\",\n" +
+                "      \"Aug.\",\n" +
+                "      \"Sep.\",\n" +
+                "      \"Oct.\",\n" +
+                "      \"Nov.\",\n" +
+                "      \"Dec.\"\n" +
+                "    ],\n" +
+                "    \"weekDayNames\": [\n" +
+                "      \"Sunday\",\n" +
+                "      \"Monday\",\n" +
+                "      \"Tuesday\",\n" +
+                "      \"Wednesday\",\n" +
+                "      \"Thursday\",\n" +
+                "      \"Friday\",\n" +
+                "      \"Saturday\"\n" +
+                "    ],\n" +
+                "    \"weekDayNameAbbreviations\": [\n" +
+                "      \"Sun.\",\n" +
+                "      \"Mon.\",\n" +
+                "      \"Tue.\",\n" +
+                "      \"Wed.\",\n" +
+                "      \"Thu.\",\n" +
+                "      \"Fri.\",\n" +
+                "      \"Sat.\"\n" +
+                "    ]\n" +
+                "  },\n" +
+                "  \"B2\": null\n" +
+                "}",
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.DATE_TIME_SYMBOLS)
+                .setValue(
+                    Maps.of(
+                        SpreadsheetSelection.A1,
+                        DATE_TIME_SYMBOLS,
+                        B2,
+                        null
+                    )
+                )
+        );
+    }
+
+    @Test
+    public void testUnmarshallWhenSpreadsheetCellValueKindDecimalNumberSymbols() {
+        this.unmarshallAndCheck(
+            SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
+            "{\n" +
+                "  \"A1\": {\n" +
+                "    \"negativeSign\": \"-\",\n" +
+                "    \"positiveSign\": \"+\",\n" +
+                "    \"zeroDigit\": \"0\",\n" +
+                "    \"currencySymbol\": \"$\",\n" +
+                "    \"decimalSeparator\": \".\",\n" +
+                "    \"exponentSymbol\": \"e\",\n" +
+                "    \"groupSeparator\": \",\",\n" +
+                "    \"infinitySymbol\": \"∞\",\n" +
+                "    \"monetaryDecimalSeparator\": \".\",\n" +
+                "    \"nanSymbol\": \"NaN\",\n" +
+                "    \"percentSymbol\": \"%\",\n" +
+                "    \"permillSymbol\": \"‰\"\n" +
+                "  },\n" +
+                "  \"B2\": null\n" +
+                "}",
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS)
+                .setValue(
+                    Maps.of(
+                        SpreadsheetSelection.A1,
+                        DECIMAL_NUMBER_SYMBOLS,
+                        B2,
+                        null
+                    )
+                )
+        );
+    }
+
+    @Test
+    public void testUnmarshallWhenSpreadsheetCellValueKindFormatter() {
+        this.unmarshallAndCheck(
+            SpreadsheetCellValueKind.FORMATTER,
+            "{\n" +
+                "  \"A1\": \"formatter-selector-111\",\n" +
+                "  \"B2\": null\n" +
+                "}",
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMATTER)
+                .setValue(
+                    Maps.of(
+                        SpreadsheetSelection.A1,
+                        FORMATTER_SELECTOR,
+                        B2,
+                        null
+                    )
+                )
+        );
+    }
+
+    @Test
+    public void testUnmarshallWhenSpreadsheetCellValueKindFormula() {
+        this.unmarshallAndCheck(
+            SpreadsheetCellValueKind.FORMULA,
+            "{\n" +
+                "  \"A1\": \"=1+2\",\n" +
+                "  \"B2\": null\n" +
+                "}",
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMULA)
+                .setValue(
+                    Maps.of(
+                        SpreadsheetSelection.A1,
+                        SpreadsheetFormula.EMPTY.setText("=1+2"),
+                        B2,
+                        null
+                    )
+                )
+        );
+    }
+
+    @Test
+    public void testUnmarshallWhenSpreadsheetCellValueKindLocale() {
+        this.unmarshallAndCheck(
+            SpreadsheetCellValueKind.LOCALE,
+            "{\n" +
+                "  \"A1\": \"en-AU\",\n" +
+                "  \"B2\": null\n" +
+                "}",
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.LOCALE)
+                .setValue(
+                    Maps.of(
+                        SpreadsheetSelection.A1,
+                        LOCALE,
+                        B2,
+                        null
+                    )
+                )
+        );
+    }
+
+    @Test
+    public void testUnmarshallWhenSpreadsheetCellValueKindOutput() {
+        this.unmarshallAndCheck(
+            SpreadsheetCellValueKind.OUTPUT,
+            "{\n" +
+                "  \"A1\": {\n" +
+                "    \"type\": \"text\",\n" +
+                "    \"value\": \"Hello\"\n" +
+                "  },\n" +
+                "  \"B2\": null\n" +
+                "}",
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.OUTPUT)
+                .setValue(
+                    Maps.of(
+                        SpreadsheetSelection.A1,
+                        TextNode.text("Hello"),
+                        B2,
+                        null
+                    )
+                )
+        );
+    }
+
+    @Test
+    public void testUnmarshallWhenSpreadsheetCellValueKindParser() {
+        this.unmarshallAndCheck(
+            SpreadsheetCellValueKind.PARSER,
+            "{\n" +
+                "  \"A1\": \"parser-selector-111\",\n" +
+                "  \"B2\": null\n" +
+                "}",
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.PARSER)
+                .setValue(
+                    Maps.of(
+                        SpreadsheetSelection.A1,
+                        PARSER_SELECTOR,
+                        B2,
+                        null
+                    )
+                )
+        );
+    }
+
+    @Test
+    public void testUnmarshallWhenSpreadsheetCellValueKindStyle() {
+        this.unmarshallAndCheck(
+            SpreadsheetCellValueKind.STYLE,
+            "{\n" +
+                "  \"A1\": \"color: black\",\n" +
+                "  \"B2\": null\n" +
+                "}",
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.STYLE)
+                .setValue(
+                    Maps.of(
+                        SpreadsheetSelection.A1,
+                        TEXT_STYLE,
+                        B2,
+                        null
+                    )
+                )
+        );
+    }
+
+    @Test
+    public void testUnmarshallWhenSpreadsheetCellValueKindValidator() {
+        this.unmarshallAndCheck(
+            SpreadsheetCellValueKind.VALIDATOR,
+            "{\n" +
+                "  \"A1\": \"absolute-url\",\n" +
+                "  \"B2\": null\n" +
+                "}",
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALIDATOR)
+                .setValue(
+                    Maps.of(
+                        SpreadsheetSelection.A1,
+                        VALIDATOR_SELECTOR,
+                        B2,
+                        null
+                    )
+                )
+        );
+    }
+
+    @Test
+    public void testUnmarshallWhenSpreadsheetCellValueKindValue() {
+        this.unmarshallAndCheck(
+            SpreadsheetCellValueKind.VALUE,
+            "{\n" +
+                "  \"A1\": {\n" +
+                "    \"type\": \"expression-number\",\n" +
+                "    \"value\": \"123.5\"\n" +
+                "  },\n" +
+                "  \"B2\": null\n" +
+                "}",
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE)
+                .setValue(
+                    Maps.of(
+                        SpreadsheetSelection.A1,
+                        EXPRESSION_NUMBER_KIND.create(123.5),
+                        B2,
+                        null
+                    )
+                )
+        );
+    }
+
+    @Test
+    public void testUnmarshallWhenSpreadsheetCellValueKindValueType() {
+        this.unmarshallAndCheck(
+            SpreadsheetCellValueKind.VALUE_TYPE,
+            "{\n" +
+                "  \"A1\": \"Text\",\n" +
+                "  \"B2\": null\n" +
+                "}",
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE_TYPE)
+                .setValue(
+                    Maps.of(
+                        SpreadsheetSelection.A1,
+                        VALUE_TYPE,
+                        B2,
+                        null
+                    )
+                )
+        );
+    }
+
+    private void unmarshallAndCheck(final SpreadsheetCellValueKind kind,
+                                    final String json,
+                                    final SpreadsheetCellRange expected) {
+        this.unmarshallAndCheck(
+            kind,
+            JsonNode.parse(json),
+            expected
+        );
+    }
+
+    private void unmarshallAndCheck(final SpreadsheetCellValueKind kind,
+                                    final JsonNode jsonNode,
+                                    final SpreadsheetCellRange expected) {
+        this.checkEquals(
+            expected,
+            kind.unmarshall(
+                jsonNode,
+                JSON_NODE_UNMARSHALL_CONTEXT
+            )
+        );
+    }
+
     // class............................................................................................................
 
     @Override
