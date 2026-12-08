@@ -70,17 +70,6 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
         null // values
     );
 
-    public static SpreadsheetCellRange with(final SpreadsheetCellRangeReference range) {
-        Objects.requireNonNull(range, "range");
-
-        return new SpreadsheetCellRange(
-            range,
-            SpreadsheetCellValueKind.CELL,
-            SpreadsheetCellSet.EMPTY,
-            Maps.empty() // value
-        );
-    }
-
     // @VisibleForTesting
     SpreadsheetCellRange(final SpreadsheetCellRangeReference range,
                          final SpreadsheetCellValueKind spreadsheetCellValueKind,

@@ -65,7 +65,7 @@ public final class SpreadsheetExporterCollectionTest implements SpreadsheetExpor
         );
     }
 
-    private final static SpreadsheetCellRange CELL_RANGE = SpreadsheetCellRange.with(
+    private final static SpreadsheetCellRange CELL_RANGE = SpreadsheetCellRange.EMPTY.setRange(
         SpreadsheetSelection.parseCellRange("A1:C3")
     );
 

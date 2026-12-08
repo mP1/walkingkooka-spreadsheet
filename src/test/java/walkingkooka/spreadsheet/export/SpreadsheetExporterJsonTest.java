@@ -73,7 +73,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     @Test
     public void testExportWithCells() {
         this.exportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+            SpreadsheetCellRange.EMPTY
                 .setCells(
                     Sets.of(
                         CELL_A1,
@@ -177,7 +177,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     @Test
     public void testExportWithFormula() {
         this.exportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+            SpreadsheetCellRange.EMPTY
                 .setCells(
                     Sets.of(
                         CELL_A1.setFormatter(OPTIONAL_FORMATTER_SELECTOR),
@@ -197,7 +197,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     @Test
     public void testExportWithCurrency() {
         this.exportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+            SpreadsheetCellRange.EMPTY
                     .setCells(
                 Sets.of(
                     CELL_A1.setCurrency(OPTIONAL_CURRENCY),
@@ -217,7 +217,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     @Test
     public void testExportWithCurrencyExchangeRaterSelector() {
         this.exportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+            SpreadsheetCellRange.EMPTY
                 .setCells(
                     Sets.of(
                         CELL_A1.setCurrencyExchangeRater(OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR),
@@ -237,7 +237,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     @Test
     public void testExportWithDateTimeSymbols() {
         this.exportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+            SpreadsheetCellRange.EMPTY
                 .setCells(
                     Sets.of(
                         CELL_A1.setDateTimeSymbols(OPTIONAL_DATE_TIME_SYMBOLS),
@@ -308,7 +308,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     @Test
     public void testExportWithDecimalNumberSymbols() {
         this.exportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+            SpreadsheetCellRange.EMPTY
                 .setCells(
                     Sets.of(
                         CELL_A1.setDecimalNumberSymbols(OPTIONAL_DECIMAL_NUMBER_SYMBOLS),
@@ -341,7 +341,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     @Test
     public void testExportWithFormatter() {
         this.exportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+            SpreadsheetCellRange.EMPTY
                 .setCells(
                     Sets.of(
                         CELL_A1.setFormatter(OPTIONAL_FORMATTER_SELECTOR),
@@ -361,7 +361,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     @Test
     public void testExportWithLocale() {
         this.exportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+            SpreadsheetCellRange.EMPTY
                 .setCells(
                     Sets.of(
                         CELL_A1.setLocale(OPTIONAL_LOCALE),
@@ -381,7 +381,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     @Test
     public void testExportWithOutput() {
         this.exportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+            SpreadsheetCellRange.EMPTY
                 .setCells(
                     Sets.of(
                         CELL_A1.setOutput(OUTPUT),
@@ -404,7 +404,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     @Test
     public void testExportWithParser() {
         this.exportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+            SpreadsheetCellRange.EMPTY
                 .setCells(
                     Sets.of(
                         CELL_A1.setParser(OPTIONAL_PARSER_SELECTOR),
@@ -424,7 +424,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     @Test
     public void testExportWithStyle() {
         this.exportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+            SpreadsheetCellRange.EMPTY
                 .setCells(
                     Sets.of(
                         CELL_A1.setStyle(TEXT_STYLE),
@@ -444,7 +444,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     @Test
     public void testExportWithValidator() {
         this.exportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+            SpreadsheetCellRange.EMPTY
                 .setCells(
                     Sets.of(
                         CELL_A1.setValidator(OPTIONAL_VALIDATOR_SELECTOR),
@@ -464,7 +464,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     @Test
     public void testExportWithValue() {
         this.exportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+            SpreadsheetCellRange.EMPTY
                 .setCells(
                     Sets.of(
                         CELL_A1.setFormula(
@@ -490,7 +490,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     @Test
     public void testExportWithMissingValue() {
         this.exportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+            SpreadsheetCellRange.EMPTY
                 .setCells(
                     Sets.of(
                         CELL_A1,
@@ -510,7 +510,7 @@ public final class SpreadsheetExporterJsonTest implements SpreadsheetExporterTes
     @Test
     public void testExportWithValueType() {
         this.exportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+            SpreadsheetCellRange.EMPTY
                 .setCells(
                     Sets.of(
                         SpreadsheetSelection.A1.setFormula(

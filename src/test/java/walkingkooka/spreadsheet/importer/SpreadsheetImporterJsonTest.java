@@ -259,7 +259,7 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
     private void doImportAndCheck(final SpreadsheetCellValueKind valueKind,
                                   final SpreadsheetImporterCellValue... values) {
         this.doImportAndCheck(
-            SpreadsheetCellRange.with(SpreadsheetSelection.ALL_CELLS)
+            SpreadsheetCellRange.EMPTY
                 .setCells(
                     Sets.of(
                         SPREADSHEET_CELL,
