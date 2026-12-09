@@ -1056,6 +1056,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     // marshall.........................................................................................................
 
+    /**
+     * Returns a {@link JsonObject} with the values belonging to this {@link SpreadsheetCellValueKind}.
+     * <pre>
+     * {
+     *   "A1": "test-currency-exchange-rater-111",
+     *   "B2": null
+     * }
+     * </pre>
+     */
     public final JsonNode marshall(final SpreadsheetCellRange spreadsheetCellRange,
                                    final JsonNodeMarshallContext context) {
         Objects.requireNonNull(spreadsheetCellRange, "spreadsheetCellRange");
