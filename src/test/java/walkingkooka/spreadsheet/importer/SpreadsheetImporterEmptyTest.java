@@ -25,7 +25,7 @@ import walkingkooka.reflect.PackagePrivateClassTesting;
 
 import java.util.Optional;
 
-public final class SpreadsheetImporterEmptyTest implements SpreadsheetImporterTesting<SpreadsheetImporterEmpty>,
+public final class SpreadsheetImporterEmptyTest implements SpreadsheetImporterTesting2<SpreadsheetImporterEmpty>,
     PackagePrivateClassTesting<SpreadsheetImporterEmpty>,
     ToStringTesting {
 

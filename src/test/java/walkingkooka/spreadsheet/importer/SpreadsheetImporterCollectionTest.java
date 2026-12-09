@@ -34,7 +34,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class SpreadsheetImporterCollectionTest implements SpreadsheetImporterTesting<SpreadsheetImporterCollection>,
+public final class SpreadsheetImporterCollectionTest implements SpreadsheetImporterTesting2<SpreadsheetImporterCollection>,
     HashCodeEqualsDefinedTesting2<SpreadsheetImporterCollection>,
     PackagePrivateClassTesting<SpreadsheetImporterCollection>,
     ToStringTesting {
