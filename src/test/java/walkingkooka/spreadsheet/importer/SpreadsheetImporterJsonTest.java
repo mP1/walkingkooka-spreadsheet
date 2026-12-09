@@ -38,7 +38,7 @@ import walkingkooka.tree.text.TextStyle;
 
 import java.util.Optional;
 
-public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTesting<SpreadsheetImporterJson>,
+public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTesting2<SpreadsheetImporterJson>,
     HasSpreadsheetMetadataTesting,
     ToStringTesting,
     PackagePrivateClassTesting<SpreadsheetImporterJson> {

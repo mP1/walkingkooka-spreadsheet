@@ -17,62 +17,15 @@
 
 package walkingkooka.spreadsheet.importer;
 
-import org.junit.jupiter.api.Test;
 import walkingkooka.net.WebEntity;
 import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 import walkingkooka.text.printer.TreePrintableTesting;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public interface SpreadsheetImporterTesting<I extends SpreadsheetImporter> extends TreePrintableTesting {
+public interface SpreadsheetImporterTesting extends TreePrintableTesting {
 
-    // canImport........................................................................................................
-
-    @Test
-    default void testCanImportWithNullCellsFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> this.createSpreadsheetImporter()
-                .canImport(
-                    null,
-                    this.createContext()
-                )
-        );
-    }
-
-    @Test
-    default void testCanImportWithNullContextFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> this.createSpreadsheetImporter()
-                .canImport(
-                    WebEntity.empty(),
-                    null
-                )
-        );
-    }
-
-    default void canImportAndCheck(final WebEntity cells,
-                                   final boolean expected) {
-        this.canImportAndCheck(
-            cells,
-            this.createContext(),
-            expected
-        );
-    }
-
-    default void canImportAndCheck(final WebEntity cells,
-                                   final SpreadsheetImporterContext context,
-                                   final boolean expected) {
-        this.canImportAndCheck(
-            this.createSpreadsheetImporter(),
-            cells,
-            context,
-            expected
-        );
-    }
-
-    default void canImportAndCheck(final I importer,
+    default void canImportAndCheck(final SpreadsheetImporter importer,
                                    final WebEntity cells,
                                    final SpreadsheetImporterContext context,
                                    final boolean expected) {
@@ -87,38 +40,7 @@ public interface SpreadsheetImporterTesting<I extends SpreadsheetImporter> exten
 
     // doImportAndCheck.................................................................................................
 
-    default void doImportAndCheck(final WebEntity cells,
-                                  final SpreadsheetCellRange expected) {
-        this.doImportAndCheck(
-            cells,
-            this.createContext(),
-            expected
-        );
-    }
-
-    default void doImportAndCheck(final WebEntity cells,
-                                  final SpreadsheetImporterContext context,
-                                  final SpreadsheetCellRange expected) {
-        this.doImportAndCheck(
-            this.createSpreadsheetImporter(),
-            cells,
-            context,
-            expected
-        );
-    }
-
-    default void doImportAndCheck(final I importer,
-                                  final WebEntity cells,
-                                  final SpreadsheetCellRange expected) {
-        this.doImportAndCheck(
-            importer,
-            cells,
-            this.createContext(),
-            expected
-        );
-    }
-
-    default void doImportAndCheck(final I importer,
+    default void doImportAndCheck(final SpreadsheetImporter importer,
                                   final WebEntity cells,
                                   final SpreadsheetImporterContext context,
                                   final SpreadsheetCellRange expected) {
@@ -140,38 +62,7 @@ public interface SpreadsheetImporterTesting<I extends SpreadsheetImporter> exten
 
     // doImportFails....................................................................................................
 
-    default void doImportFails(final WebEntity cells,
-                               final RuntimeException expected) {
-        this.doImportFails(
-            cells,
-            this.createContext(),
-            expected
-        );
-    }
-
-    default void doImportFails(final I importer,
-                               final WebEntity cells,
-                               final RuntimeException expected) {
-        this.doImportFails(
-            importer,
-            cells,
-            this.createContext(),
-            expected
-        );
-    }
-
-    default void doImportFails(final WebEntity cells,
-                               final SpreadsheetImporterContext context,
-                               final RuntimeException expected) {
-        this.doImportFails(
-            this.createSpreadsheetImporter(),
-            cells,
-            context,
-            expected
-        );
-    }
-
-    default void doImportFails(final I importer,
+    default void doImportFails(final SpreadsheetImporter importer,
                                final WebEntity cells,
                                final SpreadsheetImporterContext context,
                                final RuntimeException expected) {
@@ -188,8 +79,4 @@ public interface SpreadsheetImporterTesting<I extends SpreadsheetImporter> exten
             "message"
         );
     }
-
-    I createSpreadsheetImporter();
-
-    SpreadsheetImporterContext createContext();
 }
