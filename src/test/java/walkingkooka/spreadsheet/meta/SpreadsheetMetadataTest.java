@@ -52,6 +52,7 @@ import walkingkooka.plugin.ProviderContexts;
 import walkingkooka.props.HasPropertiesTesting;
 import walkingkooka.props.Properties;
 import walkingkooka.reflect.PublicClassTesting;
+import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.spreadsheet.color.SpreadsheetColors;
 import walkingkooka.spreadsheet.compare.provider.SpreadsheetComparatorAliasSet;
 import walkingkooka.spreadsheet.compare.provider.SpreadsheetComparatorProviders;
@@ -153,6 +154,7 @@ public final class SpreadsheetMetadataTest implements BinaryTextContextTesting,
     MediaTypeDetectorTesting,
     PatchableTesting<SpreadsheetMetadata>,
     SpreadsheetEnvironmentContextTesting,
+    ThrowableTesting,
     ToStringTesting,
     TreePrintableTesting {
 
@@ -680,17 +682,16 @@ public final class SpreadsheetMetadataTest implements BinaryTextContextTesting,
 
     @Test
     public void testConverterWithMissingPropertyFails() {
-        final IllegalStateException thrown = assertThrows(
-            IllegalStateException.class,
-            () -> SpreadsheetMetadata.EMPTY.converter(
-                SpreadsheetMetadataPropertyName.FORMULA_CONVERTER,
-                CONVERTER_PROVIDER,
-                PROVIDER_CONTEXT
-            )
-        );
-        this.checkEquals(
-            "Metadata missing: formulaConverter",
-            thrown.getMessage()
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalStateException.class,
+                () -> SpreadsheetMetadata.EMPTY.converter(
+                    SpreadsheetMetadataPropertyName.FORMULA_CONVERTER,
+                    CONVERTER_PROVIDER,
+                    PROVIDER_CONTEXT
+                )
+            ),
+            "Metadata missing: formulaConverter"
         );
     }
 
@@ -799,17 +800,16 @@ public final class SpreadsheetMetadataTest implements BinaryTextContextTesting,
 
     @Test
     public void testDateTimeConverterWithMissingPropertyFails() {
-        final IllegalStateException thrown = assertThrows(
-            IllegalStateException.class,
-            () -> SpreadsheetMetadata.EMPTY.dateTimeConverter(
-                SpreadsheetFormatterProviders.fake(),
-                SpreadsheetParserProviders.fake(),
-                PROVIDER_CONTEXT
-            )
-        );
-        this.checkEquals(
-            "Metadata missing: dateFormatter, dateParser, dateTimeFormatter, dateTimeParser, timeFormatter, timeParser",
-            thrown.getMessage()
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalStateException.class,
+                () -> SpreadsheetMetadata.EMPTY.dateTimeConverter(
+                    SpreadsheetFormatterProviders.fake(),
+                    SpreadsheetParserProviders.fake(),
+                    PROVIDER_CONTEXT
+                )
+            ),
+            "Metadata missing: dateFormatter, dateParser, dateTimeFormatter, dateTimeParser, timeFormatter, timeParser"
         );
     }
 
@@ -857,17 +857,15 @@ public final class SpreadsheetMetadataTest implements BinaryTextContextTesting,
 
     @Test
     public void testExpressionFunctionProviderMissingRequiredPropertiesFails() {
-        final IllegalStateException thrown = assertThrows(
-            IllegalStateException.class,
-            () -> SpreadsheetMetadata.EMPTY.expressionFunctionProvider(
-                SpreadsheetMetadataPropertyName.FORMULA_FUNCTIONS,
-                ExpressionFunctionProviders.fake()
-            )
-        );
-        this.checkEquals(
-            "Metadata missing: formulaFunctions",
-            thrown.getMessage(),
-            "message"
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalStateException.class,
+                () -> SpreadsheetMetadata.EMPTY.expressionFunctionProvider(
+                    SpreadsheetMetadataPropertyName.FORMULA_FUNCTIONS,
+                    ExpressionFunctionProviders.fake()
+                )
+            ),
+            "Metadata missing: formulaFunctions"
         );
     }
 
@@ -1065,26 +1063,23 @@ public final class SpreadsheetMetadataTest implements BinaryTextContextTesting,
 
     @Test
     public void testSpreadsheetConverterContextWithMissingRequiredPropertiesFails() {
-        final IllegalStateException thrown = assertThrows(
-            IllegalStateException.class,
-            () -> SpreadsheetMetadata.EMPTY.spreadsheetConverterContext(
-                SpreadsheetMetadata.NO_VALIDATION_REFERENCE,
-                SpreadsheetMetadataPropertyName.QUERY_CONVERTER,
-                LABEL_NAME_RESOLVER,
-                MEDIA_TYPE_DETECTOR,
-                MULTIPLIER,
-                SPREADSHEET_METADATA_LOADER,
-                CONVERTER_PROVIDER,
-                CURRENCY_LOCALE_CONTEXT,
-                SPREADSHEET_ENVIRONMENT_CONTEXT,
-                PROVIDER_CONTEXT
-            )
-        );
-
-        this.checkEquals(
-            "Metadata missing: dateOffset, decimalNumberDigitCount, defaultYear, expressionNumberKind, locale, precision, queryConverter, roundingMode, twoDigitYear, valueSeparator",
-            thrown.getMessage(),
-            "message"
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalStateException.class,
+                () -> SpreadsheetMetadata.EMPTY.spreadsheetConverterContext(
+                    SpreadsheetMetadata.NO_VALIDATION_REFERENCE,
+                    SpreadsheetMetadataPropertyName.QUERY_CONVERTER,
+                    LABEL_NAME_RESOLVER,
+                    MEDIA_TYPE_DETECTOR,
+                    MULTIPLIER,
+                    SPREADSHEET_METADATA_LOADER,
+                    CONVERTER_PROVIDER,
+                    CURRENCY_LOCALE_CONTEXT,
+                    SPREADSHEET_ENVIRONMENT_CONTEXT,
+                    PROVIDER_CONTEXT
+                )
+            ),
+            "Metadata missing: dateOffset, decimalNumberDigitCount, defaultYear, expressionNumberKind, locale, precision, queryConverter, roundingMode, twoDigitYear, valueSeparator"
         );
     }
 
@@ -1184,16 +1179,14 @@ public final class SpreadsheetMetadataTest implements BinaryTextContextTesting,
 
     @Test
     public void testSpreadsheetProviderWithMissingRequiredPropertiesFails() {
-        final IllegalStateException thrown = assertThrows(
-            IllegalStateException.class,
-            () -> SpreadsheetMetadata.EMPTY.spreadsheetProvider(
-                spreadsheetProvider()
-            )
-        );
-
-        this.checkEquals(
-            "Metadata missing: comparators, converters, exporters, formatters, formHandlers, functions, importers, parsers, validators",
-            thrown.getMessage()
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalStateException.class,
+                () -> SpreadsheetMetadata.EMPTY.spreadsheetProvider(
+                    spreadsheetProvider()
+                )
+            ),
+            "Metadata missing: comparators, converters, exporters, formatters, formHandlers, functions, importers, parsers, validators"
         );
     }
 
@@ -1363,16 +1356,15 @@ public final class SpreadsheetMetadataTest implements BinaryTextContextTesting,
 
     @Test
     public void testPatchEmptyObjectFails() {
-        final IllegalArgumentException thrown = assertThrows(
-            IllegalArgumentException.class,
-            () -> SpreadsheetMetadata.EMPTY.patch(
-                JsonNode.object(),
-                JsonNodeUnmarshallContexts.fake()
-            )
-        );
-        this.checkEquals(
-            "Empty patch",
-            thrown.getMessage()
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> SpreadsheetMetadata.EMPTY.patch(
+                    JsonNode.object(),
+                    JsonNodeUnmarshallContexts.fake()
+                )
+            ),
+            "Empty patch"
         );
     }
 
