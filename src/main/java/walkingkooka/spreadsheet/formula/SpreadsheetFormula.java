@@ -528,7 +528,8 @@ public final class SpreadsheetFormula implements CanBeEmpty,
     // clear ...........................................................................................................
 
     /**
-     * Clears any parsed {@link #expression()}, {@link #value()}  and {@link #error()}, but any {@link #text()}.
+     * Clears any parsed {@link #expression()}, {@link #value()}  and {@link #error()}, leaving only {@link #text()} and
+     * {@link #token()} and {@link #valueType()}.
      */
     public SpreadsheetFormula clear() {
         final String text = this.text;
