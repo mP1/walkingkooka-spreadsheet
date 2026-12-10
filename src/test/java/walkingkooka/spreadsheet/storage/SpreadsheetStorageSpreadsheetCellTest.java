@@ -18,10 +18,13 @@
 package walkingkooka.spreadsheet.storage;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.Cast;
 import walkingkooka.InvalidCharacterException;
+import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.set.Sets;
 import walkingkooka.convert.Converters;
 import walkingkooka.environment.AuditInfo;
+import walkingkooka.net.header.MediaType;
 import walkingkooka.plugin.ProviderContext;
 import walkingkooka.plugin.ProviderContexts;
 import walkingkooka.spreadsheet.SpreadsheetContext;
@@ -37,9 +40,11 @@ import walkingkooka.spreadsheet.export.provider.SpreadsheetExporterAliasSet;
 import walkingkooka.spreadsheet.export.provider.SpreadsheetExporterProviders;
 import walkingkooka.spreadsheet.expression.SpreadsheetExpressionFunctions;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterAliasSet;
+import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterProvider;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterProviders;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
+import walkingkooka.spreadsheet.formula.parser.SpreadsheetFormulaParserToken;
 import walkingkooka.spreadsheet.importer.provider.SpreadsheetImporterAliasSet;
 import walkingkooka.spreadsheet.importer.provider.SpreadsheetImporterProviders;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
@@ -50,13 +55,13 @@ import walkingkooka.spreadsheet.meta.store.SpreadsheetMetadataStores;
 import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserAliasSet;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserProviders;
+import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.provider.SpreadsheetProviders;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.store.SpreadsheetCellStore;
 import walkingkooka.spreadsheet.store.repo.SpreadsheetStoreRepositories;
 import walkingkooka.spreadsheet.value.HasSpreadsheetCellTesting;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
-import walkingkooka.spreadsheet.value.SpreadsheetErrorKind;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
 import walkingkooka.storage.InvalidStoragePathException;
 import walkingkooka.storage.StorageEnvironmentContext;
@@ -64,6 +69,7 @@ import walkingkooka.storage.StoragePath;
 import walkingkooka.storage.StorageValue;
 import walkingkooka.storage.StorageValueInfo;
 import walkingkooka.storage.StorageWatcher;
+import walkingkooka.tree.expression.Expression;
 import walkingkooka.tree.expression.function.provider.ExpressionFunctionProviders;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
@@ -71,8 +77,10 @@ import walkingkooka.validation.form.provider.FormHandlerAliasSet;
 import walkingkooka.validation.form.provider.FormHandlerProviders;
 import walkingkooka.validation.provider.ValidatorAliasSet;
 import walkingkooka.validation.provider.ValidatorProviders;
+import walkingkooka.validation.provider.ValidatorSelector;
 
 import java.time.LocalDateTime;
+import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -82,21 +90,51 @@ public final class SpreadsheetStorageSpreadsheetCellTest extends SpreadsheetStor
 
     private final static StoragePath STORAGE_PATH = StoragePath.parse("/A1");
 
-    private final static SpreadsheetCell SAVED_CELL = SPREADSHEET_CELL.setFormula(
-        SPREADSHEET_CELL.formula()
-            .setError(
-                Optional.of(
-                    SpreadsheetErrorKind.FORMATTING.setMessageAndValue(
-                        "Unknown formatter formatter-selector-111",
-                        FORMATTER_SELECTOR
-                    )
+    private final static Number VALUE = 123;
+
+    private final static Optional<Object> OPTIONAL_VALUE = Optional.of(VALUE);
+
+    private final static SpreadsheetFormula SPREADSHEET_FORMULA = SpreadsheetFormula.EMPTY.setText("123")
+        .setValueType(OPTIONAL_VALUE_TYPE)
+        .setValue(OPTIONAL_VALUE);
+
+    private final static SpreadsheetFormatterSelector FORMATTER_SELECTOR = SpreadsheetFormatterSelector.parse("text @");
+
+    private final static SpreadsheetParserSelector PARSER_SELECTOR = SpreadsheetParserSelector.parse("number ###");
+
+    private final static ValidatorSelector VALIDATOR_SELECTOR = ValidatorSelector.parse("non-null");
+
+    private final static SpreadsheetCell UNSAVED_CELL = SPREADSHEET_CELL.setFormula(SPREADSHEET_FORMULA)
+        .setFormatter(
+            Optional.of(FORMATTER_SELECTOR)
+        ).setParser(
+            Optional.of(PARSER_SELECTOR)
+        ).setValidator(
+            Optional.of(VALIDATOR_SELECTOR)
+        );
+
+    private final static TextNode OUTPUT = TextNode.text("123")
+        .setTextStyle(TEXT_STYLE);
+
+    private final static Optional<TextNode> OPTIONAL_OUTPUT = Optional.of(OUTPUT);
+
+    private final static SpreadsheetCell SAVED_CELL = UNSAVED_CELL.setFormula(SPREADSHEET_FORMULA.setToken(
+            Optional.of(
+                SpreadsheetFormulaParserToken.number(
+                    Lists.of(
+                        SpreadsheetFormulaParserToken.digits("123", "123")
+                    ),
+                    "123"
                 )
             )
-    ).setOutput(
-        Optional.of(
-            TextNode.text("#ERROR")
+        ).setExpression(
+            Optional.of(
+                Expression.value(EXPRESSION_NUMBER_KIND.create(VALUE))
+            )
+        ).setValue(
+            Optional.of("123")
         )
-    );
+    ).setOutput(OPTIONAL_OUTPUT);
 
     @Test
     public void testCanWriteRootPath() {
@@ -167,50 +205,182 @@ public final class SpreadsheetStorageSpreadsheetCellTest extends SpreadsheetStor
 
     @Test
     public void testLoadCell() {
-        final SpreadsheetContext spreadsheetContext = this.createSpreadsheetContext();
-
-        SpreadsheetEngines.basic()
-            .saveCell(
-                SPREADSHEET_CELL,
-                spreadsheetContext.spreadsheetEngineContext()
-            );
-
-        final SpreadsheetStorageContext storageContext = this.createContext(spreadsheetContext);
-
-        final StoragePath path = STORAGE_PATH;
-
-        this.loadAndCheck(
-            this.createStorage(),
-            path,
-            storageContext,
-            StorageValue.with(path)
-                .setValue(
-                    Optional.of(
-                        SpreadsheetCellSet.EMPTY.concat(
-                            spreadsheetContext.storeRepository()
-                                .cells()
-                                .loadOrFail(REFERENCE)
-                        )
-                    )
-                ).setContentType(
-                    Optional.of(SpreadsheetMediaTypes.MEMORY_CELL)
-                )
+        this.loadCellAndCheck(
+            STORAGE_PATH,
+            SAVED_CELL,
+            SpreadsheetMediaTypes.MEMORY_CELL
         );
     }
 
     @Test
-    public void testLoadCellWithFileExtension() {
+    public void testLoadCellWithJsonFileExtension() {
+        this.loadCellAndCheck(
+            StoragePath.parse("/A1.json"),
+            SAVED_CELL,
+            SpreadsheetMediaTypes.MEMORY_CELL
+        );
+    }
+
+    @Test
+    public void testLoadCellWithJsonFileExtensionWithSpreadsheetCellRange() {
+        this.loadCellAndCheck(
+            StoragePath.parse("/A1:A2.json"),
+            Sets.of(SAVED_CELL),
+            SpreadsheetMediaTypes.MEMORY_CELL
+        );
+    }
+
+    @Test
+    public void testLoadCellWithCellFileExtension() {
+        this.loadCellAndCheck(
+            StoragePath.parse("/A1.cell"),
+            SAVED_CELL,
+            SpreadsheetMediaTypes.MEMORY_CELL
+        );
+    }
+
+    @Test
+    public void testLoadCellWithCurrencyFileExtension() {
+        this.loadCellAndCheck(
+            StoragePath.parse("/A1.currency"),
+            CURRENCY,
+            SpreadsheetMediaTypes.MEMORY_CURRENCY
+        );
+    }
+
+    @Test
+    public void testLoadCellWithCurrencyExchangeRaterFileExtension() {
+        this.loadCellAndCheck(
+            StoragePath.parse("/A1.currencyExchangeRater"),
+            CURRENCY_EXCHANGE_RATER_SELECTOR,
+            SpreadsheetMediaTypes.MEMORY_CURRENCY_EXCHANGE_RATER
+        );
+    }
+
+    @Test
+    public void testLoadCellWithDateTimeSymbolsFileExtension() {
+        this.loadCellAndCheck(
+            StoragePath.parse("/A1.dateTimeSymbols"),
+            DATE_TIME_SYMBOLS,
+            SpreadsheetMediaTypes.MEMORY_DATE_TIME_SYMBOLS
+        );
+    }
+
+    @Test
+    public void testLoadCellWithDecimalNumberSymbolsFileExtension() {
+        this.loadCellAndCheck(
+            StoragePath.parse("/A1.decimalNumberSymbols"),
+            DECIMAL_NUMBER_SYMBOLS,
+            SpreadsheetMediaTypes.MEMORY_DECIMAL_NUMBER_SYMBOLS
+        );
+    }
+
+    @Test
+    public void testLoadCellWithFormatterFileExtension() {
+        this.loadCellAndCheck(
+            StoragePath.parse("/A1.formatter"),
+            FORMATTER_SELECTOR,
+            SpreadsheetMediaTypes.MEMORY_FORMATTER
+        );
+    }
+
+    @Test
+    public void testLoadCellWithLocaleFileExtension() {
+        this.loadCellAndCheck(
+            StoragePath.parse("/A1.locale"),
+            LOCALE,
+            SpreadsheetMediaTypes.MEMORY_LOCALE
+        );
+    }
+
+    @Test
+    public void testLoadCellWithOutputFileExtension() {
+        this.loadCellAndCheck(
+            StoragePath.parse("/A1.output"),
+            OUTPUT,
+            SpreadsheetMediaTypes.MEMORY_OUTPUT
+        );
+    }
+
+    @Test
+    public void testLoadCellWithParserFileExtension() {
+        this.loadCellAndCheck(
+            StoragePath.parse("/A1.parser"),
+            PARSER_SELECTOR,
+            SpreadsheetMediaTypes.MEMORY_PARSER
+        );
+    }
+    
+    @Test
+    public void testLoadCellWithStyleFileExtension() {
+        this.loadCellAndCheck(
+            StoragePath.parse("/A1.style"),
+            TEXT_STYLE,
+            SpreadsheetMediaTypes.MEMORY_STYLE
+        );
+    }
+
+    @Test
+    public void testLoadCellWithValidatorFileExtension() {
+        this.loadCellAndCheck(
+            StoragePath.parse("/A1.validator"),
+            VALIDATOR_SELECTOR,
+            SpreadsheetMediaTypes.MEMORY_VALIDATOR
+        );
+    }
+
+    @Test
+    public void testLoadCellWithValueFileExtension() {
+        this.loadCellAndCheck(
+            StoragePath.parse("/A1.value"),
+            String.valueOf(VALUE),
+            SpreadsheetMediaTypes.MEMORY_VALUE
+        );
+    }
+
+    @Test
+    public void testLoadCellWithValueTypeFileExtension() {
+        this.loadCellAndCheck(
+            StoragePath.parse("/A1.valueType"),
+            VALUE_TYPE,
+            SpreadsheetMediaTypes.MEMORY_VALUE_TYPE
+        );
+    }
+
+    @Test
+    public void testLoadCellWithValueTypeFileExtensionAndSpreadsheetCellRange() {
+        this.loadCellAndCheck(
+            StoragePath.parse("/A1:A2.valueType"),
+            Map.of(
+                SpreadsheetSelection.A1,
+                VALUE_TYPE
+            ),
+            SpreadsheetMediaTypes.MEMORY_VALUE_TYPE
+        );
+    }
+
+    private void loadCellAndCheck(final StoragePath path,
+                                  final Object expectedValue,
+                                  final MediaType expectedMediaType) {
+        this.loadCellAndCheck(
+            path,
+            Optional.ofNullable(expectedValue),
+            expectedMediaType
+        );
+    }
+
+    private void loadCellAndCheck(final StoragePath path,
+                                  final Optional<Object> expectedValue,
+                                  final MediaType expectedMediaType) {
         final SpreadsheetContext spreadsheetContext = this.createSpreadsheetContext();
 
         SpreadsheetEngines.basic()
             .saveCell(
-                SPREADSHEET_CELL,
+                UNSAVED_CELL,
                 spreadsheetContext.spreadsheetEngineContext()
             );
 
         final SpreadsheetStorageContext storageContext = this.createContext(spreadsheetContext);
-
-        final StoragePath path = StoragePath.parse("/A1.json");
 
         this.loadAndCheck(
             this.createStorage(),
@@ -218,15 +388,9 @@ public final class SpreadsheetStorageSpreadsheetCellTest extends SpreadsheetStor
             storageContext,
             StorageValue.with(path)
                 .setValue(
-                    Optional.of(
-                        SpreadsheetCellSet.EMPTY.concat(
-                            spreadsheetContext.storeRepository()
-                                .cells()
-                                .loadOrFail(REFERENCE)
-                        )
-                    )
+                    Cast.to(expectedValue)
                 ).setContentType(
-                    Optional.of(SpreadsheetMediaTypes.MEMORY_CELL)
+                    Optional.of(expectedMediaType)
                 )
         );
     }
@@ -528,7 +692,7 @@ public final class SpreadsheetStorageSpreadsheetCellTest extends SpreadsheetStor
             storage,
             StorageValue.with(path)
                 .setValue(
-                    Optional.of(SPREADSHEET_CELL)
+                    Optional.of(UNSAVED_CELL)
                 ),
             storageContext,
             savedStorageValue.setPath(
@@ -588,7 +752,7 @@ public final class SpreadsheetStorageSpreadsheetCellTest extends SpreadsheetStor
             storage,
             StorageValue.with(path)
                 .setValue(
-                    Optional.of(SPREADSHEET_CELL)
+                    Optional.of(UNSAVED_CELL)
                 ),
             storageContext,
             savedStorageValue.setPath(StoragePath.ROOT)
@@ -712,6 +876,8 @@ public final class SpreadsheetStorageSpreadsheetCellTest extends SpreadsheetStor
             SERVER_URL
         );
 
+        final SpreadsheetFormatterProvider spreadsheetFormatterProvider = SpreadsheetFormatterProviders.spreadsheetFormatters();
+
         return SpreadsheetContexts.fixedSpreadsheetId(
             MEDIA_TYPE_DETECTOR,
             SPREADSHEET_METADATA_CREATOR,
@@ -741,11 +907,11 @@ public final class SpreadsheetStorageSpreadsheetCellTest extends SpreadsheetStor
                 ExpressionFunctionProviders.empty(
                     SpreadsheetExpressionFunctions.NAME_CASE_SENSITIVITY
                 ),
-                SpreadsheetFormatterProviders.spreadsheetFormatters(),
+                spreadsheetFormatterProvider,
                 FormHandlerProviders.empty(),
                 SpreadsheetImporterProviders.empty(),
-                SpreadsheetParserProviders.empty(),
-                ValidatorProviders.empty()
+                SpreadsheetParserProviders.spreadsheetParsePattern(spreadsheetFormatterProvider),
+                ValidatorProviders.validators()
             ),
             ProviderContexts.fake()
         );
