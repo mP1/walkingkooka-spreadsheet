@@ -1736,9 +1736,7 @@ final class SpreadsheetEngineBasic implements SpreadsheetEngine {
                     } catch (final UnsupportedOperationException rethrow) {
                         throw rethrow;
                     } catch (final RuntimeException cause) {
-                        formula = SpreadsheetFormula.EMPTY.setText(
-                            formulaText
-                        ).setValue(
+                        formula = formula.setValue(
                             Optional.of(
                                 SpreadsheetErrorKind.translate(cause)
                             )
