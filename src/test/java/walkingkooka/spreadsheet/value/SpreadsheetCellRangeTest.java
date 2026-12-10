@@ -76,10 +76,6 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
 
     private final static Optional<Object> OPTIONAL_VALUE = Optional.of(VALUE);
 
-    private final static TextNode OUTPUT = TextNode.text("***output***");
-
-    private final static Optional<TextNode> OPTIONAL_OUTPUT = Optional.of(OUTPUT);
-
     // all properties will not be null
     private final static SpreadsheetCell A1_CELL = SPREADSHEET_CELL.setFormula(
         SPREADSHEET_CELL.formula()
@@ -2320,7 +2316,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 "      locale:\n" +
                 "        en_AU (java.util.Locale)\n" +
                 "      output:\n" +
-                "        Text \"***output***\"\n" +
+                "        Text \"*output*\"\n" +
                 "      parser:\n" +
                 "        parser-selector-111\n" +
                 "      style:\n" +
@@ -2464,7 +2460,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 "      \"locale\": \"en-AU\",\n" +
                 "      \"output\": {\n" +
                 "        \"type\": \"text\",\n" +
-                "        \"value\": \"***output***\"\n" +
+                "        \"value\": \"*output*\"\n" +
                 "      },\n" +
                 "      \"parser\": \"parser-selector-111\",\n" +
                 "      \"style\": \"color: black\",\n" +
@@ -2666,7 +2662,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                     C3.setFormula(SpreadsheetFormula.EMPTY)
                         .setOutput(
                             Optional.of(
-                                TextNode.text("***Output***")
+                                TextNode.text("*Output*")
                                     .setTextStyle(TEXT_STYLE)
                             )
                         )
@@ -2678,7 +2674,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 "  \"value\": {\n" +
                 "    \"A1\": {\n" +
                 "      \"type\": \"text\",\n" +
-                "      \"value\": \"***output***\"\n" +
+                "      \"value\": \"*output*\"\n" +
                 "    },\n" +
                 "    \"B2\": null,\n" +
                 "    \"C3\": {\n" +
@@ -2690,7 +2686,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 "        \"children\": [\n" +
                 "          {\n" +
                 "            \"type\": \"text\",\n" +
-                "            \"value\": \"***Output***\"\n" +
+                "            \"value\": \"*Output*\"\n" +
                 "          }\n" +
                 "        ]\n" +
                 "      }\n" +
@@ -2882,7 +2878,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 "      \"locale\": \"en-AU\",\n" +
                 "      \"output\": {\n" +
                 "        \"type\": \"text\",\n" +
-                "        \"value\": \"***output***\"\n" +
+                "        \"value\": \"*output*\"\n" +
                 "      },\n" +
                 "      \"parser\": \"parser-selector-111\",\n" +
                 "      \"style\": \"color: black\",\n" +
@@ -2979,7 +2975,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 "      \"locale\": \"en-AU\",\n" +
                 "      \"output\": {\n" +
                 "        \"type\": \"text\",\n" +
-                "        \"value\": \"***output***\"\n" +
+                "        \"value\": \"*output*\"\n" +
                 "      },\n" +
                 "      \"parser\": \"parser-selector-111\",\n" +
                 "      \"style\": \"color: black\",\n" +
