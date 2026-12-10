@@ -1536,6 +1536,104 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
         this.errorAndCheck(cleared);
     }
 
+    // clearNotText.....................................................................................................
+
+    @Test
+    public void testClearNotTextWhenEmpty() {
+        this.clearNotTextAndCheck(SpreadsheetFormula.EMPTY);
+    }
+
+    @Test
+    public void testClearNotTextWhenOnlyText() {
+        this.clearNotTextAndCheck(
+            SpreadsheetFormula.EMPTY.setText(TEXT)
+        );
+    }
+
+    @Test
+    public void testClearNotTextWhenToken() {
+        this.clearNotTextAndCheck(
+            SpreadsheetFormula.EMPTY.setToken(
+                Optional.of(
+                    SpreadsheetFormulaParserToken.text(
+                        Lists.of(
+                            SpreadsheetFormulaParserToken.textLiteral(
+                                TEXT,
+                                TEXT
+                            )
+                        ),
+                        TEXT
+                    )
+                )
+            ),
+            TEXT
+        );
+    }
+
+    @Test
+    public void testClearNotTextWhenExpression() {
+        this.clearNotTextAndCheck(
+            SpreadsheetFormula.EMPTY.setText(TEXT)
+                .setExpression(
+                    Optional.of(
+                        Expression.value(TEXT)
+                    )
+                ),
+            TEXT
+        );
+    }
+
+    @Test
+    public void testClearNotTextWhenValue() {
+        this.clearNotTextAndCheck(
+            SpreadsheetFormula.EMPTY.setText(TEXT)
+                .setValue(
+                    Optional.of(TEXT)
+                ),
+            TEXT
+        );
+    }
+
+    @Test
+    public void testClearNotTextWhenValueType() {
+        this.clearNotTextAndCheck(
+            SpreadsheetFormula.EMPTY.setText(TEXT)
+                .setValueType(OPTIONAL_VALUE_TYPE),
+            TEXT
+        );
+    }
+
+    private void clearNotTextAndCheck(final SpreadsheetFormula spreadsheetFormula) {
+        this.clearNotTextAndCheck(
+            spreadsheetFormula,
+            spreadsheetFormula
+        );
+    }
+
+    private void clearNotTextAndCheck(final SpreadsheetFormula spreadsheetFormula,
+                                      final String expected) {
+        this.clearNotTextAndCheck(
+            spreadsheetFormula,
+            SpreadsheetFormula.EMPTY.setText(expected)
+        );
+    }
+
+    private void clearNotTextAndCheck(final SpreadsheetFormula spreadsheetFormula,
+                                      final SpreadsheetFormula expected) {
+        final SpreadsheetFormula actual = spreadsheetFormula.clearNotText();
+        if (spreadsheetFormula.equals(expected)) {
+            assertSame(
+                expected,
+                actual
+            );
+        } else {
+            this.checkEquals(
+                expected,
+                actual
+            );
+        }
+    }
+
     // isPure...........................................................................................................
 
     @Test
