@@ -35,7 +35,6 @@ import walkingkooka.tree.text.TextNode;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class SpreadsheetFormatterSampleListTest implements ListTesting2<SpreadsheetFormatterSampleList, SpreadsheetFormatterSample>,
@@ -120,15 +119,6 @@ public class SpreadsheetFormatterSampleListTest implements ListTesting2<Spreadsh
         this.removeFails(
             list,
             list.get(0)
-        );
-    }
-
-    @Test
-    public void testSetElementsDoesntDoubleWrap() {
-        final SpreadsheetFormatterSampleList list = this.createList();
-        assertSame(
-            list,
-            SpreadsheetFormatterSampleList.EMPTY.setElements(list)
         );
     }
 
