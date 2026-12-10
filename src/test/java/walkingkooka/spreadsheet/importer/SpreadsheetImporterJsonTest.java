@@ -33,7 +33,6 @@ import walkingkooka.spreadsheet.value.HasSpreadsheetCellTesting;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
-import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
 
 import java.util.Optional;
@@ -45,10 +44,6 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
 
     private final static Object VALUE = EXPRESSION_NUMBER_KIND.create(123);
 
-    private final static Optional<TextNode> OUTPUT = Optional.of(
-        TextNode.text("***OUTPUT***")
-    );
-
     private final static SpreadsheetCellReference A1 = SpreadsheetSelection.A1;
 
     private final static SpreadsheetFormula FORMULA_A1 = SpreadsheetFormula.EMPTY.setText("=1")
@@ -58,7 +53,7 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
         ); // setValue AFTER setValueType otherwise value gets cleared
 
     private final static SpreadsheetCell SPREADSHEET_CELL = HasSpreadsheetCellTesting.SPREADSHEET_CELL.setFormula(FORMULA_A1)
-        .setOutput(OUTPUT);
+        .setOutput(OPTIONAL_OUTPUT);
 
     private final static SpreadsheetCellReference A2 = SpreadsheetSelection.parseCell("A2");
 
