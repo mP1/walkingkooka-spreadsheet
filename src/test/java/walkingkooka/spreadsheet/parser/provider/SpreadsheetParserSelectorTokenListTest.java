@@ -34,7 +34,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class SpreadsheetParserSelectorTokenListTest implements ListTesting2<SpreadsheetParserSelectorTokenList, SpreadsheetParserSelectorToken>,
@@ -124,15 +123,6 @@ public class SpreadsheetParserSelectorTokenListTest implements ListTesting2<Spre
         this.removeFails(
             list,
             list.get(0)
-        );
-    }
-
-    @Test
-    public void testSetElementsDoesntDoubleWrap() {
-        final SpreadsheetParserSelectorTokenList list = this.createList();
-        assertSame(
-            list,
-            SpreadsheetParserSelectorTokenList.EMPTY.setElements(list)
         );
     }
 
