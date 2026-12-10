@@ -1374,7 +1374,7 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
     // clear............................................................................................................
 
     @Test
-    public void testClearNonEmptyText() {
+    public void testClearWhenNonEmptyText() {
         final SpreadsheetFormula formula = SpreadsheetFormula.EMPTY
             .setText("1+99");
         final SpreadsheetFormula cleared = formula.clear();
@@ -1386,7 +1386,7 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
     }
 
     @Test
-    public void testClearNonEmptyTextAndToken() {
+    public void testClearWhenNonEmptyTextAndToken() {
         final SpreadsheetFormula formula = SpreadsheetFormula.EMPTY
             .setText("1+99")
             .setToken(TOKEN);
@@ -1399,7 +1399,7 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
     }
 
     @Test
-    public void testClearNonEmptyTextTokenExpression() {
+    public void testClearWhenNonEmptyTextTokenExpression() {
         final SpreadsheetFormula formula = SpreadsheetFormula.EMPTY
             .setText("1+99")
             .setToken(TOKEN)
@@ -1414,7 +1414,7 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
     }
 
     @Test
-    public void testClearNonEmptyTextTokenValue() {
+    public void testClearWhenNonEmptyTextTokenValue() {
         final SpreadsheetFormula formula = SpreadsheetFormula.EMPTY
             .setText(TEXT)
             .setToken(TOKEN)
@@ -1435,7 +1435,7 @@ public final class SpreadsheetFormulaTest implements PublicClassTesting<Spreadsh
     }
 
     @Test
-    public void testClearEmptyTextAndValue() {
+    public void testClearWhenEmptyTextAndValue() {
         final SpreadsheetFormula formula = SpreadsheetFormula.EMPTY.setValue(
             Optional.of(123)
         );
