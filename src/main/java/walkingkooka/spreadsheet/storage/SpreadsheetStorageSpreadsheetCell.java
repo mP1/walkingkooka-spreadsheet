@@ -24,6 +24,8 @@ import walkingkooka.spreadsheet.reference.SpreadsheetExpressionReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.store.SpreadsheetCellStore;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
+import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
+import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
 import walkingkooka.storage.Storage;
 import walkingkooka.storage.StorageName;
@@ -67,21 +69,53 @@ final class SpreadsheetStorageSpreadsheetCell extends SpreadsheetStorage {
     @Override
     Optional<StorageValue> loadNonRoot(final StoragePath path,
                                        final SpreadsheetStorageContext context) {
-        StorageValue value = null;
+        StorageValue storageValue = null;
 
         final SpreadsheetExpressionReference cellOrLabels = toSpreadsheetExpressionReference(path);
 
         if (null != cellOrLabels) {
             final Set<SpreadsheetCell> cells = context.loadCells(cellOrLabels);
             if (false == cells.isEmpty()) {
-                value = StorageValue.with(path)
+                // if SpreadsheetCellValueKind file extension is missing default to CELL
+                final SpreadsheetCellValueKind kind = SpreadsheetCellValueKind.fromFileExtension(path.fileExtension())
+                    .orElse(SpreadsheetCellValueKind.CELL);
+
+                // paths pointing to a cell return just the value
+                final Object value;
+
+                switch((int)cellOrLabels.count()) {
+                    case 0:
+                        value = null;
+                        break;
+                    case 1:
+                        value = kind.cellValue(
+                            cells.isEmpty() ?
+                                null :
+                                cells.iterator()
+                                    .next()
+                        );
+                        break;
+                    default:
+                        value = SpreadsheetCellValueKind.CELL == kind ?
+                            cells :
+                            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(kind)
+                                .setRange(
+                                    cellOrLabels.isCellRange() ?
+                                        cellOrLabels.toCellRange() :
+                                        SpreadsheetSelection.ALL_CELLS
+                                ).setCells(cells)
+                                .value();
+                        break;
+                }
+
+                storageValue = StorageValue.with(path)
                     .setValue(
-                        Optional.of(cells)
-                    ).setContentType(MEDIA_TYPE);
+                        Optional.ofNullable(value)
+                    ).setContentType(kind.contentType());
             }
         }
 
-        return Optional.ofNullable(value);
+        return Optional.ofNullable(storageValue);
     }
 
     private static SpreadsheetExpressionReference toSpreadsheetExpressionReference(final StoragePath path) {
