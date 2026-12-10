@@ -805,6 +805,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     private final Class<?> cellValueType;
 
+    // contains.........................................................................................................
+
     /**
      * Tests if this {@link SpreadsheetCellValueKind} contains the value for given {@link SpreadsheetCellValueKind}.
      * This will be used to disable PASTE menu items, for example if the clipboard contains a {@link #CELL},
