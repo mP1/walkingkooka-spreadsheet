@@ -37,6 +37,7 @@ import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
 import walkingkooka.text.CaseKind;
 import walkingkooka.text.CharSequences;
@@ -394,7 +395,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         @Override
         JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
                              final JsonNodeMarshallContext context) {
-            final Map<SpreadsheetCellReference, Object> map = Maps.sorted(SpreadsheetSelection.IGNORES_REFERENCE_KIND_COMPARATOR);
+            final Map<SpreadsheetCellReference, Object> map = SpreadsheetSelectionMaps.cell();
 
             // only want to marshall SpreadsheetFormula#text not other properties
             for (final Entry<SpreadsheetCellReference, Object> cellAndValue : value.entrySet()) {
