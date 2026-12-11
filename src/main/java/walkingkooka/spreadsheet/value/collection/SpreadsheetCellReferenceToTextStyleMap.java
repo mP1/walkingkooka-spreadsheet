@@ -19,7 +19,6 @@
 package walkingkooka.spreadsheet.value.collection;
 
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
@@ -27,7 +26,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.text.TextStyle;
 
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -40,24 +38,11 @@ public final class SpreadsheetCellReferenceToTextStyleMap extends SpreadsheetCel
         return cellReferenceToTextStyle instanceof SpreadsheetCellReferenceToTextStyleMap ?
             (SpreadsheetCellReferenceToTextStyleMap) cellReferenceToTextStyle :
             new SpreadsheetCellReferenceToTextStyleMap(
-                copy(cellReferenceToTextStyle)
-            );
-    }
-
-    private static Map<SpreadsheetCellReference, TextStyle> copy(final Map<SpreadsheetCellReference, TextStyle> cellReferenceToTextStyle) {
-        Objects.requireNonNull(cellReferenceToTextStyle, "cellReferenceToTextStyle");
-
-        final Map<SpreadsheetCellReference, TextStyle> copy = SpreadsheetSelectionMaps.cell();
-        for (final Entry<SpreadsheetCellReference, TextStyle> referenceAndCell : cellReferenceToTextStyle.entrySet()) {
-            copy.put(
-                referenceAndCell.getKey(),
-                Objects.requireNonNull(
-                    referenceAndCell.getValue(),
-                    "null TextStyle included"
+                copy(
+                    "cellReferenceToTextStyle",
+                    cellReferenceToTextStyle
                 )
             );
-        }
-        return copy;
     }
 
     private SpreadsheetCellReferenceToTextStyleMap(final Map<SpreadsheetCellReference, TextStyle> cellReferenceToTextStyle) {

@@ -18,7 +18,6 @@
 package walkingkooka.spreadsheet.value.collection;
 
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
@@ -26,7 +25,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.validation.ValueType;
 
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -39,24 +37,11 @@ public final class SpreadsheetCellReferenceToValueTypeMap extends SpreadsheetCel
         return cellReferenceToValueType instanceof SpreadsheetCellReferenceToValueTypeMap ?
             (SpreadsheetCellReferenceToValueTypeMap) cellReferenceToValueType :
             new SpreadsheetCellReferenceToValueTypeMap(
-                copy(cellReferenceToValueType)
-            );
-    }
-
-    private static Map<SpreadsheetCellReference, Optional<ValueType>> copy(final Map<SpreadsheetCellReference, Optional<ValueType>> cellReferenceToValueType) {
-        Objects.requireNonNull(cellReferenceToValueType, "cellReferenceToValueType");
-
-        final Map<SpreadsheetCellReference, Optional<ValueType>> copy = SpreadsheetSelectionMaps.cell();
-        for (final Entry<SpreadsheetCellReference, Optional<ValueType>> cellReferenceAndValueType : cellReferenceToValueType.entrySet()) {
-            copy.put(
-                cellReferenceAndValueType.getKey(),
-                Objects.requireNonNull(
-                    cellReferenceAndValueType.getValue(),
-                    "null ValueType included"
+                copy(
+                    "cellReferenceToValueType",
+                    cellReferenceToValueType
                 )
             );
-        }
-        return copy;
     }
 
     private SpreadsheetCellReferenceToValueTypeMap(final Map<SpreadsheetCellReference, Optional<ValueType>> cellReferenceToValueType) {

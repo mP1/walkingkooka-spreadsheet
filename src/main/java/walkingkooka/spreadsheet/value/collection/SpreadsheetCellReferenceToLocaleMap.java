@@ -18,7 +18,6 @@
 package walkingkooka.spreadsheet.value.collection;
 
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
@@ -26,7 +25,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Locale;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -39,24 +37,11 @@ public final class SpreadsheetCellReferenceToLocaleMap extends SpreadsheetCellRe
         return cellReferenceToLocale instanceof SpreadsheetCellReferenceToLocaleMap ?
             (SpreadsheetCellReferenceToLocaleMap) cellReferenceToLocale :
             new SpreadsheetCellReferenceToLocaleMap(
-                copy(cellReferenceToLocale)
-            );
-    }
-
-    private static Map<SpreadsheetCellReference, Optional<Locale>> copy(final Map<SpreadsheetCellReference, Optional<Locale>> cellReferenceToLocale) {
-        Objects.requireNonNull(cellReferenceToLocale, "cellReferenceToLocale");
-
-        final Map<SpreadsheetCellReference, Optional<Locale>> copy = SpreadsheetSelectionMaps.cell();
-        for (final Entry<SpreadsheetCellReference, Optional<Locale>> referenceAndCell : cellReferenceToLocale.entrySet()) {
-            copy.put(
-                referenceAndCell.getKey(),
-                Objects.requireNonNull(
-                    referenceAndCell.getValue(),
-                    "null Locale included"
+                copy(
+                    "cellReferenceToLocale",
+                    cellReferenceToLocale
                 )
             );
-        }
-        return copy;
     }
 
     private SpreadsheetCellReferenceToLocaleMap(final Map<SpreadsheetCellReference, Optional<Locale>> cellReferenceToLocale) {

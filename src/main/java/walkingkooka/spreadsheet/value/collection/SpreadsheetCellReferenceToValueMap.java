@@ -20,14 +20,12 @@ package walkingkooka.spreadsheet.value.collection;
 
 import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -44,31 +42,12 @@ public final class SpreadsheetCellReferenceToValueMap extends SpreadsheetCellRef
     public static SpreadsheetCellReferenceToValueMap with(final Map<SpreadsheetCellReference, Optional<Object>> cellReferenceToValue) {
         return cellReferenceToValue instanceof SpreadsheetCellReferenceToValueMap ?
             (SpreadsheetCellReferenceToValueMap) cellReferenceToValue :
-            withCopy(
-                copy(cellReferenceToValue)
-            );
-    }
-
-    private static SpreadsheetCellReferenceToValueMap withCopy(final Map<SpreadsheetCellReference, Optional<Object>> cellReferenceToValue) {
-        return cellReferenceToValue.isEmpty() ?
-            EMPTY :
-            new SpreadsheetCellReferenceToValueMap(cellReferenceToValue);
-    }
-
-    private static Map<SpreadsheetCellReference, Optional<Object>> copy(final Map<SpreadsheetCellReference, Optional<Object>> cellReferenceToValue) {
-        Objects.requireNonNull(cellReferenceToValue, "cellReferenceToValue");
-
-        final Map<SpreadsheetCellReference, Optional<Object>> copy = SpreadsheetSelectionMaps.cell();
-        for (final Entry<SpreadsheetCellReference, Optional<Object>> referenceAndCell : cellReferenceToValue.entrySet()) {
-            copy.put(
-                referenceAndCell.getKey(),
-                Objects.requireNonNull(
-                    referenceAndCell.getValue(),
-                    "null value included"
+            new SpreadsheetCellReferenceToValueMap(
+                copy(
+                    "cellReferenceToValue",
+                    cellReferenceToValue
                 )
             );
-        }
-        return copy;
     }
 
     private SpreadsheetCellReferenceToValueMap(final Map<SpreadsheetCellReference, Optional<Object>> cellReferenceToValue) {
@@ -85,7 +64,7 @@ public final class SpreadsheetCellReferenceToValueMap extends SpreadsheetCellRef
 
     static SpreadsheetCellReferenceToValueMap unmarshall(final JsonNode jsonNode,
                                                          final JsonNodeUnmarshallContext context) {
-        return withCopy(
+        return with(
             unmarshallMap(
                 jsonNode,
                 context::unmarshallOptionalWithType,

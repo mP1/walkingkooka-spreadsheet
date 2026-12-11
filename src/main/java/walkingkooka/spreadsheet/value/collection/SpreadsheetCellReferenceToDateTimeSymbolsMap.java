@@ -19,14 +19,12 @@ package walkingkooka.spreadsheet.value.collection;
 
 import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -39,24 +37,11 @@ public final class SpreadsheetCellReferenceToDateTimeSymbolsMap extends Spreadsh
         return cellReferenceToDateTimeSymbols instanceof SpreadsheetCellReferenceToDateTimeSymbolsMap ?
             (SpreadsheetCellReferenceToDateTimeSymbolsMap) cellReferenceToDateTimeSymbols :
             new SpreadsheetCellReferenceToDateTimeSymbolsMap(
-                copy(cellReferenceToDateTimeSymbols)
-            );
-    }
-
-    private static Map<SpreadsheetCellReference, Optional<DateTimeSymbols>> copy(final Map<SpreadsheetCellReference, Optional<DateTimeSymbols>> cellReferenceToDateTimeSymbols) {
-        Objects.requireNonNull(cellReferenceToDateTimeSymbols, "cellReferenceToDateTimeSymbols");
-
-        final Map<SpreadsheetCellReference, Optional<DateTimeSymbols>> copy = SpreadsheetSelectionMaps.cell();
-        for (final Entry<SpreadsheetCellReference, Optional<DateTimeSymbols>> referenceAndCell : cellReferenceToDateTimeSymbols.entrySet()) {
-            copy.put(
-                referenceAndCell.getKey(),
-                Objects.requireNonNull(
-                    referenceAndCell.getValue(),
-                    "null DateTimeSymbols included"
+                copy(
+                    "cellReferenceToDateTimeSymbols",
+                    cellReferenceToDateTimeSymbols
                 )
             );
-        }
-        return copy;
     }
 
     private SpreadsheetCellReferenceToDateTimeSymbolsMap(final Map<SpreadsheetCellReference, Optional<DateTimeSymbols>> cellReferenceToDateTimeSymbols) {
