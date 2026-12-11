@@ -94,7 +94,7 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
     public void testDoImportWithCurrencyExchangeRaterSelector() {
         this.doImportAndCheck(
             SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
-            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY.CURRENCY_EXCHANGE_RATER)
+            SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER)
                 .setValue(
                     Maps.of(
                         A1,
