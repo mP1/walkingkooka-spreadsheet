@@ -1084,27 +1084,27 @@ public final class SpreadsheetDeltaTest implements PublicClassTesting<Spreadshee
         );
     }
 
-    // cellsFormulaTextPatch............................................................................................
+    // cellsFormula....Patch............................................................................................
 
     @Test
-    public void testCellsFormulaTextPatchWithNullMapFails() {
+    public void testCellsFormulaPatchWithNullMapFails() {
         assertThrows(
             NullPointerException.class,
-            () -> SpreadsheetDelta.cellsFormulaTextPatch(null)
+            () -> SpreadsheetDelta.cellsFormulaPatch(null)
         );
     }
 
     @Test
-    public void testCellsFormulaTextPatch() {
+    public void testCellsFormulaPatch() {
         final String formulaText1 = "=1";
         final String formulaText2 = "=22";
 
-        this.cellsFormulaTextPatchAndCheck(
+        this.cellsFormulaPatchAndCheck(
             Maps.of(
                 SpreadsheetSelection.A1,
-                formulaText1,
+                SpreadsheetFormula.EMPTY.setText(formulaText1),
                 A2,
-                formulaText2
+                SpreadsheetFormula.EMPTY.setText(formulaText2)
             ),
             "{\n" +
                 "  \"cells\": {\n" +
@@ -1123,9 +1123,9 @@ public final class SpreadsheetDeltaTest implements PublicClassTesting<Spreadshee
         );
     }
 
-    private void cellsFormulaTextPatchAndCheck(final Map<SpreadsheetCellReference, String> cellToFormulaTexts,
-                                               final String expected) {
-        final JsonNode patch = SpreadsheetDelta.cellsFormulaTextPatch(cellToFormulaTexts);
+    private void cellsFormulaPatchAndCheck(final Map<SpreadsheetCellReference, SpreadsheetFormula> cellToFormula,
+                                           final String expected) {
+        final JsonNode patch = SpreadsheetDelta.cellsFormulaPatch(cellToFormula);
 
         this.checkEquals(
             JsonNode.parse(expected),
@@ -1135,7 +1135,7 @@ public final class SpreadsheetDeltaTest implements PublicClassTesting<Spreadshee
         final Set<SpreadsheetCell> beforePatchCells = SortedSets.tree(SpreadsheetCell.REFERENCE_COMPARATOR);
         final Set<SpreadsheetCell> patchedCells = SortedSets.tree(SpreadsheetCell.REFERENCE_COMPARATOR);
 
-        for (final Map.Entry<SpreadsheetCellReference, String> cellAndFormulaText : cellToFormulaTexts.entrySet()) {
+        for (final Map.Entry<SpreadsheetCellReference, SpreadsheetFormula> cellAndFormulaText : cellToFormula.entrySet()) {
             final SpreadsheetCellReference cell = cellAndFormulaText.getKey();
 
             final SpreadsheetFormula formula = SpreadsheetFormula.EMPTY.setText("'Patched over");
@@ -1146,9 +1146,7 @@ public final class SpreadsheetDeltaTest implements PublicClassTesting<Spreadshee
             );
             patchedCells.add(
                 cell.setFormula(
-                    formula.setText(
-                        cellAndFormulaText.getValue()
-                    )
+                    cellAndFormulaText.getValue()
                 ).setStyle(STYLE)
             );
         }
