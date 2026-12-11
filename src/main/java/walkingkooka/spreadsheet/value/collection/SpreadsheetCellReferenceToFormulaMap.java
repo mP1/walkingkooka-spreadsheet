@@ -45,7 +45,8 @@ public final class SpreadsheetCellReferenceToFormulaMap extends SpreadsheetCellR
             final Map<SpreadsheetCellReference, SpreadsheetFormula> copy = SpreadsheetSelectionMaps.cell();
             for (final Entry<SpreadsheetCellReference, SpreadsheetFormula> referenceAndFormula : cellReferenceToFormula.entrySet()) {
                 copy.put(
-                    referenceAndFormula.getKey(),
+                    referenceAndFormula.getKey()
+                        .toRelative(),
                     Objects.requireNonNull(
                         referenceAndFormula.getValue(),
                         "null included"
