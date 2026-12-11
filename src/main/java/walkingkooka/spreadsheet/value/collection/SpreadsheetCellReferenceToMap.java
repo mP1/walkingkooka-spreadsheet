@@ -46,7 +46,8 @@ abstract class SpreadsheetCellReferenceToMap<T> extends AbstractMap<SpreadsheetC
     implements HasUrlFragment {
 
     static <T> Map<SpreadsheetCellReference, T> copy(final String label,
-                                                     final Map<SpreadsheetCellReference, T> cellReferenceToValue) {
+                                                     final Map<SpreadsheetCellReference, T> cellReferenceToValue,
+                                                     final Function<T, T> mapper) {
         Objects.requireNonNull(cellReferenceToValue, label);
 
         final Map<SpreadsheetCellReference, T> copy = SpreadsheetSelectionMaps.cell();
@@ -54,9 +55,11 @@ abstract class SpreadsheetCellReferenceToMap<T> extends AbstractMap<SpreadsheetC
             copy.put(
                 referenceAndCell.getKey()
                     .toRelative(),
-                Objects.requireNonNull(
-                    referenceAndCell.getValue(),
-                    "null included"
+                mapper.apply(
+                    Objects.requireNonNull(
+                        referenceAndCell.getValue(),
+                        "null included"
+                    )
                 )
             );
         }

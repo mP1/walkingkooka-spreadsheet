@@ -20,14 +20,12 @@ package walkingkooka.spreadsheet.value.collection;
 
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -37,27 +35,15 @@ import java.util.Optional;
 public final class SpreadsheetCellReferenceToFormulaMap extends SpreadsheetCellReferenceToMap<SpreadsheetFormula> {
 
     public static SpreadsheetCellReferenceToFormulaMap with(final Map<SpreadsheetCellReference, SpreadsheetFormula> cellReferenceToFormula) {
-        SpreadsheetCellReferenceToFormulaMap spreadsheetCellReferenceToFormulaMap;
-
-        if (cellReferenceToFormula instanceof SpreadsheetCellReferenceToFormulaMap) {
-            spreadsheetCellReferenceToFormulaMap = (SpreadsheetCellReferenceToFormulaMap) cellReferenceToFormula;
-        } else {
-            final Map<SpreadsheetCellReference, SpreadsheetFormula> copy = SpreadsheetSelectionMaps.cell();
-            for (final Entry<SpreadsheetCellReference, SpreadsheetFormula> referenceAndFormula : cellReferenceToFormula.entrySet()) {
-                copy.put(
-                    referenceAndFormula.getKey()
-                        .toRelative(),
-                    Objects.requireNonNull(
-                        referenceAndFormula.getValue(),
-                        "null included"
-                    ).clearNotText()
-                );
-            }
-
-            spreadsheetCellReferenceToFormulaMap = new SpreadsheetCellReferenceToFormulaMap(copy);
-        }
-
-        return spreadsheetCellReferenceToFormulaMap;
+        return cellReferenceToFormula instanceof SpreadsheetCellReferenceToFormulaMap ?
+            (SpreadsheetCellReferenceToFormulaMap) cellReferenceToFormula :
+            new SpreadsheetCellReferenceToFormulaMap(
+                copy(
+                    "cellReferenceToFormula",
+                    cellReferenceToFormula,
+                    SpreadsheetFormula::clearNotText
+                )
+            );
     }
 
     private SpreadsheetCellReferenceToFormulaMap(final Map<SpreadsheetCellReference, SpreadsheetFormula> cellReferenceToFormula) {
