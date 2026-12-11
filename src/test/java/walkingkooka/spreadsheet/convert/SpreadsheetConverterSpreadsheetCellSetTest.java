@@ -22,7 +22,7 @@ import walkingkooka.collect.set.Sets;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
-import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
+import walkingkooka.spreadsheet.value.SpreadsheetCellSet;
 
 import java.util.Set;
 

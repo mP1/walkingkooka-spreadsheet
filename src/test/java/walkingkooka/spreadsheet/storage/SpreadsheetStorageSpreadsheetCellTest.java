@@ -62,7 +62,7 @@ import walkingkooka.spreadsheet.store.SpreadsheetCellStore;
 import walkingkooka.spreadsheet.store.repo.SpreadsheetStoreRepositories;
 import walkingkooka.spreadsheet.value.HasSpreadsheetCellTesting;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
-import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
+import walkingkooka.spreadsheet.value.SpreadsheetCellSet;
 import walkingkooka.storage.InvalidStoragePathException;
 import walkingkooka.storage.StorageEnvironmentContext;
 import walkingkooka.storage.StoragePath;

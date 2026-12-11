@@ -1,0 +1,243 @@
+/*
+ * Copyright 2019 Miroslav Pokorny (github.com/mP1)
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+package walkingkooka.spreadsheet.value;
+
+import org.junit.jupiter.api.Test;
+import walkingkooka.collect.map.MapTesting2;
+import walkingkooka.collect.map.Maps;
+import walkingkooka.net.HasUrlFragmentTesting;
+import walkingkooka.reflect.PublicClassTesting;
+import walkingkooka.spreadsheet.meta.HasSpreadsheetMetadataTesting;
+import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
+import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
+
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Map.Entry;
+
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+public abstract class SpreadsheetCellReferenceToMapTestCase<M extends SpreadsheetCellReferenceToMap<V>, V> implements MapTesting2<M, SpreadsheetCellReference, V>,
+    PublicClassTesting<M>,
+    JsonNodeMarshallableTesting2<M, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<M, JsonNodeUnmarshallContext>, M, JsonNodeUnmarshallContext>,
+    JsonNodeMarshallerUnmarshallerTesting<M, JsonNodeMarshallUnmarshallContext>,
+    HasSpreadsheetMetadataTesting,
+    HasUrlFragmentTesting {
+
+    final static SpreadsheetCellReference KEY1 = SpreadsheetCellReference.A1;
+
+    final static SpreadsheetCellReference KEY2 = KEY1.addRow(1);
+    
+    SpreadsheetCellReferenceToMapTestCase() {
+        super();
+    }
+
+    @Test
+    public final void testWithNullMapFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> this.createMap(null)
+        );
+    }
+
+    @Test
+    public final void testWithIncludesNullSpreadsheetCellFails() {
+        final Map<SpreadsheetCellReference, V> map = SpreadsheetSelectionMaps.cell();
+        map.put(KEY1, this.value1());
+        map.put(KEY2, null);
+
+        assertThrows(
+            NullPointerException.class,
+            () -> this.createMap(map)
+        );
+    }
+
+    @Test
+    public final void testWithSpreadsheetCellReferenceToOutputMapDoesntWrap() {
+        final M map = this.createMap();
+
+        assertSame(
+            map,
+            this.createMap(map)
+        );
+    }
+
+    @Test
+    public final void testWithMap() {
+        final M map = this.createMap();
+
+        this.checkEquals(
+            Maps.of(
+                KEY1,
+                this.value1(),
+                KEY2,
+                this.value2()
+            ),
+            map
+        );
+    }
+    
+    @Test
+    public final void testGetWithNonSpreadsheetCellReferenceFails() {
+        this.getAndCheckAbsent(
+            KEY1.toString()
+        );
+    }
+
+    @Test
+    public void testGetWithUnknownSpreadsheetCellReferenceFails() {
+        this.getAndCheckAbsent(
+            SpreadsheetSelection.parseCell("Z99")
+        );
+    }
+
+    @Test
+    public final void testSize() {
+        this.sizeAndCheck(
+            this.createMap(),
+            2
+        );
+    }
+
+    @Test
+    public final void testGet() {
+        this.getAndCheck(
+            KEY1,
+            this.value1()
+        );
+    }
+
+    @Test
+    public final void testGet2() {
+        this.getAndCheck(
+            KEY2,
+            this.value2()
+        );
+    }
+
+    @Test
+    public final void testGetDifferentSpreadsheetCellReferenceKind() {
+        final SpreadsheetCellReference reference = KEY1.toAbsolute();
+        this.checkNotEquals(
+            KEY1,
+            reference
+        );
+
+        this.getAndCheck(
+            reference,
+            this.value1()
+        );
+    }
+
+    @Test
+    public void testPutFails() {
+        this.putFails(
+            this.createMap(),
+            KEY1,
+            this.value2()
+        );
+    }
+
+    @Test
+    public final void testRemoveFails() {
+        this.removeFails(
+            this.createMap(),
+            KEY1
+        );
+    }
+
+    @Test
+    public final void testIteratorRemoveFails() {
+        final Iterator<Entry<SpreadsheetCellReference, V>> iterator = this.createMap()
+            .entrySet()
+            .iterator();
+        iterator.next();
+
+        assertThrows(
+            UnsupportedOperationException.class,
+            iterator::remove
+        );
+    }
+
+    // Map..............................................................................................................
+
+    @Override
+    public final M createMap() {
+        return this.createMap(
+            Maps.of(
+                KEY1,
+                this.value1(),
+                KEY2,
+                this.value2()
+            )
+        );
+    }
+
+    abstract M createMap(final Map<SpreadsheetCellReference, V> map);
+
+    abstract V value1();
+
+    abstract V value2();
+
+    // json.............................................................................................................
+
+    @Override
+    public final M createJsonNodeMarshallable() {
+        return this.createJsonNodeMarshallingValue();
+    }
+
+    @Override
+    public final M createJsonNodeMarshallingValue() {
+        return this.createMap();
+    }
+
+    @Override
+    public final Class<M> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
+    public final JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
+    }
+
+    // toString.........................................................................................................
+
+    @Test
+    public final void testToString() {
+        this.toStringAndCheck(
+            this.createMap(),
+            Maps.of(
+                KEY1,
+                this.value1(),
+                KEY2,
+                this.value2()
+            ).toString()
+        );
+    }
+}
