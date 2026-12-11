@@ -26,7 +26,7 @@ public interface SpreadsheetContextSupplierTesting2<C extends SpreadsheetContext
     PackagePrivateClassTesting<C> {
 
     @Test
-    default void testSpreadsheetContextWithNullFails() {
+    default void testSpreadsheetContextSupplierWithNullFails() {
         assertThrows(
             NullPointerException.class,
             () -> this.createSpreadsheetContextSupplier()
