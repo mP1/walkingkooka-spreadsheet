@@ -32,12 +32,12 @@ import java.util.Optional;
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link String} values.
  * Its primary utility is for marshalling/unmarshalling to JSON.
  */
-public final class SpreadsheetCellReferenceToFormulaMap extends SpreadsheetCellReferenceToMap<SpreadsheetFormula> {
+public final class SpreadsheetCellReferenceToSpreadsheetFormulaMap extends SpreadsheetCellReferenceToMap<SpreadsheetFormula> {
 
-    public static SpreadsheetCellReferenceToFormulaMap with(final Map<SpreadsheetCellReference, SpreadsheetFormula> cellReferenceToFormula) {
-        return cellReferenceToFormula instanceof SpreadsheetCellReferenceToFormulaMap ?
-            (SpreadsheetCellReferenceToFormulaMap) cellReferenceToFormula :
-            new SpreadsheetCellReferenceToFormulaMap(
+    public static SpreadsheetCellReferenceToSpreadsheetFormulaMap with(final Map<SpreadsheetCellReference, SpreadsheetFormula> cellReferenceToFormula) {
+        return cellReferenceToFormula instanceof SpreadsheetCellReferenceToSpreadsheetFormulaMap ?
+            (SpreadsheetCellReferenceToSpreadsheetFormulaMap) cellReferenceToFormula :
+            new SpreadsheetCellReferenceToSpreadsheetFormulaMap(
                 copy(
                     "cellReferenceToFormula",
                     cellReferenceToFormula,
@@ -46,7 +46,7 @@ public final class SpreadsheetCellReferenceToFormulaMap extends SpreadsheetCellR
             );
     }
 
-    private SpreadsheetCellReferenceToFormulaMap(final Map<SpreadsheetCellReference, SpreadsheetFormula> cellReferenceToFormula) {
+    private SpreadsheetCellReferenceToSpreadsheetFormulaMap(final Map<SpreadsheetCellReference, SpreadsheetFormula> cellReferenceToFormula) {
         super(cellReferenceToFormula);
     }
 
@@ -58,8 +58,8 @@ public final class SpreadsheetCellReferenceToFormulaMap extends SpreadsheetCellR
 
     // Json.............................................................................................................
 
-    static SpreadsheetCellReferenceToFormulaMap unmarshall(final JsonNode jsonNode,
-                                                           final JsonNodeUnmarshallContext context) {
+    static SpreadsheetCellReferenceToSpreadsheetFormulaMap unmarshall(final JsonNode jsonNode,
+                                                                      final JsonNodeUnmarshallContext context) {
         return with(
             unmarshallMap(
                 jsonNode,
@@ -74,10 +74,10 @@ public final class SpreadsheetCellReferenceToFormulaMap extends SpreadsheetCellR
 
     static {
         JsonNodeContext.register(
-            JsonNodeContext.computeTypeName(SpreadsheetCellReferenceToFormulaMap.class),
-            SpreadsheetCellReferenceToFormulaMap::unmarshall,
-            SpreadsheetCellReferenceToFormulaMap::marshall,
-            SpreadsheetCellReferenceToFormulaMap.class
+            JsonNodeContext.computeTypeName(SpreadsheetCellReferenceToSpreadsheetFormulaMap.class),
+            SpreadsheetCellReferenceToSpreadsheetFormulaMap::unmarshall,
+            SpreadsheetCellReferenceToSpreadsheetFormulaMap::marshall,
+            SpreadsheetCellReferenceToSpreadsheetFormulaMap.class
         );
     }
 }

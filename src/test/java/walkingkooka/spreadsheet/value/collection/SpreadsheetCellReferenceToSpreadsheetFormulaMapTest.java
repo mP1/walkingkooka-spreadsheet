@@ -26,11 +26,11 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.Map;
 
-public final class SpreadsheetCellReferenceToFormulaMapTest extends SpreadsheetCellReferenceToMapTestCase<SpreadsheetCellReferenceToFormulaMap, SpreadsheetFormula> {
+public final class SpreadsheetCellReferenceToSpreadsheetFormulaMapTest extends SpreadsheetCellReferenceToMapTestCase<SpreadsheetCellReferenceToSpreadsheetFormulaMap, SpreadsheetFormula> {
 
     @Override
-    public SpreadsheetCellReferenceToFormulaMap createMap(final Map<SpreadsheetCellReference, SpreadsheetFormula> map) {
-        return SpreadsheetCellReferenceToFormulaMap.with(map);
+    public SpreadsheetCellReferenceToSpreadsheetFormulaMap createMap(final Map<SpreadsheetCellReference, SpreadsheetFormula> map) {
+        return SpreadsheetCellReferenceToSpreadsheetFormulaMap.with(map);
     }
 
     @Override
@@ -68,8 +68,8 @@ public final class SpreadsheetCellReferenceToFormulaMapTest extends SpreadsheetC
     }
 
     @Override
-    public JsonNodeUnmarshaller<SpreadsheetCellReferenceToFormulaMap, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
-        return SpreadsheetCellReferenceToFormulaMap::unmarshall;
+    public JsonNodeUnmarshaller<SpreadsheetCellReferenceToSpreadsheetFormulaMap, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetCellReferenceToSpreadsheetFormulaMap::unmarshall;
     }
 
     // HasUrlFragment...................................................................................................
@@ -85,7 +85,7 @@ public final class SpreadsheetCellReferenceToFormulaMapTest extends SpreadsheetC
     // class............................................................................................................
 
     @Override
-    public Class<SpreadsheetCellReferenceToFormulaMap> type() {
-        return SpreadsheetCellReferenceToFormulaMap.class;
+    public Class<SpreadsheetCellReferenceToSpreadsheetFormulaMap> type() {
+        return SpreadsheetCellReferenceToSpreadsheetFormulaMap.class;
     }
 }
