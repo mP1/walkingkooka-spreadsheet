@@ -26,6 +26,7 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link DecimalNumberSymbols >} values.
@@ -39,7 +40,8 @@ public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMap extends Spr
             new SpreadsheetCellReferenceToDecimalNumberSymbolsMap(
                 copy(
                     "cellReferenceToDecimalNumberSymbols",
-                    cellReferenceToDecimalNumberSymbols
+                    cellReferenceToDecimalNumberSymbols,
+                    Function.identity()
                 )
             );
     }
