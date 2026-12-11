@@ -17,29 +17,22 @@
 
 package walkingkooka.spreadsheet.value.collection;
 
-import walkingkooka.collect.set.Sets;
-import walkingkooka.net.HasUrlFragment;
-import walkingkooka.net.UrlFragment;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallContexts;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
-import java.util.AbstractMap;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link SpreadsheetCell} values.
  * Its primary utility is for marshalling/unmarshalling to JSON.
  */
-public final class SpreadsheetCellReferenceToSpreadsheetCellMap extends AbstractMap<SpreadsheetCellReference, SpreadsheetCell>
-    implements HasUrlFragment {
+public final class SpreadsheetCellReferenceToSpreadsheetCellMap extends SpreadsheetCellReferenceToMap<SpreadsheetCell> {
 
     public static SpreadsheetCellReferenceToSpreadsheetCellMap with(final Map<SpreadsheetCellReference, SpreadsheetCell> cellReferenceToCell) {
         return cellReferenceToCell instanceof SpreadsheetCellReferenceToSpreadsheetCellMap ?
@@ -66,47 +59,15 @@ public final class SpreadsheetCellReferenceToSpreadsheetCellMap extends Abstract
     }
 
     private SpreadsheetCellReferenceToSpreadsheetCellMap(final Map<SpreadsheetCellReference, SpreadsheetCell> cellReferenceToCell) {
-        this.cellReferenceToCell = cellReferenceToCell;
+        super(cellReferenceToCell);
     }
-
-    @Override
-    public int size() {
-        return this.cellReferenceToCell.size();
-    }
-
-    @Override
-    public SpreadsheetCell get(final Object key) {
-        return key instanceof SpreadsheetCellReference ?
-            this.cellReferenceToCell.get(key) :
-            null;
-    }
-
-    @Override
-    public boolean containsKey(final Object key) {
-        return null != this.get(key);
-    }
-
-    private final Map<SpreadsheetCellReference, SpreadsheetCell> cellReferenceToCell;
-
-    @Override
-    public Set<Entry<SpreadsheetCellReference, SpreadsheetCell>> entrySet() {
-        if (null == this.entries) {
-            this.entries = Sets.readOnly(
-                this.cellReferenceToCell.entrySet()
-            );
-        }
-        return this.entries;
-    }
-
-    private Set<Entry<SpreadsheetCellReference, SpreadsheetCell>> entries;
 
     // Json.............................................................................................................
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
-        return SpreadsheetCellSet.marshallCollection(
-            this.values(),
-            context
-        );
+    @Override
+    JsonNode marshallValue(final SpreadsheetCell value,
+                           final JsonNodeMarshallContext context) {
+        return context.marshall(value);
     }
 
     static SpreadsheetCellReferenceToSpreadsheetCellMap unmarshall(final JsonNode jsonNode,
@@ -134,20 +95,6 @@ public final class SpreadsheetCellReferenceToSpreadsheetCellMap extends Abstract
             SpreadsheetCellReferenceToSpreadsheetCellMap::unmarshall,
             SpreadsheetCellReferenceToSpreadsheetCellMap::marshall,
             SpreadsheetCellReferenceToSpreadsheetCellMap.class
-        );
-    }
-
-    // HasUrlFragment...................................................................................................
-
-    /**
-     * The {@link UrlFragment} will contain the cells within this set marshalled to JSON.
-     */
-    @Override
-    public UrlFragment urlFragment() {
-        return UrlFragment.with(
-            this.marshall(
-                JsonNodeMarshallContexts.basic()
-            ).toString()
         );
     }
 }

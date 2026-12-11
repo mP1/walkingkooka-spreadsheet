@@ -104,24 +104,36 @@ abstract class SpreadsheetCellReferenceToMap<T> extends AbstractMap<SpreadsheetC
     // Json.............................................................................................................
 
     final JsonNode marshall(final JsonNodeMarshallContext context) {
-        final List<JsonNode> children = Lists.array();
+        final JsonNode jsonNode;
 
-        for (final Entry<SpreadsheetCellReference, T> cellAndValue : this.entrySet()) {
-            children.add(
-                this.marshallValue(
-                    cellAndValue.getValue(),
-                    context
-                ).setName(
-                    JsonPropertyName.with(
-                        cellAndValue.getKey()
-                            .toString()
-                    )
-                )
+        if (this instanceof SpreadsheetCellReferenceToSpreadsheetCellMap) {
+            jsonNode = SpreadsheetCellSet.marshallCollection(
+                ((SpreadsheetCellReferenceToSpreadsheetCellMap) this).values(),
+                context
             );
+        } else {
+
+            final List<JsonNode> children = Lists.array();
+
+            for (final Entry<SpreadsheetCellReference, T> cellAndValue : this.entrySet()) {
+                children.add(
+                    this.marshallValue(
+                        cellAndValue.getValue(),
+                        context
+                    ).setName(
+                        JsonPropertyName.with(
+                            cellAndValue.getKey()
+                                .toString()
+                        )
+                    )
+                );
+            }
+
+            jsonNode = JsonNode.object()
+                .setChildren(children);
         }
 
-        return JsonNode.object()
-            .setChildren(children);
+        return jsonNode;
     }
 
     abstract JsonNode marshallValue(final T value,
