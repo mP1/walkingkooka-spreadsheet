@@ -28,8 +28,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -45,7 +44,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetCellReferenceToLocaleMapTest implements MapTesting2<SpreadsheetCellReferenceToLocaleMap, SpreadsheetCellReference, Optional<Locale>>,
     PublicClassTesting<SpreadsheetCellReferenceToLocaleMap>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellReferenceToLocaleMap, JsonNodeMarshallContext>, SpreadsheetCellReferenceToLocaleMap, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<SpreadsheetCellReferenceToLocaleMap, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellReferenceToLocaleMap, JsonNodeUnmarshallContext>, SpreadsheetCellReferenceToLocaleMap, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToLocaleMap, JsonNodeMarshallUnmarshallContext>,
     HasUrlFragmentTesting {
@@ -229,9 +228,8 @@ public final class SpreadsheetCellReferenceToLocaleMapTest implements MapTesting
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellReferenceToLocaleMap, JsonNodeMarshallContext> createJsonNodeMarshaller() {
-        return (final SpreadsheetCellReferenceToLocaleMap map,
-                final JsonNodeMarshallContext context) -> context.marshall(map);
+    public SpreadsheetCellReferenceToLocaleMap createJsonNodeMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override

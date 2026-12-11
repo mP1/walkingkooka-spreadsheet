@@ -29,8 +29,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -45,7 +44,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMapTest implements MapTesting2<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>>,
     PublicClassTesting<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, JsonNodeMarshallContext>, SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, JsonNodeUnmarshallContext>, SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, JsonNodeMarshallUnmarshallContext>,
     HasUrlFragmentTesting {
@@ -229,9 +228,8 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMapTest
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap, JsonNodeMarshallContext> createJsonNodeMarshaller() {
-        return (final SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap map,
-                final JsonNodeMarshallContext context) -> context.marshall(map);
+    public SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap createJsonNodeMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
