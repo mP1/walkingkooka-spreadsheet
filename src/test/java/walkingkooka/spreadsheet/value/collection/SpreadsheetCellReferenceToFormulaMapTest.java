@@ -23,6 +23,7 @@ import walkingkooka.collect.map.MapTesting2;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.net.HasUrlFragmentTesting;
 import walkingkooka.reflect.PublicClassTesting;
+import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
@@ -41,22 +42,22 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class SpreadsheetCellReferenceToFormulaTextMapTest implements MapTesting2<SpreadsheetCellReferenceToFormulaTextMap, SpreadsheetCellReference, String>,
-    PublicClassTesting<SpreadsheetCellReferenceToFormulaTextMap>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellReferenceToFormulaTextMap, JsonNodeMarshallContext>, SpreadsheetCellReferenceToFormulaTextMap, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellReferenceToFormulaTextMap, JsonNodeUnmarshallContext>, SpreadsheetCellReferenceToFormulaTextMap, JsonNodeUnmarshallContext>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToFormulaTextMap, JsonNodeMarshallUnmarshallContext>,
+public final class SpreadsheetCellReferenceToFormulaMapTest implements MapTesting2<SpreadsheetCellReferenceToFormulaMap, SpreadsheetCellReference, SpreadsheetFormula>,
+    PublicClassTesting<SpreadsheetCellReferenceToFormulaMap>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellReferenceToFormulaMap, JsonNodeMarshallContext>, SpreadsheetCellReferenceToFormulaMap, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellReferenceToFormulaMap, JsonNodeUnmarshallContext>, SpreadsheetCellReferenceToFormulaMap, JsonNodeUnmarshallContext>,
+    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToFormulaMap, JsonNodeMarshallUnmarshallContext>,
     HasUrlFragmentTesting {
 
     private final static SpreadsheetCellReference KEY1 = SpreadsheetCellReference.A1;
 
-    private final static String VALUE1 = "=1+2";
+    private final static SpreadsheetFormula VALUE1 = SpreadsheetFormula.EMPTY.setText("=1+2");
 
     private final static SpreadsheetCellReference KEY2 = SpreadsheetCellReference.parseCell("A2");
 
-    private final static String VALUE2 = "";
+    private final static SpreadsheetFormula VALUE2 = SpreadsheetFormula.EMPTY;
 
-    private final static Map<SpreadsheetCellReference, String> MAP = Maps.of(
+    private final static Map<SpreadsheetCellReference, SpreadsheetFormula> MAP = Maps.of(
         KEY1,
         VALUE1,
         KEY2,
@@ -67,35 +68,35 @@ public final class SpreadsheetCellReferenceToFormulaTextMapTest implements MapTe
     public void testWithNullMapFails() {
         assertThrows(
             NullPointerException.class,
-            () -> SpreadsheetCellReferenceToFormulaTextMap.with(null)
+            () -> SpreadsheetCellReferenceToFormulaMap.with(null)
         );
     }
 
     @Test
     public void testWithIncludesNullSpreadsheetCellFails() {
-        final Map<SpreadsheetCellReference, String> map = SpreadsheetSelectionMaps.cell();
+        final Map<SpreadsheetCellReference, SpreadsheetFormula> map = SpreadsheetSelectionMaps.cell();
         map.put(KEY1, VALUE1);
         map.put(KEY2, null);
 
         assertThrows(
             NullPointerException.class,
-            () -> SpreadsheetCellReferenceToFormulaTextMap.with(map)
+            () -> SpreadsheetCellReferenceToFormulaMap.with(map)
         );
     }
 
     @Test
     public void testWithSpreadsheetCellReferenceToFormulaTextMapDoesntWrap() {
-        final SpreadsheetCellReferenceToFormulaTextMap map = this.createMap();
+        final SpreadsheetCellReferenceToFormulaMap map = this.createMap();
 
         assertSame(
             map,
-            SpreadsheetCellReferenceToFormulaTextMap.with(map)
+            SpreadsheetCellReferenceToFormulaMap.with(map)
         );
     }
 
     @Test
     public void testWithMap() {
-        final SpreadsheetCellReferenceToFormulaTextMap map = this.createMap();
+        final SpreadsheetCellReferenceToFormulaMap map = this.createMap();
 
         this.checkEquals(
             MAP,
@@ -174,7 +175,7 @@ public final class SpreadsheetCellReferenceToFormulaTextMapTest implements MapTe
 
     @Test
     public void testIteratorRemoveFails() {
-        final Iterator<Map.Entry<SpreadsheetCellReference, String>> iterator = this.createMap()
+        final Iterator<Map.Entry<SpreadsheetCellReference, SpreadsheetFormula>> iterator = this.createMap()
             .entrySet()
             .iterator();
         iterator.next();
@@ -186,8 +187,8 @@ public final class SpreadsheetCellReferenceToFormulaTextMapTest implements MapTe
     }
 
     @Override
-    public SpreadsheetCellReferenceToFormulaTextMap createMap() {
-        return SpreadsheetCellReferenceToFormulaTextMap.with(MAP);
+    public SpreadsheetCellReferenceToFormulaMap createMap() {
+        return SpreadsheetCellReferenceToFormulaMap.with(MAP);
     }
 
     // toString.........................................................................................................
@@ -225,23 +226,23 @@ public final class SpreadsheetCellReferenceToFormulaTextMapTest implements MapTe
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellReferenceToFormulaTextMap, JsonNodeMarshallContext> createJsonNodeMarshaller() {
-        return (final SpreadsheetCellReferenceToFormulaTextMap map,
+    public JsonNodeMarshaller<SpreadsheetCellReferenceToFormulaMap, JsonNodeMarshallContext> createJsonNodeMarshaller() {
+        return (final SpreadsheetCellReferenceToFormulaMap map,
                 final JsonNodeMarshallContext context) -> context.marshall(map);
     }
 
     @Override
-    public JsonNodeUnmarshaller<SpreadsheetCellReferenceToFormulaTextMap, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
-        return SpreadsheetCellReferenceToFormulaTextMap::unmarshall;
+    public JsonNodeUnmarshaller<SpreadsheetCellReferenceToFormulaMap, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetCellReferenceToFormulaMap::unmarshall;
     }
 
     @Override
-    public SpreadsheetCellReferenceToFormulaTextMap createJsonNodeMarshallingValue() {
+    public SpreadsheetCellReferenceToFormulaMap createJsonNodeMarshallingValue() {
         return this.createMap();
     }
 
     @Override
-    public Class<SpreadsheetCellReferenceToFormulaTextMap> jsonNodeMarshallingValueType() {
+    public Class<SpreadsheetCellReferenceToFormulaMap> jsonNodeMarshallingValueType() {
         return this.type();
     }
 
@@ -263,7 +264,7 @@ public final class SpreadsheetCellReferenceToFormulaTextMapTest implements MapTe
     // class............................................................................................................
 
     @Override
-    public Class<SpreadsheetCellReferenceToFormulaTextMap> type() {
-        return SpreadsheetCellReferenceToFormulaTextMap.class;
+    public Class<SpreadsheetCellReferenceToFormulaMap> type() {
+        return SpreadsheetCellReferenceToFormulaMap.class;
     }
 }
