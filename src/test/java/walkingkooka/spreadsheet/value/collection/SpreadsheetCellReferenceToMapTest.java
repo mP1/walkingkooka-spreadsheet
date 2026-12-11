@@ -18,9 +18,9 @@
 package walkingkooka.spreadsheet.value.collection;
 
 import walkingkooka.Cast;
-import walkingkooka.reflect.PackagePrivateClassTesting;
+import walkingkooka.reflect.PublicClassTesting;
 
-public final class SpreadsheetCellReferenceToMapTest implements PackagePrivateClassTesting<SpreadsheetCellReferenceToMap<Void>> {
+public final class SpreadsheetCellReferenceToMapTest implements PublicClassTesting<SpreadsheetCellReferenceToMap<Void>> {
 
     @Override
     public Class<SpreadsheetCellReferenceToMap<Void>> type() {

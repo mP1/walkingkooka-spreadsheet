@@ -43,7 +43,7 @@ import java.util.function.Function;
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link SpreadsheetCell} values.
  * Its primary utility is for marshalling/unmarshalling to JSON.
  */
-abstract class SpreadsheetCellReferenceToMap<T> extends AbstractMap<SpreadsheetCellReference, T>
+abstract public class SpreadsheetCellReferenceToMap<T> extends AbstractMap<SpreadsheetCellReference, T>
     implements HasUrlFragment,
     JsonNodeMarshallable<JsonNodeMarshallContext> {
 
