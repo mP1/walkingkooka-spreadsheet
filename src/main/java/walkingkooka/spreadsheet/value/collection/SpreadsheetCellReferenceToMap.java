@@ -52,7 +52,8 @@ abstract class SpreadsheetCellReferenceToMap<T> extends AbstractMap<SpreadsheetC
         final Map<SpreadsheetCellReference, T> copy = SpreadsheetSelectionMaps.cell();
         for (final Entry<SpreadsheetCellReference, T> referenceAndCell : cellReferenceToValue.entrySet()) {
             copy.put(
-                referenceAndCell.getKey(),
+                referenceAndCell.getKey()
+                    .toAbsolute(),
                 Objects.requireNonNull(
                     referenceAndCell.getValue(),
                     "null included"
