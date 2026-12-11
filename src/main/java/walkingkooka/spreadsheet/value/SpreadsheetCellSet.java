@@ -25,6 +25,8 @@ import walkingkooka.collect.set.ImmutableSortedSetDefaults;
 import walkingkooka.collect.set.SortedSets;
 import walkingkooka.net.HasUrlFragment;
 import walkingkooka.net.UrlFragment;
+import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
+import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.text.printer.IndentingPrinter;
 import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.tree.json.JsonNode;
@@ -39,6 +41,7 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.SortedSet;
@@ -72,6 +75,77 @@ public final class SpreadsheetCellSet extends AbstractSet<SpreadsheetCell> imple
         super();
         this.cells = cells;
     }
+
+    /**
+     * Creates a {@link SpreadsheetCellReferenceToMap} with the {@link SpreadsheetCell} present, using the
+     * {@link SpreadsheetCellValueKind} to extract the value.
+     */
+    SpreadsheetCellReferenceToMap<?> map(final SpreadsheetCellValueKind kind) {
+        final Map<SpreadsheetCellReference, Object> cellToValue = SpreadsheetSelectionMaps.cell();
+
+        for(final SpreadsheetCell spreadsheetCell : this) {
+            final Object value;
+
+            switch (kind) {
+                case CELL:
+                    value = spreadsheetCell;
+                    break;
+                case CURRENCY:
+                    value = spreadsheetCell.currency();
+                    break;
+                case CURRENCY_EXCHANGE_RATER:
+                    value = spreadsheetCell.currencyExchangeRater();
+                    break;
+                case DATE_TIME_SYMBOLS:
+                    value = spreadsheetCell.dateTimeSymbols();
+                    break;
+                case DECIMAL_NUMBER_SYMBOLS:
+                    value = spreadsheetCell.decimalNumberSymbols();
+                    break;
+                case FORMATTER:
+                    value = spreadsheetCell.formatter();
+                    break;
+                case FORMULA:
+                    value = spreadsheetCell.formula()
+                        .clearNotText();
+                    break;
+                case LOCALE:
+                    value = spreadsheetCell.locale();
+                    break;
+                case OUTPUT:
+                    value = spreadsheetCell.output();
+                    break;
+                case PARSER:
+                    value = spreadsheetCell.parser();
+                    break;
+                case STYLE:
+                    value = spreadsheetCell.style();
+                    break;
+                case VALIDATOR:
+                    value = spreadsheetCell.validator();
+                    break;
+                case VALUE:
+                    value = spreadsheetCell.formula()
+                        .value();
+                    break;
+                case VALUE_TYPE:
+                    value = spreadsheetCell.valueType();
+                    break;
+                default:
+                    value = null;
+                    break;
+            }
+
+            cellToValue.put(
+                spreadsheetCell.reference(),
+                value
+            );
+        }
+
+        return kind.map(cellToValue);
+    }
+
+    // ImmutableSortedSetDefaults.......................................................................................
 
     @Override
     public Iterator<SpreadsheetCell> iterator() {
