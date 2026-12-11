@@ -365,10 +365,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
         @Override
         public SpreadsheetFormula cellValue(final SpreadsheetCell cell) {
-            return SpreadsheetFormula.EMPTY.setText(
-                cell.formula()
-                    .text()
-            );
+            return cell.formula()
+                .clearNotText();
         }
 
         @Override
@@ -379,9 +377,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                 SpreadsheetFormula.class
             );
             return null != value ?
-                SpreadsheetFormula.EMPTY.setText(
-                    ((SpreadsheetFormula) value).text()
-                ) :
+                ((SpreadsheetFormula) value).clearNotText() :
                 null;
         }
 
@@ -407,7 +403,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                 map.put(
                     cellAndValue.getKey(),
                     null != spreadsheetFormula ?
-                        SpreadsheetFormula.EMPTY.setText(spreadsheetFormula.text()) :
+                        spreadsheetFormula.clearNotText() :
                         null
                 );
             }
@@ -428,7 +424,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                 final SpreadsheetFormula spreadsheetFormula = (SpreadsheetFormula) cellAndValue.getValue();
                 cellAndValue.setValue(
                     null != spreadsheetFormula ?
-                        SpreadsheetFormula.EMPTY.setText(spreadsheetFormula.text()) :
+                        spreadsheetFormula.clearNotText() :
                         null
                 );
             }
