@@ -36,27 +36,27 @@ import java.util.Optional;
 public final class SpreadsheetCellReferenceToFormulaTextMap extends SpreadsheetCellReferenceToMap<String> {
 
     public static SpreadsheetCellReferenceToFormulaTextMap with(final Map<SpreadsheetCellReference, String> cellReferenceToString) {
-        return cellReferenceToString instanceof SpreadsheetCellReferenceToFormulaTextMap ?
-            (SpreadsheetCellReferenceToFormulaTextMap) cellReferenceToString :
-            new SpreadsheetCellReferenceToFormulaTextMap(
-                copy(cellReferenceToString)
-            );
-    }
+        SpreadsheetCellReferenceToFormulaTextMap spreadsheetCellReferenceToFormulaTextMap;
 
-    private static Map<SpreadsheetCellReference, String> copy(final Map<SpreadsheetCellReference, String> cellReferenceToString) {
-        Objects.requireNonNull(cellReferenceToString, "cellReferenceToString");
+        if (cellReferenceToString instanceof SpreadsheetCellReferenceToFormulaTextMap) {
+            spreadsheetCellReferenceToFormulaTextMap = (SpreadsheetCellReferenceToFormulaTextMap) cellReferenceToString;
+        } else {
+            Objects.requireNonNull(cellReferenceToString, "cellReferenceToString");
 
-        final Map<SpreadsheetCellReference, String> copy = SpreadsheetSelectionMaps.cell();
-        for (final Entry<SpreadsheetCellReference, String> referenceAndCell : cellReferenceToString.entrySet()) {
-            copy.put(
-                referenceAndCell.getKey(),
-                Objects.requireNonNull(
-                    referenceAndCell.getValue(),
-                    "null formula text included"
-                )
-            );
+            final Map<SpreadsheetCellReference, String> copy = SpreadsheetSelectionMaps.cell();
+            for (final Entry<SpreadsheetCellReference, String> referenceAndCell : cellReferenceToString.entrySet()) {
+                copy.put(
+                    referenceAndCell.getKey(),
+                    Objects.requireNonNull(
+                        referenceAndCell.getValue(),
+                        "null formula text included"
+                    )
+                );
+            }
+            spreadsheetCellReferenceToFormulaTextMap = new SpreadsheetCellReferenceToFormulaTextMap(copy);
         }
-        return copy;
+
+        return spreadsheetCellReferenceToFormulaTextMap;
     }
 
     private SpreadsheetCellReferenceToFormulaTextMap(final Map<SpreadsheetCellReference, String> cellReferenceToString) {
