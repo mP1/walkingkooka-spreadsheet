@@ -1083,13 +1083,15 @@ public abstract class SpreadsheetDelta implements Patchable<SpreadsheetDelta>,
     /**
      * Creates a {@link JsonNode patch} which may be used to {@link #patchCells(SpreadsheetCellReferenceOrRange, JsonNode, JsonNodeUnmarshallContext)}.
      */
-    public static JsonNode cellsFormulaTextPatch(final Map<SpreadsheetCellReference, String> cellToFormulaTexts) {
-        Objects.requireNonNull(cellToFormulaTexts, "cellToFormulaTexts");
+    public static JsonNode cellsFormulaPatch(final Map<SpreadsheetCellReference, SpreadsheetFormula> cellToFormula) {
+        Objects.requireNonNull(cellToFormula, "cellToFormula");
 
         return cellsPatchFromMap(
-            cellToFormulaTexts,
+            cellToFormula,
             FORMULA_PROPERTY,
-            SpreadsheetFormula::textPatch
+            (final SpreadsheetFormula formula) -> SpreadsheetFormula.textPatch(
+                formula.text()
+            )
         );
     }
 
