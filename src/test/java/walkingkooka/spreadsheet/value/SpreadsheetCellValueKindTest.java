@@ -18,6 +18,7 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.Cast;
 import walkingkooka.HasValueTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.map.Maps;
@@ -51,6 +52,19 @@ import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelectorList;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToCurrencyMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToDateTimeSymbolsMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToDecimalNumberSymbolsMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToLocaleMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToObjectMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToSpreadsheetCellMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToSpreadsheetParserSelectorMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToTextStyleMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToValidatorSelectorMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToValueTypeMap;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.expression.HasExpressionNumberKindTesting;
@@ -70,6 +84,7 @@ import walkingkooka.validation.provider.ValidatorSelector;
 import walkingkooka.validation.provider.ValidatorSelectorList;
 
 import java.util.Currency;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -97,6 +112,197 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     JsonNodeUnmarshallContextTesting,
     ParseStringTesting<SpreadsheetCellValueKind>,
     PublicClassTesting<SpreadsheetCellValueKind> {
+
+    // map..............................................................................................................
+
+    @Test
+    public void testMapWithCell() {
+        this.mapAndCheck(
+            SpreadsheetCellValueKind.CELL,
+            SpreadsheetCellReferenceToSpreadsheetCellMap.with(
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    SPREADSHEET_CELL
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testMapWithCurrency() {
+        this.mapAndCheck(
+            SpreadsheetCellValueKind.CURRENCY,
+            SpreadsheetCellReferenceToCurrencyMap.with(
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    OPTIONAL_CURRENCY
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testMapWithCurrencyExchangeRater() {
+        this.mapAndCheck(
+            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+            SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.with(
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testMapWithDateTimeSymbols() {
+        this.mapAndCheck(
+            SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
+            SpreadsheetCellReferenceToDateTimeSymbolsMap.with(
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    OPTIONAL_DATE_TIME_SYMBOLS
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testMapWithDecimalNumberSymbols() {
+        this.mapAndCheck(
+            SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
+            SpreadsheetCellReferenceToDecimalNumberSymbolsMap.with(
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    OPTIONAL_DECIMAL_NUMBER_SYMBOLS
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testMapWithFormatter() {
+        this.mapAndCheck(
+            SpreadsheetCellValueKind.FORMATTER,
+            SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.with(
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    OPTIONAL_FORMATTER_SELECTOR
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testMapWithLocale() {
+        this.mapAndCheck(
+            SpreadsheetCellValueKind.LOCALE,
+            SpreadsheetCellReferenceToLocaleMap.with(
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    OPTIONAL_LOCALE
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testMapWithOutput() {
+        this.mapAndCheck(
+            SpreadsheetCellValueKind.LOCALE,
+            SpreadsheetCellReferenceToLocaleMap.with(
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    OPTIONAL_LOCALE
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testMapWithParser() {
+        this.mapAndCheck(
+            SpreadsheetCellValueKind.PARSER,
+            SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.with(
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    OPTIONAL_PARSER_SELECTOR
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testMapWithStyle() {
+        this.mapAndCheck(
+            SpreadsheetCellValueKind.STYLE,
+            SpreadsheetCellReferenceToTextStyleMap.with(
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    TEXT_STYLE
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testMapWithValidator() {
+        this.mapAndCheck(
+            SpreadsheetCellValueKind.VALIDATOR,
+            SpreadsheetCellReferenceToValidatorSelectorMap.with(
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    OPTIONAL_VALIDATOR_SELECTOR
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testMapWithValue() {
+        this.mapAndCheck(
+            SpreadsheetCellValueKind.VALUE,
+            SpreadsheetCellReferenceToObjectMap.with(
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    Optional.of("Hello")
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testMapWithValueType() {
+        this.mapAndCheck(
+            SpreadsheetCellValueKind.VALUE_TYPE,
+            SpreadsheetCellReferenceToValueTypeMap.with(
+                Maps.of(
+                    SpreadsheetSelection.A1,
+                    OPTIONAL_VALUE_TYPE
+                )
+            )
+        );
+    }
+    
+    private <T> void mapAndCheck(final SpreadsheetCellValueKind kind,
+                                 final SpreadsheetCellReferenceToMap<T> map) {
+        this.mapAndCheck(
+            kind,
+            new HashMap<>(map),
+            Cast.to(map)
+        );
+    }
+
+    private <T> void mapAndCheck(final SpreadsheetCellValueKind kind,
+                                 final Map<SpreadsheetCellReference, T> map,
+                                 final SpreadsheetCellReferenceToMap<T> expected) {
+        this.checkEquals(
+            expected,
+            kind.map(
+                Cast.to(map)
+            )
+        );
+    }
 
     // contain..........................................................................................................
 

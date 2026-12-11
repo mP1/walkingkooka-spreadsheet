@@ -38,6 +38,21 @@ import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToCurrencyMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToDateTimeSymbolsMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToDecimalNumberSymbolsMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToLocaleMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToObjectMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToSpreadsheetCellMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToSpreadsheetFormulaMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToSpreadsheetParserSelectorMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToTextNodeMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToTextStyleMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToValidatorSelectorMap;
+import walkingkooka.spreadsheet.value.collection.SpreadsheetCellReferenceToValueTypeMap;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
 import walkingkooka.text.CaseKind;
 import walkingkooka.text.CharSequences;
@@ -77,6 +92,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         SpreadsheetMediaTypes.MEMORY_CELL,
         SpreadsheetCell.class
     ) {
+        @Override
+        public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
+            return SpreadsheetCellReferenceToSpreadsheetCellMap.with(
+                Cast.to(map)
+            );
+        }
+
         @Override
         public SpreadsheetCell cellValue(final SpreadsheetCell cell) {
             return cell;
@@ -125,6 +147,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         Currency.class
     ) {
         @Override
+        public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
+            return SpreadsheetCellReferenceToCurrencyMap.with(
+                Cast.to(map)
+            );
+        }
+
+        @Override
         public Currency cellValue(final SpreadsheetCell cell) {
             return cell.currency()
                 .orElse(null);
@@ -171,6 +200,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         SpreadsheetMediaTypes.MEMORY_CURRENCY_EXCHANGE_RATER,
         CurrencyExchangeRaterSelector.class
     ) {
+        @Override
+        public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
+            return SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.with(
+                Cast.to(map)
+            );
+        }
+
         @Override
         public CurrencyExchangeRaterSelector cellValue(final SpreadsheetCell cell) {
             return cell.currencyExchangeRater()
@@ -219,6 +255,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         DateTimeSymbols.class
     ) {
         @Override
+        public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
+            return SpreadsheetCellReferenceToDateTimeSymbolsMap.with(
+                Cast.to(map)
+            );
+        }
+
+        @Override
         public DateTimeSymbols cellValue(final SpreadsheetCell cell) {
             return cell.dateTimeSymbols()
                 .orElse(null);
@@ -265,6 +308,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         SpreadsheetMediaTypes.MEMORY_DECIMAL_NUMBER_SYMBOLS,
         DecimalNumberSymbols.class
     ) {
+        @Override
+        public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
+            return SpreadsheetCellReferenceToDecimalNumberSymbolsMap.with(
+                Cast.to(map)
+            );
+        }
+
         @Override
         public DecimalNumberSymbols cellValue(final SpreadsheetCell cell) {
             return cell.decimalNumberSymbols()
@@ -313,6 +363,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         SpreadsheetFormatterSelector.class
     ) {
         @Override
+        public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
+            return SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.with(
+                Cast.to(map)
+            );
+        }
+
+        @Override
         public SpreadsheetFormatterSelector cellValue(final SpreadsheetCell cell) {
             return cell.formatter()
                 .orElse(null);
@@ -360,6 +417,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         SpreadsheetMediaTypes.MEMORY_FORMULA,
         SpreadsheetFormula.class
     ) {
+        @Override
+        public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
+            return SpreadsheetCellReferenceToSpreadsheetFormulaMap.with(
+                Cast.to(map)
+            );
+        }
+
         /**
          * Only returns a {@link SpreadsheetFormula} with text, all other properties will be cleared/missing.
          */
@@ -439,6 +503,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         Locale.class
     ) {
         @Override
+        public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
+            return SpreadsheetCellReferenceToLocaleMap.with(
+                Cast.to(map)
+            );
+        }
+
+        @Override
         public Locale cellValue(final SpreadsheetCell cell) {
             return cell.locale()
                 .orElse(null);
@@ -485,6 +556,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         SpreadsheetMediaTypes.MEMORY_OUTPUT,
         TextNode.class
     ) {
+        @Override
+        public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
+            return SpreadsheetCellReferenceToTextNodeMap.with(
+                Cast.to(map)
+            );
+        }
+
         @Override
         public TextNode cellValue(final SpreadsheetCell cell) {
             return cell.output()
@@ -536,6 +614,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         SpreadsheetParserSelector.class
     ) {
         @Override
+        public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
+            return SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.with(
+                Cast.to(map)
+            );
+        }
+
+        @Override
         public SpreadsheetParserSelector cellValue(final SpreadsheetCell cell) {
             return cell.parser()
                 .orElse(null);
@@ -583,6 +668,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         TextStyle.class
     ) {
         @Override
+        public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
+            return SpreadsheetCellReferenceToTextStyleMap.with(
+                Cast.to(map)
+            );
+        }
+
+        @Override
         public TextStyle cellValue(final SpreadsheetCell cell) {
             return cell.style();
         }
@@ -628,6 +720,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         SpreadsheetMediaTypes.MEMORY_VALIDATOR,
         ValidatorSelector.class
     ) {
+        @Override
+        public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
+            return SpreadsheetCellReferenceToValidatorSelectorMap.with(
+                Cast.to(map)
+            );
+        }
+        
         @Override
         public ValidatorSelector cellValue(final SpreadsheetCell cell) {
             return cell.validator()
@@ -676,6 +775,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         Object.class
     ) {
         @Override
+        public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
+            return SpreadsheetCellReferenceToObjectMap.with(
+                Cast.to(map)
+            );
+        }
+        
+        @Override
         public Object cellValue(final SpreadsheetCell cell) {
             return cell.formula()
                 .value()
@@ -721,6 +827,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         SpreadsheetMediaTypes.MEMORY_VALUE_TYPE,
         ValueType.class
     ) {
+        @Override
+            public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
+            return SpreadsheetCellReferenceToValueTypeMap.with(
+                Cast.to(map)
+            );
+        }
+        
         @Override
         public ValueType cellValue(final SpreadsheetCell cell) {
             return cell.formula()
@@ -818,6 +931,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                     this.equals(contains)
             );
     }
+
+    // Map..............................................................................................................
+
+    /**
+     * Returns a {@link Map} with the given {@link Map} values.
+     */
+    public abstract SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map);
 
     // cellValue........................................................................................................
 
