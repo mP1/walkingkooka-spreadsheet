@@ -53,7 +53,7 @@ abstract class SpreadsheetCellReferenceToMap<T> extends AbstractMap<SpreadsheetC
         for (final Entry<SpreadsheetCellReference, T> referenceAndCell : cellReferenceToValue.entrySet()) {
             copy.put(
                 referenceAndCell.getKey()
-                    .toAbsolute(),
+                    .toRelative(),
                 Objects.requireNonNull(
                     referenceAndCell.getValue(),
                     "null included"
