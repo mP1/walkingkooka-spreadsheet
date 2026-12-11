@@ -105,6 +105,21 @@ public final class SpreadsheetCellReferenceToFormulaMapTest implements MapTestin
     }
 
     @Test
+    public void testWithMapAbsoluteReferenceMadeRelative() {
+        this.checkEquals(
+            SpreadsheetCellReferenceToFormulaMap.with(
+                Maps.of(
+                    KEY1.toAbsolute(),
+                    VALUE1,
+                    KEY2,
+                    VALUE2
+                )
+            ),
+            MAP
+        );
+    }
+
+    @Test
     public void testGetWithNonSpreadsheetCellReferenceFails() {
         this.getAndCheckAbsent(
             KEY1.toString()
