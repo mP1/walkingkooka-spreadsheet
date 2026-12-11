@@ -32,6 +32,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetColumnOrRowReferenceKind;
 import walkingkooka.spreadsheet.reference.SpreadsheetColumnOrRowReferenceOrRange;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.spreadsheet.value.collection.SpreadsheetCellSet;
 import walkingkooka.text.printer.IndentingPrinter;
 import walkingkooka.text.printer.TreePrintable;
@@ -110,7 +111,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
                     );
                     value = null;
                 } else {
-                    value = Maps.sorted(SpreadsheetSelection.IGNORES_REFERENCE_KIND_COMPARATOR);
+                    value = SpreadsheetSelectionMaps.cell();
 
                     for (final Entry<SpreadsheetCellReference, Object> cellAndValue : this.value.entrySet()) {
                         final SpreadsheetCellReference spreadsheetCellReference = cellAndValue.getKey();
@@ -203,7 +204,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
      * Assumes {@link #cells()} is not null and filters each and every {@link SpreadsheetCell} using {@link }
      */
     private Map<SpreadsheetCellReference, Object> filterCells(final SpreadsheetCellValueKind kind) {
-        final Map<SpreadsheetCellReference, Object> value = Maps.sorted(SpreadsheetSelection.IGNORES_REFERENCE_KIND_COMPARATOR);
+        final Map<SpreadsheetCellReference, Object> value = SpreadsheetSelectionMaps.cell();
 
         for (final SpreadsheetCell cell : this.cells) {
             value.put(
@@ -220,7 +221,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
 
         final SpreadsheetCellValueKind kind = this.spreadsheetCellValueKind;
 
-        final Map<SpreadsheetCellReference, Object> copy = Maps.sorted(SpreadsheetSelection.IGNORES_REFERENCE_KIND_COMPARATOR);
+        final Map<SpreadsheetCellReference, Object> copy = SpreadsheetSelectionMaps.cell();
 
         for (final Entry<SpreadsheetCellReference, Object> cellAndValue : value.entrySet()) {
             final SpreadsheetCellReference cell = cellAndValue.getKey()
@@ -451,7 +452,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
             if (null != cells) {
                 newValue = this.filterCells(spreadsheetCellValueKind);
             } else {
-                newValue = Maps.sorted(SpreadsheetSelection.IGNORES_REFERENCE_KIND_COMPARATOR);
+                newValue = SpreadsheetSelectionMaps.cell();
 
                 for (final Entry<SpreadsheetCellReference, Object> referenceAndValue : this.value.entrySet()) {
                     final SpreadsheetCellReference spreadsheetCellReference = referenceAndValue.getKey();
