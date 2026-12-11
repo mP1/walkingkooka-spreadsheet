@@ -510,25 +510,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
     private boolean equals0(final SpreadsheetCellRange other) {
         return this.range.equals(other.range) &&
             this.spreadsheetCellValueKind.equals(other.spreadsheetCellValueKind) &&
-            // each instance must have a non null cells or value, both will never be null
-            equalsNotNullOrTrue(
-                this.cells,
-                other.cells
-            ) &&
-            equalsNotNullOrTrue(
-                this.value,
-                other.value
-            );
-    }
-
-    /**
-     * Because {@link #cells} and {@link #value} are lazy and could be null, equals only when both are non null.
-     */
-    private static boolean equalsNotNullOrTrue(final Object left,
-                                               final Object right) {
-        return null != left && null != right ?
-            left.equals(right) :
-            true; // one or two were null return true
+            this.value().equals(other.value());
     }
 
     @Override
