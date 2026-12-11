@@ -19,188 +19,29 @@
 package walkingkooka.spreadsheet.value.collection;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.collect.map.MapTesting2;
-import walkingkooka.collect.map.Maps;
-import walkingkooka.net.HasUrlFragmentTesting;
-import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.validation.ValueType;
 
-import java.util.Iterator;
 import java.util.Map;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+public final class SpreadsheetCellReferenceToValueTypeMapTest extends SpreadsheetCellReferenceToMapTestCase<SpreadsheetCellReferenceToValueTypeMap, Optional<ValueType>> {
 
-public final class SpreadsheetCellReferenceToValueTypeMapTest implements MapTesting2<SpreadsheetCellReferenceToValueTypeMap, SpreadsheetCellReference, Optional<ValueType>>,
-    PublicClassTesting<SpreadsheetCellReferenceToValueTypeMap>,
-    JsonNodeMarshallableTesting2<SpreadsheetCellReferenceToValueTypeMap, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellReferenceToValueTypeMap, JsonNodeUnmarshallContext>, SpreadsheetCellReferenceToValueTypeMap, JsonNodeUnmarshallContext>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToValueTypeMap, JsonNodeMarshallUnmarshallContext>,
-    HasUrlFragmentTesting {
-
-    private final static SpreadsheetCellReference KEY1 = SpreadsheetCellReference.A1;
-
-    private final static Optional<ValueType> VALUE1 = Optional.of(
-        ValueType.TEXT
-    );
-
-    private final static SpreadsheetCellReference KEY2 = SpreadsheetCellReference.parseCell("A2");
-
-    private final static Optional<ValueType> VALUE2 = Optional.empty();
-
-    private final static Map<SpreadsheetCellReference, Optional<ValueType>> MAP = Maps.of(
-        KEY1,
-        VALUE1,
-        KEY2,
-        VALUE2
-    );
-
-    @Test
-    public void testWithNullMapFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetCellReferenceToValueTypeMap.with(null)
-        );
-    }
-
-    @Test
-    public void testWithIncludesNullSpreadsheetCellFails() {
-        final Map<SpreadsheetCellReference, Optional<ValueType>> map = SpreadsheetSelectionMaps.cell();
-        map.put(KEY1, VALUE1);
-        map.put(KEY2, null);
-
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetCellReferenceToValueTypeMap.with(map)
-        );
-    }
-
-    @Test
-    public void testWithSpreadsheetCellReferenceToValueTypeMapDoesntWrap() {
-        final SpreadsheetCellReferenceToValueTypeMap map = this.createMap();
-
-        assertSame(
-            map,
-            SpreadsheetCellReferenceToValueTypeMap.with(map)
-        );
-    }
-
-    @Test
-    public void testWithMap() {
-        final SpreadsheetCellReferenceToValueTypeMap map = this.createMap();
-
-        this.checkEquals(
-            MAP,
-            map
-        );
-    }
-
-    @Test
-    public void testGetWithNonSpreadsheetCellReferenceFails() {
-        this.getAndCheckAbsent(
-            KEY1.toString()
-        );
-    }
-
-    @Test
-    public void testGetWithUnknownSpreadsheetCellReferenceFails() {
-        this.getAndCheckAbsent(
-            SpreadsheetSelection.parseCell("Z99")
-        );
-    }
-
-    @Test
-    public void testSize() {
-        this.sizeAndCheck(
-            this.createMap(),
-            MAP.size()
-        );
-    }
-
-    @Test
-    public void testGet() {
-        this.getAndCheck(
-            KEY1,
-            VALUE1
-        );
-    }
-
-    @Test
-    public void testGet2() {
-        this.getAndCheck(
-            KEY2,
-            VALUE2
-        );
-    }
-
-    @Test
-    public void testGetDifferentSpreadsheetCellReferenceKind() {
-        final SpreadsheetCellReference reference = KEY1.toAbsolute();
-        this.checkNotEquals(
-            KEY1,
-            reference
-        );
-
-        this.getAndCheck(
-            reference,
-            VALUE1
-        );
-    }
-
-    @Test
-    public void testPutFails() {
-        this.putFails(
-            this.createMap(),
-            KEY1,
-            VALUE1
-        );
-    }
-
-    @Test
-    public void testRemoveFails() {
-        this.removeFails(
-            this.createMap(),
-            KEY1
-        );
-    }
-
-    @Test
-    public void testIteratorRemoveFails() {
-        final Iterator<Map.Entry<SpreadsheetCellReference, Optional<ValueType>>> iterator = this.createMap()
-            .entrySet()
-            .iterator();
-        iterator.next();
-
-        assertThrows(
-            UnsupportedOperationException.class,
-            iterator::remove
-        );
+    @Override
+    public SpreadsheetCellReferenceToValueTypeMap createMap(final Map<SpreadsheetCellReference, Optional<ValueType>> map) {
+        return SpreadsheetCellReferenceToValueTypeMap.with(map);
     }
 
     @Override
-    public SpreadsheetCellReferenceToValueTypeMap createMap() {
-        return SpreadsheetCellReferenceToValueTypeMap.with(MAP);
+    Optional<ValueType> value1() {
+        return OPTIONAL_VALUE_TYPE;
     }
 
-    // toString.........................................................................................................
-
-    @Test
-    public void testToString() {
-        this.toStringAndCheck(
-            this.createMap(),
-            MAP.toString()
-        );
+    @Override
+    Optional<ValueType> value2() {
+        return Optional.empty();
     }
 
     // json.............................................................................................................
@@ -228,28 +69,8 @@ public final class SpreadsheetCellReferenceToValueTypeMapTest implements MapTest
     }
 
     @Override
-    public SpreadsheetCellReferenceToValueTypeMap createJsonNodeMarshallable() {
-        return this.createJsonNodeMarshallingValue();
-    }
-
-    @Override
     public JsonNodeUnmarshaller<SpreadsheetCellReferenceToValueTypeMap, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
         return SpreadsheetCellReferenceToValueTypeMap::unmarshall;
-    }
-
-    @Override
-    public SpreadsheetCellReferenceToValueTypeMap createJsonNodeMarshallingValue() {
-        return this.createMap();
-    }
-
-    @Override
-    public Class<SpreadsheetCellReferenceToValueTypeMap> jsonNodeMarshallingValueType() {
-        return this.type();
-    }
-
-    @Override
-    public JsonNodeMarshallUnmarshallContext createContext() {
-        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // HasUrlFragment...................................................................................................

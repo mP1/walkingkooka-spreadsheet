@@ -19,190 +19,31 @@
 package walkingkooka.spreadsheet.value.collection;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.collect.map.MapTesting2;
-import walkingkooka.collect.map.Maps;
-import walkingkooka.net.HasUrlFragmentTesting;
-import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
-import java.util.Iterator;
 import java.util.Map;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMapTest extends SpreadsheetCellReferenceToMapTestCase<SpreadsheetCellReferenceToSpreadsheetParserSelectorMap, Optional<SpreadsheetParserSelector>> {
 
-public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMapTest implements MapTesting2<SpreadsheetCellReferenceToSpreadsheetParserSelectorMap, SpreadsheetCellReference, Optional<SpreadsheetParserSelector>>,
-    PublicClassTesting<SpreadsheetCellReferenceToSpreadsheetParserSelectorMap>,
-    JsonNodeMarshallableTesting2<SpreadsheetCellReferenceToSpreadsheetParserSelectorMap, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellReferenceToSpreadsheetParserSelectorMap, JsonNodeUnmarshallContext>, SpreadsheetCellReferenceToSpreadsheetParserSelectorMap, JsonNodeUnmarshallContext>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToSpreadsheetParserSelectorMap, JsonNodeMarshallUnmarshallContext>,
-    HasUrlFragmentTesting {
-
-    private final static SpreadsheetCellReference KEY1 = SpreadsheetCellReference.A1;
-
-    private final static Optional<SpreadsheetParserSelector> VALUE1 = Optional.of(
-        SpreadsheetParserSelector.parse("hello-parser")
-    );
-
-    private final static SpreadsheetCellReference KEY2 = SpreadsheetCellReference.parseCell("A2");
-
-    private final static Optional<SpreadsheetParserSelector> VALUE2 = Optional.empty();
-
-    private final static Map<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> MAP = Maps.of(
-        KEY1,
-        VALUE1,
-        KEY2,
-        VALUE2
-    );
-
-    @Test
-    public void testWithNullMapFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.with(null)
-        );
-    }
-
-    @Test
-    public void testWithIncludesNullSpreadsheetCellFails() {
-        final Map<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> map = SpreadsheetSelectionMaps.cell();
-        map.put(KEY1, VALUE1);
-        map.put(KEY2, null);
-
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.with(map)
-        );
-    }
-
-    @Test
-    public void testWithSpreadsheetCellReferenceToSpreadsheetParserSelectorMapDoesntWrap() {
-        final SpreadsheetCellReferenceToSpreadsheetParserSelectorMap map = this.createMap();
-
-        assertSame(
-            map,
-            SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.with(map)
-        );
-    }
-
-    @Test
-    public void testWithMap() {
-        final SpreadsheetCellReferenceToSpreadsheetParserSelectorMap map = this.createMap();
-
-        this.checkEquals(
-            MAP,
-            map
-        );
-    }
-
-    @Test
-    public void testGetWithNonSpreadsheetCellReferenceFails() {
-        this.getAndCheckAbsent(
-            KEY1.toString()
-        );
-    }
-
-    @Test
-    public void testGetWithUnknownSpreadsheetCellReferenceFails() {
-        this.getAndCheckAbsent(
-            SpreadsheetSelection.parseCell("Z99")
-        );
-    }
-
-    @Test
-    public void testSize() {
-        this.sizeAndCheck(
-            this.createMap(),
-            MAP.size()
-        );
-    }
-
-    @Test
-    public void testGet() {
-        this.getAndCheck(
-            KEY1,
-            VALUE1
-        );
-    }
-
-    @Test
-    public void testGet2() {
-        this.getAndCheck(
-            KEY2,
-            VALUE2
-        );
-    }
-
-    @Test
-    public void testGetDifferentSpreadsheetCellReferenceKind() {
-        final SpreadsheetCellReference reference = KEY1.toAbsolute();
-        this.checkNotEquals(
-            KEY1,
-            reference
-        );
-
-        this.getAndCheck(
-            reference,
-            VALUE1
-        );
-    }
-
-    @Test
-    public void testPutFails() {
-        this.putFails(
-            this.createMap(),
-            KEY1,
-            VALUE1
-        );
-    }
-
-    @Test
-    public void testRemoveFails() {
-        this.removeFails(
-            this.createMap(),
-            KEY1
-        );
-    }
-
-    @Test
-    public void testIteratorRemoveFails() {
-        final Iterator<Map.Entry<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>>> iterator = this.createMap()
-            .entrySet()
-            .iterator();
-        iterator.next();
-
-        assertThrows(
-            UnsupportedOperationException.class,
-            iterator::remove
-        );
+    @Override
+    public SpreadsheetCellReferenceToSpreadsheetParserSelectorMap createMap(final Map<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> map) {
+        return SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.with(map);
     }
 
     @Override
-    public SpreadsheetCellReferenceToSpreadsheetParserSelectorMap createMap() {
-        return SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.with(MAP);
+    Optional<SpreadsheetParserSelector> value1() {
+        return OPTIONAL_PARSER_SELECTOR;
     }
 
-    // toString.........................................................................................................
-
-    @Test
-    public void testToString() {
-        this.toStringAndCheck(
-            this.createMap(),
-            MAP.toString()
-        );
+    @Override
+    Optional<SpreadsheetParserSelector> value2() {
+        return Optional.empty();
     }
-
+    
     // json.............................................................................................................
 
     @Test
@@ -210,7 +51,7 @@ public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMapTest im
         this.marshallAndCheck(
             this.createMap(),
             "{\n" +
-                "  \"A1\": \"hello-parser\",\n" +
+                "  \"A1\": \"parser-selector-111\",\n" +
                 "  \"A2\": null\n" +
                 "}"
         );
@@ -220,7 +61,7 @@ public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMapTest im
     public void testUnmarshall() {
         this.unmarshallAndCheck(
             "{\n" +
-                "  \"A1\": \"hello-parser\",\n" +
+                "  \"A1\": \"parser-selector-111\",\n" +
                 "  \"A2\": null\n" +
                 "}",
             this.createMap()
@@ -228,28 +69,8 @@ public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMapTest im
     }
 
     @Override
-    public SpreadsheetCellReferenceToSpreadsheetParserSelectorMap createJsonNodeMarshallable() {
-        return this.createJsonNodeMarshallingValue();
-    }
-
-    @Override
     public JsonNodeUnmarshaller<SpreadsheetCellReferenceToSpreadsheetParserSelectorMap, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
         return SpreadsheetCellReferenceToSpreadsheetParserSelectorMap::unmarshall;
-    }
-
-    @Override
-    public SpreadsheetCellReferenceToSpreadsheetParserSelectorMap createJsonNodeMarshallingValue() {
-        return this.createMap();
-    }
-
-    @Override
-    public Class<SpreadsheetCellReferenceToSpreadsheetParserSelectorMap> jsonNodeMarshallingValueType() {
-        return this.type();
-    }
-
-    @Override
-    public JsonNodeMarshallUnmarshallContext createContext() {
-        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // HasUrlFragment...................................................................................................
@@ -258,7 +79,7 @@ public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMapTest im
     public void testUrlFragment() {
         this.urlFragmentAndCheck(
             this.createMap(),
-            "%7B%0A%20%20%22A1%22:%20%22hello-parser%22,%0A%20%20%22A2%22:%20null%0A%7D"
+            "%7B%0A%20%20%22A1%22:%20%22parser-selector-111%22,%0A%20%20%22A2%22:%20null%0A%7D"
         );
     }
 
