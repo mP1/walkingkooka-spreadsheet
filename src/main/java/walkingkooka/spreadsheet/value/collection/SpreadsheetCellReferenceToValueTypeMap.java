@@ -26,6 +26,7 @@ import walkingkooka.validation.ValueType;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link ValueType} values.
@@ -39,7 +40,8 @@ public final class SpreadsheetCellReferenceToValueTypeMap extends SpreadsheetCel
             new SpreadsheetCellReferenceToValueTypeMap(
                 copy(
                     "cellReferenceToValueType",
-                    cellReferenceToValueType
+                    cellReferenceToValueType,
+                    Function.identity()
                 )
             );
     }

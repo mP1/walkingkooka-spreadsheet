@@ -26,6 +26,7 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link Locale >} values.
@@ -39,7 +40,8 @@ public final class SpreadsheetCellReferenceToLocaleMap extends SpreadsheetCellRe
             new SpreadsheetCellReferenceToLocaleMap(
                 copy(
                     "cellReferenceToLocale",
-                    cellReferenceToLocale
+                    cellReferenceToLocale,
+                    Function.identity()
                 )
             );
     }
