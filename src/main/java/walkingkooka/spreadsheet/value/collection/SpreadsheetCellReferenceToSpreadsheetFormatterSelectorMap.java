@@ -19,14 +19,12 @@ package walkingkooka.spreadsheet.value.collection;
 
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -39,24 +37,11 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap ext
         return cellReferenceToSpreadsheetFormatterSelector instanceof SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap ?
             (SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap) cellReferenceToSpreadsheetFormatterSelector :
             new SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap(
-                copy(cellReferenceToSpreadsheetFormatterSelector)
-            );
-    }
-
-    private static Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> copy(final Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> cellReferenceToSpreadsheetFormatterSelector) {
-        Objects.requireNonNull(cellReferenceToSpreadsheetFormatterSelector, "cellReferenceToSpreadsheetFormatterSelector");
-
-        final Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> copy = SpreadsheetSelectionMaps.cell();
-        for (final Entry<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> referenceAndCell : cellReferenceToSpreadsheetFormatterSelector.entrySet()) {
-            copy.put(
-                referenceAndCell.getKey(),
-                Objects.requireNonNull(
-                    referenceAndCell.getValue(),
-                    "null SpreadsheetFormatterSelector included"
+                copy(
+                    "cellReferenceToSpreadsheetFormatterSelector",
+                    cellReferenceToSpreadsheetFormatterSelector
                 )
             );
-        }
-        return copy;
     }
 
     private SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap(final Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> cellReferenceToSpreadsheetFormatterSelector) {

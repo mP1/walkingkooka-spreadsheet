@@ -18,7 +18,6 @@
 package walkingkooka.spreadsheet.value.collection;
 
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
@@ -26,7 +25,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.validation.provider.ValidatorSelector;
 
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -39,24 +37,11 @@ public final class SpreadsheetCellReferenceToValidatorSelectorMap extends Spread
         return cellReferenceToValidatorSelector instanceof SpreadsheetCellReferenceToValidatorSelectorMap ?
             (SpreadsheetCellReferenceToValidatorSelectorMap) cellReferenceToValidatorSelector :
             new SpreadsheetCellReferenceToValidatorSelectorMap(
-                copy(cellReferenceToValidatorSelector)
-            );
-    }
-
-    private static Map<SpreadsheetCellReference, Optional<ValidatorSelector>> copy(final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> cellReferenceToValidatorSelector) {
-        Objects.requireNonNull(cellReferenceToValidatorSelector, "cellReferenceToValidatorSelector");
-
-        final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> copy = SpreadsheetSelectionMaps.cell();
-        for (final Entry<SpreadsheetCellReference, Optional<ValidatorSelector>> referenceAndCell : cellReferenceToValidatorSelector.entrySet()) {
-            copy.put(
-                referenceAndCell.getKey(),
-                Objects.requireNonNull(
-                    referenceAndCell.getValue(),
-                    "null ValidatorSelector included"
+                copy(
+                    "cellReferenceToValidatorSelector",
+                    cellReferenceToValidatorSelector
                 )
             );
-        }
-        return copy;
     }
 
     private SpreadsheetCellReferenceToValidatorSelectorMap(final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> cellReferenceToValidatorSelector) {

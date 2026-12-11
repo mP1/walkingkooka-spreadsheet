@@ -19,14 +19,12 @@ package walkingkooka.spreadsheet.value.collection;
 
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -39,24 +37,11 @@ public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMap extends Spr
         return cellReferenceToDecimalNumberSymbols instanceof SpreadsheetCellReferenceToDecimalNumberSymbolsMap ?
             (SpreadsheetCellReferenceToDecimalNumberSymbolsMap) cellReferenceToDecimalNumberSymbols :
             new SpreadsheetCellReferenceToDecimalNumberSymbolsMap(
-                copy(cellReferenceToDecimalNumberSymbols)
-            );
-    }
-
-    private static Map<SpreadsheetCellReference, Optional<DecimalNumberSymbols>> copy(final Map<SpreadsheetCellReference, Optional<DecimalNumberSymbols>> cellReferenceToDecimalNumberSymbols) {
-        Objects.requireNonNull(cellReferenceToDecimalNumberSymbols, "cellReferenceToDecimalNumberSymbols");
-
-        final Map<SpreadsheetCellReference, Optional<DecimalNumberSymbols>> copy = SpreadsheetSelectionMaps.cell();
-        for (final Entry<SpreadsheetCellReference, Optional<DecimalNumberSymbols>> referenceAndCell : cellReferenceToDecimalNumberSymbols.entrySet()) {
-            copy.put(
-                referenceAndCell.getKey(),
-                Objects.requireNonNull(
-                    referenceAndCell.getValue(),
-                    "null DecimalNumberSymbols included"
+                copy(
+                    "cellReferenceToDecimalNumberSymbols",
+                    cellReferenceToDecimalNumberSymbols
                 )
             );
-        }
-        return copy;
     }
 
     private SpreadsheetCellReferenceToDecimalNumberSymbolsMap(final Map<SpreadsheetCellReference, Optional<DecimalNumberSymbols>> cellReferenceToDecimalNumberSymbols) {

@@ -18,7 +18,6 @@
 package walkingkooka.spreadsheet.value.collection;
 
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
@@ -26,7 +25,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Currency;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -39,24 +37,11 @@ public final class SpreadsheetCellReferenceToCurrencyMap extends SpreadsheetCell
         return cellReferenceToCurrency instanceof SpreadsheetCellReferenceToCurrencyMap ?
             (SpreadsheetCellReferenceToCurrencyMap) cellReferenceToCurrency :
             new SpreadsheetCellReferenceToCurrencyMap(
-                copy(cellReferenceToCurrency)
-            );
-    }
-
-    private static Map<SpreadsheetCellReference, Optional<Currency>> copy(final Map<SpreadsheetCellReference, Optional<Currency>> cellReferenceToCurrency) {
-        Objects.requireNonNull(cellReferenceToCurrency, "cellReferenceToCurrency");
-
-        final Map<SpreadsheetCellReference, Optional<Currency>> copy = SpreadsheetSelectionMaps.cell();
-        for (final Entry<SpreadsheetCellReference, Optional<Currency>> referenceAndCell : cellReferenceToCurrency.entrySet()) {
-            copy.put(
-                referenceAndCell.getKey(),
-                Objects.requireNonNull(
-                    referenceAndCell.getValue(),
-                    "null Currency included"
+                copy(
+                    "cellReferenceToCurrency",
+                    cellReferenceToCurrency
                 )
             );
-        }
-        return copy;
     }
 
     private SpreadsheetCellReferenceToCurrencyMap(final Map<SpreadsheetCellReference, Optional<Currency>> cellReferenceToCurrency) {

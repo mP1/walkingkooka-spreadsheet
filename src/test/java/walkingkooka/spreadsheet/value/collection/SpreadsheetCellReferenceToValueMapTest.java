@@ -120,14 +120,6 @@ public final class SpreadsheetCellReferenceToValueMapTest implements MapTesting2
     }
 
     @Test
-    public void testWithEmptyMap() {
-        assertSame(
-            SpreadsheetCellReferenceToValueMap.EMPTY,
-            SpreadsheetCellReferenceToValueMap.with(Maps.empty())
-        );
-    }
-
-    @Test
     public void testGetWithNonSpreadsheetCellReferenceFails() {
         this.getAndCheckAbsent(
             KEY1.toString()

@@ -19,14 +19,12 @@ package walkingkooka.spreadsheet.value.collection;
 
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -39,24 +37,11 @@ public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMap extend
         return cellReferenceToSpreadsheetParserSelector instanceof SpreadsheetCellReferenceToSpreadsheetParserSelectorMap ?
             (SpreadsheetCellReferenceToSpreadsheetParserSelectorMap) cellReferenceToSpreadsheetParserSelector :
             new SpreadsheetCellReferenceToSpreadsheetParserSelectorMap(
-                copy(cellReferenceToSpreadsheetParserSelector)
-            );
-    }
-
-    private static Map<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> copy(final Map<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> cellReferenceToSpreadsheetParserSelector) {
-        Objects.requireNonNull(cellReferenceToSpreadsheetParserSelector, "cellReferenceToSpreadsheetParserSelector");
-
-        final Map<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> copy = SpreadsheetSelectionMaps.cell();
-        for (final Entry<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> referenceAndCell : cellReferenceToSpreadsheetParserSelector.entrySet()) {
-            copy.put(
-                referenceAndCell.getKey(),
-                Objects.requireNonNull(
-                    referenceAndCell.getValue(),
-                    "null SpreadsheetParserSelector included"
+                copy(
+                    "cellReferenceToSpreadsheetParserSelector",
+                    cellReferenceToSpreadsheetParserSelector
                 )
             );
-        }
-        return copy;
     }
 
     private SpreadsheetCellReferenceToSpreadsheetParserSelectorMap(final Map<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> cellReferenceToSpreadsheetParserSelector) {
