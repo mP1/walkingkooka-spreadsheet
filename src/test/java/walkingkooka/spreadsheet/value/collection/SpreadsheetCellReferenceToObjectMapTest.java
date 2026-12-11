@@ -27,11 +27,11 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import java.util.Map;
 import java.util.Optional;
 
-public final class SpreadsheetCellReferenceToValueMapTest extends SpreadsheetCellReferenceToMapTestCase<SpreadsheetCellReferenceToValueMap, Optional<Object>> {
+public final class SpreadsheetCellReferenceToObjectMapTest extends SpreadsheetCellReferenceToMapTestCase<SpreadsheetCellReferenceToObjectMap, Optional<Object>> {
 
     @Override
-    public SpreadsheetCellReferenceToValueMap createMap(final Map<SpreadsheetCellReference, Optional<Object>> map) {
-        return SpreadsheetCellReferenceToValueMap.with(map);
+    public SpreadsheetCellReferenceToObjectMap createMap(final Map<SpreadsheetCellReference, Optional<Object>> map) {
+        return SpreadsheetCellReferenceToObjectMap.with(map);
     }
 
     @Override
@@ -80,13 +80,13 @@ public final class SpreadsheetCellReferenceToValueMapTest extends SpreadsheetCel
     public void testUnmarshallEmptyObject() {
         this.unmarshallAndCheck(
             JsonNode.object(),
-            SpreadsheetCellReferenceToValueMap.EMPTY
+            SpreadsheetCellReferenceToObjectMap.EMPTY
         );
     }
 
     @Override
-    public JsonNodeUnmarshaller<SpreadsheetCellReferenceToValueMap, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
-        return SpreadsheetCellReferenceToValueMap::unmarshall;
+    public JsonNodeUnmarshaller<SpreadsheetCellReferenceToObjectMap, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return SpreadsheetCellReferenceToObjectMap::unmarshall;
     }
 
     // HasUrlFragment...................................................................................................
@@ -102,7 +102,7 @@ public final class SpreadsheetCellReferenceToValueMapTest extends SpreadsheetCel
     // class............................................................................................................
 
     @Override
-    public Class<SpreadsheetCellReferenceToValueMap> type() {
-        return SpreadsheetCellReferenceToValueMap.class;
+    public Class<SpreadsheetCellReferenceToObjectMap> type() {
+        return SpreadsheetCellReferenceToObjectMap.class;
     }
 }

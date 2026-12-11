@@ -33,17 +33,17 @@ import java.util.function.Function;
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link Object} values.
  * Its primary utility is for marshalling/unmarshalling to JSON.
  */
-public final class SpreadsheetCellReferenceToValueMap extends SpreadsheetCellReferenceToMap<Optional<Object>> {
+public final class SpreadsheetCellReferenceToObjectMap extends SpreadsheetCellReferenceToMap<Optional<Object>> {
 
     /**
      * Empty singleton
      */
-    public final static SpreadsheetCellReferenceToValueMap EMPTY = new SpreadsheetCellReferenceToValueMap(Maps.empty());
+    public final static SpreadsheetCellReferenceToObjectMap EMPTY = new SpreadsheetCellReferenceToObjectMap(Maps.empty());
 
-    public static SpreadsheetCellReferenceToValueMap with(final Map<SpreadsheetCellReference, Optional<Object>> cellReferenceToValue) {
-        return cellReferenceToValue instanceof SpreadsheetCellReferenceToValueMap ?
-            (SpreadsheetCellReferenceToValueMap) cellReferenceToValue :
-            new SpreadsheetCellReferenceToValueMap(
+    public static SpreadsheetCellReferenceToObjectMap with(final Map<SpreadsheetCellReference, Optional<Object>> cellReferenceToValue) {
+        return cellReferenceToValue instanceof SpreadsheetCellReferenceToObjectMap ?
+            (SpreadsheetCellReferenceToObjectMap) cellReferenceToValue :
+            new SpreadsheetCellReferenceToObjectMap(
                 copy(
                     "cellReferenceToValue",
                     cellReferenceToValue,
@@ -52,7 +52,7 @@ public final class SpreadsheetCellReferenceToValueMap extends SpreadsheetCellRef
             );
     }
 
-    private SpreadsheetCellReferenceToValueMap(final Map<SpreadsheetCellReference, Optional<Object>> cellReferenceToValue) {
+    private SpreadsheetCellReferenceToObjectMap(final Map<SpreadsheetCellReference, Optional<Object>> cellReferenceToValue) {
         super(cellReferenceToValue);
     }
 
@@ -64,8 +64,8 @@ public final class SpreadsheetCellReferenceToValueMap extends SpreadsheetCellRef
 
     // Json.............................................................................................................
 
-    static SpreadsheetCellReferenceToValueMap unmarshall(final JsonNode jsonNode,
-                                                         final JsonNodeUnmarshallContext context) {
+    static SpreadsheetCellReferenceToObjectMap unmarshall(final JsonNode jsonNode,
+                                                          final JsonNodeUnmarshallContext context) {
         return with(
             unmarshallMap(
                 jsonNode,
@@ -77,10 +77,10 @@ public final class SpreadsheetCellReferenceToValueMap extends SpreadsheetCellRef
 
     static {
         JsonNodeContext.register(
-            JsonNodeContext.computeTypeName(SpreadsheetCellReferenceToValueMap.class),
-            SpreadsheetCellReferenceToValueMap::unmarshall,
-            SpreadsheetCellReferenceToValueMap::marshall,
-            SpreadsheetCellReferenceToValueMap.class
+            JsonNodeContext.computeTypeName(SpreadsheetCellReferenceToObjectMap.class),
+            SpreadsheetCellReferenceToObjectMap::unmarshall,
+            SpreadsheetCellReferenceToObjectMap::marshall,
+            SpreadsheetCellReferenceToObjectMap.class
         );
     }
 }
