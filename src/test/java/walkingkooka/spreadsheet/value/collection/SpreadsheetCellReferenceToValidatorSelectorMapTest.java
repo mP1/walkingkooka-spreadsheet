@@ -19,188 +19,29 @@
 package walkingkooka.spreadsheet.value.collection;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.collect.map.MapTesting2;
-import walkingkooka.collect.map.Maps;
-import walkingkooka.net.HasUrlFragmentTesting;
-import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.validation.provider.ValidatorSelector;
 
-import java.util.Iterator;
 import java.util.Map;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+public final class SpreadsheetCellReferenceToValidatorSelectorMapTest extends SpreadsheetCellReferenceToMapTestCase<SpreadsheetCellReferenceToValidatorSelectorMap, Optional<ValidatorSelector>> {
 
-public final class SpreadsheetCellReferenceToValidatorSelectorMapTest implements MapTesting2<SpreadsheetCellReferenceToValidatorSelectorMap, SpreadsheetCellReference, Optional<ValidatorSelector>>,
-    PublicClassTesting<SpreadsheetCellReferenceToValidatorSelectorMap>,
-    JsonNodeMarshallableTesting2<SpreadsheetCellReferenceToValidatorSelectorMap, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellReferenceToValidatorSelectorMap, JsonNodeUnmarshallContext>, SpreadsheetCellReferenceToValidatorSelectorMap, JsonNodeUnmarshallContext>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToValidatorSelectorMap, JsonNodeMarshallUnmarshallContext>,
-    HasUrlFragmentTesting {
-
-    private final static SpreadsheetCellReference KEY1 = SpreadsheetCellReference.A1;
-
-    private final static Optional<ValidatorSelector> VALUE1 = Optional.of(
-        ValidatorSelector.parse("hello-validator")
-    );
-
-    private final static SpreadsheetCellReference KEY2 = SpreadsheetCellReference.parseCell("A2");
-
-    private final static Optional<ValidatorSelector> VALUE2 = Optional.empty();
-
-    private final static Map<SpreadsheetCellReference, Optional<ValidatorSelector>> MAP = Maps.of(
-        KEY1,
-        VALUE1,
-        KEY2,
-        VALUE2
-    );
-
-    @Test
-    public void testWithNullMapFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetCellReferenceToValidatorSelectorMap.with(null)
-        );
-    }
-
-    @Test
-    public void testWithIncludesNullSpreadsheetCellFails() {
-        final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> map = SpreadsheetSelectionMaps.cell();
-        map.put(KEY1, VALUE1);
-        map.put(KEY2, null);
-
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetCellReferenceToValidatorSelectorMap.with(map)
-        );
-    }
-
-    @Test
-    public void testWithSpreadsheetCellReferenceToValidatorSelectorMapDoesntWrap() {
-        final SpreadsheetCellReferenceToValidatorSelectorMap map = this.createMap();
-
-        assertSame(
-            map,
-            SpreadsheetCellReferenceToValidatorSelectorMap.with(map)
-        );
-    }
-
-    @Test
-    public void testWithMap() {
-        final SpreadsheetCellReferenceToValidatorSelectorMap map = this.createMap();
-
-        this.checkEquals(
-            MAP,
-            map
-        );
-    }
-
-    @Test
-    public void testGetWithNonSpreadsheetCellReferenceFails() {
-        this.getAndCheckAbsent(
-            KEY1.toString()
-        );
-    }
-
-    @Test
-    public void testGetWithUnknownSpreadsheetCellReferenceFails() {
-        this.getAndCheckAbsent(
-            SpreadsheetSelection.parseCell("Z99")
-        );
-    }
-
-    @Test
-    public void testSize() {
-        this.sizeAndCheck(
-            this.createMap(),
-            MAP.size()
-        );
-    }
-
-    @Test
-    public void testGet() {
-        this.getAndCheck(
-            KEY1,
-            VALUE1
-        );
-    }
-
-    @Test
-    public void testGet2() {
-        this.getAndCheck(
-            KEY2,
-            VALUE2
-        );
-    }
-
-    @Test
-    public void testGetDifferentSpreadsheetCellReferenceKind() {
-        final SpreadsheetCellReference reference = KEY1.toAbsolute();
-        this.checkNotEquals(
-            KEY1,
-            reference
-        );
-
-        this.getAndCheck(
-            reference,
-            VALUE1
-        );
-    }
-
-    @Test
-    public void testPutFails() {
-        this.putFails(
-            this.createMap(),
-            KEY1,
-            VALUE1
-        );
-    }
-
-    @Test
-    public void testRemoveFails() {
-        this.removeFails(
-            this.createMap(),
-            KEY1
-        );
-    }
-
-    @Test
-    public void testIteratorRemoveFails() {
-        final Iterator<Map.Entry<SpreadsheetCellReference, Optional<ValidatorSelector>>> iterator = this.createMap()
-            .entrySet()
-            .iterator();
-        iterator.next();
-
-        assertThrows(
-            UnsupportedOperationException.class,
-            iterator::remove
-        );
+    @Override
+    public SpreadsheetCellReferenceToValidatorSelectorMap createMap(final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> map) {
+        return SpreadsheetCellReferenceToValidatorSelectorMap.with(map);
     }
 
     @Override
-    public SpreadsheetCellReferenceToValidatorSelectorMap createMap() {
-        return SpreadsheetCellReferenceToValidatorSelectorMap.with(MAP);
+    Optional<ValidatorSelector> value1() {
+        return OPTIONAL_VALIDATOR_SELECTOR;
     }
 
-    // toString.........................................................................................................
-
-    @Test
-    public void testToString() {
-        this.toStringAndCheck(
-            this.createMap(),
-            MAP.toString()
-        );
+    @Override
+    Optional<ValidatorSelector> value2() {
+        return Optional.empty();
     }
 
     // json.............................................................................................................
@@ -210,7 +51,7 @@ public final class SpreadsheetCellReferenceToValidatorSelectorMapTest implements
         this.marshallAndCheck(
             this.createMap(),
             "{\n" +
-                "  \"A1\": \"hello-validator\",\n" +
+                    "  \"A1\": \"absolute-url\",\n" +
                 "  \"A2\": null\n" +
                 "}"
         );
@@ -220,7 +61,7 @@ public final class SpreadsheetCellReferenceToValidatorSelectorMapTest implements
     public void testUnmarshall() {
         this.unmarshallAndCheck(
             "{\n" +
-                "  \"A1\": \"hello-validator\",\n" +
+                "  \"A1\": \"absolute-url\",\n" +
                 "  \"A2\": null\n" +
                 "}",
             this.createMap()
@@ -228,28 +69,8 @@ public final class SpreadsheetCellReferenceToValidatorSelectorMapTest implements
     }
 
     @Override
-    public SpreadsheetCellReferenceToValidatorSelectorMap createJsonNodeMarshallable() {
-        return this.createJsonNodeMarshallingValue();
-    }
-
-    @Override
     public JsonNodeUnmarshaller<SpreadsheetCellReferenceToValidatorSelectorMap, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
         return SpreadsheetCellReferenceToValidatorSelectorMap::unmarshall;
-    }
-
-    @Override
-    public SpreadsheetCellReferenceToValidatorSelectorMap createJsonNodeMarshallingValue() {
-        return this.createMap();
-    }
-
-    @Override
-    public Class<SpreadsheetCellReferenceToValidatorSelectorMap> jsonNodeMarshallingValueType() {
-        return this.type();
-    }
-
-    @Override
-    public JsonNodeMarshallUnmarshallContext createContext() {
-        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // HasUrlFragment...................................................................................................
@@ -258,7 +79,7 @@ public final class SpreadsheetCellReferenceToValidatorSelectorMapTest implements
     public void testUrlFragment() {
         this.urlFragmentAndCheck(
             this.createMap(),
-            "%7B%0A%20%20%22A1%22:%20%22hello-validator%22,%0A%20%20%22A2%22:%20null%0A%7D"
+            "%7B%0A%20%20%22A1%22:%20%22absolute-url%22,%0A%20%20%22A2%22:%20null%0A%7D"
         );
     }
 
