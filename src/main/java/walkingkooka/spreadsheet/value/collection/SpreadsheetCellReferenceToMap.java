@@ -45,8 +45,9 @@ import java.util.function.Function;
 abstract class SpreadsheetCellReferenceToMap<T> extends AbstractMap<SpreadsheetCellReference, T>
     implements HasUrlFragment {
 
-    private static <T> Map<SpreadsheetCellReference, T> copy(final Map<SpreadsheetCellReference, T> cellReferenceToValue) {
-        Objects.requireNonNull(cellReferenceToValue, "cellReferenceToValue");
+    static <T> Map<SpreadsheetCellReference, T> copy(final String label,
+                                                     final Map<SpreadsheetCellReference, T> cellReferenceToValue) {
+        Objects.requireNonNull(cellReferenceToValue, label);
 
         final Map<SpreadsheetCellReference, T> copy = SpreadsheetSelectionMaps.cell();
         for (final Entry<SpreadsheetCellReference, T> referenceAndCell : cellReferenceToValue.entrySet()) {
@@ -54,7 +55,7 @@ abstract class SpreadsheetCellReferenceToMap<T> extends AbstractMap<SpreadsheetC
                 referenceAndCell.getKey(),
                 Objects.requireNonNull(
                     referenceAndCell.getValue(),
-                    "null cell included"
+                    "null included"
                 )
             );
         }
