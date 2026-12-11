@@ -548,6 +548,19 @@ public final class SpreadsheetFormula implements CanBeEmpty,
             this.setError(NO_ERROR); // when value then clear error
     }
 
+    // clearNotText.....................................................................................................
+
+    /**
+     * Returns a {@link SpreadsheetFormula} leaving only {@link #text()}.
+     */
+    public SpreadsheetFormula clearNotText() {
+        final String text = this.text();
+
+        return this.token.isEmpty() && this.expression.isEmpty() && this.valueType.isEmpty() && this.value.isEmpty() && this.error.isEmpty() ?
+            this : // already only text return this
+            EMPTY.setText(text);
+    }
+
     // replaceReferences................................................................................................
 
     /**
