@@ -28,8 +28,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -46,7 +45,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetCellReferenceToCurrencyMapTest implements MapTesting2<SpreadsheetCellReferenceToCurrencyMap, SpreadsheetCellReference, Optional<Currency>>,
     PublicClassTesting<SpreadsheetCellReferenceToCurrencyMap>,
     HasCurrencyTesting,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellReferenceToCurrencyMap, JsonNodeMarshallContext>, SpreadsheetCellReferenceToCurrencyMap, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<SpreadsheetCellReferenceToCurrencyMap, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellReferenceToCurrencyMap, JsonNodeUnmarshallContext>, SpreadsheetCellReferenceToCurrencyMap, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToCurrencyMap, JsonNodeMarshallUnmarshallContext>,
     HasUrlFragmentTesting {
@@ -228,9 +227,8 @@ public final class SpreadsheetCellReferenceToCurrencyMapTest implements MapTesti
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetCellReferenceToCurrencyMap, JsonNodeMarshallContext> createJsonNodeMarshaller() {
-        return (final SpreadsheetCellReferenceToCurrencyMap map,
-                final JsonNodeMarshallContext context) -> context.marshall(map);
+    public SpreadsheetCellReferenceToCurrencyMap createJsonNodeMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override

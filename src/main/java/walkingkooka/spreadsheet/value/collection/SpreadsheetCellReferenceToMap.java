@@ -29,6 +29,7 @@ import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContexts;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.AbstractMap;
@@ -43,7 +44,8 @@ import java.util.function.Function;
  * Its primary utility is for marshalling/unmarshalling to JSON.
  */
 abstract class SpreadsheetCellReferenceToMap<T> extends AbstractMap<SpreadsheetCellReference, T>
-    implements HasUrlFragment {
+    implements HasUrlFragment,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     static <T> Map<SpreadsheetCellReference, T> copy(final String label,
                                                      final Map<SpreadsheetCellReference, T> cellReferenceToValue,
@@ -103,7 +105,8 @@ abstract class SpreadsheetCellReferenceToMap<T> extends AbstractMap<SpreadsheetC
 
     // Json.............................................................................................................
 
-    final JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public final JsonNode marshall(final JsonNodeMarshallContext context) {
         final JsonNode jsonNode;
 
         if (this instanceof SpreadsheetCellReferenceToSpreadsheetCellMap) {
