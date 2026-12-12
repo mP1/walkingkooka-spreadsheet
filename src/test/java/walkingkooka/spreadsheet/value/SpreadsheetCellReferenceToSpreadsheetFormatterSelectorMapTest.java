@@ -44,6 +44,16 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMapTest
         return Optional.empty();
     }
 
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSpreadsheetCellValueKindMap() {
+        this.spreadsheetCellValueKindAndCheck(
+            this.createMap(),
+            SpreadsheetCellValueKind.FORMATTER
+        );
+    }
+
     // json.............................................................................................................
 
     @Test

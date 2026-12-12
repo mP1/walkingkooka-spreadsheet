@@ -44,6 +44,16 @@ public final class SpreadsheetCellReferenceToValueTypeMapTest extends Spreadshee
         return Optional.empty();
     }
 
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSpreadsheetCellValueKindMap() {
+        this.spreadsheetCellValueKindAndCheck(
+            this.createMap(),
+            SpreadsheetCellValueKind.VALUE_TYPE
+        );
+    }
+
     // json.............................................................................................................
 
     @Test

@@ -44,6 +44,16 @@ public final class SpreadsheetCellReferenceToLocaleMapTest extends SpreadsheetCe
         return Optional.empty();
     }
 
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSpreadsheetCellValueKindMap() {
+        this.spreadsheetCellValueKindAndCheck(
+            this.createMap(),
+            SpreadsheetCellValueKind.LOCALE
+        );
+    }
+
     // json.............................................................................................................
 
     @Test

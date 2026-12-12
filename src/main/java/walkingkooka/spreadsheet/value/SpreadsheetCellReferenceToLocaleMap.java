@@ -80,4 +80,11 @@ public final class SpreadsheetCellReferenceToLocaleMap extends SpreadsheetCellRe
             SpreadsheetCellReferenceToLocaleMap.class
         );
     }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return SpreadsheetCellValueKind.LOCALE;
+    }
 }

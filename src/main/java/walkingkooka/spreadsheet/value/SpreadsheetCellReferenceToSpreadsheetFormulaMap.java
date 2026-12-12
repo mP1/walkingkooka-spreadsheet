@@ -80,4 +80,11 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormulaMap extends Sprea
             SpreadsheetCellReferenceToSpreadsheetFormulaMap.class
         );
     }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return SpreadsheetCellValueKind.FORMULA;
+    }
 }

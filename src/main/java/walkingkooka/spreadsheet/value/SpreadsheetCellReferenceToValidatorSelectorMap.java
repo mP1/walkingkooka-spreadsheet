@@ -80,4 +80,11 @@ public final class SpreadsheetCellReferenceToValidatorSelectorMap extends Spread
             SpreadsheetCellReferenceToValidatorSelectorMap.class
         );
     }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return SpreadsheetCellValueKind.VALIDATOR;
+    }
 }

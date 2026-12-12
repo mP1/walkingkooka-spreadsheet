@@ -43,6 +43,16 @@ public final class SpreadsheetCellReferenceToDateTimeSymbolsMapTest extends Spre
         return Optional.empty();
     }
 
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSpreadsheetCellValueKindMap() {
+        this.spreadsheetCellValueKindAndCheck(
+            this.createMap(),
+            SpreadsheetCellValueKind.DATE_TIME_SYMBOLS
+        );
+    }
+
     // json.............................................................................................................
 
     @Test

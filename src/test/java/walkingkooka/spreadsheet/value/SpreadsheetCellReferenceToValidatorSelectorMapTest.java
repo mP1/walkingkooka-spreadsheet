@@ -44,6 +44,16 @@ public final class SpreadsheetCellReferenceToValidatorSelectorMapTest extends Sp
         return Optional.empty();
     }
 
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSpreadsheetCellValueKindMap() {
+        this.spreadsheetCellValueKindAndCheck(
+            this.createMap(),
+            SpreadsheetCellValueKind.VALIDATOR
+        );
+    }
+
     // json.............................................................................................................
 
     @Test

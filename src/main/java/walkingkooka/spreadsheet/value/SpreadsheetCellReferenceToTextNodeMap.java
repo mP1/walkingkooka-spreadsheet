@@ -77,4 +77,11 @@ public final class SpreadsheetCellReferenceToTextNodeMap extends SpreadsheetCell
             SpreadsheetCellReferenceToTextNodeMap.class
         );
     }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return SpreadsheetCellValueKind.OUTPUT;
+    }
 }

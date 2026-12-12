@@ -43,7 +43,17 @@ public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMapTest extends
     Optional<DecimalNumberSymbols> value2() {
         return Optional.empty();
     }
-    
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSpreadsheetCellValueKindMap() {
+        this.spreadsheetCellValueKindAndCheck(
+            this.createMap(),
+            SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS
+        );
+    }
+
     // json.............................................................................................................
 
     @Test
