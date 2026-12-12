@@ -17,6 +17,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
@@ -26,7 +27,6 @@ import walkingkooka.validation.provider.ValidatorSelector;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link ValidatorSelector} values.
@@ -34,22 +34,27 @@ import java.util.function.Function;
  */
 public final class SpreadsheetCellReferenceToValidatorSelectorMap extends SpreadsheetCellReferenceToMap<Optional<ValidatorSelector>> {
 
-    public static SpreadsheetCellReferenceToValidatorSelectorMap with(final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> cellReferenceToValidatorSelector) {
-        return cellReferenceToValidatorSelector instanceof SpreadsheetCellReferenceToValidatorSelectorMap ?
-            (SpreadsheetCellReferenceToValidatorSelectorMap) cellReferenceToValidatorSelector :
-            new SpreadsheetCellReferenceToValidatorSelectorMap(
-                copy(
-                    "cellReferenceToValidatorSelector",
-                    cellReferenceToValidatorSelector,
-                    Function.identity()
-                )
-            );
-    }
+    public final static SpreadsheetCellReferenceToValidatorSelectorMap EMPTY = new SpreadsheetCellReferenceToValidatorSelectorMap(Maps.empty());
 
-    private SpreadsheetCellReferenceToValidatorSelectorMap(final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> cellReferenceToValidatorSelector) {
+    // @VisibleForTesting
+    SpreadsheetCellReferenceToValidatorSelectorMap(final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> cellReferenceToValidatorSelector) {
         super(cellReferenceToValidatorSelector);
     }
 
+    // setMap...........................................................................................................
+
+    @Override
+    Optional<ValidatorSelector> mapValue(final Optional<ValidatorSelector> value) {
+        return value;
+    }
+
+    @Override
+    SpreadsheetCellReferenceToValidatorSelectorMap createMap(final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> map) {
+        return map.isEmpty() ?
+            EMPTY :
+            new SpreadsheetCellReferenceToValidatorSelectorMap(map);
+    }
+    
     // Json.............................................................................................................
 
     @Override
@@ -60,16 +65,17 @@ public final class SpreadsheetCellReferenceToValidatorSelectorMap extends Spread
 
     static SpreadsheetCellReferenceToValidatorSelectorMap unmarshall(final JsonNode jsonNode,
                                                                      final JsonNodeUnmarshallContext context) {
-        return new SpreadsheetCellReferenceToValidatorSelectorMap(
-            unmarshallMap(
-                jsonNode,
-                (JsonNode value) -> context.unmarshallOptional(
-                    value,
-                    ValidatorSelector.class
-                ),
-                context
-            )
-        );
+        return (SpreadsheetCellReferenceToValidatorSelectorMap)
+            EMPTY.setMap(
+                unmarshallMap(
+                    jsonNode,
+                    (JsonNode value) -> context.unmarshallOptional(
+                        value,
+                        ValidatorSelector.class
+                    ),
+                    context
+                )
+            );
     }
 
     static {

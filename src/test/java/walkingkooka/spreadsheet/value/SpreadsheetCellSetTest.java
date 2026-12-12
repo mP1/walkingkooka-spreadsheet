@@ -695,7 +695,7 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     public void testMapWithCell() {
         this.mapAndCheck(
             SpreadsheetCellValueKind.CELL,
-            SpreadsheetCellReferenceToSpreadsheetCellMap.with(
+            SpreadsheetCellReferenceToSpreadsheetCellMap.EMPTY.setMap(
                 Maps.of(
                     SpreadsheetSelection.A1,
                     MAP_SPREADSHEET_CELL
@@ -708,7 +708,7 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     public void testMapWithCurrency() {
         this.mapAndCheck(
             SpreadsheetCellValueKind.CURRENCY,
-            SpreadsheetCellReferenceToCurrencyMap.with(
+            SpreadsheetCellReferenceToCurrencyMap.EMPTY.setMap(
                 Maps.of(
                     SpreadsheetSelection.A1,
                     OPTIONAL_CURRENCY
@@ -721,7 +721,7 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     public void testMapWithCurrencyExchangeRater() {
         this.mapAndCheck(
             SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
-            SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.with(
+            SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.EMPTY.setMap(
                 Maps.of(
                     SpreadsheetSelection.A1,
                     OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR
@@ -734,7 +734,7 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     public void testMapWithDateTimeSymbols() {
         this.mapAndCheck(
             SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
-            SpreadsheetCellReferenceToDateTimeSymbolsMap.with(
+            SpreadsheetCellReferenceToDateTimeSymbolsMap.EMPTY.setMap(
                 Maps.of(
                     SpreadsheetSelection.A1,
                     OPTIONAL_DATE_TIME_SYMBOLS
@@ -747,7 +747,7 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     public void testMapWithDecimalNumberSymbols() {
         this.mapAndCheck(
             SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
-            SpreadsheetCellReferenceToDecimalNumberSymbolsMap.with(
+            SpreadsheetCellReferenceToDecimalNumberSymbolsMap.EMPTY.setMap(
                 Maps.of(
                     SpreadsheetSelection.A1,
                     OPTIONAL_DECIMAL_NUMBER_SYMBOLS
@@ -760,7 +760,7 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     public void testMapWithFormatter() {
         this.mapAndCheck(
             SpreadsheetCellValueKind.FORMATTER,
-            SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.with(
+            SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.EMPTY.setMap(
                 Maps.of(
                     SpreadsheetSelection.A1,
                     OPTIONAL_FORMATTER_SELECTOR
@@ -773,7 +773,7 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     public void testMapWithLocale() {
         this.mapAndCheck(
             SpreadsheetCellValueKind.LOCALE,
-            SpreadsheetCellReferenceToLocaleMap.with(
+            SpreadsheetCellReferenceToLocaleMap.EMPTY.setMap(
                 Maps.of(
                     SpreadsheetSelection.A1,
                     OPTIONAL_LOCALE
@@ -786,7 +786,7 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     public void testMapWithOutput() {
         this.mapAndCheck(
             SpreadsheetCellValueKind.LOCALE,
-            SpreadsheetCellReferenceToLocaleMap.with(
+            SpreadsheetCellReferenceToLocaleMap.EMPTY.setMap(
                 Maps.of(
                     SpreadsheetSelection.A1,
                     OPTIONAL_LOCALE
@@ -799,7 +799,7 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     public void testMapWithParser() {
         this.mapAndCheck(
             SpreadsheetCellValueKind.PARSER,
-            SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.with(
+            SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.EMPTY.setMap(
                 Maps.of(
                     SpreadsheetSelection.A1,
                     OPTIONAL_PARSER_SELECTOR
@@ -812,7 +812,7 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     public void testMapWithStyle() {
         this.mapAndCheck(
             SpreadsheetCellValueKind.STYLE,
-            SpreadsheetCellReferenceToTextStyleMap.with(
+            SpreadsheetCellReferenceToTextStyleMap.EMPTY.setMap(
                 Maps.of(
                     SpreadsheetSelection.A1,
                     TEXT_STYLE
@@ -825,7 +825,7 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     public void testMapWithValidator() {
         this.mapAndCheck(
             SpreadsheetCellValueKind.VALIDATOR,
-            SpreadsheetCellReferenceToValidatorSelectorMap.with(
+            SpreadsheetCellReferenceToValidatorSelectorMap.EMPTY.setMap(
                 Maps.of(
                     SpreadsheetSelection.A1,
                     OPTIONAL_VALIDATOR_SELECTOR
@@ -838,7 +838,7 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     public void testMapWithValue() {
         this.mapAndCheck(
             SpreadsheetCellValueKind.VALUE,
-            SpreadsheetCellReferenceToObjectMap.with(
+            SpreadsheetCellReferenceToObjectMap.EMPTY.setMap(
                 Maps.of(
                     SpreadsheetSelection.A1,
                     OPTIONAL_VALUE
@@ -851,7 +851,7 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     public void testMapWithValueType() {
         this.mapAndCheck(
             SpreadsheetCellValueKind.VALUE_TYPE,
-            SpreadsheetCellReferenceToValueTypeMap.with(
+            SpreadsheetCellReferenceToValueTypeMap.EMPTY.setMap(
                 Maps.of(
                     SpreadsheetSelection.A1,
                     OPTIONAL_VALUE_TYPE

@@ -17,6 +17,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
@@ -26,7 +27,6 @@ import walkingkooka.tree.text.TextNode;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link TextNode} values.
@@ -34,20 +34,25 @@ import java.util.function.Function;
  */
 public final class SpreadsheetCellReferenceToTextNodeMap extends SpreadsheetCellReferenceToMap<Optional<TextNode>> {
 
-    public static SpreadsheetCellReferenceToTextNodeMap with(final Map<SpreadsheetCellReference, Optional<TextNode>> cellReferenceToOutput) {
-        return cellReferenceToOutput instanceof SpreadsheetCellReferenceToTextNodeMap ?
-            (SpreadsheetCellReferenceToTextNodeMap) cellReferenceToOutput :
-            new SpreadsheetCellReferenceToTextNodeMap(
-                copy(
-                    "cellReferenceToOutput",
-                    cellReferenceToOutput,
-                    Function.identity()
-                )
-            );
+    public final static SpreadsheetCellReferenceToTextNodeMap EMPTY = new SpreadsheetCellReferenceToTextNodeMap(Maps.empty());
+
+    // @VisibleForTesting
+    SpreadsheetCellReferenceToTextNodeMap(final Map<SpreadsheetCellReference, Optional<TextNode>> cellReferenceToOutput) {
+        super(cellReferenceToOutput);
     }
 
-    private SpreadsheetCellReferenceToTextNodeMap(final Map<SpreadsheetCellReference, Optional<TextNode>> cellReferenceToOutput) {
-        super(cellReferenceToOutput);
+    // setMap...........................................................................................................
+
+    @Override
+    Optional<TextNode> mapValue(final Optional<TextNode> value) {
+        return value;
+    }
+
+    @Override
+    SpreadsheetCellReferenceToTextNodeMap createMap(final Map<SpreadsheetCellReference, Optional<TextNode>> map) {
+        return map.isEmpty() ?
+            EMPTY :
+            new SpreadsheetCellReferenceToTextNodeMap(map);
     }
 
     // Json.............................................................................................................
@@ -60,13 +65,14 @@ public final class SpreadsheetCellReferenceToTextNodeMap extends SpreadsheetCell
 
     static SpreadsheetCellReferenceToTextNodeMap unmarshall(final JsonNode jsonNode,
                                                             final JsonNodeUnmarshallContext context) {
-        return new SpreadsheetCellReferenceToTextNodeMap(
-            unmarshallMap(
-                jsonNode,
-                context::unmarshallOptionalWithType,
-                context
-            )
-        );
+        return (SpreadsheetCellReferenceToTextNodeMap)
+            EMPTY.setMap(
+                unmarshallMap(
+                    jsonNode,
+                    context::unmarshallOptionalWithType,
+                    context
+                )
+            );
     }
 
     static {

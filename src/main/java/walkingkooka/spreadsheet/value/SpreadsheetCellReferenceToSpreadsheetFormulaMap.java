@@ -18,6 +18,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.JsonNode;
@@ -34,22 +35,27 @@ import java.util.Optional;
  */
 public final class SpreadsheetCellReferenceToSpreadsheetFormulaMap extends SpreadsheetCellReferenceToMap<SpreadsheetFormula> {
 
-    public static SpreadsheetCellReferenceToSpreadsheetFormulaMap with(final Map<SpreadsheetCellReference, SpreadsheetFormula> cellReferenceToFormula) {
-        return cellReferenceToFormula instanceof SpreadsheetCellReferenceToSpreadsheetFormulaMap ?
-            (SpreadsheetCellReferenceToSpreadsheetFormulaMap) cellReferenceToFormula :
-            new SpreadsheetCellReferenceToSpreadsheetFormulaMap(
-                copy(
-                    "cellReferenceToFormula",
-                    cellReferenceToFormula,
-                    SpreadsheetFormula::clearNotText
-                )
-            );
-    }
+    public final static SpreadsheetCellReferenceToSpreadsheetFormulaMap EMPTY = new SpreadsheetCellReferenceToSpreadsheetFormulaMap(Maps.empty());
 
-    private SpreadsheetCellReferenceToSpreadsheetFormulaMap(final Map<SpreadsheetCellReference, SpreadsheetFormula> cellReferenceToFormula) {
+    // @VisibleForTesting
+    SpreadsheetCellReferenceToSpreadsheetFormulaMap(final Map<SpreadsheetCellReference, SpreadsheetFormula> cellReferenceToFormula) {
         super(cellReferenceToFormula);
     }
 
+    // setMap...........................................................................................................
+
+    @Override
+    SpreadsheetFormula mapValue(final SpreadsheetFormula spreadsheetFormula) {
+        return spreadsheetFormula.clearNotText();
+    }
+
+    @Override
+    SpreadsheetCellReferenceToSpreadsheetFormulaMap createMap(final Map<SpreadsheetCellReference, SpreadsheetFormula> map) {
+        return map.isEmpty() ?
+            EMPTY :
+            new SpreadsheetCellReferenceToSpreadsheetFormulaMap(map);
+    }
+    
     // Json.............................................................................................................
 
     @Override
@@ -60,16 +66,17 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormulaMap extends Sprea
 
     static SpreadsheetCellReferenceToSpreadsheetFormulaMap unmarshall(final JsonNode jsonNode,
                                                                       final JsonNodeUnmarshallContext context) {
-        return with(
-            unmarshallMap(
-                jsonNode,
-                (JsonNode value) -> context.unmarshall(
-                    value,
-                    SpreadsheetFormula.class
-                ),
-                context
-            )
-        );
+        return (SpreadsheetCellReferenceToSpreadsheetFormulaMap)
+            EMPTY.setMap(
+                unmarshallMap(
+                    jsonNode,
+                    (JsonNode value) -> context.unmarshall(
+                        value,
+                        SpreadsheetFormula.class
+                    ),
+                    context
+                )
+            );
     }
 
     static {

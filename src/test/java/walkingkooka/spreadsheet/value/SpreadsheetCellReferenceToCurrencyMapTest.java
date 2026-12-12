@@ -30,7 +30,7 @@ public final class SpreadsheetCellReferenceToCurrencyMapTest extends Spreadsheet
 
     @Override
     public SpreadsheetCellReferenceToCurrencyMap createMap(final Map<SpreadsheetCellReference, Optional<Currency>> map) {
-        return SpreadsheetCellReferenceToCurrencyMap.with(map);
+        return new SpreadsheetCellReferenceToCurrencyMap(map);
     }
 
     @Override

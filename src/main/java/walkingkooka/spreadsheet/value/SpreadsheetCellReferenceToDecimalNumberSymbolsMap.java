@@ -17,6 +17,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.collect.map.Maps;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.JsonNode;
@@ -26,7 +27,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link DecimalNumberSymbols >} values.
@@ -34,22 +34,27 @@ import java.util.function.Function;
  */
 public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMap extends SpreadsheetCellReferenceToMap<Optional<DecimalNumberSymbols>> {
 
-    public static SpreadsheetCellReferenceToDecimalNumberSymbolsMap with(final Map<SpreadsheetCellReference, Optional<DecimalNumberSymbols>> cellReferenceToDecimalNumberSymbols) {
-        return cellReferenceToDecimalNumberSymbols instanceof SpreadsheetCellReferenceToDecimalNumberSymbolsMap ?
-            (SpreadsheetCellReferenceToDecimalNumberSymbolsMap) cellReferenceToDecimalNumberSymbols :
-            new SpreadsheetCellReferenceToDecimalNumberSymbolsMap(
-                copy(
-                    "cellReferenceToDecimalNumberSymbols",
-                    cellReferenceToDecimalNumberSymbols,
-                    Function.identity()
-                )
-            );
-    }
+    public final static SpreadsheetCellReferenceToDecimalNumberSymbolsMap EMPTY = new SpreadsheetCellReferenceToDecimalNumberSymbolsMap(Maps.empty());
 
-    private SpreadsheetCellReferenceToDecimalNumberSymbolsMap(final Map<SpreadsheetCellReference, Optional<DecimalNumberSymbols>> cellReferenceToDecimalNumberSymbols) {
+    // @VisibleForTesting
+    SpreadsheetCellReferenceToDecimalNumberSymbolsMap(final Map<SpreadsheetCellReference, Optional<DecimalNumberSymbols>> cellReferenceToDecimalNumberSymbols) {
         super(cellReferenceToDecimalNumberSymbols);
     }
 
+    // setMap...........................................................................................................
+
+    @Override
+    Optional<DecimalNumberSymbols> mapValue(final Optional<DecimalNumberSymbols> value) {
+        return value;
+    }
+
+    @Override
+    SpreadsheetCellReferenceToDecimalNumberSymbolsMap createMap(final Map<SpreadsheetCellReference, Optional<DecimalNumberSymbols>> map) {
+        return map.isEmpty() ?
+            EMPTY :
+            new SpreadsheetCellReferenceToDecimalNumberSymbolsMap(map);
+    }
+    
     // Json.............................................................................................................
 
     @Override
@@ -60,16 +65,17 @@ public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMap extends Spr
 
     static SpreadsheetCellReferenceToDecimalNumberSymbolsMap unmarshall(final JsonNode jsonNode,
                                                                         final JsonNodeUnmarshallContext context) {
-        return new SpreadsheetCellReferenceToDecimalNumberSymbolsMap(
-            unmarshallMap(
-                jsonNode,
-                (JsonNode value) -> context.unmarshallOptional(
-                    value,
-                    DecimalNumberSymbols.class
-                ),
-                context
-            )
-        );
+        return (SpreadsheetCellReferenceToDecimalNumberSymbolsMap)
+            EMPTY.setMap(
+                unmarshallMap(
+                    jsonNode,
+                    (JsonNode value) -> context.unmarshallOptional(
+                        value,
+                        DecimalNumberSymbols.class
+                    ),
+                    context
+                )
+            );
     }
 
     static {

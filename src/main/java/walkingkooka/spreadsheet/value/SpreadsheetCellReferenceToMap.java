@@ -21,6 +21,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.set.Sets;
 import walkingkooka.net.HasUrlFragment;
 import walkingkooka.net.UrlFragment;
+import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
@@ -46,27 +47,6 @@ abstract public class SpreadsheetCellReferenceToMap<T> extends AbstractMap<Sprea
     implements HasUrlFragment,
     HasSpreadsheetCellValueKind,
     JsonNodeMarshallable<JsonNodeMarshallContext> {
-
-    static <T> Map<SpreadsheetCellReference, T> copy(final String label,
-                                                     final Map<SpreadsheetCellReference, T> cellReferenceToValue,
-                                                     final Function<T, T> mapper) {
-        Objects.requireNonNull(cellReferenceToValue, label);
-
-        final Map<SpreadsheetCellReference, T> copy = SpreadsheetSelectionMaps.cell();
-        for (final Entry<SpreadsheetCellReference, T> referenceAndCell : cellReferenceToValue.entrySet()) {
-            copy.put(
-                referenceAndCell.getKey()
-                    .toRelative(),
-                mapper.apply(
-                    Objects.requireNonNull(
-                        referenceAndCell.getValue(),
-                        "null included"
-                    )
-                )
-            );
-        }
-        return copy;
-    }
 
     SpreadsheetCellReferenceToMap(final Map<SpreadsheetCellReference, T> cellReferenceToValue) {
         this.cellReferenceToValue = cellReferenceToValue;
@@ -102,6 +82,44 @@ abstract public class SpreadsheetCellReferenceToMap<T> extends AbstractMap<Sprea
     }
 
     private Set<Entry<SpreadsheetCellReference, T>> entries;
+
+    final SpreadsheetCellReferenceToMap<T> setMap(final Map<SpreadsheetCellReference, T> map) {
+        Objects.requireNonNull(map, "map");
+
+        final SpreadsheetCellReferenceToMap<T> spreadsheetCellReferenceToMap;
+
+        if(this.getClass() == map.getClass()) {
+            spreadsheetCellReferenceToMap = (SpreadsheetCellReferenceToMap<T>) map;
+        } else {
+            final Map<SpreadsheetCellReference, T> copy = SpreadsheetSelectionMaps.cell();
+
+            for (final Entry<SpreadsheetCellReference, T> referenceAndCell : map.entrySet()) {
+                copy.put(
+                    referenceAndCell.getKey()
+                        .toRelative(),
+                    this.mapValue(
+                        Objects.requireNonNull(
+                            referenceAndCell.getValue(),
+                            "null included"
+                        )
+                    )
+                );
+            }
+            spreadsheetCellReferenceToMap = this.createMap(copy);
+        }
+
+        return spreadsheetCellReferenceToMap;
+    }
+
+    /**
+     * Only {@link SpreadsheetCellReferenceToSpreadsheetFormulaMap} invokes {@link SpreadsheetFormula#clearNotText()}.
+     */
+    abstract T mapValue(final T value);
+
+    /**
+     * Creates a new instance of this class wrapping the given {@link Map}.
+     */
+    abstract SpreadsheetCellReferenceToMap<T> createMap(final Map<SpreadsheetCellReference, T> map);
 
     // Json.............................................................................................................
 

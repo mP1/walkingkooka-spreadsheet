@@ -30,7 +30,7 @@ public final class SpreadsheetCellReferenceToDateTimeSymbolsMapTest extends Spre
 
     @Override
     public SpreadsheetCellReferenceToDateTimeSymbolsMap createMap(final Map<SpreadsheetCellReference, Optional<DateTimeSymbols>> map) {
-        return SpreadsheetCellReferenceToDateTimeSymbolsMap.with(map);
+        return new SpreadsheetCellReferenceToDateTimeSymbolsMap(map);
     }
 
     @Override

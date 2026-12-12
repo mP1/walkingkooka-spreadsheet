@@ -31,7 +31,7 @@ public final class SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMapTes
 
     @Override
     public SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap createMap(final Map<SpreadsheetCellReference, Optional<CurrencyExchangeRaterSelector>> map) {
-        return SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.with(map);
+        return new SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap(map);
     }
 
     @Override

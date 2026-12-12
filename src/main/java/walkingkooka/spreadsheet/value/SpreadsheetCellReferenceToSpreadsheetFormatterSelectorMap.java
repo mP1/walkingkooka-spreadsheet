@@ -17,6 +17,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.JsonNode;
@@ -26,7 +27,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link SpreadsheetFormatterSelector >} values.
@@ -34,20 +34,25 @@ import java.util.function.Function;
  */
 public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap extends SpreadsheetCellReferenceToMap<Optional<SpreadsheetFormatterSelector>> {
 
-    public static SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap with(final Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> cellReferenceToSpreadsheetFormatterSelector) {
-        return cellReferenceToSpreadsheetFormatterSelector instanceof SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap ?
-            (SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap) cellReferenceToSpreadsheetFormatterSelector :
-            new SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap(
-                copy(
-                    "cellReferenceToSpreadsheetFormatterSelector",
-                    cellReferenceToSpreadsheetFormatterSelector,
-                    Function.identity()
-                )
-            );
+    public final static SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap EMPTY = new SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap(Maps.empty());
+
+    // @VisibleForTesting
+    SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap(final Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> cellReferenceToSpreadsheetFormatterSelector) {
+        super(cellReferenceToSpreadsheetFormatterSelector);
     }
 
-    private SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap(final Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> cellReferenceToSpreadsheetFormatterSelector) {
-        super(cellReferenceToSpreadsheetFormatterSelector);
+    // setMap...........................................................................................................
+
+    @Override
+    Optional<SpreadsheetFormatterSelector> mapValue(final Optional<SpreadsheetFormatterSelector> value) {
+        return value;
+    }
+
+    @Override
+    SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap createMap(final Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> map) {
+        return map.isEmpty() ?
+            EMPTY :
+            new SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap(map);
     }
 
     // Json.............................................................................................................
@@ -60,16 +65,17 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap ext
 
     static SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap unmarshall(final JsonNode jsonNode,
                                                                                 final JsonNodeUnmarshallContext context) {
-        return new SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap(
-            unmarshallMap(
-                jsonNode,
-                (JsonNode value) -> context.unmarshallOptional(
-                    value,
-                    SpreadsheetFormatterSelector.class
-                ),
-                context
-            )
-        );
+        return (SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap)
+            EMPTY.setMap(
+                unmarshallMap(
+                    jsonNode,
+                    (JsonNode value) -> context.unmarshallOptional(
+                        value,
+                        SpreadsheetFormatterSelector.class
+                    ),
+                    context
+                )
+            );
     }
 
     static {

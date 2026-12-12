@@ -32,7 +32,7 @@ public final class SpreadsheetCellReferenceToTextStyleMapTest extends Spreadshee
 
     @Override
     public SpreadsheetCellReferenceToTextStyleMap createMap(final Map<SpreadsheetCellReference, TextStyle> map) {
-        return SpreadsheetCellReferenceToTextStyleMap.with(map);
+        return new SpreadsheetCellReferenceToTextStyleMap(map);
     }
 
     @Override

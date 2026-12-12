@@ -31,7 +31,7 @@ public final class SpreadsheetCellReferenceToObjectMapTest extends SpreadsheetCe
 
     @Override
     public SpreadsheetCellReferenceToObjectMap createMap(final Map<SpreadsheetCellReference, Optional<Object>> map) {
-        return SpreadsheetCellReferenceToObjectMap.with(map);
+        return new SpreadsheetCellReferenceToObjectMap(map);
     }
 
     @Override
