@@ -19,12 +19,10 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.color.Color;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.text.TextStyle;
-import walkingkooka.tree.text.TextStylePropertyName;
 
 import java.util.Map;
 
@@ -37,10 +35,7 @@ public final class SpreadsheetCellReferenceToTextStyleMapTest extends Spreadshee
 
     @Override
     public TextStyle value1() {
-        return TextStyle.EMPTY.set(
-            TextStylePropertyName.COLOR,
-            Color.parse("#123456")
-        );
+        return TEXT_STYLE;
     }
 
     @Override
@@ -55,7 +50,7 @@ public final class SpreadsheetCellReferenceToTextStyleMapTest extends Spreadshee
         this.marshallAndCheck(
             this.createMap(),
             "{\n" +
-                "  \"A1\": \"color: #123456\",\n" +
+                "  \"A1\": \"color: black\",\n" +
                 "  \"A2\": \"\"\n" +
                 "}"
         );
@@ -65,7 +60,7 @@ public final class SpreadsheetCellReferenceToTextStyleMapTest extends Spreadshee
     public void testUnmarshall() {
         this.unmarshallAndCheck(
             "{\n" +
-                "  \"A1\": \"color: #123456\",\n" +
+                "  \"A1\": \"color: black\",\n" +
                 "  \"A2\": \"\"\n" +
                 "}",
             this.createMap()
@@ -83,7 +78,7 @@ public final class SpreadsheetCellReferenceToTextStyleMapTest extends Spreadshee
     public void testUrlFragment() {
         this.urlFragmentAndCheck(
             this.createMap(),
-            "%7B%0A%20%20%22A1%22:%20%22color:%20%23123456%22,%0A%20%20%22A2%22:%20%22%22%0A%7D"
+            "%7B%0A%20%20%22A1%22:%20%22color:%20black%22,%0A%20%20%22A2%22:%20%22%22%0A%7D"
         );
     }
 
