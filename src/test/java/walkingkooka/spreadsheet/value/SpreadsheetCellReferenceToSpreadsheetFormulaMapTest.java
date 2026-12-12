@@ -43,6 +43,16 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormulaMapTest extends S
         return SpreadsheetFormula.EMPTY;
     }
 
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSpreadsheetCellValueKindMap() {
+        this.spreadsheetCellValueKindAndCheck(
+            this.createMap(),
+            SpreadsheetCellValueKind.FORMULA
+        );
+    }
+
     // json.............................................................................................................
 
     @Test

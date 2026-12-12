@@ -43,6 +43,16 @@ public final class SpreadsheetCellReferenceToCurrencyMapTest extends Spreadsheet
         return Optional.empty();
     }
 
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSpreadsheetCellValueKindMap() {
+        this.spreadsheetCellValueKindAndCheck(
+            this.createMap(),
+            SpreadsheetCellValueKind.CURRENCY
+        );
+    }
+
     // json.............................................................................................................
 
     @Test

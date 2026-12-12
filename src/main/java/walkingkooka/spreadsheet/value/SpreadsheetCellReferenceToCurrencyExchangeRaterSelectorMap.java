@@ -81,4 +81,11 @@ public final class SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap ex
             SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.class
         );
     }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER;
+    }
 }

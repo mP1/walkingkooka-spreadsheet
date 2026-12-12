@@ -80,4 +80,12 @@ public final class SpreadsheetCellReferenceToDateTimeSymbolsMap extends Spreadsh
             SpreadsheetCellReferenceToDateTimeSymbolsMap.class
         );
     }
+
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return SpreadsheetCellValueKind.DATE_TIME_SYMBOLS;
+    }
 }

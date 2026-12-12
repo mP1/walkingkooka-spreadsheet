@@ -80,4 +80,11 @@ public final class SpreadsheetCellReferenceToCurrencyMap extends SpreadsheetCell
             SpreadsheetCellReferenceToCurrencyMap.class
         );
     }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return SpreadsheetCellValueKind.CURRENCY;
+    }
 }

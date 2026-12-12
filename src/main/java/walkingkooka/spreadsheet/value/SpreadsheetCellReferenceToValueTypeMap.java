@@ -80,4 +80,11 @@ public final class SpreadsheetCellReferenceToValueTypeMap extends SpreadsheetCel
             SpreadsheetCellReferenceToValueTypeMap.class
         );
     }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return SpreadsheetCellValueKind.VALUE_TYPE;
+    }
 }

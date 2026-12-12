@@ -46,6 +46,16 @@ public final class SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMapTes
         return Optional.empty();
     }
 
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSpreadsheetCellValueKindMap() {
+        this.spreadsheetCellValueKindAndCheck(
+            this.createMap(),
+            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER
+        );
+    }
+
     // json.............................................................................................................
 
     @Test

@@ -80,4 +80,11 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap ext
             SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.class
         );
     }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return SpreadsheetCellValueKind.FORMATTER;
+    }
 }

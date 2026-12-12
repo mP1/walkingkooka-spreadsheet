@@ -46,6 +46,16 @@ public final class SpreadsheetCellReferenceToTextNodeMapTest extends Spreadsheet
         return Optional.empty();
     }
 
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSpreadsheetCellValueKindMap() {
+        this.spreadsheetCellValueKindAndCheck(
+            this.createMap(),
+            SpreadsheetCellValueKind.OUTPUT
+        );
+    }
+
     // json.............................................................................................................
 
     @Test

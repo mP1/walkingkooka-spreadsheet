@@ -83,4 +83,11 @@ public final class SpreadsheetCellReferenceToObjectMap extends SpreadsheetCellRe
             SpreadsheetCellReferenceToObjectMap.class
         );
     }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return SpreadsheetCellValueKind.VALUE;
+    }
 }

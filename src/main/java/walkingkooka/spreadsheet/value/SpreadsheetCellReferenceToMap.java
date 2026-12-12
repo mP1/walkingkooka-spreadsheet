@@ -44,6 +44,7 @@ import java.util.function.Function;
  */
 abstract public class SpreadsheetCellReferenceToMap<T> extends AbstractMap<SpreadsheetCellReference, T>
     implements HasUrlFragment,
+    HasSpreadsheetCellValueKind,
     JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     static <T> Map<SpreadsheetCellReference, T> copy(final String label,

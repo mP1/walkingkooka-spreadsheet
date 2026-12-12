@@ -43,7 +43,17 @@ public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMapTest ex
     Optional<SpreadsheetParserSelector> value2() {
         return Optional.empty();
     }
-    
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public void testSpreadsheetCellValueKindMap() {
+        this.spreadsheetCellValueKindAndCheck(
+            this.createMap(),
+            SpreadsheetCellValueKind.PARSER
+        );
+    }
+
     // json.............................................................................................................
 
     @Test

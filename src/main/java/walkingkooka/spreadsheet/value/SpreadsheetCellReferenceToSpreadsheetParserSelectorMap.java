@@ -80,4 +80,11 @@ public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMap extend
             SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.class
         );
     }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return SpreadsheetCellValueKind.PARSER;
+    }
 }

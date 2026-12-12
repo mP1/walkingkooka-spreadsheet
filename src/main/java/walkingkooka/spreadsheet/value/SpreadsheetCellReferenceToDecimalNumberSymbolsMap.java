@@ -80,4 +80,11 @@ public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMap extends Spr
             SpreadsheetCellReferenceToDecimalNumberSymbolsMap.class
         );
     }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS;
+    }
 }

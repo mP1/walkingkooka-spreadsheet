@@ -47,6 +47,7 @@ public abstract class SpreadsheetCellReferenceToMapTestCase<M extends Spreadshee
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<M, JsonNodeUnmarshallContext>, M, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<M, JsonNodeMarshallUnmarshallContext>,
     HasSpreadsheetMetadataTesting,
+    HasSpreadsheetCellValueKindTesting,
     HasUrlFragmentTesting {
 
     final static SpreadsheetCellReference KEY1 = SpreadsheetCellReference.A1;
@@ -224,6 +225,27 @@ public abstract class SpreadsheetCellReferenceToMapTestCase<M extends Spreadshee
     @Override
     public final JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
+    }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Test
+    public final void testSpreadsheetCellValueKindMapClassMatch() {
+        final M map = this.createMap();
+        final SpreadsheetCellValueKind kind = map.spreadsheetCellValueKind();
+
+        this.checkNotEquals(
+            null,
+            kind
+        );
+
+        this.checkEquals(
+            map.getClass()
+                .getName(),
+            kind.map(Maps.empty())
+                .getClass()
+                .getName()
+        );
     }
 
     // toString.........................................................................................................

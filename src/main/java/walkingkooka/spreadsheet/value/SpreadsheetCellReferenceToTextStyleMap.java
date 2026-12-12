@@ -81,4 +81,11 @@ public final class SpreadsheetCellReferenceToTextStyleMap extends SpreadsheetCel
             SpreadsheetCellReferenceToTextStyleMap.class
         );
     }
+
+    // HasSpreadsheetCellValueKind......................................................................................
+
+    @Override
+    public SpreadsheetCellValueKind spreadsheetCellValueKind() {
+        return SpreadsheetCellValueKind.STYLE;
+    }
 }
