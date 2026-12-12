@@ -27,6 +27,7 @@ import walkingkooka.validation.ValueType;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link ValueType} values.
@@ -44,15 +45,22 @@ public final class SpreadsheetCellReferenceToValueTypeMap extends SpreadsheetCel
     // setMap...........................................................................................................
 
     @Override
-    Optional<ValueType> mapValue(final Optional<ValueType> value) {
-        return value;
-    }
+    public SpreadsheetCellReferenceToValueTypeMap setMap(final Map<SpreadsheetCellReference, Optional<ValueType>> map) {
+        final SpreadsheetCellReferenceToValueTypeMap spreadsheetCellReferenceToValueTypeMap;
 
-    @Override
-    SpreadsheetCellReferenceToValueTypeMap createMap(final Map<SpreadsheetCellReference, Optional<ValueType>> map) {
-        return map.isEmpty() ?
-            EMPTY :
-            new SpreadsheetCellReferenceToValueTypeMap(map);
+        if (map instanceof SpreadsheetCellReferenceToValueTypeMap) {
+            spreadsheetCellReferenceToValueTypeMap = (SpreadsheetCellReferenceToValueTypeMap) map;
+        } else {
+            final Map<SpreadsheetCellReference, Optional<ValueType>> copy = copy(
+                map,
+                Function.identity()
+            );
+
+            spreadsheetCellReferenceToValueTypeMap = copy.isEmpty() ?
+                EMPTY :
+                new SpreadsheetCellReferenceToValueTypeMap(copy);
+        }
+        return spreadsheetCellReferenceToValueTypeMap;
     }
     
     // Json.............................................................................................................

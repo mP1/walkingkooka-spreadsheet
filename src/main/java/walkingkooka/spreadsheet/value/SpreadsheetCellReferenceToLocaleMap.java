@@ -27,6 +27,7 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link Locale >} values.
@@ -44,17 +45,24 @@ public final class SpreadsheetCellReferenceToLocaleMap extends SpreadsheetCellRe
     // setMap...........................................................................................................
 
     @Override
-    Optional<Locale> mapValue(final Optional<Locale> value) {
-        return value;
+    public SpreadsheetCellReferenceToLocaleMap setMap(final Map<SpreadsheetCellReference, Optional<Locale>> map) {
+        final SpreadsheetCellReferenceToLocaleMap spreadsheetCellReferenceToLocaleMap;
+
+        if (map instanceof SpreadsheetCellReferenceToLocaleMap) {
+            spreadsheetCellReferenceToLocaleMap = (SpreadsheetCellReferenceToLocaleMap) map;
+        } else {
+            final Map<SpreadsheetCellReference, Optional<Locale>> copy = copy(
+                map,
+                Function.identity()
+            );
+
+            spreadsheetCellReferenceToLocaleMap = copy.isEmpty() ?
+                EMPTY :
+                new SpreadsheetCellReferenceToLocaleMap(copy);
+        }
+        return spreadsheetCellReferenceToLocaleMap;
     }
 
-    @Override
-    SpreadsheetCellReferenceToLocaleMap createMap(final Map<SpreadsheetCellReference, Optional<Locale>> map) {
-        return map.isEmpty() ?
-            EMPTY :
-            new SpreadsheetCellReferenceToLocaleMap(map);
-    }
-    
     // Json.............................................................................................................
 
     @Override

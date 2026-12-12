@@ -27,6 +27,7 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link SpreadsheetFormatterSelector >} values.
@@ -44,15 +45,22 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap ext
     // setMap...........................................................................................................
 
     @Override
-    Optional<SpreadsheetFormatterSelector> mapValue(final Optional<SpreadsheetFormatterSelector> value) {
-        return value;
-    }
+    public SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap setMap(final Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> map) {
+        final SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap spreadsheetCellReferenceToSpreadsheetFormatterSelectorMap;
 
-    @Override
-    SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap createMap(final Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> map) {
-        return map.isEmpty() ?
-            EMPTY :
-            new SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap(map);
+        if (map instanceof SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap) {
+            spreadsheetCellReferenceToSpreadsheetFormatterSelectorMap = (SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap) map;
+        } else {
+            final Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> copy = copy(
+                map,
+                Function.identity()
+            );
+
+            spreadsheetCellReferenceToSpreadsheetFormatterSelectorMap = copy.isEmpty() ?
+                EMPTY :
+                new SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap(copy);
+        }
+        return spreadsheetCellReferenceToSpreadsheetFormatterSelectorMap;
     }
 
     // Json.............................................................................................................

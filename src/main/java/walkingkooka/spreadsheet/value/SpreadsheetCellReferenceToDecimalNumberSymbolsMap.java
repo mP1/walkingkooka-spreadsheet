@@ -27,6 +27,7 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link DecimalNumberSymbols >} values.
@@ -44,15 +45,22 @@ public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMap extends Spr
     // setMap...........................................................................................................
 
     @Override
-    Optional<DecimalNumberSymbols> mapValue(final Optional<DecimalNumberSymbols> value) {
-        return value;
-    }
+    public SpreadsheetCellReferenceToDecimalNumberSymbolsMap setMap(final Map<SpreadsheetCellReference, Optional<DecimalNumberSymbols>> map) {
+        final SpreadsheetCellReferenceToDecimalNumberSymbolsMap spreadsheetCellReferenceToDecimalNumberSymbolsMap;
 
-    @Override
-    SpreadsheetCellReferenceToDecimalNumberSymbolsMap createMap(final Map<SpreadsheetCellReference, Optional<DecimalNumberSymbols>> map) {
-        return map.isEmpty() ?
-            EMPTY :
-            new SpreadsheetCellReferenceToDecimalNumberSymbolsMap(map);
+        if (map instanceof SpreadsheetCellReferenceToDecimalNumberSymbolsMap) {
+            spreadsheetCellReferenceToDecimalNumberSymbolsMap = (SpreadsheetCellReferenceToDecimalNumberSymbolsMap) map;
+        } else {
+            final Map<SpreadsheetCellReference, Optional<DecimalNumberSymbols>> copy = copy(
+                map,
+                Function.identity()
+            );
+
+            spreadsheetCellReferenceToDecimalNumberSymbolsMap = copy.isEmpty() ?
+                EMPTY :
+                new SpreadsheetCellReferenceToDecimalNumberSymbolsMap(copy);
+        }
+        return spreadsheetCellReferenceToDecimalNumberSymbolsMap;
     }
     
     // Json.............................................................................................................

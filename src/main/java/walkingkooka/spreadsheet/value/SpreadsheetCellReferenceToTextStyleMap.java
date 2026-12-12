@@ -28,6 +28,7 @@ import walkingkooka.tree.text.TextStyle;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link TextStyle >} values.
@@ -45,15 +46,22 @@ public final class SpreadsheetCellReferenceToTextStyleMap extends SpreadsheetCel
     // setMap...........................................................................................................
 
     @Override
-    TextStyle mapValue(final TextStyle value) {
-        return value;
-    }
+    public SpreadsheetCellReferenceToTextStyleMap setMap(final Map<SpreadsheetCellReference, TextStyle> map) {
+        final SpreadsheetCellReferenceToTextStyleMap spreadsheetCellReferenceToTextStyleMap;
 
-    @Override
-    SpreadsheetCellReferenceToTextStyleMap createMap(final Map<SpreadsheetCellReference, TextStyle> map) {
-        return map.isEmpty() ?
-            EMPTY :
-            new SpreadsheetCellReferenceToTextStyleMap(map);
+        if (map instanceof SpreadsheetCellReferenceToTextStyleMap) {
+            spreadsheetCellReferenceToTextStyleMap = (SpreadsheetCellReferenceToTextStyleMap) map;
+        } else {
+            final Map<SpreadsheetCellReference, TextStyle> copy = copy(
+                map,
+                Function.identity()
+            );
+
+            spreadsheetCellReferenceToTextStyleMap = copy.isEmpty() ?
+                EMPTY :
+                new SpreadsheetCellReferenceToTextStyleMap(copy);
+        }
+        return spreadsheetCellReferenceToTextStyleMap;
     }
     
     // Json.............................................................................................................

@@ -45,15 +45,22 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormulaMap extends Sprea
     // setMap...........................................................................................................
 
     @Override
-    SpreadsheetFormula mapValue(final SpreadsheetFormula spreadsheetFormula) {
-        return spreadsheetFormula.clearNotText();
-    }
+    public SpreadsheetCellReferenceToSpreadsheetFormulaMap setMap(final Map<SpreadsheetCellReference, SpreadsheetFormula> map) {
+        final SpreadsheetCellReferenceToSpreadsheetFormulaMap spreadsheetCellReferenceToSpreadsheetFormulaMap;
 
-    @Override
-    SpreadsheetCellReferenceToSpreadsheetFormulaMap createMap(final Map<SpreadsheetCellReference, SpreadsheetFormula> map) {
-        return map.isEmpty() ?
-            EMPTY :
-            new SpreadsheetCellReferenceToSpreadsheetFormulaMap(map);
+        if (map instanceof SpreadsheetCellReferenceToSpreadsheetFormulaMap) {
+            spreadsheetCellReferenceToSpreadsheetFormulaMap = (SpreadsheetCellReferenceToSpreadsheetFormulaMap) map;
+        } else {
+            final Map<SpreadsheetCellReference, SpreadsheetFormula> copy = copy(
+                map,
+                SpreadsheetFormula::clearNotText
+            );
+
+            spreadsheetCellReferenceToSpreadsheetFormulaMap = copy.isEmpty() ?
+                EMPTY :
+                new SpreadsheetCellReferenceToSpreadsheetFormulaMap(copy);
+        }
+        return spreadsheetCellReferenceToSpreadsheetFormulaMap;
     }
     
     // Json.............................................................................................................
