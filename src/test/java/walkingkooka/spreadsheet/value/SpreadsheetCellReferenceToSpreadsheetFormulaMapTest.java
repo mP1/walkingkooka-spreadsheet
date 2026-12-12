@@ -30,7 +30,7 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormulaMapTest extends S
 
     @Override
     public SpreadsheetCellReferenceToSpreadsheetFormulaMap createMap(final Map<SpreadsheetCellReference, SpreadsheetFormula> map) {
-        return SpreadsheetCellReferenceToSpreadsheetFormulaMap.with(map);
+        return new SpreadsheetCellReferenceToSpreadsheetFormulaMap(map);
     }
 
     @Override

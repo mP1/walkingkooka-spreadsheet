@@ -18,6 +18,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
@@ -27,7 +28,6 @@ import walkingkooka.tree.text.TextStyle;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link TextStyle >} values.
@@ -35,22 +35,27 @@ import java.util.function.Function;
  */
 public final class SpreadsheetCellReferenceToTextStyleMap extends SpreadsheetCellReferenceToMap<TextStyle> {
 
-    public static SpreadsheetCellReferenceToTextStyleMap with(final Map<SpreadsheetCellReference, TextStyle> cellReferenceToTextStyle) {
-        return cellReferenceToTextStyle instanceof SpreadsheetCellReferenceToTextStyleMap ?
-            (SpreadsheetCellReferenceToTextStyleMap) cellReferenceToTextStyle :
-            new SpreadsheetCellReferenceToTextStyleMap(
-                copy(
-                    "cellReferenceToTextStyle",
-                    cellReferenceToTextStyle,
-                    Function.identity()
-                )
-            );
-    }
+    public final static SpreadsheetCellReferenceToTextStyleMap EMPTY = new SpreadsheetCellReferenceToTextStyleMap(Maps.empty());
 
-    private SpreadsheetCellReferenceToTextStyleMap(final Map<SpreadsheetCellReference, TextStyle> cellReferenceToTextStyle) {
+    // @VisibleForTesting
+    SpreadsheetCellReferenceToTextStyleMap(final Map<SpreadsheetCellReference, TextStyle> cellReferenceToTextStyle) {
         super(cellReferenceToTextStyle);
     }
 
+    // setMap...........................................................................................................
+
+    @Override
+    TextStyle mapValue(final TextStyle value) {
+        return value;
+    }
+
+    @Override
+    SpreadsheetCellReferenceToTextStyleMap createMap(final Map<SpreadsheetCellReference, TextStyle> map) {
+        return map.isEmpty() ?
+            EMPTY :
+            new SpreadsheetCellReferenceToTextStyleMap(map);
+    }
+    
     // Json.............................................................................................................
 
     @Override
@@ -61,16 +66,17 @@ public final class SpreadsheetCellReferenceToTextStyleMap extends SpreadsheetCel
 
     static SpreadsheetCellReferenceToTextStyleMap unmarshall(final JsonNode jsonNode,
                                                              final JsonNodeUnmarshallContext context) {
-        return new SpreadsheetCellReferenceToTextStyleMap(
-            unmarshallMap(
-                jsonNode,
-                (JsonNode value) -> context.unmarshall(
-                    value,
-                    TextStyle.class
-                ),
-                context
-            )
-        );
+        return (SpreadsheetCellReferenceToTextStyleMap)
+            EMPTY.setMap(
+                unmarshallMap(
+                    jsonNode,
+                    (JsonNode value) -> context.unmarshall(
+                        value,
+                        TextStyle.class
+                    ),
+                    context
+                )
+            );
     }
 
     static {

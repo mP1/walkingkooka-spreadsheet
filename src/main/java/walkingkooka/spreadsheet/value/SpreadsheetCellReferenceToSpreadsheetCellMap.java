@@ -17,6 +17,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.tree.json.JsonNode;
@@ -33,34 +34,27 @@ import java.util.Objects;
  */
 public final class SpreadsheetCellReferenceToSpreadsheetCellMap extends SpreadsheetCellReferenceToMap<SpreadsheetCell> {
 
-    public static SpreadsheetCellReferenceToSpreadsheetCellMap with(final Map<SpreadsheetCellReference, SpreadsheetCell> cellReferenceToCell) {
-        return cellReferenceToCell instanceof SpreadsheetCellReferenceToSpreadsheetCellMap ?
-            (SpreadsheetCellReferenceToSpreadsheetCellMap) cellReferenceToCell :
-            new SpreadsheetCellReferenceToSpreadsheetCellMap(
-                copy(cellReferenceToCell)
-            );
-    }
+    public final static SpreadsheetCellReferenceToSpreadsheetCellMap EMPTY = new SpreadsheetCellReferenceToSpreadsheetCellMap(Maps.empty());
 
-    private static Map<SpreadsheetCellReference, SpreadsheetCell> copy(final Map<SpreadsheetCellReference, SpreadsheetCell> cellReferenceToCell) {
-        Objects.requireNonNull(cellReferenceToCell, "cellReferenceToCell");
-
-        final Map<SpreadsheetCellReference, SpreadsheetCell> copy = SpreadsheetSelectionMaps.cell();
-        for (final Entry<SpreadsheetCellReference, SpreadsheetCell> referenceAndCell : cellReferenceToCell.entrySet()) {
-            copy.put(
-                referenceAndCell.getKey(),
-                Objects.requireNonNull(
-                    referenceAndCell.getValue(),
-                    "null cell included"
-                )
-            );
-        }
-        return copy;
-    }
-
-    private SpreadsheetCellReferenceToSpreadsheetCellMap(final Map<SpreadsheetCellReference, SpreadsheetCell> cellReferenceToCell) {
+    // @VisibleForTesting
+    SpreadsheetCellReferenceToSpreadsheetCellMap(final Map<SpreadsheetCellReference, SpreadsheetCell> cellReferenceToCell) {
         super(cellReferenceToCell);
     }
 
+    // setMap...........................................................................................................
+
+    @Override
+    SpreadsheetCell mapValue(final SpreadsheetCell value) {
+        return value;
+    }
+
+    @Override
+    SpreadsheetCellReferenceToSpreadsheetCellMap createMap(final Map<SpreadsheetCellReference, SpreadsheetCell> map) {
+        return map.isEmpty() ?
+            EMPTY :
+            new SpreadsheetCellReferenceToSpreadsheetCellMap(map);
+    }
+    
     // Json.............................................................................................................
 
     @Override
@@ -85,7 +79,9 @@ public final class SpreadsheetCellReferenceToSpreadsheetCellMap extends Spreadsh
             )
         );
 
-        return new SpreadsheetCellReferenceToSpreadsheetCellMap(referenceToCell);
+        return referenceToCell.isEmpty() ?
+            EMPTY :
+            new SpreadsheetCellReferenceToSpreadsheetCellMap(referenceToCell);
     }
 
     static {

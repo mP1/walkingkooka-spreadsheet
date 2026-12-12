@@ -78,7 +78,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
-            return SpreadsheetCellReferenceToSpreadsheetCellMap.with(
+            return SpreadsheetCellReferenceToSpreadsheetCellMap.EMPTY.setMap(
                 Cast.to(map)
             );
         }
@@ -132,7 +132,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
-            return SpreadsheetCellReferenceToCurrencyMap.with(
+            return SpreadsheetCellReferenceToCurrencyMap.EMPTY.setMap(
                 Cast.to(map)
             );
         }
@@ -186,7 +186,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
-            return SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.with(
+            return SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.EMPTY.setMap(
                 Cast.to(map)
             );
         }
@@ -240,7 +240,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
-            return SpreadsheetCellReferenceToDateTimeSymbolsMap.with(
+            return SpreadsheetCellReferenceToDateTimeSymbolsMap.EMPTY.setMap(
                 Cast.to(map)
             );
         }
@@ -294,7 +294,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
-            return SpreadsheetCellReferenceToDecimalNumberSymbolsMap.with(
+            return SpreadsheetCellReferenceToDecimalNumberSymbolsMap.EMPTY.setMap(
                 Cast.to(map)
             );
         }
@@ -348,7 +348,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
-            return SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.with(
+            return SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.EMPTY.setMap(
                 Cast.to(map)
             );
         }
@@ -403,7 +403,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
-            return SpreadsheetCellReferenceToSpreadsheetFormulaMap.with(
+            return SpreadsheetCellReferenceToSpreadsheetFormulaMap.EMPTY.setMap(
                 Cast.to(map)
             );
         }
@@ -488,7 +488,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
-            return SpreadsheetCellReferenceToLocaleMap.with(
+            return SpreadsheetCellReferenceToLocaleMap.EMPTY.setMap(
                 Cast.to(map)
             );
         }
@@ -542,7 +542,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
-            return SpreadsheetCellReferenceToTextNodeMap.with(
+            return SpreadsheetCellReferenceToTextNodeMap.EMPTY.setMap(
                 Cast.to(map)
             );
         }
@@ -599,7 +599,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
-            return SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.with(
+            return SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.EMPTY.setMap(
                 Cast.to(map)
             );
         }
@@ -653,7 +653,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
-            return SpreadsheetCellReferenceToTextStyleMap.with(
+            return SpreadsheetCellReferenceToTextStyleMap.EMPTY.setMap(
                 Cast.to(map)
             );
         }
@@ -706,7 +706,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
-            return SpreadsheetCellReferenceToValidatorSelectorMap.with(
+            return SpreadsheetCellReferenceToValidatorSelectorMap.EMPTY.setMap(
                 Cast.to(map)
             );
         }
@@ -760,7 +760,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
-            return SpreadsheetCellReferenceToObjectMap.with(
+            return SpreadsheetCellReferenceToObjectMap.EMPTY.setMap(
                 Cast.to(map)
             );
         }
@@ -813,7 +813,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     ) {
         @Override
             public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
-            return SpreadsheetCellReferenceToValueTypeMap.with(
+            return SpreadsheetCellReferenceToValueTypeMap.EMPTY.setMap(
                 Cast.to(map)
             );
         }

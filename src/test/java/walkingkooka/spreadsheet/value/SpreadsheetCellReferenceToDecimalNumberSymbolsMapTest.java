@@ -31,7 +31,7 @@ public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMapTest extends
 
     @Override
     public SpreadsheetCellReferenceToDecimalNumberSymbolsMap createMap(final Map<SpreadsheetCellReference, Optional<DecimalNumberSymbols>> map) {
-        return SpreadsheetCellReferenceToDecimalNumberSymbolsMap.with(map);
+        return new SpreadsheetCellReferenceToDecimalNumberSymbolsMap(map);
     }
 
     @Override

@@ -17,6 +17,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
@@ -26,7 +27,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link Locale >} values.
@@ -34,22 +34,27 @@ import java.util.function.Function;
  */
 public final class SpreadsheetCellReferenceToLocaleMap extends SpreadsheetCellReferenceToMap<Optional<Locale>> {
 
-    public static SpreadsheetCellReferenceToLocaleMap with(final Map<SpreadsheetCellReference, Optional<Locale>> cellReferenceToLocale) {
-        return cellReferenceToLocale instanceof SpreadsheetCellReferenceToLocaleMap ?
-            (SpreadsheetCellReferenceToLocaleMap) cellReferenceToLocale :
-            new SpreadsheetCellReferenceToLocaleMap(
-                copy(
-                    "cellReferenceToLocale",
-                    cellReferenceToLocale,
-                    Function.identity()
-                )
-            );
-    }
+    public final static SpreadsheetCellReferenceToLocaleMap EMPTY = new SpreadsheetCellReferenceToLocaleMap(Maps.empty());
 
-    private SpreadsheetCellReferenceToLocaleMap(final Map<SpreadsheetCellReference, Optional<Locale>> cellReferenceToLocale) {
+    // @VisibleForTesting
+    SpreadsheetCellReferenceToLocaleMap(final Map<SpreadsheetCellReference, Optional<Locale>> cellReferenceToLocale) {
         super(cellReferenceToLocale);
     }
 
+    // setMap...........................................................................................................
+
+    @Override
+    Optional<Locale> mapValue(final Optional<Locale> value) {
+        return value;
+    }
+
+    @Override
+    SpreadsheetCellReferenceToLocaleMap createMap(final Map<SpreadsheetCellReference, Optional<Locale>> map) {
+        return map.isEmpty() ?
+            EMPTY :
+            new SpreadsheetCellReferenceToLocaleMap(map);
+    }
+    
     // Json.............................................................................................................
 
     @Override
@@ -60,16 +65,17 @@ public final class SpreadsheetCellReferenceToLocaleMap extends SpreadsheetCellRe
 
     static SpreadsheetCellReferenceToLocaleMap unmarshall(final JsonNode jsonNode,
                                                           final JsonNodeUnmarshallContext context) {
-        return new SpreadsheetCellReferenceToLocaleMap(
-            unmarshallMap(
-                jsonNode,
-                (JsonNode value) -> context.unmarshallOptional(
-                    value,
-                    Locale.class
-                ),
-                context
-            )
-        );
+        return (SpreadsheetCellReferenceToLocaleMap)
+            EMPTY.setMap(
+                unmarshallMap(
+                    jsonNode,
+                    (JsonNode value) -> context.unmarshallOptional(
+                        value,
+                        Locale.class
+                    ),
+                    context
+                )
+            );
     }
 
     static {

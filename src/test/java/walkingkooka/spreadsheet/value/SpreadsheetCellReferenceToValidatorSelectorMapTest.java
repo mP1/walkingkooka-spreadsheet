@@ -31,7 +31,7 @@ public final class SpreadsheetCellReferenceToValidatorSelectorMapTest extends Sp
 
     @Override
     public SpreadsheetCellReferenceToValidatorSelectorMap createMap(final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> map) {
-        return SpreadsheetCellReferenceToValidatorSelectorMap.with(map);
+        return new SpreadsheetCellReferenceToValidatorSelectorMap(map);
     }
 
     @Override

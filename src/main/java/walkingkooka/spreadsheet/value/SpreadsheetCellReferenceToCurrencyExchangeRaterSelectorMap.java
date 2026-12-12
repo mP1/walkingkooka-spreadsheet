@@ -18,6 +18,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.collect.map.Maps;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.JsonNode;
@@ -27,7 +28,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link CurrencyExchangeRaterSelector >} values.
@@ -35,20 +35,25 @@ import java.util.function.Function;
  */
 public final class SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap extends SpreadsheetCellReferenceToMap<Optional<CurrencyExchangeRaterSelector>> {
 
-    public static SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap with(final Map<SpreadsheetCellReference, Optional<CurrencyExchangeRaterSelector>> cellReferenceToCurrencyExchangeRaterSelector) {
-        return cellReferenceToCurrencyExchangeRaterSelector instanceof SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap ?
-            (SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap) cellReferenceToCurrencyExchangeRaterSelector :
-            new SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap(
-                copy(
-                    "cellReferenceToCurrencyExchangeRaterSelector",
-                    cellReferenceToCurrencyExchangeRaterSelector,
-                    Function.identity()
-                )
-            );
+    public final static SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap EMPTY = new SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap(Maps.empty());
+
+    // @VisibleForTesting
+    SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap(final Map<SpreadsheetCellReference, Optional<CurrencyExchangeRaterSelector>> cellReferenceToCurrencyExchangeRaterSelector) {
+        super(cellReferenceToCurrencyExchangeRaterSelector);
     }
 
-    private SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap(final Map<SpreadsheetCellReference, Optional<CurrencyExchangeRaterSelector>> cellReferenceToCurrencyExchangeRaterSelector) {
-        super(cellReferenceToCurrencyExchangeRaterSelector);
+    // setMap...........................................................................................................
+
+    @Override
+    Optional<CurrencyExchangeRaterSelector> mapValue(final Optional<CurrencyExchangeRaterSelector> value) {
+        return value;
+    }
+
+    @Override
+    SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap createMap(final Map<SpreadsheetCellReference, Optional<CurrencyExchangeRaterSelector>> map) {
+        return map.isEmpty() ?
+            EMPTY :
+            new SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap(map);
     }
 
     // Json.............................................................................................................
@@ -61,16 +66,17 @@ public final class SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap ex
 
     static SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap unmarshall(final JsonNode jsonNode,
                                                                                  final JsonNodeUnmarshallContext context) {
-        return new SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap(
-            unmarshallMap(
-                jsonNode,
-                (JsonNode value) -> context.unmarshallOptional(
-                    value,
-                    CurrencyExchangeRaterSelector.class
-                ),
-                context
-            )
-        );
+        return (SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap)
+            EMPTY.setMap(
+                unmarshallMap(
+                    jsonNode,
+                    (JsonNode value) -> context.unmarshallOptional(
+                        value,
+                        CurrencyExchangeRaterSelector.class
+                    ),
+                    context
+                )
+            );
     }
 
     static {

@@ -31,7 +31,7 @@ public final class SpreadsheetCellReferenceToValueTypeMapTest extends Spreadshee
 
     @Override
     public SpreadsheetCellReferenceToValueTypeMap createMap(final Map<SpreadsheetCellReference, Optional<ValueType>> map) {
-        return SpreadsheetCellReferenceToValueTypeMap.with(map);
+        return new SpreadsheetCellReferenceToValueTypeMap(map);
     }
 
     @Override

@@ -31,7 +31,7 @@ public final class SpreadsheetCellReferenceToTextNodeMapTest extends Spreadsheet
 
     @Override
     SpreadsheetCellReferenceToTextNodeMap createMap(final Map<SpreadsheetCellReference, Optional<TextNode>> map) {
-        return SpreadsheetCellReferenceToTextNodeMap.with(map);
+        return new SpreadsheetCellReferenceToTextNodeMap(map);
     }
 
     @Override

@@ -31,7 +31,7 @@ public final class SpreadsheetCellReferenceToLocaleMapTest extends SpreadsheetCe
 
     @Override
     public SpreadsheetCellReferenceToLocaleMap createMap(final Map<SpreadsheetCellReference, Optional<Locale>> map) {
-        return SpreadsheetCellReferenceToLocaleMap.with(map);
+        return new SpreadsheetCellReferenceToLocaleMap(map);
     }
 
     @Override

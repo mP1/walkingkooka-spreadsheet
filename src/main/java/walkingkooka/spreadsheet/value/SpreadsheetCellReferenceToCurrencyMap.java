@@ -17,6 +17,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
@@ -26,7 +27,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import java.util.Currency;
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link Currency>} values.
@@ -34,20 +34,25 @@ import java.util.function.Function;
  */
 public final class SpreadsheetCellReferenceToCurrencyMap extends SpreadsheetCellReferenceToMap<Optional<Currency>> {
 
-    public static SpreadsheetCellReferenceToCurrencyMap with(final Map<SpreadsheetCellReference, Optional<Currency>> cellReferenceToCurrency) {
-        return cellReferenceToCurrency instanceof SpreadsheetCellReferenceToCurrencyMap ?
-            (SpreadsheetCellReferenceToCurrencyMap) cellReferenceToCurrency :
-            new SpreadsheetCellReferenceToCurrencyMap(
-                copy(
-                    "cellReferenceToCurrency",
-                    cellReferenceToCurrency,
-                    Function.identity()
-                )
-            );
+    public final static SpreadsheetCellReferenceToCurrencyMap EMPTY = new SpreadsheetCellReferenceToCurrencyMap(Maps.empty());
+
+    // @VisibleForTesting
+    SpreadsheetCellReferenceToCurrencyMap(final Map<SpreadsheetCellReference, Optional<Currency>> cellReferenceToCurrency) {
+        super(cellReferenceToCurrency);
     }
 
-    private SpreadsheetCellReferenceToCurrencyMap(final Map<SpreadsheetCellReference, Optional<Currency>> cellReferenceToCurrency) {
-        super(cellReferenceToCurrency);
+    // setMap...........................................................................................................
+
+    @Override
+    Optional<Currency> mapValue(final Optional<Currency> value) {
+        return value;
+    }
+
+    @Override
+    SpreadsheetCellReferenceToCurrencyMap createMap(final Map<SpreadsheetCellReference, Optional<Currency>> map) {
+        return map.isEmpty() ?
+            EMPTY :
+            new SpreadsheetCellReferenceToCurrencyMap(map);
     }
 
     // Json.............................................................................................................
@@ -60,16 +65,17 @@ public final class SpreadsheetCellReferenceToCurrencyMap extends SpreadsheetCell
 
     static SpreadsheetCellReferenceToCurrencyMap unmarshall(final JsonNode jsonNode,
                                                             final JsonNodeUnmarshallContext context) {
-        return new SpreadsheetCellReferenceToCurrencyMap(
-            unmarshallMap(
-                jsonNode,
-                (JsonNode value) -> context.unmarshallOptional(
-                    value,
-                    Currency.class
-                ),
-                context
-            )
-        );
+        return (SpreadsheetCellReferenceToCurrencyMap)
+            EMPTY.setMap(
+                unmarshallMap(
+                    jsonNode,
+                    (JsonNode value) -> context.unmarshallOptional(
+                        value,
+                        Currency.class
+                    ),
+                    context
+                )
+            );
     }
 
     static {

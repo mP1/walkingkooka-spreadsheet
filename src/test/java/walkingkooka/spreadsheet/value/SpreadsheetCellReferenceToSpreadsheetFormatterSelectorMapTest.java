@@ -31,7 +31,7 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMapTest
 
     @Override
     public SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap createMap(final Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> map) {
-        return SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.with(map);
+        return new SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap(map);
     }
 
     @Override

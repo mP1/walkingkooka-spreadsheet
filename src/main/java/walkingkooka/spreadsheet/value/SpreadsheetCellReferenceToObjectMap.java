@@ -27,7 +27,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link Object} values.
@@ -40,22 +39,25 @@ public final class SpreadsheetCellReferenceToObjectMap extends SpreadsheetCellRe
      */
     public final static SpreadsheetCellReferenceToObjectMap EMPTY = new SpreadsheetCellReferenceToObjectMap(Maps.empty());
 
-    public static SpreadsheetCellReferenceToObjectMap with(final Map<SpreadsheetCellReference, Optional<Object>> cellReferenceToValue) {
-        return cellReferenceToValue instanceof SpreadsheetCellReferenceToObjectMap ?
-            (SpreadsheetCellReferenceToObjectMap) cellReferenceToValue :
-            new SpreadsheetCellReferenceToObjectMap(
-                copy(
-                    "cellReferenceToValue",
-                    cellReferenceToValue,
-                    Function.identity()
-                )
-            );
-    }
-
-    private SpreadsheetCellReferenceToObjectMap(final Map<SpreadsheetCellReference, Optional<Object>> cellReferenceToValue) {
+    // @VisibleForTesting
+    SpreadsheetCellReferenceToObjectMap(final Map<SpreadsheetCellReference, Optional<Object>> cellReferenceToValue) {
         super(cellReferenceToValue);
     }
 
+    // setMap...........................................................................................................
+
+    @Override
+    Optional<Object> mapValue(final Optional<Object> value) {
+        return value;
+    }
+
+    @Override
+    SpreadsheetCellReferenceToObjectMap createMap(final Map<SpreadsheetCellReference, Optional<Object>> map) {
+        return map.isEmpty() ?
+            EMPTY :
+            new SpreadsheetCellReferenceToObjectMap(map);
+    }
+    
     // Json.............................................................................................................
 
     @Override
@@ -66,13 +68,14 @@ public final class SpreadsheetCellReferenceToObjectMap extends SpreadsheetCellRe
 
     static SpreadsheetCellReferenceToObjectMap unmarshall(final JsonNode jsonNode,
                                                           final JsonNodeUnmarshallContext context) {
-        return with(
-            unmarshallMap(
-                jsonNode,
-                context::unmarshallOptionalWithType,
-                context
-            )
-        );
+        return (SpreadsheetCellReferenceToObjectMap)
+            EMPTY.setMap(
+                unmarshallMap(
+                    jsonNode,
+                    context::unmarshallOptionalWithType,
+                    context
+                )
+            );
     }
 
     static {

@@ -29,7 +29,7 @@ public final class SpreadsheetCellReferenceToSpreadsheetCellMapTest extends Spre
 
     @Override
     public SpreadsheetCellReferenceToSpreadsheetCellMap createMap(final Map<SpreadsheetCellReference, SpreadsheetCell> map) {
-        return SpreadsheetCellReferenceToSpreadsheetCellMap.with(map);
+        return new SpreadsheetCellReferenceToSpreadsheetCellMap(map);
     }
 
     @Override

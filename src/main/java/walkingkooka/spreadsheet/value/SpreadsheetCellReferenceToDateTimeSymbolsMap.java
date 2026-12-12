@@ -17,6 +17,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.collect.map.Maps;
 import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.JsonNode;
@@ -26,7 +27,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link DateTimeSymbols>} values.
@@ -34,22 +34,27 @@ import java.util.function.Function;
  */
 public final class SpreadsheetCellReferenceToDateTimeSymbolsMap extends SpreadsheetCellReferenceToMap<Optional<DateTimeSymbols>> {
 
-    public static SpreadsheetCellReferenceToDateTimeSymbolsMap with(final Map<SpreadsheetCellReference, Optional<DateTimeSymbols>> cellReferenceToDateTimeSymbols) {
-        return cellReferenceToDateTimeSymbols instanceof SpreadsheetCellReferenceToDateTimeSymbolsMap ?
-            (SpreadsheetCellReferenceToDateTimeSymbolsMap) cellReferenceToDateTimeSymbols :
-            new SpreadsheetCellReferenceToDateTimeSymbolsMap(
-                copy(
-                    "cellReferenceToDateTimeSymbols",
-                    cellReferenceToDateTimeSymbols,
-                    Function.identity()
-                )
-            );
-    }
+    public final static SpreadsheetCellReferenceToDateTimeSymbolsMap EMPTY = new SpreadsheetCellReferenceToDateTimeSymbolsMap(Maps.empty());
 
-    private SpreadsheetCellReferenceToDateTimeSymbolsMap(final Map<SpreadsheetCellReference, Optional<DateTimeSymbols>> cellReferenceToDateTimeSymbols) {
+    // @VisibleForTesting
+    SpreadsheetCellReferenceToDateTimeSymbolsMap(final Map<SpreadsheetCellReference, Optional<DateTimeSymbols>> cellReferenceToDateTimeSymbols) {
         super(cellReferenceToDateTimeSymbols);
     }
 
+    // setMap...........................................................................................................
+
+    @Override
+    Optional<DateTimeSymbols> mapValue(final Optional<DateTimeSymbols> value) {
+        return value;
+    }
+
+    @Override
+    SpreadsheetCellReferenceToDateTimeSymbolsMap createMap(final Map<SpreadsheetCellReference, Optional<DateTimeSymbols>> map) {
+        return map.isEmpty() ?
+            EMPTY :
+            new SpreadsheetCellReferenceToDateTimeSymbolsMap(map);
+    }
+    
     // Json.............................................................................................................
 
     @Override
@@ -60,16 +65,17 @@ public final class SpreadsheetCellReferenceToDateTimeSymbolsMap extends Spreadsh
 
     static SpreadsheetCellReferenceToDateTimeSymbolsMap unmarshall(final JsonNode jsonNode,
                                                                    final JsonNodeUnmarshallContext context) {
-        return new SpreadsheetCellReferenceToDateTimeSymbolsMap(
-            unmarshallMap(
-                jsonNode,
-                (JsonNode value) -> context.unmarshallOptional(
-                    value,
-                    DateTimeSymbols.class
-                ),
-                context
-            )
-        );
+        return (SpreadsheetCellReferenceToDateTimeSymbolsMap)
+            EMPTY.setMap(
+                unmarshallMap(
+                    jsonNode,
+                    (JsonNode value) -> context.unmarshallOptional(
+                        value,
+                        DateTimeSymbols.class
+                    ),
+                    context
+                )
+            );
     }
 
     static {

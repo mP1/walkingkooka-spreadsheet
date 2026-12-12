@@ -17,6 +17,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.JsonNode;
@@ -26,7 +27,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link SpreadsheetParserSelector >} values.
@@ -34,22 +34,27 @@ import java.util.function.Function;
  */
 public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMap extends SpreadsheetCellReferenceToMap<Optional<SpreadsheetParserSelector>> {
 
-    public static SpreadsheetCellReferenceToSpreadsheetParserSelectorMap with(final Map<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> cellReferenceToSpreadsheetParserSelector) {
-        return cellReferenceToSpreadsheetParserSelector instanceof SpreadsheetCellReferenceToSpreadsheetParserSelectorMap ?
-            (SpreadsheetCellReferenceToSpreadsheetParserSelectorMap) cellReferenceToSpreadsheetParserSelector :
-            new SpreadsheetCellReferenceToSpreadsheetParserSelectorMap(
-                copy(
-                    "cellReferenceToSpreadsheetParserSelector",
-                    cellReferenceToSpreadsheetParserSelector,
-                    Function.identity()
-                )
-            );
-    }
+    public final static SpreadsheetCellReferenceToSpreadsheetParserSelectorMap EMPTY = new SpreadsheetCellReferenceToSpreadsheetParserSelectorMap(Maps.empty());
 
-    private SpreadsheetCellReferenceToSpreadsheetParserSelectorMap(final Map<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> cellReferenceToSpreadsheetParserSelector) {
+    // @VisibleForTesting
+    SpreadsheetCellReferenceToSpreadsheetParserSelectorMap(final Map<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> cellReferenceToSpreadsheetParserSelector) {
         super(cellReferenceToSpreadsheetParserSelector);
     }
 
+    // setMap...........................................................................................................
+
+    @Override
+    Optional<SpreadsheetParserSelector> mapValue(final Optional<SpreadsheetParserSelector> value) {
+        return value;
+    }
+
+    @Override
+    SpreadsheetCellReferenceToSpreadsheetParserSelectorMap createMap(final Map<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> map) {
+        return map.isEmpty() ?
+            EMPTY :
+            new SpreadsheetCellReferenceToSpreadsheetParserSelectorMap(map);
+    }
+    
     // Json.............................................................................................................
 
     @Override
@@ -60,16 +65,17 @@ public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMap extend
 
     static SpreadsheetCellReferenceToSpreadsheetParserSelectorMap unmarshall(final JsonNode jsonNode,
                                                                              final JsonNodeUnmarshallContext context) {
-        return new SpreadsheetCellReferenceToSpreadsheetParserSelectorMap(
-            unmarshallMap(
-                jsonNode,
-                (JsonNode value) -> context.unmarshallOptional(
-                    value,
-                    SpreadsheetParserSelector.class
-                ),
-                context
-            )
-        );
+        return (SpreadsheetCellReferenceToSpreadsheetParserSelectorMap)
+            EMPTY.setMap(
+                unmarshallMap(
+                    jsonNode,
+                    (JsonNode value) -> context.unmarshallOptional(
+                        value,
+                        SpreadsheetParserSelector.class
+                    ),
+                    context
+                )
+            );
     }
 
     static {

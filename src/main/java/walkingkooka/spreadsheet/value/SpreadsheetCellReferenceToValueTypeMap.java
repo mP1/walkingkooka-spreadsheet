@@ -17,6 +17,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
@@ -26,7 +27,6 @@ import walkingkooka.validation.ValueType;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link ValueType} values.
@@ -34,22 +34,27 @@ import java.util.function.Function;
  */
 public final class SpreadsheetCellReferenceToValueTypeMap extends SpreadsheetCellReferenceToMap<Optional<ValueType>> {
 
-    public static SpreadsheetCellReferenceToValueTypeMap with(final Map<SpreadsheetCellReference, Optional<ValueType>> cellReferenceToValueType) {
-        return cellReferenceToValueType instanceof SpreadsheetCellReferenceToValueTypeMap ?
-            (SpreadsheetCellReferenceToValueTypeMap) cellReferenceToValueType :
-            new SpreadsheetCellReferenceToValueTypeMap(
-                copy(
-                    "cellReferenceToValueType",
-                    cellReferenceToValueType,
-                    Function.identity()
-                )
-            );
-    }
+    public final static SpreadsheetCellReferenceToValueTypeMap EMPTY = new SpreadsheetCellReferenceToValueTypeMap(Maps.empty());
 
-    private SpreadsheetCellReferenceToValueTypeMap(final Map<SpreadsheetCellReference, Optional<ValueType>> cellReferenceToValueType) {
+    // @VisibleForTesting
+    SpreadsheetCellReferenceToValueTypeMap(final Map<SpreadsheetCellReference, Optional<ValueType>> cellReferenceToValueType) {
         super(cellReferenceToValueType);
     }
 
+    // setMap...........................................................................................................
+
+    @Override
+    Optional<ValueType> mapValue(final Optional<ValueType> value) {
+        return value;
+    }
+
+    @Override
+    SpreadsheetCellReferenceToValueTypeMap createMap(final Map<SpreadsheetCellReference, Optional<ValueType>> map) {
+        return map.isEmpty() ?
+            EMPTY :
+            new SpreadsheetCellReferenceToValueTypeMap(map);
+    }
+    
     // Json.............................................................................................................
 
     @Override
@@ -60,16 +65,17 @@ public final class SpreadsheetCellReferenceToValueTypeMap extends SpreadsheetCel
 
     static SpreadsheetCellReferenceToValueTypeMap unmarshall(final JsonNode jsonNode,
                                                              final JsonNodeUnmarshallContext context) {
-        return new SpreadsheetCellReferenceToValueTypeMap(
-            unmarshallMap(
-                jsonNode,
-                (JsonNode value) -> context.unmarshallOptional(
-                    value,
-                    ValueType.class
-                ),
-                context
-            )
-        );
+        return (SpreadsheetCellReferenceToValueTypeMap)
+            EMPTY.setMap(
+                unmarshallMap(
+                    jsonNode,
+                    (JsonNode value) -> context.unmarshallOptional(
+                        value,
+                        ValueType.class
+                    ),
+                    context
+                )
+            );
     }
 
     static {

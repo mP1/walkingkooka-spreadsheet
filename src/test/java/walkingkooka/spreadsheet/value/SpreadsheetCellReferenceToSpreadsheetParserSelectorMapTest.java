@@ -31,7 +31,7 @@ public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMapTest ex
 
     @Override
     public SpreadsheetCellReferenceToSpreadsheetParserSelectorMap createMap(final Map<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> map) {
-        return SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.with(map);
+        return new SpreadsheetCellReferenceToSpreadsheetParserSelectorMap(map);
     }
 
     @Override

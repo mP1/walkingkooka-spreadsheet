@@ -59,46 +59,50 @@ public abstract class SpreadsheetCellReferenceToMapTestCase<M extends Spreadshee
     }
 
     @Test
-    public final void testWithNullMapFails() {
+    public final void testSetMapWithNullMapFails() {
         assertThrows(
             NullPointerException.class,
-            () -> this.createMap(null)
+            () -> this.createMap()
+                .setMap(null)
         );
     }
 
     @Test
-    public final void testWithIncludesNullSpreadsheetCellFails() {
+    public final void testSetMapIncludesNullSpreadsheetCellFails() {
         final Map<SpreadsheetCellReference, V> map = SpreadsheetSelectionMaps.cell();
         map.put(KEY1, this.value1());
         map.put(KEY2, null);
 
         assertThrows(
             NullPointerException.class,
-            () -> this.createMap(map)
+            () -> this.createMap()
+                .setMap(map)
         );
     }
 
     @Test
-    public final void testWithSpreadsheetCellReferenceToOutputMapDoesntWrap() {
+    public final void testSetMapWithSpreadsheetCellReferenceToOutputMapDoesntWrap() {
         final M map = this.createMap();
 
         assertSame(
             map,
-            this.createMap(map)
+            this.createMap()
+                .setMap(map)
         );
     }
 
     @Test
-    public final void testWithMap() {
-        final M map = this.createMap();
+    public final void testSetMapWithMap() {
+        final Map<SpreadsheetCellReference, V> map = Maps.of(
+            KEY1,
+            this.value1(),
+            KEY2,
+            this.value2()
+        );
 
         this.checkEquals(
-            Maps.of(
-                KEY1,
-                this.value1(),
-                KEY2,
-                this.value2()
-            ),
+            this.createMap()
+                .setMap(map),
             map
         );
     }
@@ -150,6 +154,13 @@ public abstract class SpreadsheetCellReferenceToMapTestCase<M extends Spreadshee
         );
 
         this.getAndCheck(
+            this.createMap()
+                .setMap(
+                    Maps.of(
+                        KEY1,
+                        this.value1()
+                    )
+                ),
             reference,
             this.value1()
         );
