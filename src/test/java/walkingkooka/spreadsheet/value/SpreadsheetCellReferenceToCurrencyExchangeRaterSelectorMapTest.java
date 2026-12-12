@@ -36,9 +36,7 @@ public final class SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMapTes
 
     @Override
     Optional<CurrencyExchangeRaterSelector> value1() {
-        return Optional.of(
-            CurrencyExchangeRaterSelector.parse("hello-currency-exchange-rater")
-        );
+        return OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR;
     }
 
     @Override
@@ -63,7 +61,7 @@ public final class SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMapTes
         this.marshallAndCheck(
             this.createMap(),
             "{\n" +
-                "  \"A1\": \"hello-currency-exchange-rater\",\n" +
+                "  \"A1\": \"test-currency-exchange-rater-111\",\n" +
                 "  \"A2\": null\n" +
                 "}"
         );
@@ -73,7 +71,7 @@ public final class SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMapTes
     public void testUnmarshall() {
         this.unmarshallAndCheck(
             "{\n" +
-                "  \"A1\": \"hello-currency-exchange-rater\",\n" +
+                "  \"A1\": \"test-currency-exchange-rater-111\",\n" +
                 "  \"A2\": null\n" +
                 "}",
             this.createMap()
@@ -91,7 +89,7 @@ public final class SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMapTes
     public void testUrlFragment() {
         this.urlFragmentAndCheck(
             this.createMap(),
-            "%7B%0A%20%20%22A1%22:%20%22hello-currency-exchange-rater%22,%0A%20%20%22A2%22:%20null%0A%7D"
+            "%7B%0A%20%20%22A1%22:%20%22test-currency-exchange-rater-111%22,%0A%20%20%22A2%22:%20null%0A%7D"
         );
     }
 
