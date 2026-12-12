@@ -36,9 +36,7 @@ public final class SpreadsheetCellReferenceToTextNodeMapTest extends Spreadsheet
 
     @Override
     Optional<TextNode> value1() {
-        return Optional.of(
-            TextNode.text("Hello")
-        );
+        return OPTIONAL_OUTPUT;
     }
 
     @Override
@@ -65,7 +63,7 @@ public final class SpreadsheetCellReferenceToTextNodeMapTest extends Spreadsheet
             "{\n" +
                 "  \"A1\": {\n" +
                 "    \"type\": \"text\",\n" +
-                "    \"value\": \"Hello\"\n" +
+                "    \"value\": \"*output*\"\n" +
                 "  },\n" +
                 "  \"A2\": null\n" +
                 "}"
@@ -78,7 +76,7 @@ public final class SpreadsheetCellReferenceToTextNodeMapTest extends Spreadsheet
             "{\n" +
                 "  \"A1\": {\n" +
                 "    \"type\": \"text\",\n" +
-                "    \"value\": \"Hello\"\n" +
+                "    \"value\": \"*output*\"\n" +
                 "  },\n" +
                 "  \"A2\": null\n" +
                 "}",
@@ -97,7 +95,7 @@ public final class SpreadsheetCellReferenceToTextNodeMapTest extends Spreadsheet
     public void testUrlFragment() {
         this.urlFragmentAndCheck(
             this.createMap(),
-            "%7B%0A%20%20%22A1%22:%20%7B%0A%20%20%20%20%22type%22:%20%22text%22,%0A%20%20%20%20%22value%22:%20%22Hello%22%0A%20%20%7D,%0A%20%20%22A2%22:%20null%0A%7D"
+            "%7B%0A%20%20%22A1%22:%20%7B%0A%20%20%20%20%22type%22:%20%22text%22,%0A%20%20%20%20%22value%22:%20%22*output*%22%0A%20%20%7D,%0A%20%20%22A2%22:%20null%0A%7D"
         );
     }
 
