@@ -176,7 +176,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
                 ).collect(Collectors.toList())
         );
 
-        return this.cells.equals(copy) ?
+        return copy.equals(this.cells()) ?
             this :
             new SpreadsheetCellRange(
                 this.range,
