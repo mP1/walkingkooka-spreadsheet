@@ -73,7 +73,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
     // @VisibleForTesting
     SpreadsheetCellRange(final SpreadsheetCellRangeReference range,
                          final SpreadsheetCellValueKind spreadsheetCellValueKind,
-                         final Set<SpreadsheetCell> cells,
+                         final SpreadsheetCellSet cells,
                          final Map<SpreadsheetCellReference, Object> value) {
         this.range = range;
 
@@ -130,7 +130,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
             return new SpreadsheetCellRange(
                 range,
                 this.spreadsheetCellValueKind,
-                cells,
+                SpreadsheetCellSet.EMPTY.setElements(cells),
                 value
             );
         }
@@ -186,7 +186,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
             );
     }
 
-    private Set<SpreadsheetCell> cells;
+    private SpreadsheetCellSet cells;
 
     // HasValue.........................................................................................................
 
@@ -289,7 +289,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
         return new SpreadsheetCellRange(
             to,
             this.spreadsheetCellValueKind,
-            movedCells,
+            SpreadsheetCellSet.EMPTY.setElements(movedCells),
             null // recreate value later
         );
     }
@@ -469,7 +469,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
             spreadsheetCellRange = new SpreadsheetCellRange(
                 this.range,
                 spreadsheetCellValueKind,
-                cells,
+                SpreadsheetCellSet.EMPTY.setElements(cells),
                 newValue
             );
         }
@@ -579,7 +579,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
 
         SpreadsheetCellRangeReference range = SpreadsheetSelection.ALL_CELLS;
         SpreadsheetCellValueKind kind = null;
-        Set<SpreadsheetCell> cells = null;
+        SpreadsheetCellSet cells = null;
         JsonNode value = null;
 
         for (final JsonNode child : jsonNode.objectOrFail().children()) {
