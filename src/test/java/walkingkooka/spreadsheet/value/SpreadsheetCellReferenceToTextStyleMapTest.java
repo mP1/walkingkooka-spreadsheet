@@ -19,190 +19,33 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.collect.map.MapTesting2;
-import walkingkooka.collect.map.Maps;
 import walkingkooka.color.Color;
-import walkingkooka.net.HasUrlFragmentTesting;
-import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.tree.text.TextStyle;
 import walkingkooka.tree.text.TextStylePropertyName;
 
-import java.util.Iterator;
 import java.util.Map;
 
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+public final class SpreadsheetCellReferenceToTextStyleMapTest extends SpreadsheetCellReferenceToMapTestCase<SpreadsheetCellReferenceToTextStyleMap, TextStyle> {
 
-public final class SpreadsheetCellReferenceToTextStyleMapTest implements MapTesting2<SpreadsheetCellReferenceToTextStyleMap, SpreadsheetCellReference, TextStyle>,
-    PublicClassTesting<SpreadsheetCellReferenceToTextStyleMap>,
-    JsonNodeMarshallableTesting2<SpreadsheetCellReferenceToTextStyleMap, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellReferenceToTextStyleMap, JsonNodeUnmarshallContext>, SpreadsheetCellReferenceToTextStyleMap, JsonNodeUnmarshallContext>,
-    JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellReferenceToTextStyleMap, JsonNodeMarshallUnmarshallContext>,
-    HasUrlFragmentTesting {
-
-    private final static SpreadsheetCellReference KEY1 = SpreadsheetCellReference.A1;
-
-    private final static TextStyle VALUE1 = TextStyle.EMPTY.set(
-        TextStylePropertyName.COLOR,
-        Color.parse("#123456")
-    );
-
-    private final static SpreadsheetCellReference KEY2 = SpreadsheetCellReference.parseCell("A2");
-
-    private final static TextStyle VALUE2 = TextStyle.EMPTY;
-
-    private final static Map<SpreadsheetCellReference, TextStyle> MAP = Maps.of(
-        KEY1,
-        VALUE1,
-        KEY2,
-        VALUE2
-    );
-
-    @Test
-    public void testWithNullMapFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetCellReferenceToTextStyleMap.with(null)
-        );
+    @Override
+    public SpreadsheetCellReferenceToTextStyleMap createMap(final Map<SpreadsheetCellReference, TextStyle> map) {
+        return SpreadsheetCellReferenceToTextStyleMap.with(map);
     }
 
-    @Test
-    public void testWithIncludesNullSpreadsheetCellFails() {
-        final Map<SpreadsheetCellReference, TextStyle> map = SpreadsheetSelectionMaps.cell();
-        map.put(KEY1, VALUE1);
-        map.put(KEY2, null);
-
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetCellReferenceToTextStyleMap.with(map)
-        );
-    }
-
-    @Test
-    public void testWithSpreadsheetCellReferenceToTextStyleMapDoesntWrap() {
-        final SpreadsheetCellReferenceToTextStyleMap map = this.createMap();
-
-        assertSame(
-            map,
-            SpreadsheetCellReferenceToTextStyleMap.with(map)
-        );
-    }
-
-    @Test
-    public void testWithMap() {
-        final SpreadsheetCellReferenceToTextStyleMap map = this.createMap();
-
-        this.checkEquals(
-            MAP,
-            map
-        );
-    }
-
-    @Test
-    public void testGetWithNonSpreadsheetCellReferenceFails() {
-        this.getAndCheckAbsent(
-            KEY1.toString()
-        );
-    }
-
-    @Test
-    public void testGetWithUnknownSpreadsheetCellReferenceFails() {
-        this.getAndCheckAbsent(
-            SpreadsheetSelection.parseCell("Z99")
-        );
-    }
-
-    @Test
-    public void testSize() {
-        this.sizeAndCheck(
-            this.createMap(),
-            MAP.size()
-        );
-    }
-
-    @Test
-    public void testGet() {
-        this.getAndCheck(
-            KEY1,
-            VALUE1
-        );
-    }
-
-    @Test
-    public void testGet2() {
-        this.getAndCheck(
-            KEY2,
-            VALUE2
-        );
-    }
-
-    @Test
-    public void testGetDifferentSpreadsheetCellReferenceKind() {
-        final SpreadsheetCellReference reference = KEY1.toAbsolute();
-        this.checkNotEquals(
-            KEY1,
-            reference
-        );
-
-        this.getAndCheck(
-            reference,
-            VALUE1
-        );
-    }
-
-    @Test
-    public void testPutFails() {
-        this.putFails(
-            this.createMap(),
-            KEY1,
-            VALUE1
-        );
-    }
-
-    @Test
-    public void testRemoveFails() {
-        this.removeFails(
-            this.createMap(),
-            KEY1
-        );
-    }
-
-    @Test
-    public void testIteratorRemoveFails() {
-        final Iterator<Map.Entry<SpreadsheetCellReference, TextStyle>> iterator = this.createMap()
-            .entrySet()
-            .iterator();
-        iterator.next();
-
-        assertThrows(
-            UnsupportedOperationException.class,
-            iterator::remove
+    @Override
+    public TextStyle value1() {
+        return TextStyle.EMPTY.set(
+            TextStylePropertyName.COLOR,
+            Color.parse("#123456")
         );
     }
 
     @Override
-    public SpreadsheetCellReferenceToTextStyleMap createMap() {
-        return SpreadsheetCellReferenceToTextStyleMap.with(MAP);
-    }
-
-    // toString.........................................................................................................
-
-    @Test
-    public void testToString() {
-        this.toStringAndCheck(
-            this.createMap(),
-            MAP.toString()
-        );
+    public TextStyle value2() {
+        return TextStyle.EMPTY;
     }
 
     // json.............................................................................................................
@@ -230,28 +73,8 @@ public final class SpreadsheetCellReferenceToTextStyleMapTest implements MapTest
     }
 
     @Override
-    public SpreadsheetCellReferenceToTextStyleMap createJsonNodeMarshallable() {
-        return this.createJsonNodeMarshallingValue();
-    }
-
-    @Override
     public JsonNodeUnmarshaller<SpreadsheetCellReferenceToTextStyleMap, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
         return SpreadsheetCellReferenceToTextStyleMap::unmarshall;
-    }
-
-    @Override
-    public SpreadsheetCellReferenceToTextStyleMap createJsonNodeMarshallingValue() {
-        return this.createMap();
-    }
-
-    @Override
-    public Class<SpreadsheetCellReferenceToTextStyleMap> jsonNodeMarshallingValueType() {
-        return this.type();
-    }
-
-    @Override
-    public JsonNodeMarshallUnmarshallContext createContext() {
-        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // HasUrlFragment...................................................................................................
