@@ -27,6 +27,7 @@ import walkingkooka.validation.provider.ValidatorSelector;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link ValidatorSelector} values.
@@ -44,15 +45,22 @@ public final class SpreadsheetCellReferenceToValidatorSelectorMap extends Spread
     // setMap...........................................................................................................
 
     @Override
-    Optional<ValidatorSelector> mapValue(final Optional<ValidatorSelector> value) {
-        return value;
-    }
+    public SpreadsheetCellReferenceToValidatorSelectorMap setMap(final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> map) {
+        final SpreadsheetCellReferenceToValidatorSelectorMap spreadsheetCellReferenceToValidatorSelectorMap;
 
-    @Override
-    SpreadsheetCellReferenceToValidatorSelectorMap createMap(final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> map) {
-        return map.isEmpty() ?
-            EMPTY :
-            new SpreadsheetCellReferenceToValidatorSelectorMap(map);
+        if (map instanceof SpreadsheetCellReferenceToValidatorSelectorMap) {
+            spreadsheetCellReferenceToValidatorSelectorMap = (SpreadsheetCellReferenceToValidatorSelectorMap) map;
+        } else {
+            final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> copy = copy(
+                map,
+                Function.identity()
+            );
+
+            spreadsheetCellReferenceToValidatorSelectorMap = copy.isEmpty() ?
+                EMPTY :
+                new SpreadsheetCellReferenceToValidatorSelectorMap(copy);
+        }
+        return spreadsheetCellReferenceToValidatorSelectorMap;
     }
     
     // Json.............................................................................................................

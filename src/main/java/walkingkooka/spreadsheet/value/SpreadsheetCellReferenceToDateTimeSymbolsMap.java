@@ -27,6 +27,7 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link DateTimeSymbols>} values.
@@ -44,17 +45,24 @@ public final class SpreadsheetCellReferenceToDateTimeSymbolsMap extends Spreadsh
     // setMap...........................................................................................................
 
     @Override
-    Optional<DateTimeSymbols> mapValue(final Optional<DateTimeSymbols> value) {
-        return value;
+    public SpreadsheetCellReferenceToDateTimeSymbolsMap setMap(final Map<SpreadsheetCellReference, Optional<DateTimeSymbols>> map) {
+        final SpreadsheetCellReferenceToDateTimeSymbolsMap spreadsheetCellReferenceToDateTimeSymbolsMap;
+
+        if (map instanceof SpreadsheetCellReferenceToDateTimeSymbolsMap) {
+            spreadsheetCellReferenceToDateTimeSymbolsMap = (SpreadsheetCellReferenceToDateTimeSymbolsMap) map;
+        } else {
+            final Map<SpreadsheetCellReference, Optional<DateTimeSymbols>> copy = copy(
+                map,
+                Function.identity()
+            );
+
+            spreadsheetCellReferenceToDateTimeSymbolsMap = copy.isEmpty() ?
+                EMPTY :
+                new SpreadsheetCellReferenceToDateTimeSymbolsMap(copy);
+        }
+        return spreadsheetCellReferenceToDateTimeSymbolsMap;
     }
 
-    @Override
-    SpreadsheetCellReferenceToDateTimeSymbolsMap createMap(final Map<SpreadsheetCellReference, Optional<DateTimeSymbols>> map) {
-        return map.isEmpty() ?
-            EMPTY :
-            new SpreadsheetCellReferenceToDateTimeSymbolsMap(map);
-    }
-    
     // Json.............................................................................................................
 
     @Override

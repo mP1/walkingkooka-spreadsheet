@@ -27,6 +27,7 @@ import walkingkooka.tree.text.TextNode;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link TextNode} values.
@@ -44,15 +45,23 @@ public final class SpreadsheetCellReferenceToTextNodeMap extends SpreadsheetCell
     // setMap...........................................................................................................
 
     @Override
-    Optional<TextNode> mapValue(final Optional<TextNode> value) {
-        return value;
-    }
+    public SpreadsheetCellReferenceToTextNodeMap setMap(final Map<SpreadsheetCellReference, Optional<TextNode>> map) {
+        final SpreadsheetCellReferenceToTextNodeMap spreadsheetCellReferenceToTextNodeMap;
 
-    @Override
-    SpreadsheetCellReferenceToTextNodeMap createMap(final Map<SpreadsheetCellReference, Optional<TextNode>> map) {
-        return map.isEmpty() ?
-            EMPTY :
-            new SpreadsheetCellReferenceToTextNodeMap(map);
+        if (map instanceof SpreadsheetCellReferenceToTextNodeMap) {
+            spreadsheetCellReferenceToTextNodeMap = (SpreadsheetCellReferenceToTextNodeMap) map;
+        } else {
+            final Map<SpreadsheetCellReference, Optional<TextNode>> copy = copy(
+                map,
+                Function.identity()
+            );
+
+            spreadsheetCellReferenceToTextNodeMap = copy.isEmpty() ?
+                EMPTY :
+                new SpreadsheetCellReferenceToTextNodeMap(copy);
+        }
+
+        return spreadsheetCellReferenceToTextNodeMap;
     }
 
     // Json.............................................................................................................
