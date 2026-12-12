@@ -50,13 +50,13 @@ public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMap extends Spr
         super(cellReferenceToDecimalNumberSymbols);
     }
 
+    // Json.............................................................................................................
+
     @Override
     JsonNode marshallValue(final Optional<DecimalNumberSymbols> value,
                            final JsonNodeMarshallContext context) {
         return context.marshallOptional(value);
     }
-
-    // Json.............................................................................................................
 
     static SpreadsheetCellReferenceToDecimalNumberSymbolsMap unmarshall(final JsonNode jsonNode,
                                                                         final JsonNodeUnmarshallContext context) {

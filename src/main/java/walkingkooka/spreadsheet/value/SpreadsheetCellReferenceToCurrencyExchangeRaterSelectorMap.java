@@ -51,13 +51,13 @@ public final class SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap ex
         super(cellReferenceToCurrencyExchangeRaterSelector);
     }
 
+    // Json.............................................................................................................
+
     @Override
     JsonNode marshallValue(final Optional<CurrencyExchangeRaterSelector> value,
                            final JsonNodeMarshallContext context) {
         return context.marshallOptional(value);
     }
-
-    // Json.............................................................................................................
 
     static SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap unmarshall(final JsonNode jsonNode,
                                                                                  final JsonNodeUnmarshallContext context) {

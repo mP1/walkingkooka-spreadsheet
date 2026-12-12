@@ -50,13 +50,13 @@ public final class SpreadsheetCellReferenceToLocaleMap extends SpreadsheetCellRe
         super(cellReferenceToLocale);
     }
 
+    // Json.............................................................................................................
+
     @Override
     JsonNode marshallValue(final Optional<Locale> value,
                            final JsonNodeMarshallContext context) {
         return context.marshallOptional(value);
     }
-
-    // Json.............................................................................................................
 
     static SpreadsheetCellReferenceToLocaleMap unmarshall(final JsonNode jsonNode,
                                                           final JsonNodeUnmarshallContext context) {
