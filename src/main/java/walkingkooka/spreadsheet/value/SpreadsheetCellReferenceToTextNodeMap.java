@@ -27,7 +27,6 @@ import walkingkooka.tree.text.TextNode;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link TextNode} values.
@@ -53,7 +52,7 @@ public final class SpreadsheetCellReferenceToTextNodeMap extends SpreadsheetCell
         } else {
             final Map<SpreadsheetCellReference, Optional<TextNode>> copy = copy(
                 map,
-                Function.identity()
+                SpreadsheetCellValueKind.OUTPUT
             );
 
             spreadsheetCellReferenceToTextNodeMap = copy.isEmpty() ?

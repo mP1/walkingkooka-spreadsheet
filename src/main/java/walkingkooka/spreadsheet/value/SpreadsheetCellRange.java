@@ -74,7 +74,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
     SpreadsheetCellRange(final SpreadsheetCellRangeReference range,
                          final SpreadsheetCellValueKind spreadsheetCellValueKind,
                          final SpreadsheetCellSet cells,
-                         final Map<SpreadsheetCellReference, Object> value) {
+                         final SpreadsheetCellReferenceToMap<Object> value) {
         this.range = range;
 
         this.spreadsheetCellValueKind = spreadsheetCellValueKind;
@@ -98,7 +98,8 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
             Objects.requireNonNull(range, "range");
 
             Set<SpreadsheetCell> cells = this.cells;
-            Map<SpreadsheetCellReference, Object> value = this.value;
+            //Map<SpreadsheetCellReference, Object> value = this.value;
+            SpreadsheetCellReferenceToMap<Object> value = this.value;
 
             if (false == range.containsAll(this.range)) {
                 if (null != cells) {
@@ -110,18 +111,22 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
                     );
                     value = null;
                 } else {
-                    value = SpreadsheetSelectionMaps.cell();
+                    final Map<SpreadsheetCellReference, Object> map = SpreadsheetSelectionMaps.cell();
 
                     for (final Entry<SpreadsheetCellReference, Object> cellAndValue : this.value.entrySet()) {
                         final SpreadsheetCellReference spreadsheetCellReference = cellAndValue.getKey();
 
                         if (range.testCell(spreadsheetCellReference)) {
-                            value.put(
+                            map.put(
                                 spreadsheetCellReference,
                                 cellAndValue.getValue()
                             );
                         }
                     }
+
+                    value = Cast.to(
+                        this.spreadsheetCellValueKind.map(map)
+                    );
 
                     cells = null;
                 }
@@ -199,50 +204,44 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
         return this.value;
     }
 
-    private Map<SpreadsheetCellReference, Object> value;
+    private SpreadsheetCellReferenceToMap<Object> value;
 
     /**
      * Assumes {@link #cells()} is not null and filters each and every {@link SpreadsheetCell} using {@link }
      */
-    private Map<SpreadsheetCellReference, Object> filterCells(final SpreadsheetCellValueKind kind) {
-        final Map<SpreadsheetCellReference, Object> value = SpreadsheetSelectionMaps.cell();
-
-        for (final SpreadsheetCell cell : this.cells) {
-            value.put(
-                cell.reference(),
-                kind.cellValue(cell)
-            );
-        }
-
-        return value;
+    private SpreadsheetCellReferenceToMap<Object> filterCells(final SpreadsheetCellValueKind kind) {
+        return Cast.to(
+            this.cells.map(kind)
+        );
     }
 
     public SpreadsheetCellRange setValue(final Map<SpreadsheetCellReference, Object> value) {
         Objects.requireNonNull(value, "value");
 
-        final SpreadsheetCellValueKind kind = this.spreadsheetCellValueKind;
+        final SpreadsheetCellValueKind spreadsheetCellValueKind = this.spreadsheetCellValueKind;
 
-        final Map<SpreadsheetCellReference, Object> copy = SpreadsheetSelectionMaps.cell();
+        final SpreadsheetCellReferenceToMap<Object> spreadsheetCellReferenceToMap;
+        if(value instanceof SpreadsheetCellReferenceToMap) {
+            spreadsheetCellReferenceToMap = (SpreadsheetCellReferenceToMap)value;
 
-        for (final Entry<SpreadsheetCellReference, Object> cellAndValue : value.entrySet()) {
-            final SpreadsheetCellReference cell = cellAndValue.getKey()
-                .toRelative();
+            final SpreadsheetCellValueKind newSpreadsheetCellValueKind = spreadsheetCellReferenceToMap.spreadsheetCellValueKind();
 
-            copy.put(
-                cell,
-                kind.checkMapValue(
-                    cellAndValue.getValue()
-                )
+            if(spreadsheetCellValueKind != newSpreadsheetCellValueKind) {
+                throw new IllegalArgumentException("Invalid values " + newSpreadsheetCellValueKind + " expected " + newSpreadsheetCellValueKind);
+            }
+        } else {
+            spreadsheetCellReferenceToMap = Cast.to(
+                spreadsheetCellValueKind.map(value)
             );
         }
 
-        return copy.equals(this.value()) ?
+        return spreadsheetCellReferenceToMap.equals(this.value()) ?
             this :
             new SpreadsheetCellRange(
                 this.range,
-                kind,
+                spreadsheetCellValueKind,
                 null, // cells
-                copy
+                spreadsheetCellReferenceToMap
             );
     }
 
@@ -446,17 +445,17 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
             }
 
             final Set<SpreadsheetCell> cells = this.cells;
-            final Map<SpreadsheetCellReference, Object> newValue;
+            final SpreadsheetCellReferenceToMap<Object> newValue;
 
-            if (null != cells) {
+            if(null != cells) {
                 newValue = this.filterCells(spreadsheetCellValueKind);
             } else {
-                newValue = SpreadsheetSelectionMaps.cell();
+                final Map<SpreadsheetCellReference, Object> copy = SpreadsheetSelectionMaps.cell();
 
                 for (final Entry<SpreadsheetCellReference, Object> referenceAndValue : this.value.entrySet()) {
                     final SpreadsheetCellReference spreadsheetCellReference = referenceAndValue.getKey();
 
-                    newValue.put(
+                    copy.put(
                         spreadsheetCellReference,
                         spreadsheetCellValueKind.spreadsheetCell(
                             spreadsheetCellReference,
@@ -464,6 +463,10 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
                         )
                     );
                 }
+
+                newValue = Cast.to(
+                    spreadsheetCellValueKind.map(copy)
+                );
             }
 
             spreadsheetCellRange = new SpreadsheetCellRange(
@@ -645,9 +648,9 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
             cells,
             null != value ?
                 Cast.to(
-                    kind.unmarshallMap(
+                    context.unmarshall(
                         value,
-                        context
+                        kind.valueMapType()
                     )
                 ) :
                 null
@@ -680,10 +683,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
                     VALUE_PROPERTY,
                 isCell ?
                     context.marshall(this.cells()) :
-                    kind.marshallMap(
-                        this.value(),
-                        context
-                    )
+                    context.marshall(this.value())
             );
     }
 

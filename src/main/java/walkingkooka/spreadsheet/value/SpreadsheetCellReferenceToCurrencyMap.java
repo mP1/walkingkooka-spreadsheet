@@ -27,7 +27,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import java.util.Currency;
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link Currency>} values.
@@ -53,7 +52,7 @@ public final class SpreadsheetCellReferenceToCurrencyMap extends SpreadsheetCell
         } else {
             final Map<SpreadsheetCellReference, Optional<Currency>> copy = copy(
                 map,
-                Function.identity()
+                SpreadsheetCellValueKind.CURRENCY
             );
 
             spreadsheetCellReferenceToCurrencyMap = copy.isEmpty() ?

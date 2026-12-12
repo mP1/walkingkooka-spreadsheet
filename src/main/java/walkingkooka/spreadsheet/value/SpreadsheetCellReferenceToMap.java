@@ -48,17 +48,17 @@ abstract public class SpreadsheetCellReferenceToMap<T> extends AbstractMap<Sprea
     JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     static <T> Map<SpreadsheetCellReference, T> copy(final Map<SpreadsheetCellReference, T> cellReferenceToValue,
-                                                     final Function<T, T> mapper) {
+                                                     final SpreadsheetCellValueKind spreadsheetCellValueKind) {
         Objects.requireNonNull(cellReferenceToValue, "map");
 
         final Map<SpreadsheetCellReference, T> copy = SpreadsheetSelectionMaps.cell();
-        for (final Entry<SpreadsheetCellReference, T> referenceAndCell : cellReferenceToValue.entrySet()) {
+        for (final Entry<SpreadsheetCellReference, T> referenceAndValue : cellReferenceToValue.entrySet()) {
             copy.put(
-                referenceAndCell.getKey()
+                referenceAndValue.getKey()
                     .toRelative(),
-                mapper.apply(
+                (T) spreadsheetCellValueKind.checkMapValue(
                     Objects.requireNonNull(
-                        referenceAndCell.getValue(),
+                        referenceAndValue.getValue(),
                         "null included"
                     )
                 )

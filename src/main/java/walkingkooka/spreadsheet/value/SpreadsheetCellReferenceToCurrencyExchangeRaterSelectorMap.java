@@ -28,7 +28,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link CurrencyExchangeRaterSelector >} values.
@@ -54,7 +53,7 @@ public final class SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap ex
         } else {
             final Map<SpreadsheetCellReference, Optional<CurrencyExchangeRaterSelector>> copy = copy(
                 map,
-                Function.identity()
+                SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER
             );
 
             spreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap = copy.isEmpty() ?

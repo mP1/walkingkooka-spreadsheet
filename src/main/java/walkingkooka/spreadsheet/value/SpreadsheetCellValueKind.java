@@ -18,7 +18,6 @@
 package walkingkooka.spreadsheet.value;
 
 import walkingkooka.Cast;
-import walkingkooka.collect.map.Maps;
 import walkingkooka.currency.CurrencyList;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelectorList;
@@ -37,12 +36,10 @@ import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
-import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.text.CaseKind;
 import walkingkooka.text.CharSequences;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonObject;
-import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.text.TextNode;
@@ -59,11 +56,9 @@ import java.util.Currency;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Predicate;
-import java.util.stream.Collectors;
 
 /**
  * Directive that controls what part of a cell to export or when importing what part of a cell to replace.
@@ -74,7 +69,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     CELL(
         SpreadsheetMediaTypes.MEMORY_CELL,
-        SpreadsheetCell.class
+        SpreadsheetCellReferenceToSpreadsheetCellMap.class
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -112,23 +107,11 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
             return spreadsheetCell;
         }
-
-        @Override
-        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
-                             final JsonNodeMarshallContext context) {
-            throw new UnsupportedOperationException();
-        }
-
-        @Override
-        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
-                                                            final JsonNodeUnmarshallContext context) {
-            throw new UnsupportedOperationException();
-        }
     },
 
     CURRENCY(
         SpreadsheetMediaTypes.MEMORY_CURRENCY,
-        Currency.class
+        SpreadsheetCellReferenceToCurrencyMap.class
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -144,13 +127,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public Currency checkMapValue(final Object value) {
-            this.requireMaybeNullableMapValue(
+        public Optional<Currency> checkMapValue(final Object value) {
+            this.requireOptionalMapValue(
                 (v) -> v instanceof Currency,
                 value,
                 Currency.class
             );
-            return (Currency) value;
+            return Cast.to(value);
         }
 
         @Override
@@ -158,31 +141,14 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                                         final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setCurrency(
-                    Optional.ofNullable(
-                        (Currency) value
-                    )
+                    Cast.to(value)
                 );
-        }
-
-        @Override
-        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
-                             final JsonNodeMarshallContext context) {
-            return context.marshallMap(value);
-        }
-
-        @Override
-        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
-                                                            final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMapWithCellValueType(
-                jsonNode,
-                context
-            );
         }
     },
 
     CURRENCY_EXCHANGE_RATER(
         SpreadsheetMediaTypes.MEMORY_CURRENCY_EXCHANGE_RATER,
-        CurrencyExchangeRaterSelector.class
+        SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.class
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -198,13 +164,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public CurrencyExchangeRaterSelector checkMapValue(final Object value) {
-            this.requireMaybeNullableMapValue(
+        public Optional<CurrencyExchangeRaterSelector> checkMapValue(final Object value) {
+            this.requireOptionalMapValue(
                 (v) -> v instanceof CurrencyExchangeRaterSelector,
                 value,
                 CurrencyExchangeRaterSelector.class
             );
-            return (CurrencyExchangeRaterSelector) value;
+            return Cast.to(value);
         }
 
         @Override
@@ -212,31 +178,14 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                                         final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setCurrencyExchangeRater(
-                    Optional.ofNullable(
-                        (CurrencyExchangeRaterSelector) value
-                    )
+                    Cast.to(value)
                 );
-        }
-
-        @Override
-        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
-                             final JsonNodeMarshallContext context) {
-            return context.marshallMap(value);
-        }
-
-        @Override
-        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
-                                                            final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMapWithCellValueType(
-                jsonNode,
-                context
-            );
         }
     },
 
     DATE_TIME_SYMBOLS(
         SpreadsheetMediaTypes.MEMORY_DATE_TIME_SYMBOLS,
-        DateTimeSymbols.class
+        SpreadsheetCellReferenceToDateTimeSymbolsMap.class
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -252,13 +201,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public DateTimeSymbols checkMapValue(final Object value) {
-            this.requireMaybeNullableMapValue(
+        public Optional<DateTimeSymbols> checkMapValue(final Object value) {
+            this.requireOptionalMapValue(
                 (v) -> v instanceof DateTimeSymbols,
                 value,
                 DateTimeSymbols.class
             );
-            return (DateTimeSymbols) value;
+            return Cast.to(value);
         }
 
         @Override
@@ -266,31 +215,14 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                                         final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setDateTimeSymbols(
-                    Optional.ofNullable(
-                        (DateTimeSymbols) value
-                    )
+                    Cast.to(value)
                 );
-        }
-
-        @Override
-        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
-                             final JsonNodeMarshallContext context) {
-            return context.marshallMap(value);
-        }
-
-        @Override
-        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
-                                                            final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMapWithCellValueType(
-                jsonNode,
-                context
-            );
         }
     },
 
     DECIMAL_NUMBER_SYMBOLS(
         SpreadsheetMediaTypes.MEMORY_DECIMAL_NUMBER_SYMBOLS,
-        DecimalNumberSymbols.class
+        SpreadsheetCellReferenceToDecimalNumberSymbolsMap.class
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -306,13 +238,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public DecimalNumberSymbols checkMapValue(final Object value) {
-            this.requireMaybeNullableMapValue(
+        public Optional<DecimalNumberSymbols> checkMapValue(final Object value) {
+            this.requireOptionalMapValue(
                 (v) -> v instanceof DecimalNumberSymbols,
                 value,
                 DecimalNumberSymbols.class
             );
-            return (DecimalNumberSymbols) value;
+            return Cast.to(value);
         }
 
         @Override
@@ -320,31 +252,14 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                                         final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setDecimalNumberSymbols(
-                    Optional.ofNullable(
-                        (DecimalNumberSymbols) value
-                    )
+                    Cast.to(value)
                 );
-        }
-
-        @Override
-        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
-                             final JsonNodeMarshallContext context) {
-            return context.marshallMap(value);
-        }
-
-        @Override
-        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
-                                                            final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMapWithCellValueType(
-                jsonNode,
-                context
-            );
         }
     },
 
     FORMATTER(
         SpreadsheetMediaTypes.MEMORY_FORMATTER,
-        SpreadsheetFormatterSelector.class
+        SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.class
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -360,14 +275,14 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public SpreadsheetFormatterSelector checkMapValue(final Object value) {
-            this.requireMaybeNullableMapValue(
+        public Optional<SpreadsheetFormatterSelector> checkMapValue(final Object value) {
+            this.requireOptionalMapValue(
                 (v) -> v instanceof SpreadsheetFormatterSelector,
                 value,
                 SpreadsheetFormatterSelector.class
             );
 
-            return (SpreadsheetFormatterSelector) value;
+            return Cast.to(value);
         }
 
         @Override
@@ -375,31 +290,14 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                                         final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setFormatter(
-                    Optional.ofNullable(
-                        (SpreadsheetFormatterSelector) value
-                    )
+                    Cast.to(value)
                 );
-        }
-
-        @Override
-        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
-                             final JsonNodeMarshallContext context) {
-            return context.marshallMap(value);
-        }
-
-        @Override
-        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
-                                                            final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMapWithCellValueType(
-                jsonNode,
-                context
-            );
         }
     },
 
     FORMULA(
         SpreadsheetMediaTypes.MEMORY_FORMULA,
-        SpreadsheetFormula.class
+        SpreadsheetCellReferenceToSpreadsheetFormulaMap.class
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -420,7 +318,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
         @Override
         public SpreadsheetFormula checkMapValue(final Object value) {
-            this.requireMaybeNullableMapValue(
+            this.requireMapValue(
                 (v) -> v instanceof SpreadsheetFormula,
                 value,
                 SpreadsheetFormula.class
@@ -439,52 +337,11 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                     SpreadsheetFormula.EMPTY
             );
         }
-
-        @Override
-        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
-                             final JsonNodeMarshallContext context) {
-            final Map<SpreadsheetCellReference, Object> map = SpreadsheetSelectionMaps.cell();
-
-            // only want to marshall SpreadsheetFormula#text not other properties
-            for (final Entry<SpreadsheetCellReference, Object> cellAndValue : value.entrySet()) {
-                final SpreadsheetFormula spreadsheetFormula = (SpreadsheetFormula) cellAndValue.getValue();
-
-                map.put(
-                    cellAndValue.getKey(),
-                    null != spreadsheetFormula ?
-                        spreadsheetFormula.clearNotText() :
-                        null
-                );
-            }
-
-            return context.marshallMap(map);
-        }
-
-        @Override
-        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
-                                                            final JsonNodeUnmarshallContext context) {
-            final Map<SpreadsheetCellReference, Object> map = this.unmarshallMapWithCellValueType(
-                jsonNode,
-                context
-            );
-
-            // only keep SpreadsheetFormula.TEXT other properties such as valueType etc are lost
-            for (final Entry<SpreadsheetCellReference, Object> cellAndValue : map.entrySet()) {
-                final SpreadsheetFormula spreadsheetFormula = (SpreadsheetFormula) cellAndValue.getValue();
-                cellAndValue.setValue(
-                    null != spreadsheetFormula ?
-                        spreadsheetFormula.clearNotText() :
-                        null
-                );
-            }
-
-            return map;
-        }
     },
 
     LOCALE(
         SpreadsheetMediaTypes.MEMORY_LOCALE,
-        Locale.class
+        SpreadsheetCellReferenceToLocaleMap.class
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -500,13 +357,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public Locale checkMapValue(final Object value) {
-            this.requireMaybeNullableMapValue(
+        public Optional<Locale> checkMapValue(final Object value) {
+            this.requireOptionalMapValue(
                 (v) -> v instanceof Locale,
                 value,
                 Locale.class
             );
-            return (Locale) value;
+            return Cast.to(value);
         }
 
         @Override
@@ -514,31 +371,14 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                                         final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setLocale(
-                    Optional.ofNullable(
-                        (Locale) value
-                    )
+                    Cast.to(value)
                 );
-        }
-
-        @Override
-        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
-                             final JsonNodeMarshallContext context) {
-            return context.marshallMap(value);
-        }
-
-        @Override
-        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
-                                                            final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMapWithCellValueType(
-                jsonNode,
-                context
-            );
         }
     },
 
     OUTPUT(
         SpreadsheetMediaTypes.MEMORY_OUTPUT,
-        TextNode.class
+        SpreadsheetCellReferenceToTextNodeMap.class
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -554,13 +394,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public TextNode checkMapValue(final Object value) {
-            this.requireMaybeNullableMapValue(
+        public Optional<TextNode> checkMapValue(final Object value) {
+            this.requireOptionalMapValue(
                 (v) -> v instanceof TextNode,
                 value,
                 TextNode.class
             );
-            return (TextNode) value;
+            return Cast.to(value);
         }
 
         @Override
@@ -568,34 +408,14 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                                         final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setOutput(
-                    Optional.ofNullable(
-                        (TextNode) value
-                    )
+                    Cast.to(value)
                 );
-        }
-
-        @Override
-        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
-                             final JsonNodeMarshallContext context) {
-            return this.marshallMapWithValueType(
-                value,
-                context
-            );
-        }
-
-        @Override
-        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
-                                                            final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMapWithValueType(
-                jsonNode,
-                context
-            );
         }
     },
 
     PARSER(
         SpreadsheetMediaTypes.MEMORY_PARSER,
-        SpreadsheetParserSelector.class
+        SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.class
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -611,13 +431,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public SpreadsheetParserSelector checkMapValue(final Object value) {
-            this.requireMaybeNullableMapValue(
+        public Optional<SpreadsheetParserSelector> checkMapValue(final Object value) {
+            this.requireOptionalMapValue(
                 (v) -> v instanceof SpreadsheetParserSelector,
                 value,
                 SpreadsheetParserSelector.class
             );
-            return (SpreadsheetParserSelector) value;
+            return Cast.to(value);
         }
 
         @Override
@@ -625,31 +445,14 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                                         final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setParser(
-                    Optional.ofNullable(
-                        (SpreadsheetParserSelector) value
-                    )
+                    Cast.to(value)
                 );
-        }
-
-        @Override
-        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
-                             final JsonNodeMarshallContext context) {
-            return context.marshallMap(value);
-        }
-
-        @Override
-        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
-                                                            final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMapWithCellValueType(
-                jsonNode,
-                context
-            );
         }
     },
 
     STYLE(
         SpreadsheetMediaTypes.MEMORY_STYLE,
-        TextStyle.class
+        SpreadsheetCellReferenceToTextStyleMap.class
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -665,7 +468,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
         @Override
         public TextStyle checkMapValue(final Object value) {
-            this.requireMaybeNullableMapValue(
+            this.requireMapValue(
                 (v) -> v instanceof TextStyle,
                 value,
                 TextStyle.class
@@ -678,31 +481,14 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                                         final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setStyle(
-                    value instanceof TextStyle ?
-                        (TextStyle) value :
-                        TextStyle.EMPTY
+                    Cast.to(value)
                 );
-        }
-
-        @Override
-        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
-                             final JsonNodeMarshallContext context) {
-            return context.marshallMap(value);
-        }
-
-        @Override
-        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
-                                                            final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMapWithCellValueType(
-                jsonNode,
-                context
-            );
         }
     },
 
     VALIDATOR(
         SpreadsheetMediaTypes.MEMORY_VALIDATOR,
-        ValidatorSelector.class
+        SpreadsheetCellReferenceToValidatorSelectorMap.class
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -718,13 +504,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public ValidatorSelector checkMapValue(final Object value) {
-            this.requireMaybeNullableMapValue(
+        public Optional<ValidatorSelector> checkMapValue(final Object value) {
+            this.requireOptionalMapValue(
                 (v) -> v instanceof ValidatorSelector,
                 value,
                 ValidatorSelector.class
             );
-            return (ValidatorSelector) value;
+            return Cast.to(value);
         }
 
         @Override
@@ -732,31 +518,14 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                                         final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setValidator(
-                    Optional.ofNullable(
-                        (ValidatorSelector) value
-                    )
+                    Cast.to(value)
                 );
-        }
-
-        @Override
-        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
-                             final JsonNodeMarshallContext context) {
-            return context.marshallMap(value);
-        }
-
-        @Override
-        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
-                                                            final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMapWithCellValueType(
-                jsonNode,
-                context
-            );
         }
     },
 
     VALUE(
         SpreadsheetMediaTypes.MEMORY_VALUE,
-        Object.class
+        SpreadsheetCellReferenceToObjectMap.class
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -773,9 +542,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public Object checkMapValue(final Object value) {
-            // any value can be null
-            return value;
+        public Optional<Object> checkMapValue(final Object value) {
+            return Cast.to(value);
         }
 
         @Override
@@ -783,33 +551,15 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                                         final Object value) {
             return reference.setFormula(
                 SpreadsheetFormula.EMPTY.setValue(
-                    Optional.ofNullable(value)
+                    Cast.to(value)
                 )
-            );
-        }
-
-        @Override
-        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
-                             final JsonNodeMarshallContext context) {
-            return this.marshallMapWithValueType(
-                value,
-                context
-            );
-        }
-
-        @Override
-        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
-                                                            final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMapWithValueType(
-                jsonNode,
-                context
             );
         }
     },
 
     VALUE_TYPE(
         SpreadsheetMediaTypes.MEMORY_VALUE_TYPE,
-        ValueType.class
+        SpreadsheetCellReferenceToValueTypeMap.class
     ) {
         @Override
             public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -826,13 +576,13 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public ValueType checkMapValue(final Object value) {
-            this.requireMaybeNullableMapValue(
+        public Optional<ValueType> checkMapValue(final Object value) {
+            this.requireOptionalMapValue(
                 (v) -> v instanceof ValueType,
                 value,
                 ValueType.class
             );
-            return (ValueType) value;
+            return Cast.to(value);
         }
 
         @Override
@@ -840,31 +590,14 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                                         final Object value) {
             return reference.setFormula(
                 SpreadsheetFormula.EMPTY.setValueType(
-                    Optional.ofNullable(
-                        (ValueType) value
-                    )
+                    Cast.to(value)
                 )
-            );
-        }
-
-        @Override
-        JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
-                             final JsonNodeMarshallContext context) {
-            return context.marshallMap(value);
-        }
-
-        @Override
-        Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
-                                                            final JsonNodeUnmarshallContext context) {
-            return this.unmarshallMapWithCellValueType(
-                jsonNode,
-                context
             );
         }
     };
 
     SpreadsheetCellValueKind(final MediaType contentType,
-                             final Class<?> cellValueType) {
+                             final Class<? extends SpreadsheetCellReferenceToMap> valueMapType) {
         this.contentType = Optional.of(contentType);
 
         final String name = this.name();
@@ -884,20 +617,16 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                 FileExtension.parse(fileExtensionText)
         );
 
-        this.cellValueType = cellValueType;
+        this.valueMapType = valueMapType;
     }
 
-    // cellValueType....................................................................................................
+    // valueMapType....................................................................................................
 
-    /**
-     * Getter that returns the {@link SpreadsheetCell} property type which is never {@link Optional}. Optional properties
-     * will return the actual type rather than {@link Optional}, such as {@link DateTimeSymbols}.
-     */
-    final Class<?> cellValueType() {
-        return this.cellValueType;
+    final Class<?> valueMapType() {
+        return this.valueMapType;
     }
 
-    private final Class<?> cellValueType;
+    private final Class<?> valueMapType;
 
     // contains.........................................................................................................
 
@@ -938,16 +667,20 @@ public enum SpreadsheetCellValueKind implements HasContentType,
      */
     public abstract Object checkMapValue(final Object value);
 
-    final void requireMaybeNullableMapValue(final Predicate<Object> predicate,
-                                            final Object value,
-                                            final Class<?> requiredType) {
-        if (null != value) {
-            this.requireMapValue(
-                predicate,
-                value,
-                requiredType
-            );
+    final void requireOptionalMapValue(final Predicate<Object> predicate,
+                                       final Object value,
+                                       final Class<?> requiredType) {
+        if(value.getClass() != Optional.class) {
+            throw new IllegalArgumentException("Required Optional<" + requiredType.getSimpleName() + "> got " + value.getClass().getSimpleName());
         }
+        ((Optional<Object>) value)
+            .ifPresent(
+                (final Object v) -> this.requireMapValue(
+                    predicate,
+                    v,
+                    requiredType
+                )
+            );
     }
 
     final void requireMapValue(final Predicate<Object> predicate,
@@ -1169,9 +902,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                 spreadsheetCellRange2.cells()
             );
         } else {
-            jsonNode = this.marshallMap(
-                spreadsheetCellRange2.value(),
-                context
+            jsonNode = context.marshall(
+                spreadsheetCellRange2.value()
             );
         }
 
@@ -1199,75 +931,12 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                 )
             ) :
             spreadsheetCellRange.setValue(
-                this.unmarshallMap(
-                    jsonNode,
-                    context
+                Cast.to(
+                    context.unmarshall(
+                        jsonNode,
+                        this.valueMapType()
+                    )
                 )
             );
-    }
-
-    // marshallMap......................................................................................................
-
-    /**
-     * Marshalls the given {@link Map} except if this is a {@link #CELL} which will throw a {@link UnsupportedOperationException}.
-     */
-    abstract JsonNode marshallMap(final Map<SpreadsheetCellReference, Object> value,
-                                  final JsonNodeMarshallContext context);
-
-    final JsonObject marshallMapWithValueType(final Map<SpreadsheetCellReference, Object> value,
-                                              final JsonNodeMarshallContext context) {
-        return JsonNode.object()
-            .setChildren(
-                value.entrySet()
-                    .stream()
-                    .map(
-                        (final Entry<SpreadsheetCellReference, Object> spreadsheetCellReferenceAndValue) -> context.marshallWithType(
-                            spreadsheetCellReferenceAndValue.getValue()
-                        ).setName(
-                            JsonPropertyName.with(
-                                spreadsheetCellReferenceAndValue.getKey()
-                                    .toString()
-                            )
-                        )
-                    ).collect(Collectors.toList())
-            );
-    }
-
-    // unmarshallMap....................................................................................................
-
-    abstract Map<SpreadsheetCellReference, Object> unmarshallMap(final JsonNode jsonNode,
-                                                                 final JsonNodeUnmarshallContext context);
-
-    final Map<SpreadsheetCellReference, Object> unmarshallMapWithCellValueType(final JsonNode jsonNode,
-                                                                               final JsonNodeUnmarshallContext context) {
-        return Cast.to(
-            context.unmarshallMap(
-                jsonNode,
-                SpreadsheetCellReference.class,
-                this.cellValueType()
-            )
-        );
-    }
-
-    /**
-     * Provided only for {@link #OUTPUT} and {@link #VALUE} which may accept polymorphic values.
-     */
-    final Map<SpreadsheetCellReference, Object> unmarshallMapWithValueType(final JsonNode jsonNode,
-                                                                           final JsonNodeUnmarshallContext context) {
-        final Map<SpreadsheetCellReference, Object> spreadsheetCellReferenceToValue = Maps.sorted(
-            SpreadsheetSelection.IGNORES_REFERENCE_KIND_COMPARATOR
-        );
-
-        for (final JsonNode spreadsheetCellReferenceAndValue : jsonNode.children()) {
-            spreadsheetCellReferenceToValue.put(
-                SpreadsheetSelection.parseCell(
-                    spreadsheetCellReferenceAndValue.name()
-                        .text()
-                ),
-                context.unmarshallWithType(spreadsheetCellReferenceAndValue)
-            );
-        }
-
-        return spreadsheetCellReferenceToValue;
     }
 }
