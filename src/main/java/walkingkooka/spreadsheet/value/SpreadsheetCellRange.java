@@ -199,6 +199,8 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
         return this.value;
     }
 
+    private Map<SpreadsheetCellReference, Object> value;
+
     /**
      * Assumes {@link #cells()} is not null and filters each and every {@link SpreadsheetCell} using {@link }
      */
@@ -243,8 +245,6 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
                 copy
             );
     }
-
-    private Map<SpreadsheetCellReference, Object> value;
 
     // move.............................................................................................................
 
