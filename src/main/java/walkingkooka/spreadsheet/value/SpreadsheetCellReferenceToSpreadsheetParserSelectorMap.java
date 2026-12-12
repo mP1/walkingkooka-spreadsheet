@@ -50,13 +50,13 @@ public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMap extend
         super(cellReferenceToSpreadsheetParserSelector);
     }
 
+    // Json.............................................................................................................
+
     @Override
     JsonNode marshallValue(final Optional<SpreadsheetParserSelector> value,
                            final JsonNodeMarshallContext context) {
         return context.marshallOptional(value);
     }
-
-    // Json.............................................................................................................
 
     static SpreadsheetCellReferenceToSpreadsheetParserSelectorMap unmarshall(final JsonNode jsonNode,
                                                                              final JsonNodeUnmarshallContext context) {

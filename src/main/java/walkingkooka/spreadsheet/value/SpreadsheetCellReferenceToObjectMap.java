@@ -56,13 +56,13 @@ public final class SpreadsheetCellReferenceToObjectMap extends SpreadsheetCellRe
         super(cellReferenceToValue);
     }
 
+    // Json.............................................................................................................
+
     @Override
     JsonNode marshallValue(final Optional<Object> value,
                            final JsonNodeMarshallContext context) {
         return context.marshallOptionalWithType(value);
     }
-
-    // Json.............................................................................................................
 
     static SpreadsheetCellReferenceToObjectMap unmarshall(final JsonNode jsonNode,
                                                           final JsonNodeUnmarshallContext context) {

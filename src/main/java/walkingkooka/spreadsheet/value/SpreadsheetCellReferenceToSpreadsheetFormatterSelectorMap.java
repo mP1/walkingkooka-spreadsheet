@@ -50,13 +50,13 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap ext
         super(cellReferenceToSpreadsheetFormatterSelector);
     }
 
+    // Json.............................................................................................................
+
     @Override
     JsonNode marshallValue(final Optional<SpreadsheetFormatterSelector> value,
                            final JsonNodeMarshallContext context) {
         return context.marshallOptional(value);
     }
-
-    // Json.............................................................................................................
 
     static SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap unmarshall(final JsonNode jsonNode,
                                                                                 final JsonNodeUnmarshallContext context) {

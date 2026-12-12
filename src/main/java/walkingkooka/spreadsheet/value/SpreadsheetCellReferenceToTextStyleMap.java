@@ -51,13 +51,13 @@ public final class SpreadsheetCellReferenceToTextStyleMap extends SpreadsheetCel
         super(cellReferenceToTextStyle);
     }
 
+    // Json.............................................................................................................
+
     @Override
     JsonNode marshallValue(final TextStyle value,
                            final JsonNodeMarshallContext context) {
         return context.marshall(value);
     }
-
-    // Json.............................................................................................................
 
     static SpreadsheetCellReferenceToTextStyleMap unmarshall(final JsonNode jsonNode,
                                                              final JsonNodeUnmarshallContext context) {

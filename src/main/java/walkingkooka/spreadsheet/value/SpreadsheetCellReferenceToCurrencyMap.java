@@ -50,13 +50,13 @@ public final class SpreadsheetCellReferenceToCurrencyMap extends SpreadsheetCell
         super(cellReferenceToCurrency);
     }
 
+    // Json.............................................................................................................
+
     @Override
     JsonNode marshallValue(final Optional<Currency> value,
                            final JsonNodeMarshallContext context) {
         return context.marshallOptional(value);
     }
-
-    // Json.............................................................................................................
 
     static SpreadsheetCellReferenceToCurrencyMap unmarshall(final JsonNode jsonNode,
                                                             final JsonNodeUnmarshallContext context) {

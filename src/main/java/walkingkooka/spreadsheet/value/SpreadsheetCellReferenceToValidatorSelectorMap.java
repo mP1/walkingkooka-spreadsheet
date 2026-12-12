@@ -50,13 +50,13 @@ public final class SpreadsheetCellReferenceToValidatorSelectorMap extends Spread
         super(cellReferenceToValidatorSelector);
     }
 
+    // Json.............................................................................................................
+
     @Override
     JsonNode marshallValue(final Optional<ValidatorSelector> value,
                            final JsonNodeMarshallContext context) {
         return context.marshallOptional(value);
     }
-
-    // Json.............................................................................................................
 
     static SpreadsheetCellReferenceToValidatorSelectorMap unmarshall(final JsonNode jsonNode,
                                                                      final JsonNodeUnmarshallContext context) {

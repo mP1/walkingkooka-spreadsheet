@@ -50,13 +50,13 @@ public final class SpreadsheetCellReferenceToDateTimeSymbolsMap extends Spreadsh
         super(cellReferenceToDateTimeSymbols);
     }
 
+    // Json.............................................................................................................
+
     @Override
     JsonNode marshallValue(final Optional<DateTimeSymbols> value,
                            final JsonNodeMarshallContext context) {
         return context.marshallOptional(value);
     }
-
-    // Json.............................................................................................................
 
     static SpreadsheetCellReferenceToDateTimeSymbolsMap unmarshall(final JsonNode jsonNode,
                                                                    final JsonNodeUnmarshallContext context) {

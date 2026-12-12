@@ -50,13 +50,13 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormulaMap extends Sprea
         super(cellReferenceToFormula);
     }
 
+    // Json.............................................................................................................
+
     @Override
     JsonNode marshallValue(final SpreadsheetFormula value,
                            final JsonNodeMarshallContext context) {
         return context.marshall(value);
     }
-
-    // Json.............................................................................................................
 
     static SpreadsheetCellReferenceToSpreadsheetFormulaMap unmarshall(final JsonNode jsonNode,
                                                                       final JsonNodeUnmarshallContext context) {
