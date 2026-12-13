@@ -830,7 +830,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         Objects.requireNonNull(cellValueType, "cellValueType");
 
         return Arrays.stream(values())
-            .filter((SpreadsheetCellValueKind k) -> k.cellValueType.getSimpleName().equals(cellValueType))
+            .filter((SpreadsheetCellValueKind k) -> k.cellValueType.getName().equals(cellValueType))
             .findFirst();
     }
 

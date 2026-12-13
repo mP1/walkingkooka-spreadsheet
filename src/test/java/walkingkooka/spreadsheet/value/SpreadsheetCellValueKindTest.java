@@ -407,7 +407,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     @Test
     public void testFromCellValueTypeWithCell() {
         this.fromCellValueTypeAndCheck(
-            SpreadsheetCell.class.getSimpleName(),
+            SpreadsheetCell.class.getName(),
             SpreadsheetCellValueKind.CELL
         );
     }
@@ -415,7 +415,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     @Test
     public void testFromCellValueTypeWithCurrency() {
         this.fromCellValueTypeAndCheck(
-            Currency.class.getSimpleName(),
+            Currency.class.getName(),
             SpreadsheetCellValueKind.CURRENCY
         );
     }
