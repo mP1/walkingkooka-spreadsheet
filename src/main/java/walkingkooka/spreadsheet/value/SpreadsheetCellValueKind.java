@@ -69,6 +69,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     CELL(
         SpreadsheetMediaTypes.MEMORY_CELL,
+        SpreadsheetCell.class,
         SpreadsheetCellReferenceToSpreadsheetCellMap.class
     ) {
         @Override
@@ -111,6 +112,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     CURRENCY(
         SpreadsheetMediaTypes.MEMORY_CURRENCY,
+        Currency.class,
         SpreadsheetCellReferenceToCurrencyMap.class
     ) {
         @Override
@@ -148,6 +150,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     CURRENCY_EXCHANGE_RATER(
         SpreadsheetMediaTypes.MEMORY_CURRENCY_EXCHANGE_RATER,
+        CurrencyExchangeRaterSelector.class,
         SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.class
     ) {
         @Override
@@ -185,6 +188,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     DATE_TIME_SYMBOLS(
         SpreadsheetMediaTypes.MEMORY_DATE_TIME_SYMBOLS,
+        DateTimeSymbols.class,
         SpreadsheetCellReferenceToDateTimeSymbolsMap.class
     ) {
         @Override
@@ -222,6 +226,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     DECIMAL_NUMBER_SYMBOLS(
         SpreadsheetMediaTypes.MEMORY_DECIMAL_NUMBER_SYMBOLS,
+        DecimalNumberSymbols.class,
         SpreadsheetCellReferenceToDecimalNumberSymbolsMap.class
     ) {
         @Override
@@ -259,6 +264,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     FORMATTER(
         SpreadsheetMediaTypes.MEMORY_FORMATTER,
+        SpreadsheetFormatterSelector.class,
         SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.class
     ) {
         @Override
@@ -297,6 +303,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     FORMULA(
         SpreadsheetMediaTypes.MEMORY_FORMULA,
+        SpreadsheetFormula.class,
         SpreadsheetCellReferenceToSpreadsheetFormulaMap.class
     ) {
         @Override
@@ -341,6 +348,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     LOCALE(
         SpreadsheetMediaTypes.MEMORY_LOCALE,
+        Locale.class,
         SpreadsheetCellReferenceToLocaleMap.class
     ) {
         @Override
@@ -378,6 +386,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     OUTPUT(
         SpreadsheetMediaTypes.MEMORY_OUTPUT,
+        TextNode.class,
         SpreadsheetCellReferenceToTextNodeMap.class
     ) {
         @Override
@@ -415,6 +424,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     PARSER(
         SpreadsheetMediaTypes.MEMORY_PARSER,
+        SpreadsheetParserSelector.class,
         SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.class
     ) {
         @Override
@@ -452,6 +462,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     STYLE(
         SpreadsheetMediaTypes.MEMORY_STYLE,
+        TextStyle.class,
         SpreadsheetCellReferenceToTextStyleMap.class
     ) {
         @Override
@@ -488,6 +499,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     VALIDATOR(
         SpreadsheetMediaTypes.MEMORY_VALIDATOR,
+        ValidatorSelector.class,
         SpreadsheetCellReferenceToValidatorSelectorMap.class
     ) {
         @Override
@@ -525,6 +537,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     VALUE(
         SpreadsheetMediaTypes.MEMORY_VALUE,
+        Object.class,
         SpreadsheetCellReferenceToObjectMap.class
     ) {
         @Override
@@ -559,6 +572,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
 
     VALUE_TYPE(
         SpreadsheetMediaTypes.MEMORY_VALUE_TYPE,
+        ValueType.class,
         SpreadsheetCellReferenceToValueTypeMap.class
     ) {
         @Override
@@ -597,6 +611,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     };
 
     SpreadsheetCellValueKind(final MediaType contentType,
+                             final Class<?> cellValueType,
                              final Class<? extends SpreadsheetCellReferenceToMap> valueMapType) {
         this.contentType = Optional.of(contentType);
 
@@ -617,8 +632,22 @@ public enum SpreadsheetCellValueKind implements HasContentType,
                 FileExtension.parse(fileExtensionText)
         );
 
+        this.cellValueType = cellValueType;
+
         this.valueMapType = valueMapType;
     }
+
+
+    // cellValueType....................................................................................................
+
+    /**
+     * The {@link Class} for the {@link SpreadsheetCell} property without {@link Optional} wrapping it.
+     */
+    public final Class<?> cellValueType() {
+        return this.cellValueType;
+    }
+
+    private final Class<?> cellValueType;
 
     // valueMapType....................................................................................................
 
