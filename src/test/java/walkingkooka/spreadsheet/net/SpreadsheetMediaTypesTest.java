@@ -18,6 +18,7 @@
 package walkingkooka.spreadsheet.net;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.ToStringTesting;
 import walkingkooka.net.header.MediaType;
 import walkingkooka.reflect.FieldAttributes;
 import walkingkooka.reflect.PublicStaticHelperTesting;
@@ -29,9 +30,18 @@ import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class SpreadsheetMediaTypesTest implements PublicStaticHelperTesting<SpreadsheetMediaTypes> {
+public final class SpreadsheetMediaTypesTest implements ToStringTesting,
+    PublicStaticHelperTesting<SpreadsheetMediaTypes> {
 
     // json.............................................................................................................
+
+    @Test
+    public void testJson() {
+        this.toStringAndCheck(
+            SpreadsheetMediaTypes.JSON,
+            "application/json"
+        );
+    }
 
     @Test
     public void testJsonCells() {
