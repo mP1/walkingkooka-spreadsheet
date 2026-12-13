@@ -28,11 +28,9 @@ import walkingkooka.io.HasFileExtension;
 import walkingkooka.locale.LocaleList;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.math.DecimalNumberSymbolsList;
-import walkingkooka.net.header.HasContentType;
 import walkingkooka.net.header.MediaType;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
-import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
@@ -63,12 +61,10 @@ import java.util.function.Predicate;
 /**
  * Directive that controls what part of a cell to export or when importing what part of a cell to replace.
  */
-public enum SpreadsheetCellValueKind implements HasContentType,
-    HasFileExtension,
+public enum SpreadsheetCellValueKind implements HasFileExtension,
     HasSpreadsheetCellValueKind {
 
     CELL(
-        SpreadsheetMediaTypes.MEMORY_CELL,
         SpreadsheetCell.class,
         SpreadsheetCellReferenceToSpreadsheetCellMap.class
     ) {
@@ -111,7 +107,6 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     },
 
     CURRENCY(
-        SpreadsheetMediaTypes.MEMORY_CURRENCY,
         Currency.class,
         SpreadsheetCellReferenceToCurrencyMap.class
     ) {
@@ -149,7 +144,6 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     },
 
     CURRENCY_EXCHANGE_RATER(
-        SpreadsheetMediaTypes.MEMORY_CURRENCY_EXCHANGE_RATER,
         CurrencyExchangeRaterSelector.class,
         SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.class
     ) {
@@ -187,7 +181,6 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     },
 
     DATE_TIME_SYMBOLS(
-        SpreadsheetMediaTypes.MEMORY_DATE_TIME_SYMBOLS,
         DateTimeSymbols.class,
         SpreadsheetCellReferenceToDateTimeSymbolsMap.class
     ) {
@@ -225,7 +218,6 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     },
 
     DECIMAL_NUMBER_SYMBOLS(
-        SpreadsheetMediaTypes.MEMORY_DECIMAL_NUMBER_SYMBOLS,
         DecimalNumberSymbols.class,
         SpreadsheetCellReferenceToDecimalNumberSymbolsMap.class
     ) {
@@ -263,7 +255,6 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     },
 
     FORMATTER(
-        SpreadsheetMediaTypes.MEMORY_FORMATTER,
         SpreadsheetFormatterSelector.class,
         SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.class
     ) {
@@ -302,7 +293,6 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     },
 
     FORMULA(
-        SpreadsheetMediaTypes.MEMORY_FORMULA,
         SpreadsheetFormula.class,
         SpreadsheetCellReferenceToSpreadsheetFormulaMap.class
     ) {
@@ -347,7 +337,6 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     },
 
     LOCALE(
-        SpreadsheetMediaTypes.MEMORY_LOCALE,
         Locale.class,
         SpreadsheetCellReferenceToLocaleMap.class
     ) {
@@ -385,7 +374,6 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     },
 
     OUTPUT(
-        SpreadsheetMediaTypes.MEMORY_OUTPUT,
         TextNode.class,
         SpreadsheetCellReferenceToTextNodeMap.class
     ) {
@@ -423,7 +411,6 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     },
 
     PARSER(
-        SpreadsheetMediaTypes.MEMORY_PARSER,
         SpreadsheetParserSelector.class,
         SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.class
     ) {
@@ -461,7 +448,6 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     },
 
     STYLE(
-        SpreadsheetMediaTypes.MEMORY_STYLE,
         TextStyle.class,
         SpreadsheetCellReferenceToTextStyleMap.class
     ) {
@@ -498,7 +484,6 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     },
 
     VALIDATOR(
-        SpreadsheetMediaTypes.MEMORY_VALIDATOR,
         ValidatorSelector.class,
         SpreadsheetCellReferenceToValidatorSelectorMap.class
     ) {
@@ -536,7 +521,6 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     },
 
     VALUE(
-        SpreadsheetMediaTypes.MEMORY_VALUE,
         Object.class,
         SpreadsheetCellReferenceToObjectMap.class
     ) {
@@ -571,7 +555,6 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     },
 
     VALUE_TYPE(
-        SpreadsheetMediaTypes.MEMORY_VALUE_TYPE,
         ValueType.class,
         SpreadsheetCellReferenceToValueTypeMap.class
     ) {
@@ -610,11 +593,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
     };
 
-    SpreadsheetCellValueKind(final MediaType contentType,
-                             final Class<?> cellValueType,
+    SpreadsheetCellValueKind(final Class<?> cellValueType,
                              final Class<? extends SpreadsheetCellReferenceToMap> valueMapType) {
-        this.contentType = Optional.of(contentType);
-
         final String name = this.name();
 
         final String fileExtensionText = "CELL".equals(name) ?
@@ -732,15 +712,6 @@ public enum SpreadsheetCellValueKind implements HasContentType,
      */
     abstract SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
                                              final Object value);
-
-    // HasContentType...................................................................................................
-
-    @Override
-    public final Optional<MediaType> contentType() {
-        return this.contentType;
-    }
-
-    private final Optional<MediaType> contentType;
 
     // fileExtension....................................................................................................
 

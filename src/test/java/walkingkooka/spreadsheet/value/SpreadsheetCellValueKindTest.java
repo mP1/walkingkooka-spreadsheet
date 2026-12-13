@@ -38,15 +38,12 @@ import walkingkooka.locale.LocaleList;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.math.DecimalNumberSymbolsList;
 import walkingkooka.math.HasDecimalNumberSymbolsTesting;
-import walkingkooka.net.header.HasContentTypeTesting;
-import walkingkooka.net.header.MediaType;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.format.provider.HasOptionalSpreadsheetFormatterSelectorTesting;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelectorList;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormulaList;
-import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
 import walkingkooka.spreadsheet.parser.provider.HasOptionalSpreadsheetParserSelectorTesting;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelectorList;
@@ -81,7 +78,6 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
-    HasContentTypeTesting,
     HasCurrencyTesting,
     HasDateTimeSymbolsTesting,
     HasDecimalNumberSymbolsTesting,
@@ -2056,35 +2052,6 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
             SpreadsheetCellValueKind.fromFileExtension(fileExtension),
             fileExtension::toString
         );
-    }
-
-    // HasContentType...................................................................................................
-
-    @Test
-    public void testContentTypeWithCell() {
-        this.contentTypeAndCheck(
-            SpreadsheetCellValueKind.CELL,
-            SpreadsheetMediaTypes.MEMORY_CELL
-        );
-    }
-
-    @Test
-    public void testContentTypesForEach() throws Exception {
-        for (final SpreadsheetCellValueKind kind : SpreadsheetCellValueKind.values()) {
-            this.contentTypeAndCheck(
-                kind,
-                MediaType.class.cast(
-                    SpreadsheetMediaTypes.class.getField(
-                        "MEMORY_" +
-                            (
-                                kind == SpreadsheetCellValueKind.OUTPUT ?
-                                    "OUTPUT" :
-                                    kind.name()
-                            )
-                    ).get(null)
-                )
-            );
-        }
     }
 
     // HasSpreadsheetCellValueKind......................................................................................
