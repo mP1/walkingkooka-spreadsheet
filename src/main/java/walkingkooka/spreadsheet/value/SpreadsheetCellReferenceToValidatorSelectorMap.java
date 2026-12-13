@@ -27,7 +27,6 @@ import walkingkooka.validation.provider.ValidatorSelector;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link ValidatorSelector} values.
@@ -53,7 +52,7 @@ public final class SpreadsheetCellReferenceToValidatorSelectorMap extends Spread
         } else {
             final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> copy = copy(
                 map,
-                Function.identity()
+                SpreadsheetCellValueKind.VALIDATOR
             );
 
             spreadsheetCellReferenceToValidatorSelectorMap = copy.isEmpty() ?

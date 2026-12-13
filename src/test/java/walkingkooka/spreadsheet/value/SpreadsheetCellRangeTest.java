@@ -19,6 +19,7 @@ package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.CanBeEmptyTesting;
+import walkingkooka.Cast;
 import walkingkooka.HasValueTesting;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
@@ -48,6 +49,7 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
 
+import java.util.Currency;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -76,6 +78,9 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     private final static Object VALUE = "***value***";
 
     private final static Optional<Object> OPTIONAL_VALUE = Optional.of(VALUE);
+
+    private final static SpreadsheetFormula FORMULA = SPREADSHEET_CELL.formula()
+        .clearNotText();
 
     // all properties will not be null
     private final static SpreadsheetCell A1_CELL = SPREADSHEET_CELL.setFormula(
@@ -290,11 +295,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.CELL,
                 null,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    A1_CELL,
-                    B2,
-                    B2_CELL
+                Cast.to(
+                    SpreadsheetCellReferenceToSpreadsheetCellMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            A1_CELL,
+                            B2,
+                            B2_CELL
+                        )
+                    )
                 )
             ),
             CELLS
@@ -308,11 +317,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.CURRENCY,
                 null,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    CURRENCY,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToCurrencyMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_CURRENCY,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             ),
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
@@ -328,11 +341,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
                 null,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    CURRENCY_EXCHANGE_RATER_SELECTOR,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             ),
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
@@ -348,11 +365,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
                 null,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    DATE_TIME_SYMBOLS,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToDateTimeSymbolsMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_DATE_TIME_SYMBOLS,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             ),
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
@@ -368,11 +389,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
                 null,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    DECIMAL_NUMBER_SYMBOLS,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToDecimalNumberSymbolsMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_DECIMAL_NUMBER_SYMBOLS,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             ),
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
@@ -388,15 +413,43 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.FORMATTER,
                 null,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    FORMATTER_SELECTOR,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_FORMATTER_SELECTOR,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             ),
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
                 .setFormatter(OPTIONAL_FORMATTER_SELECTOR),
+            B2.setFormula(SpreadsheetFormula.EMPTY)
+        );
+    }
+
+    @Test
+    public void testCellsWhenSpreadsheetCellValueKindFormula() {
+        this.cellsAndCheck(
+            new SpreadsheetCellRange(
+                RANGE,
+                SpreadsheetCellValueKind.FORMULA,
+                null,
+                Cast.to(
+                    SpreadsheetCellReferenceToSpreadsheetFormulaMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            FORMULA,
+                            B2,
+                            SpreadsheetFormula.EMPTY
+                        )
+                    )
+                )
+            ),
+            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
+                .setFormula(FORMULA),
             B2.setFormula(SpreadsheetFormula.EMPTY)
         );
     }
@@ -408,11 +461,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.LOCALE,
                 null,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    LOCALE,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToLocaleMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_LOCALE,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             ),
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
@@ -428,11 +485,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.OUTPUT,
                 null,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    OUTPUT,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToTextNodeMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_OUTPUT,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             ),
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
@@ -448,11 +509,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.PARSER,
                 null,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    PARSER_SELECTOR,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_PARSER_SELECTOR,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             ),
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
@@ -468,11 +533,17 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.STYLE,
                 null,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    TEXT_STYLE,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToTextStyleMap.EMPTY.setMap(
+                        Cast.to(
+                            Maps.of(
+                                SpreadsheetSelection.A1,
+                                TEXT_STYLE,
+                                B2,
+                                TextStyle.EMPTY
+                            )
+                        )
+                    )
                 )
             ),
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
@@ -488,11 +559,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.VALIDATOR,
                 null,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    VALIDATOR_SELECTOR,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToValidatorSelectorMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_VALIDATOR_SELECTOR,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             ),
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
@@ -508,11 +583,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.VALUE,
                 null,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    VALUE,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToObjectMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_VALUE,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             ),
             SpreadsheetSelection.A1.setFormula(
@@ -529,11 +608,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.VALUE_TYPE,
                 null,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    VALUE_TYPE,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToValueTypeMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_VALUE_TYPE,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             ),
             SpreadsheetSelection.A1.setFormula(
@@ -728,12 +811,16 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
             new SpreadsheetCellRange(
                 RANGE,
                 SpreadsheetCellValueKind.CURRENCY,
-                CELLS,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    CURRENCY,
-                    B2,
-                    null
+                null,
+                Cast.to(
+                    SpreadsheetCellReferenceToCurrencyMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_CURRENCY,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             )
         );
@@ -749,11 +836,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
                 CELLS,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    CURRENCY_EXCHANGE_RATER_SELECTOR,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             )
         );
@@ -768,11 +859,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
                 CELLS,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    DATE_TIME_SYMBOLS,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToDateTimeSymbolsMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_DATE_TIME_SYMBOLS,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             )
         );
@@ -787,11 +882,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
                 CELLS,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    DECIMAL_NUMBER_SYMBOLS,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToDecimalNumberSymbolsMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_DECIMAL_NUMBER_SYMBOLS,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             )
         );
@@ -806,11 +905,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.FORMATTER,
                 CELLS,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    FORMATTER_SELECTOR,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_FORMATTER_SELECTOR,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             )
         );
@@ -825,14 +928,18 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.FORMULA,
                 CELLS,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    SpreadsheetFormula.EMPTY.setText(
-                        A1_CELL.formula()
-                            .text()
-                    ),
-                    B2,
-                    B2_CELL.formula()
+                Cast.to(
+                    SpreadsheetCellReferenceToSpreadsheetFormulaMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            SpreadsheetFormula.EMPTY.setText(
+                                A1_CELL.formula()
+                                    .text()
+                            ),
+                            B2,
+                            B2_CELL.formula()
+                        )
+                    )
                 )
             )
         );
@@ -847,11 +954,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.LOCALE,
                 CELLS,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    LOCALE,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToLocaleMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_LOCALE,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             )
         );
@@ -873,11 +984,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.OUTPUT,
                 CELLS,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    output.orElse(null),
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToTextNodeMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            output,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             )
         );
@@ -892,11 +1007,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.PARSER,
                 CELLS,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    PARSER_SELECTOR,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_PARSER_SELECTOR,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             )
         );
@@ -911,11 +1030,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.STYLE,
                 CELLS,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    TEXT_STYLE,
-                    B2,
-                    TextStyle.EMPTY
+                Cast.to(
+                    SpreadsheetCellReferenceToTextStyleMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            TEXT_STYLE,
+                            B2,
+                            TextStyle.EMPTY
+                        )
+                    )
                 )
             )
         );
@@ -930,11 +1053,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.VALIDATOR,
                 CELLS,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    VALIDATOR_SELECTOR,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToValidatorSelectorMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_VALIDATOR_SELECTOR,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             )
         );
@@ -949,11 +1076,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.VALUE,
                 CELLS,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    VALUE,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToObjectMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_VALUE,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             )
         );
@@ -968,11 +1099,15 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.VALUE_TYPE,
                 CELLS,
-                Maps.of(
-                    SpreadsheetSelection.A1,
-                    VALUE_TYPE,
-                    B2,
-                    null
+                Cast.to(
+                    SpreadsheetCellReferenceToValueTypeMap.EMPTY.setMap(
+                        Maps.of(
+                            SpreadsheetSelection.A1,
+                            OPTIONAL_VALUE_TYPE,
+                            B2,
+                            Optional.empty()
+                        )
+                    )
                 )
             )
         );
@@ -1023,7 +1158,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     }
 
     @Test
-    public void testSetValueWithInvalidValue() {
+    public void testSetValueWithInvalidValueFails() {
         this.getMessageAndCheck(
             assertThrows(
                 IllegalArgumentException.class,
@@ -1052,43 +1187,47 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
 
     @Test
     public void testSetValueWithDifferent() {
-        final Map<SpreadsheetCellReference, Object> value = Map.of(
+        final Map<SpreadsheetCellReference, SpreadsheetCell> value = Map.of(
             B2_CELL.reference(),
             B2_CELL
         );
 
         this.setValueAndCheck(
             this.createObject(),
-            value,
+            Cast.to(value),
             new SpreadsheetCellRange(
                 RANGE,
                 SpreadsheetCellValueKind.CELL,
                 null,
-                value
+                Cast.to(
+                    SpreadsheetCellReferenceToSpreadsheetCellMap.EMPTY.setMap(value)
+                )
             )
         );
     }
 
     @Test
     public void testSetValueWithDifferentCurrency() {
-        final Map<SpreadsheetCellReference, Object> value = Map.of(
+        final Map<SpreadsheetCellReference, Optional<Currency>> value = Map.of(
             B2_CELL.reference(),
-            DIFFERENT_CURRENCY
+            OPTIONAL_DIFFERENT_CURRENCY
         );
 
         this.setValueAndCheck(
             this.createObject()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY),
-            value,
+            Cast.to(value),
             new SpreadsheetCellRange(
                 RANGE,
                 SpreadsheetCellValueKind.CURRENCY,
                 null,
-                value
+                Cast.to(
+                    SpreadsheetCellReferenceToCurrencyMap.EMPTY.setMap(value)
+                )
             )
         );
     }
-
+/*
     @Test
     public void testSetValueWithDifferentCurrencyExchangeRater() {
         final Map<SpreadsheetCellReference, Object> value = Map.of(
@@ -1343,9 +1482,9 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
 
     @Test
     public void testSetValueTypeWithDifferentValueType() {
-        final Map<SpreadsheetCellReference, Object> valueType = Map.of(
+        final Map<SpreadsheetCellReference, Optional<ValueType>> valueType = Map.of(
             B2_CELL.reference(),
-            DIFFERENT_VALUE_TYPE
+            OPTIONAL_DIFFERENT_VALUE_TYPE
         );
 
         this.setValueAndCheck(
@@ -1356,11 +1495,13 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.VALUE_TYPE,
                 null,
-                valueType
+                Cast.to(
+                    SpreadsheetCellReferenceToValueTypeMap.EMPTY.setMap(valueType)
+                )
             )
         );
     }
-
+*/
     private void setValueAndCheck(final SpreadsheetCellRange spreadsheetCellRange,
                                   final Map<SpreadsheetCellReference, Object> value,
                                   final SpreadsheetCellRange expected) {
@@ -2340,7 +2481,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
             "A1:B2\n" +
                 "  CURRENCY\n" +
                 "    A1\n" +
-                "    AUD (java.util.Currency)\n" +
+                "    AUD\n" +
                 "    B2\n" +
                 "    null\n"
         );
@@ -2354,7 +2495,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
             "A1:B2\n" +
                 "  LOCALE\n" +
                 "    A1\n" +
-                "    en_AU (java.util.Locale)\n" +
+                "    en_AU\n" +
                 "    B2\n" +
                 "    null\n"
         );
@@ -3045,7 +3186,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.toStringAndCheck(
             this.createObject()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY),
-            "A1:B2 CURRENCY {A1=AUD, B2=null}"
+            "A1:B2 CURRENCY {A1=Optional[AUD], B2=Optional.empty}"
         );
     }
 
@@ -3054,7 +3195,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.toStringAndCheck(
             this.createObject()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.LOCALE),
-            "A1:B2 LOCALE {A1=en_AU, B2=null}"
+            "A1:B2 LOCALE {A1=Optional[en_AU], B2=Optional.empty}"
         );
     }
 

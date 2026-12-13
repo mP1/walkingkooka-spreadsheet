@@ -28,7 +28,6 @@ import walkingkooka.tree.text.TextStyle;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link TextStyle >} values.
@@ -54,7 +53,7 @@ public final class SpreadsheetCellReferenceToTextStyleMap extends SpreadsheetCel
         } else {
             final Map<SpreadsheetCellReference, TextStyle> copy = copy(
                 map,
-                Function.identity()
+                SpreadsheetCellValueKind.STYLE
             );
 
             spreadsheetCellReferenceToTextStyleMap = copy.isEmpty() ?

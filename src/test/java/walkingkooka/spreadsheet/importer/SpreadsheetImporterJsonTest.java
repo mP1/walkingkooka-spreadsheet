@@ -33,7 +33,6 @@ import walkingkooka.spreadsheet.value.HasSpreadsheetCellTesting;
 import walkingkooka.spreadsheet.value.SpreadsheetCell;
 import walkingkooka.spreadsheet.value.SpreadsheetCellRange;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
-import walkingkooka.tree.text.TextStyle;
 
 import java.util.Optional;
 
@@ -42,15 +41,15 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
     ToStringTesting,
     PackagePrivateClassTesting<SpreadsheetImporterJson> {
 
-    private final static Object VALUE = EXPRESSION_NUMBER_KIND.create(123);
+    private final static Optional<Object> OPTIONAL_VALUE = Optional.of(
+        EXPRESSION_NUMBER_KIND.create(123)
+    );
 
     private final static SpreadsheetCellReference A1 = SpreadsheetSelection.A1;
 
     private final static SpreadsheetFormula FORMULA_A1 = SpreadsheetFormula.EMPTY.setText("=1")
         .setValueType(OPTIONAL_VALUE_TYPE)
-        .setValue(
-            Optional.of(VALUE)
-        ); // setValue AFTER setValueType otherwise value gets cleared
+        .setValue(OPTIONAL_VALUE); // setValue AFTER setValueType otherwise value gets cleared
 
     private final static SpreadsheetCell SPREADSHEET_CELL = HasSpreadsheetCellTesting.SPREADSHEET_CELL.setFormula(FORMULA_A1)
         .setOutput(OPTIONAL_OUTPUT);
@@ -82,9 +81,9 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
                 .setValue(
                     Maps.of(
                         A1,
-                        CURRENCY,
+                        OPTIONAL_CURRENCY,
                         A2,
-                        null
+                        SpreadsheetCell.NO_CURRENCY
                     )
                 )
         );
@@ -98,9 +97,9 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
                 .setValue(
                     Maps.of(
                         A1,
-                        CURRENCY_EXCHANGE_RATER_SELECTOR,
+                        OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR,
                         A2,
-                        null
+                        SpreadsheetCell.NO_CURRENCY_EXCHANGE_RATER
                     )
                 )
         );
@@ -114,9 +113,9 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
                 .setValue(
                     Maps.of(
                         A1,
-                        DATE_TIME_SYMBOLS,
+                        OPTIONAL_DATE_TIME_SYMBOLS,
                         A2,
-                        null
+                        SpreadsheetCell.NO_DATETIME_SYMBOLS
                     )
                 )
         );
@@ -130,9 +129,9 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
                 .setValue(
                     Maps.of(
                         A1,
-                        DECIMAL_NUMBER_SYMBOLS,
+                        OPTIONAL_DECIMAL_NUMBER_SYMBOLS,
                         A2,
-                        null
+                        SpreadsheetCell.NO_DECIMAL_NUMBER_SYMBOLS
                     )
                 )
         );
@@ -146,9 +145,9 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
                 .setValue(
                     Maps.of(
                         A1,
-                        FORMATTER_SELECTOR,
+                        OPTIONAL_FORMATTER_SELECTOR,
                         A2,
-                        null
+                        SpreadsheetCell.NO_FORMATTER
                     )
                 )
         );
@@ -178,9 +177,9 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
                 .setValue(
                     Maps.of(
                         A1,
-                        LOCALE,
+                        OPTIONAL_LOCALE,
                         A2,
-                        null
+                        SpreadsheetCell.NO_LOCALE
                     )
                 )
         );
@@ -194,9 +193,9 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
                 .setValue(
                     Maps.of(
                         A1,
-                        PARSER_SELECTOR,
+                        OPTIONAL_PARSER_SELECTOR,
                         A2,
-                        null
+                        SpreadsheetCell.NO_PARSER
                     )
                 )
         );
@@ -212,7 +211,7 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
                         A1,
                         TEXT_STYLE,
                         A2,
-                        TextStyle.EMPTY
+                        SpreadsheetCell.NO_STYLE
                     )
                 )
         );
@@ -226,9 +225,9 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
                 .setValue(
                     Maps.of(
                         A1,
-                        VALIDATOR_SELECTOR,
+                        OPTIONAL_VALIDATOR_SELECTOR,
                         A2,
-                        null
+                        SpreadsheetCell.NO_VALIDATOR
                     )
                 )
         );
@@ -242,9 +241,9 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
                 .setValue(
                     Maps.of(
                         A1,
-                        VALUE,
+                        OPTIONAL_VALUE,
                         A2,
-                        null
+                        SpreadsheetFormula.NO_VALUE
                     )
                 )
         );
@@ -258,9 +257,9 @@ public final class SpreadsheetImporterJsonTest implements SpreadsheetImporterTes
                 .setValue(
                     Maps.of(
                         A1,
-                        VALUE_TYPE,
+                        OPTIONAL_VALUE_TYPE,
                         A2,
-                        null
+                        SpreadsheetCell.NO_VALUE_TYPE
                     )
                 )
         );

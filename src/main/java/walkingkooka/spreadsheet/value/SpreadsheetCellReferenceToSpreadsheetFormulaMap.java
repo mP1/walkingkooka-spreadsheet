@@ -53,7 +53,7 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormulaMap extends Sprea
         } else {
             final Map<SpreadsheetCellReference, SpreadsheetFormula> copy = copy(
                 map,
-                SpreadsheetFormula::clearNotText
+                SpreadsheetCellValueKind.FORMULA
             );
 
             spreadsheetCellReferenceToSpreadsheetFormulaMap = copy.isEmpty() ?

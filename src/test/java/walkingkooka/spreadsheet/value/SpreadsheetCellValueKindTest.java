@@ -26,29 +26,24 @@ import walkingkooka.collect.set.Sets;
 import walkingkooka.currency.CurrencyList;
 import walkingkooka.currency.HasCurrencyTesting;
 import walkingkooka.currency.HasOptionalCurrency;
-import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelectorList;
 import walkingkooka.currency.provider.HasOptionalCurrencyExchangeRaterSelectorTesting;
-import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.datetime.DateTimeSymbolsList;
 import walkingkooka.datetime.HasDateTimeSymbolsTesting;
 import walkingkooka.io.FileExtension;
 import walkingkooka.io.HasFileExtensionTesting;
 import walkingkooka.locale.LocaleList;
-import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.math.DecimalNumberSymbolsList;
 import walkingkooka.math.HasDecimalNumberSymbolsTesting;
 import walkingkooka.net.header.HasContentTypeTesting;
 import walkingkooka.net.header.MediaType;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.format.provider.HasOptionalSpreadsheetFormatterSelectorTesting;
-import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelectorList;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormulaList;
 import walkingkooka.spreadsheet.net.SpreadsheetMediaTypes;
 import walkingkooka.spreadsheet.parser.provider.HasOptionalSpreadsheetParserSelectorTesting;
-import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelectorList;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
@@ -58,22 +53,16 @@ import walkingkooka.tree.expression.HasExpressionNumberKindTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContextTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContextTesting;
-import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextNodeList;
-import walkingkooka.tree.text.TextStyle;
 import walkingkooka.tree.text.TextStyleList;
 import walkingkooka.validation.HasOptionalValueType;
 import walkingkooka.validation.HasOptionalValueTypeTesting;
-import walkingkooka.validation.ValueType;
 import walkingkooka.validation.ValueTypeList;
 import walkingkooka.validation.provider.HasOptionalValidatorSelectorTesting;
-import walkingkooka.validation.provider.ValidatorSelector;
 import walkingkooka.validation.provider.ValidatorSelectorList;
 
-import java.util.Currency;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -99,6 +88,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     JsonNodeUnmarshallContextTesting,
     ParseStringTesting<SpreadsheetCellValueKind>,
     PublicClassTesting<SpreadsheetCellValueKind> {
+
+    private final static Optional<Object> OPTIONAL_VALUE = Optional.of("***value***");
 
     // map..............................................................................................................
 
@@ -380,122 +371,122 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     // cellValueType....................................................................................................
 
     @Test
-    public void testCellValueTypeWithCell() {
-        this.cellValueTypeAndCheck(
+    public void testValueMapTypeWithCell() {
+        this.valueMapTypeAndCheck(
             SpreadsheetCellValueKind.CELL,
-            SpreadsheetCell.class
+            SpreadsheetCellReferenceToSpreadsheetCellMap.class
         );
     }
 
     @Test
-    public void testCellValueTypeWithCurrency() {
-        this.cellValueTypeAndCheck(
+    public void testValueMapTypeWithCurrency() {
+        this.valueMapTypeAndCheck(
             SpreadsheetCellValueKind.CURRENCY,
-            Currency.class
+            SpreadsheetCellReferenceToCurrencyMap.class
         );
     }
 
     @Test
-    public void testCellValueTypeWithCurrencyExchangeRater() {
-        this.cellValueTypeAndCheck(
+    public void testValueMapTypeWithCurrencyExchangeRater() {
+        this.valueMapTypeAndCheck(
             SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
-            CurrencyExchangeRaterSelector.class
+            SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.class
         );
     }
 
     @Test
-    public void testCellValueTypeWithDateTimeSymbols() {
-        this.cellValueTypeAndCheck(
+    public void testValueMapTypeWithDateTimeSymbols() {
+        this.valueMapTypeAndCheck(
             SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
-            DateTimeSymbols.class
+            SpreadsheetCellReferenceToDateTimeSymbolsMap.class
         );
     }
 
     @Test
-    public void testCellValueTypeWithDecimalNumberSymbols() {
-        this.cellValueTypeAndCheck(
+    public void testValueMapTypeWithDecimalNumberSymbols() {
+        this.valueMapTypeAndCheck(
             SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
-            DecimalNumberSymbols.class
+            SpreadsheetCellReferenceToDecimalNumberSymbolsMap.class
         );
     }
 
     @Test
-    public void testCellValueTypeWithFormatter() {
-        this.cellValueTypeAndCheck(
+    public void testValueMapTypeWithFormatter() {
+        this.valueMapTypeAndCheck(
             SpreadsheetCellValueKind.FORMATTER,
-            SpreadsheetFormatterSelector.class
+            SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.class
         );
     }
 
     @Test
-    public void testCellValueTypeWithFormula() {
-        this.cellValueTypeAndCheck(
+    public void testValueMapTypeWithFormula() {
+        this.valueMapTypeAndCheck(
             SpreadsheetCellValueKind.FORMULA,
-            SpreadsheetFormula.class
+            SpreadsheetCellReferenceToSpreadsheetFormulaMap.class
         );
     }
 
     @Test
-    public void testCellValueTypeWithLocale() {
-        this.cellValueTypeAndCheck(
+    public void testValueMapTypeWithLocale() {
+        this.valueMapTypeAndCheck(
             SpreadsheetCellValueKind.LOCALE,
-            Locale.class
+            SpreadsheetCellReferenceToLocaleMap.class
         );
     }
 
     @Test
-    public void testCellValueTypeWithOutput() {
-        this.cellValueTypeAndCheck(
+    public void testValueMapTypeWithOutput() {
+        this.valueMapTypeAndCheck(
             SpreadsheetCellValueKind.OUTPUT,
-            TextNode.class
+            SpreadsheetCellReferenceToTextNodeMap.class
         );
     }
 
     @Test
-    public void testCellValueTypeWithParser() {
-        this.cellValueTypeAndCheck(
+    public void testValueMapTypeWithParser() {
+        this.valueMapTypeAndCheck(
             SpreadsheetCellValueKind.PARSER,
-            SpreadsheetParserSelector.class
+            SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.class
         );
     }
 
     @Test
-    public void testCellValueTypeWithStyle() {
-        this.cellValueTypeAndCheck(
+    public void testValueMapTypeWithStyle() {
+        this.valueMapTypeAndCheck(
             SpreadsheetCellValueKind.STYLE,
-            TextStyle.class
+            SpreadsheetCellReferenceToTextStyleMap.class
         );
     }
 
     @Test
-    public void testCellValueTypeWithValidator() {
-        this.cellValueTypeAndCheck(
+    public void testValueMapTypeWithValidator() {
+        this.valueMapTypeAndCheck(
             SpreadsheetCellValueKind.VALIDATOR,
-            ValidatorSelector.class
+            SpreadsheetCellReferenceToValidatorSelectorMap.class
         );
     }
 
     @Test
-    public void testCellValueTypeWithValue() {
-        this.cellValueTypeAndCheck(
+    public void testValueMapTypeWithValue() {
+        this.valueMapTypeAndCheck(
             SpreadsheetCellValueKind.VALUE,
-            Object.class
+            SpreadsheetCellReferenceToObjectMap.class
         );
     }
 
     @Test
-    public void testCellValueTypeWithValueType() {
-        this.cellValueTypeAndCheck(
+    public void testValueMapTypeWithValueType() {
+        this.valueMapTypeAndCheck(
             SpreadsheetCellValueKind.VALUE_TYPE,
-            ValueType.class
+            SpreadsheetCellReferenceToValueTypeMap.class
         );
     }
 
-    private void cellValueTypeAndCheck(final SpreadsheetCellValueKind kind,
-                                       final Class<?> expected) {
+    private void valueMapTypeAndCheck(final SpreadsheetCellValueKind kind,
+                                      final Class<? extends SpreadsheetCellReferenceToMap> expected) {
         this.checkEquals(
             expected,
-            kind.cellValueType(),
+            kind.valueMapType(),
             kind::toString
         );
     }
@@ -827,15 +818,15 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.checkMapValueFails(
             SpreadsheetCellValueKind.CURRENCY,
             "String123",
-            "Required Currency got String"
+            "Required Optional<Currency> got String"
         );
     }
 
     @Test
-    public void testCheckMapValueCurrencyWithNull() {
+    public void testCheckMapValueCurrencyWithOptionalEmpty() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.CURRENCY,
-            null
+            Optional.empty()
         );
     }
 
@@ -843,7 +834,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     public void testCheckMapValueCurrencyWithCurrency() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.CURRENCY,
-            CURRENCY
+            OPTIONAL_CURRENCY
         );
     }
 
@@ -852,15 +843,15 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.checkMapValueFails(
             SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
             "String123",
-            "Required CurrencyExchangeRaterSelector got String"
+            "Required Optional<CurrencyExchangeRaterSelector> got String"
         );
     }
 
     @Test
-    public void testCheckMapValueCurrencyExchangeRateWithNull() {
+    public void testCheckMapValueCurrencyExchangeRateWithOptionalEmpty() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
-            null
+            Optional.empty()
         );
     }
 
@@ -868,7 +859,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     public void testCheckMapValueCurrencyExchangeRateWithCurrencyExchangeRateSelector() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
-            CURRENCY_EXCHANGE_RATER_SELECTOR
+            OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR
         );
     }
 
@@ -877,15 +868,15 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.checkMapValueFails(
             SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
             "String123",
-            "Required DateTimeSymbols got String"
+            "Required Optional<DateTimeSymbols> got String"
         );
     }
 
     @Test
-    public void testCheckMapValueDateTimeSymbolsWithNull() {
+    public void testCheckMapValueDateTimeSymbolsWithOptionalEmpty() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
-            null
+            Optional.empty()
         );
     }
 
@@ -893,7 +884,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     public void testCheckMapValueDateTimeSymbolsWithDateTimeSymbols() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
-            DATE_TIME_SYMBOLS
+            OPTIONAL_DATE_TIME_SYMBOLS
         );
     }
 
@@ -902,15 +893,15 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.checkMapValueFails(
             SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
             "String123",
-            "Required DecimalNumberSymbols got String"
+            "Required Optional<DecimalNumberSymbols> got String"
         );
     }
 
     @Test
-    public void testCheckMapValueDecimalNumberSymbolsWithNull() {
+    public void testCheckMapValueDecimalNumberSymbolsWithOptionalEmpty() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
-            null
+            Optional.empty()
         );
     }
 
@@ -918,7 +909,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     public void testCheckMapValueDecimalNumberSymbolsWithDecimalNumberSymbols() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
-            DECIMAL_NUMBER_SYMBOLS
+            OPTIONAL_DECIMAL_NUMBER_SYMBOLS
         );
     }
 
@@ -927,15 +918,15 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.checkMapValueFails(
             SpreadsheetCellValueKind.FORMATTER,
             "String123",
-            "Required SpreadsheetFormatterSelector got String"
+            "Required Optional<SpreadsheetFormatterSelector> got String"
         );
     }
 
     @Test
-    public void testCheckMapValueFormatterWithNull() {
+    public void testCheckMapValueFormatterWithOptionalEmpty() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.FORMATTER,
-            null
+            Optional.empty()
         );
     }
 
@@ -943,7 +934,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     public void testCheckMapValueFormatterWithSpreadsheetFormatterSelector() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.FORMATTER,
-            FORMATTER_SELECTOR
+            OPTIONAL_FORMATTER_SELECTOR
         );
     }
 
@@ -953,14 +944,6 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
             SpreadsheetCellValueKind.FORMULA,
             "String123",
             "Required SpreadsheetFormula got String"
-        );
-    }
-
-    @Test
-    public void testCheckMapValueFormulaWithNull() {
-        this.checkMapValueAndCheck(
-            SpreadsheetCellValueKind.FORMULA,
-            null
         );
     }
 
@@ -977,15 +960,15 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.checkMapValueFails(
             SpreadsheetCellValueKind.LOCALE,
             "String123",
-            "Required Locale got String"
+            "Required Optional<Locale> got String"
         );
     }
 
     @Test
-    public void testCheckMapValueLocaleWithNull() {
+    public void testCheckMapValueLocaleWithOptionalEmpty() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.LOCALE,
-            null
+            Optional.empty()
         );
     }
 
@@ -993,7 +976,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     public void testCheckMapValueLocaleWithLocale() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.LOCALE,
-            LOCALE
+            OPTIONAL_LOCALE
         );
     }
 
@@ -1002,15 +985,15 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.checkMapValueFails(
             SpreadsheetCellValueKind.OUTPUT,
             "String123",
-            "Required TextNode got String"
+            "Required Optional<TextNode> got String"
         );
     }
 
     @Test
-    public void testCheckMapValueOutputWithNull() {
+    public void testCheckMapValueOutputWithOptionalEmpty() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.OUTPUT,
-            null
+            Optional.empty()
         );
     }
 
@@ -1018,7 +1001,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     public void testCheckMapValueOutputWithTextNode() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.OUTPUT,
-            TextNode.text("***OUTPUT***")
+            OPTIONAL_OUTPUT
         );
     }
 
@@ -1027,15 +1010,15 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.checkMapValueFails(
             SpreadsheetCellValueKind.PARSER,
             "String123",
-            "Required SpreadsheetParserSelector got String"
+            "Required Optional<SpreadsheetParserSelector> got String"
         );
     }
 
     @Test
-    public void testCheckMapValueParserWithNull() {
+    public void testCheckMapValueParserWithOptionalEmpty() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.PARSER,
-            null
+            Optional.empty()
         );
     }
 
@@ -1043,7 +1026,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     public void testCheckMapValueParserWithSpreadsheetParserSelector() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.PARSER,
-            PARSER_SELECTOR
+            OPTIONAL_PARSER_SELECTOR
         );
     }
 
@@ -1057,18 +1040,10 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCheckMapValueStyleWithNull() {
+    public void testCheckMapValueStyleWithStyle() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.STYLE,
-            null
-        );
-    }
-
-    @Test
-    public void testCheckMapValueStyleWithSpreadsheetStyleSelector() {
-        this.checkMapValueAndCheck(
-            SpreadsheetCellValueKind.STYLE,
-            TEXT_STYLE
+           TEXT_STYLE
         );
     }
 
@@ -1077,15 +1052,15 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.checkMapValueFails(
             SpreadsheetCellValueKind.VALIDATOR,
             "String123",
-            "Required ValidatorSelector got String"
+            "Required Optional<ValidatorSelector> got String"
         );
     }
 
     @Test
-    public void testCheckMapValueValidatorWithNull() {
+    public void testCheckMapValueValidatorWithOptionalEmpty() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.VALIDATOR,
-            null
+            Optional.empty()
         );
     }
 
@@ -1093,15 +1068,15 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     public void testCheckMapValueValidatorWithSpreadsheetValidatorSelector() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.VALIDATOR,
-            VALIDATOR_SELECTOR
+            OPTIONAL_VALIDATOR_SELECTOR
         );
     }
 
     @Test
-    public void testCheckMapValueValueWithNull() {
+    public void testCheckMapValueValueWithOptionalEmpty() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.VALUE,
-            null
+            Optional.empty()
         );
     }
 
@@ -1109,7 +1084,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     public void testCheckMapValueValueWithNonNull() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.VALUE,
-            "***VALUE***"
+            Optional.of("***value***")
         );
     }
 
@@ -1118,15 +1093,15 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.checkMapValueFails(
             SpreadsheetCellValueKind.VALUE_TYPE,
             "String123",
-            "Required ValueType got String"
+            "Required Optional<ValueType> got String"
         );
     }
 
     @Test
-    public void testCheckMapValueValueTypeWithNull() {
+    public void testCheckMapValueValueTypeWithOptionalEmpty() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.VALUE_TYPE,
-            null
+            Optional.empty()
         );
     }
 
@@ -1134,7 +1109,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     public void testCheckMapValueValueTypeWithValueType() {
         this.checkMapValueAndCheck(
             SpreadsheetCellValueKind.VALUE_TYPE,
-            VALUE_TYPE
+            OPTIONAL_VALUE_TYPE
         );
     }
 
@@ -1222,18 +1197,18 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.CURRENCY,
             SpreadsheetSelection.A1,
-            CURRENCY,
+            OPTIONAL_CURRENCY,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
                 .setCurrency(OPTIONAL_CURRENCY)
         );
     }
 
     @Test
-    public void testSpreadsheetCellWithNullCurrency() {
+    public void testSpreadsheetCellWithCurrencyOptionalEmpty() {
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.CURRENCY,
             SpreadsheetSelection.A1,
-            null,
+            SpreadsheetCell.NO_CURRENCY,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
         );
     }
@@ -1243,18 +1218,18 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
             SpreadsheetSelection.A1,
-            CURRENCY_EXCHANGE_RATER_SELECTOR,
+            OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
                 .setCurrencyExchangeRater(OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR)
         );
     }
 
     @Test
-    public void testSpreadsheetCellWithNullCurrencyExchangeRater() {
+    public void testSpreadsheetCellWithCurrencyExchangeRaterOptionalEmpty() {
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
             SpreadsheetSelection.A1,
-            null,
+            SpreadsheetCell.NO_CURRENCY_EXCHANGE_RATER_SELECTOR,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
         );
     }
@@ -1264,18 +1239,18 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
             SpreadsheetSelection.A1,
-            DATE_TIME_SYMBOLS,
+            OPTIONAL_DATE_TIME_SYMBOLS,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
                 .setDateTimeSymbols(OPTIONAL_DATE_TIME_SYMBOLS)
         );
     }
 
     @Test
-    public void testSpreadsheetCellWithNullDateTimeSymbols() {
+    public void testSpreadsheetCellWithDateTimeSymbolsOptionalEmpty() {
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
             SpreadsheetSelection.A1,
-            null,
+            SpreadsheetCell.NO_DATETIME_SYMBOLS,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
         );
     }
@@ -1285,18 +1260,18 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
             SpreadsheetSelection.A1,
-            DECIMAL_NUMBER_SYMBOLS,
+            OPTIONAL_DECIMAL_NUMBER_SYMBOLS,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
                 .setDecimalNumberSymbols(OPTIONAL_DECIMAL_NUMBER_SYMBOLS)
         );
     }
 
     @Test
-    public void testSpreadsheetCellWithNullDecimalNumberSymbols() {
+    public void testSpreadsheetCellWithDecimalNumberSymbolsOptionalEmpty() {
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
             SpreadsheetSelection.A1,
-            null,
+            SpreadsheetCell.NO_DECIMAL_NUMBER_SYMBOLS,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
         );
     }
@@ -1306,18 +1281,18 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.FORMATTER,
             SpreadsheetSelection.A1,
-            FORMATTER_SELECTOR,
+            OPTIONAL_FORMATTER_SELECTOR,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
                 .setFormatter(OPTIONAL_FORMATTER_SELECTOR)
         );
     }
 
     @Test
-    public void testSpreadsheetCellWithNullFormatter() {
+    public void testSpreadsheetCellWithFormatterOptionalEmpty() {
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.FORMATTER,
             SpreadsheetSelection.A1,
-            null,
+            SpreadsheetCell.NO_FORMATTER,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
         );
     }
@@ -1350,43 +1325,39 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.LOCALE,
             SpreadsheetSelection.A1,
-            LOCALE,
+            OPTIONAL_LOCALE,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
                 .setLocale(OPTIONAL_LOCALE)
         );
     }
 
     @Test
-    public void testSpreadsheetCellWithNullLocale() {
+    public void testSpreadsheetCellWithLocaleOptionalEmpty() {
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.LOCALE,
             SpreadsheetSelection.A1,
-            null,
+            SpreadsheetCell.NO_LOCALE,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
         );
     }
 
     @Test
     public void testSpreadsheetCellWithOutput() {
-        final TextNode output = TextNode.text("**OUTPUT**");
-        
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.OUTPUT,
             SpreadsheetSelection.A1,
-            output,
+            OPTIONAL_OUTPUT,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
-                .setOutput(
-                    Optional.of(output)
-                )
+                .setOutput(OPTIONAL_OUTPUT)
         );
     }
 
     @Test
-    public void testSpreadsheetCellWithNullOutput() {
+    public void testSpreadsheetCellWithOutputOptionalEmpty() {
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.OUTPUT,
             SpreadsheetSelection.A1,
-            null,
+            SpreadsheetCell.NO_OUTPUT,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
         );
     }
@@ -1396,18 +1367,18 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.PARSER,
             SpreadsheetSelection.A1,
-            PARSER_SELECTOR,
+            OPTIONAL_PARSER_SELECTOR,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
                 .setParser(OPTIONAL_PARSER_SELECTOR)
         );
     }
 
     @Test
-    public void testSpreadsheetCellWithNullParser() {
+    public void testSpreadsheetCellWithParserOptionalEmpty() {
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.PARSER,
             SpreadsheetSelection.A1,
-            null,
+            SpreadsheetCell.NO_PARSER,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
         );
     }
@@ -1424,58 +1395,44 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testSpreadsheetCellWithNullStyle() {
-        this.spreadsheetCellReferenceAndCheck(
-            SpreadsheetCellValueKind.STYLE,
-            SpreadsheetSelection.A1,
-            null,
-            SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
-        );
-    }
-
-    @Test
     public void testSpreadsheetCellWithValidator() {
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.VALIDATOR,
             SpreadsheetSelection.A1,
-            VALIDATOR_SELECTOR,
+            OPTIONAL_VALIDATOR_SELECTOR,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
                 .setValidator(OPTIONAL_VALIDATOR_SELECTOR)
         );
     }
 
     @Test
-    public void testSpreadsheetCellWithNullValidator() {
+    public void testSpreadsheetCellWithValidatorOptionalEmpty() {
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.VALIDATOR,
             SpreadsheetSelection.A1,
-            null,
+            SpreadsheetCell.NO_VALIDATOR,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
         );
     }
 
     @Test
     public void testSpreadsheetCellWithValue() {
-        final Object value = "***value***";
-        
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.VALUE,
             SpreadsheetSelection.A1,
-            value,
+            OPTIONAL_VALUE,
             SpreadsheetSelection.A1.setFormula(
-                SpreadsheetFormula.EMPTY.setValue(
-                    Optional.of(value)
-                )
+                SpreadsheetFormula.EMPTY.setValue(OPTIONAL_VALUE)
             )
         );
     }
 
     @Test
-    public void testSpreadsheetCellWithNullValue() {
+    public void testSpreadsheetCellWithValueOptionalEmpty() {
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.VALUE,
             SpreadsheetSelection.A1,
-            null,
+            Optional.empty(),
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
         );
     }
@@ -1485,7 +1442,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.VALUE_TYPE,
             SpreadsheetSelection.A1,
-            VALUE_TYPE,
+            OPTIONAL_VALUE_TYPE,
             SpreadsheetSelection.A1.setFormula(
                 SpreadsheetFormula.EMPTY.setValueType(OPTIONAL_VALUE_TYPE)
             )
@@ -1493,11 +1450,11 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testSpreadsheetCellWithNullValueType() {
+    public void testSpreadsheetCellWithValueTypeOptionalEmpty() {
         this.spreadsheetCellReferenceAndCheck(
             SpreadsheetCellValueKind.VALUE_TYPE,
             SpreadsheetSelection.A1,
-            null,
+            SpreadsheetCell.NO_VALUE_TYPE,
             SpreadsheetSelection.A1.setFormula(SpreadsheetFormula.EMPTY)
         );
     }
@@ -2103,680 +2060,6 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         );
     }
 
-    // marshall.........................................................................................................
-
-    @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindCellFails() {
-        assertThrows(
-            UnsupportedOperationException.class,
-            () -> SpreadsheetCellValueKind.CELL.marshallMap(
-                Maps.empty(),
-                JSON_NODE_MARSHALL_CONTEXT
-            )
-        );
-    }
-
-    @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindCurrency() {
-        this.marshallMapAndCheck(
-            SpreadsheetCellValueKind.CURRENCY,
-            CURRENCY,
-            null,
-            "{\n" +
-                "  \"A1\": \"AUD\",\n" +
-                "  \"B2\": null\n" +
-                "}"
-        );
-    }
-
-    @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindCurrencyExchangeRater() {
-        this.marshallMapAndCheck(
-            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
-            CURRENCY_EXCHANGE_RATER_SELECTOR,
-            null,
-            "{\n" +
-                "  \"A1\": \"test-currency-exchange-rater-111\",\n" +
-                "  \"B2\": null\n" +
-                "}"
-        );
-    }
-
-    @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindDateTimeSymbols() {
-        this.marshallMapAndCheck(
-            SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
-            DATE_TIME_SYMBOLS,
-            null,
-            "{\n" +
-                "  \"A1\": {\n" +
-                "    \"ampms\": [\n" +
-                "      \"am\",\n" +
-                "      \"pm\"\n" +
-                "    ],\n" +
-                "    \"monthNames\": [\n" +
-                "      \"January\",\n" +
-                "      \"February\",\n" +
-                "      \"March\",\n" +
-                "      \"April\",\n" +
-                "      \"May\",\n" +
-                "      \"June\",\n" +
-                "      \"July\",\n" +
-                "      \"August\",\n" +
-                "      \"September\",\n" +
-                "      \"October\",\n" +
-                "      \"November\",\n" +
-                "      \"December\"\n" +
-                "    ],\n" +
-                "    \"monthNameAbbreviations\": [\n" +
-                "      \"Jan.\",\n" +
-                "      \"Feb.\",\n" +
-                "      \"Mar.\",\n" +
-                "      \"Apr.\",\n" +
-                "      \"May\",\n" +
-                "      \"Jun.\",\n" +
-                "      \"Jul.\",\n" +
-                "      \"Aug.\",\n" +
-                "      \"Sep.\",\n" +
-                "      \"Oct.\",\n" +
-                "      \"Nov.\",\n" +
-                "      \"Dec.\"\n" +
-                "    ],\n" +
-                "    \"weekDayNames\": [\n" +
-                "      \"Sunday\",\n" +
-                "      \"Monday\",\n" +
-                "      \"Tuesday\",\n" +
-                "      \"Wednesday\",\n" +
-                "      \"Thursday\",\n" +
-                "      \"Friday\",\n" +
-                "      \"Saturday\"\n" +
-                "    ],\n" +
-                "    \"weekDayNameAbbreviations\": [\n" +
-                "      \"Sun.\",\n" +
-                "      \"Mon.\",\n" +
-                "      \"Tue.\",\n" +
-                "      \"Wed.\",\n" +
-                "      \"Thu.\",\n" +
-                "      \"Fri.\",\n" +
-                "      \"Sat.\"\n" +
-                "    ]\n" +
-                "  },\n" +
-                "  \"B2\": null\n" +
-                "}"
-        );
-    }
-
-    @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindDecimalNumberSymbols() {
-        this.marshallMapAndCheck(
-            SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
-            DECIMAL_NUMBER_SYMBOLS,
-            null,
-            "{\n" +
-                "  \"A1\": {\n" +
-                "    \"negativeSign\": \"-\",\n" +
-                "    \"positiveSign\": \"+\",\n" +
-                "    \"zeroDigit\": \"0\",\n" +
-                "    \"currencySymbol\": \"$\",\n" +
-                "    \"decimalSeparator\": \".\",\n" +
-                "    \"exponentSymbol\": \"e\",\n" +
-                "    \"groupSeparator\": \",\",\n" +
-                "    \"infinitySymbol\": \"∞\",\n" +
-                "    \"monetaryDecimalSeparator\": \".\",\n" +
-                "    \"nanSymbol\": \"NaN\",\n" +
-                "    \"percentSymbol\": \"%\",\n" +
-                "    \"permillSymbol\": \"‰\"\n" +
-                "  },\n" +
-                "  \"B2\": null\n" +
-                "}"
-        );
-    }
-
-    @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindFormatter() {
-        this.marshallMapAndCheck(
-            SpreadsheetCellValueKind.FORMATTER,
-            FORMATTER_SELECTOR,
-            null,
-            "{\n" +
-                "  \"A1\": \"formatter-selector-111\",\n" +
-                "  \"B2\": null\n" +
-                "}"
-        );
-    }
-
-    @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindFormulaWithOnlyText() {
-        this.marshallMapAndCheck(
-            SpreadsheetCellValueKind.FORMULA,
-            SpreadsheetFormula.EMPTY.setText("=1+2"),
-            null,
-            "{\n" +
-                "  \"A1\": \"=1+2\",\n" +
-                "  \"B2\": null\n" +
-                "}"
-        );
-    }
-
-    @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindFormulaWithManyProperties() {
-        this.marshallMapAndCheck(
-            SpreadsheetCellValueKind.FORMULA,
-            SpreadsheetFormula.EMPTY.setText("=1+2")
-                .setValue(
-                    Optional.of("*** VALUE ***")
-                ).setValueType(OPTIONAL_VALUE_TYPE),
-            null,
-            "{\n" +
-                "  \"A1\": \"=1+2\",\n" +
-                "  \"B2\": null\n" +
-                "}"
-        );
-    }
-
-    @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindLocale() {
-        this.marshallMapAndCheck(
-            SpreadsheetCellValueKind.LOCALE,
-            LOCALE,
-            null,
-            "{\n" +
-                "  \"A1\": \"en-AU\",\n" +
-                "  \"B2\": null\n" +
-                "}"
-        );
-    }
-
-    @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindOutput() {
-        this.marshallMapAndCheck(
-            SpreadsheetCellValueKind.OUTPUT,
-            TextNode.text("Hello"),
-            null,
-            "{\n" +
-                "  \"A1\": {\n" +
-                "    \"type\": \"text\",\n" +
-                "    \"value\": \"Hello\"\n" +
-                "  },\n" +
-                "  \"B2\": null\n" +
-                "}"
-        );
-    }
-
-    @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindOutput2() {
-        this.marshallMapAndCheck(
-            SpreadsheetCellValueKind.OUTPUT,
-            TextNode.text("Hello"),
-            TextNode.text("World")
-                .setTextStyle(TEXT_STYLE),
-            "{\n" +
-                "  \"A1\": {\n" +
-                "    \"type\": \"text\",\n" +
-                "    \"value\": \"Hello\"\n" +
-                "  },\n" +
-                "  \"B2\": {\n" +
-                "    \"type\": \"text-style-node\",\n" +
-                "    \"value\": {\n" +
-                "      \"styles\": {\n" +
-                "        \"color\": \"black\"\n" +
-                "      },\n" +
-                "      \"children\": [\n" +
-                "        {\n" +
-                "          \"type\": \"text\",\n" +
-                "          \"value\": \"World\"\n" +
-                "        }\n" +
-                "      ]\n" +
-                "    }\n" +
-                "  }\n" +
-                "}"
-        );
-    }
-
-    @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindParser() {
-        this.marshallMapAndCheck(
-            SpreadsheetCellValueKind.PARSER,
-            PARSER_SELECTOR,
-            null,
-            "{\n" +
-                "  \"A1\": \"parser-selector-111\",\n" +
-                "  \"B2\": null\n" +
-                "}"
-        );
-    }
-
-    @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindStyle() {
-        this.marshallMapAndCheck(
-            SpreadsheetCellValueKind.PARSER,
-            TEXT_STYLE,
-            null,
-            "{\n" +
-                "  \"A1\": \"color: black\",\n" +
-                "  \"B2\": null\n" +
-                "}"
-        );
-    }
-
-    @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindValidator() {
-        this.marshallMapAndCheck(
-            SpreadsheetCellValueKind.VALIDATOR,
-            VALIDATOR_SELECTOR,
-            null,
-            "{\n" +
-                "  \"A1\": \"absolute-url\",\n" +
-                "  \"B2\": null\n" +
-                "}"
-        );
-    }
-
-    @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindValue() {
-        this.marshallMapAndCheck(
-            SpreadsheetCellValueKind.VALUE,
-            EXPRESSION_NUMBER_KIND.create(123.5),
-            null,
-            "{\n" +
-                "  \"A1\": {\n" +
-                "    \"type\": \"expression-number\",\n" +
-                "    \"value\": \"123.5\"\n" +
-                "  },\n" +
-                "  \"B2\": null\n" +
-                "}"
-        );
-    }
-
-    @Test
-    public void testMarshallMapWhenSpreadsheetCellValueKindValueType() {
-        this.marshallMapAndCheck(
-            SpreadsheetCellValueKind.VALUE_TYPE,
-            VALUE_TYPE,
-            null,
-            "{\n" +
-                "  \"A1\": \"Text\",\n" +
-                "  \"B2\": null\n" +
-                "}"
-        );
-    }
-
-    private void marshallMapAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
-                                     final Object value1,
-                                     final Object value2,
-                                     final String expected) {
-        this.marshallMapAndCheck(
-            spreadsheetCellValueKind,
-            Maps.of(
-                SpreadsheetSelection.A1,
-                value1,
-                SpreadsheetSelection.parseCell("B2"),
-                value2
-            ),
-            expected
-        );
-    }
-
-    private void marshallMapAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
-                                     final Map<SpreadsheetCellReference, Object> map,
-                                     final String expected) {
-        this.marshallMapAndCheck(
-            spreadsheetCellValueKind,
-            map,
-            JsonNode.parse(expected)
-        );
-    }
-
-    private void marshallMapAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
-                                     final Map<SpreadsheetCellReference, Object> map,
-                                     final JsonNode expected) {
-        this.checkEquals(
-            expected,
-            spreadsheetCellValueKind.marshallMap(
-                map,
-                JSON_NODE_MARSHALL_CONTEXT
-            ),
-            () -> spreadsheetCellValueKind + " " + map
-        );
-    }
-
-    // unmarshallMap....................................................................................................
-
-    @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindCellFails() {
-        assertThrows(
-            UnsupportedOperationException.class,
-            () -> SpreadsheetCellValueKind.CELL.unmarshallMap(
-                JsonNode.object(),
-                JSON_NODE_UNMARSHALL_CONTEXT
-            )
-        );
-    }
-
-    @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindCurrency() {
-        this.unmarshallMapAndCheck(
-            SpreadsheetCellValueKind.CURRENCY,
-            "{\n" +
-                "  \"A1\": \"AUD\",\n" +
-                "  \"B2\": null\n" +
-                "}",
-            CURRENCY,
-            null
-        );
-    }
-
-    @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindCurrencyExchangeRater() {
-        this.unmarshallMapAndCheck(
-            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
-            "{\n" +
-                "  \"A1\": \"test-currency-exchange-rater-111\",\n" +
-                "  \"B2\": null\n" +
-                "}",
-            CURRENCY_EXCHANGE_RATER_SELECTOR,
-            null
-        );
-    }
-
-    @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindDateTimeSymbols() {
-        this.unmarshallMapAndCheck(
-            SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
-            "{\n" +
-                "  \"A1\": {\n" +
-                "    \"ampms\": [\n" +
-                "      \"am\",\n" +
-                "      \"pm\"\n" +
-                "    ],\n" +
-                "    \"monthNames\": [\n" +
-                "      \"January\",\n" +
-                "      \"February\",\n" +
-                "      \"March\",\n" +
-                "      \"April\",\n" +
-                "      \"May\",\n" +
-                "      \"June\",\n" +
-                "      \"July\",\n" +
-                "      \"August\",\n" +
-                "      \"September\",\n" +
-                "      \"October\",\n" +
-                "      \"November\",\n" +
-                "      \"December\"\n" +
-                "    ],\n" +
-                "    \"monthNameAbbreviations\": [\n" +
-                "      \"Jan.\",\n" +
-                "      \"Feb.\",\n" +
-                "      \"Mar.\",\n" +
-                "      \"Apr.\",\n" +
-                "      \"May\",\n" +
-                "      \"Jun.\",\n" +
-                "      \"Jul.\",\n" +
-                "      \"Aug.\",\n" +
-                "      \"Sep.\",\n" +
-                "      \"Oct.\",\n" +
-                "      \"Nov.\",\n" +
-                "      \"Dec.\"\n" +
-                "    ],\n" +
-                "    \"weekDayNames\": [\n" +
-                "      \"Sunday\",\n" +
-                "      \"Monday\",\n" +
-                "      \"Tuesday\",\n" +
-                "      \"Wednesday\",\n" +
-                "      \"Thursday\",\n" +
-                "      \"Friday\",\n" +
-                "      \"Saturday\"\n" +
-                "    ],\n" +
-                "    \"weekDayNameAbbreviations\": [\n" +
-                "      \"Sun.\",\n" +
-                "      \"Mon.\",\n" +
-                "      \"Tue.\",\n" +
-                "      \"Wed.\",\n" +
-                "      \"Thu.\",\n" +
-                "      \"Fri.\",\n" +
-                "      \"Sat.\"\n" +
-                "    ]\n" +
-                "  },\n" +
-                "  \"B2\": null\n" +
-                "}",
-            DATE_TIME_SYMBOLS,
-            null
-        );
-    }
-
-    @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindDecimalNumberSymbols() {
-        this.unmarshallMapAndCheck(
-            SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
-            "{\n" +
-                "  \"A1\": {\n" +
-                "    \"negativeSign\": \"-\",\n" +
-                "    \"positiveSign\": \"+\",\n" +
-                "    \"zeroDigit\": \"0\",\n" +
-                "    \"currencySymbol\": \"$\",\n" +
-                "    \"decimalSeparator\": \".\",\n" +
-                "    \"exponentSymbol\": \"e\",\n" +
-                "    \"groupSeparator\": \",\",\n" +
-                "    \"infinitySymbol\": \"∞\",\n" +
-                "    \"monetaryDecimalSeparator\": \".\",\n" +
-                "    \"nanSymbol\": \"NaN\",\n" +
-                "    \"percentSymbol\": \"%\",\n" +
-                "    \"permillSymbol\": \"‰\"\n" +
-                "  },\n" +
-                "  \"B2\": null\n" +
-                "}",
-            DECIMAL_NUMBER_SYMBOLS,
-            null
-        );
-    }
-
-    @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindFormatter() {
-        this.unmarshallMapAndCheck(
-            SpreadsheetCellValueKind.FORMATTER,
-            "{\n" +
-                "  \"A1\": \"formatter-selector-111\",\n" +
-                "  \"B2\": null\n" +
-                "}",
-            FORMATTER_SELECTOR,
-            null
-        );
-    }
-
-    @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindFormulaOnlyText() {
-        this.unmarshallMapAndCheck(
-            SpreadsheetCellValueKind.FORMULA,
-            "{\n" +
-                "  \"A1\": \"=1+2\",\n" +
-                "  \"B2\": null\n" +
-                "}",
-            SpreadsheetFormula.EMPTY.setText("=1+2"),
-            null
-        );
-    }
-
-    @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindFormula() {
-        this.unmarshallMapAndCheck(
-            SpreadsheetCellValueKind.FORMULA,
-            "{\n" +
-                "  \"A1\": {\n" +
-                "    \"text\": \"=1+2\",\n" +
-                "    \"valueType\": \"Text\"\n" +
-                "  },\n" +
-                "  \"B2\": null\n" +
-                "}",
-            SpreadsheetFormula.EMPTY.setText("=1+2"),
-            null
-        );
-    }
-
-    @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindLocale() {
-        this.unmarshallMapAndCheck(
-            SpreadsheetCellValueKind.LOCALE,
-            "{\n" +
-                "  \"A1\": \"en-AU\",\n" +
-                "  \"B2\": null\n" +
-                "}",
-            LOCALE,
-            null
-        );
-    }
-
-    @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindOutput() {
-        this.unmarshallMapAndCheck(
-            SpreadsheetCellValueKind.OUTPUT,
-            "{\n" +
-                "  \"A1\": {\n" +
-                "    \"type\": \"text\",\n" +
-                "    \"value\": \"Hello\"\n" +
-                "  },\n" +
-                "  \"B2\": null\n" +
-                "}",
-            TextNode.text("Hello"),
-            null
-        );
-    }
-
-    @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindOutput2() {
-        this.unmarshallMapAndCheck(
-            SpreadsheetCellValueKind.OUTPUT,
-            "{\n" +
-                "  \"A1\": {\n" +
-                "    \"type\": \"text\",\n" +
-                "    \"value\": \"Hello\"\n" +
-                "  },\n" +
-                "  \"B2\": {\n" +
-                "    \"type\": \"text-style-node\",\n" +
-                "    \"value\": {\n" +
-                "      \"styles\": {\n" +
-                "        \"color\": \"black\"\n" +
-                "      },\n" +
-                "      \"children\": [\n" +
-                "        {\n" +
-                "          \"type\": \"text\",\n" +
-                "          \"value\": \"World\"\n" +
-                "        }\n" +
-                "      ]\n" +
-                "    }\n" +
-                "  }\n" +
-                "}",
-            TextNode.text("Hello"),
-            TextNode.text("World")
-                .setTextStyle(TEXT_STYLE)
-        );
-    }
-
-    @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindParser() {
-        this.unmarshallMapAndCheck(
-            SpreadsheetCellValueKind.PARSER,
-            "{\n" +
-                "  \"A1\": \"parser-selector-111\",\n" +
-                "  \"B2\": null\n" +
-                "}",
-            PARSER_SELECTOR,
-            null
-        );
-    }
-
-    @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindStyle() {
-        this.unmarshallMapAndCheck(
-            SpreadsheetCellValueKind.STYLE,
-            "{\n" +
-                "  \"A1\": \"color: black\",\n" +
-                "  \"B2\": null\n" +
-                "}",
-            TEXT_STYLE,
-            null
-        );
-    }
-
-    @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindValidator() {
-        this.unmarshallMapAndCheck(
-            SpreadsheetCellValueKind.VALIDATOR,
-            "{\n" +
-                "  \"A1\": \"absolute-url\",\n" +
-                "  \"B2\": null\n" +
-                "}",
-            VALIDATOR_SELECTOR,
-            null
-        );
-    }
-
-    @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindValue() {
-        this.unmarshallMapAndCheck(
-            SpreadsheetCellValueKind.VALUE,
-            "{\n" +
-                "  \"A1\": {\n" +
-                "    \"type\": \"expression-number\",\n" +
-                "    \"value\": \"123.5\"\n" +
-                "  },\n" +
-                "  \"B2\": null\n" +
-                "}",
-            EXPRESSION_NUMBER_KIND.create(123.5),
-            null
-        );
-    }
-
-    @Test
-    public void testUnmarshallMapWhenSpreadsheetCellValueKindValueType() {
-        this.unmarshallMapAndCheck(
-            SpreadsheetCellValueKind.VALUE_TYPE,
-            "{\n" +
-                "  \"A1\": \"Text\",\n" +
-                "  \"B2\": null\n" +
-                "}",
-            VALUE_TYPE,
-            null
-        );
-    }
-
-    private void unmarshallMapAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
-                                       final String json,
-                                       final Object expectedValue1,
-                                       final Object expectedValue2) {
-        this.unmarshallMapAndCheck(
-            spreadsheetCellValueKind,
-            json,
-            Maps.of(
-                SpreadsheetSelection.A1,
-                expectedValue1,
-                SpreadsheetSelection.parseCell("B2"),
-                expectedValue2
-            )
-        );
-    }
-
-    private void unmarshallMapAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
-                                       final String json,
-                                       final Map<SpreadsheetCellReference, Object> expected) {
-        this.unmarshallMapAndCheck(
-            spreadsheetCellValueKind,
-            JsonNode.parse(json),
-            expected
-        );
-    }
-
-    private void unmarshallMapAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
-                                       final JsonNode jsonNode,
-                                       final Map<SpreadsheetCellReference, Object> expected) {
-        this.checkEquals(
-            expected,
-            spreadsheetCellValueKind.unmarshallMap(
-                jsonNode,
-                JSON_NODE_UNMARSHALL_CONTEXT
-            ),
-            () -> spreadsheetCellValueKind + " " + jsonNode
-        );
-    }
-
     // unmarshall.......................................................................................................
 
     @Test
@@ -2994,9 +2277,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        CURRENCY,
+                        OPTIONAL_CURRENCY,
                         B2,
-                        null
+                        Optional.empty()
                     )
                 )
         );
@@ -3014,9 +2297,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        CURRENCY_EXCHANGE_RATER_SELECTOR,
+                        OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR,
                         B2,
-                        null
+                        SpreadsheetCell.NO_CURRENCY_EXCHANGE_RATER
                     )
                 )
         );
@@ -3085,9 +2368,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        DATE_TIME_SYMBOLS,
+                        OPTIONAL_DATE_TIME_SYMBOLS,
                         B2,
-                        null
+                        SpreadsheetCell.NO_DATETIME_SYMBOLS
                     )
                 )
         );
@@ -3118,9 +2401,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        DECIMAL_NUMBER_SYMBOLS,
+                        OPTIONAL_DECIMAL_NUMBER_SYMBOLS,
                         B2,
-                        null
+                        SpreadsheetCell.NO_DECIMAL_NUMBER_SYMBOLS
                     )
                 )
         );
@@ -3138,9 +2421,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        FORMATTER_SELECTOR,
+                        OPTIONAL_FORMATTER_SELECTOR,
                         B2,
-                        null
+                        SpreadsheetCell.NO_FORMATTER
                     )
                 )
         );
@@ -3152,7 +2435,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
             SpreadsheetCellValueKind.FORMULA,
             "{\n" +
                 "  \"A1\": \"=1+2\",\n" +
-                "  \"B2\": null\n" +
+                "  \"B2\": \"\"\n" +
                 "}",
             SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMULA)
                 .setValue(
@@ -3160,7 +2443,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                         SpreadsheetSelection.A1,
                         SpreadsheetFormula.EMPTY.setText("=1+2"),
                         B2,
-                        null
+                        SpreadsheetFormula.EMPTY
                     )
                 )
         );
@@ -3175,7 +2458,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 "    \"text\": \"=1+2\",\n" +
                 "    \"valueType\": \"text\"\n" +
                 "  },\n" +
-                "  \"B2\": null\n" +
+                "  \"B2\": \"\"\n" +
                 "}",
             SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMULA)
                 .setValue(
@@ -3183,7 +2466,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                         SpreadsheetSelection.A1,
                         SpreadsheetFormula.EMPTY.setText("=1+2"),
                         B2,
-                        null
+                        SpreadsheetFormula.EMPTY
                     )
                 )
         );
@@ -3201,9 +2484,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        LOCALE,
+                        OPTIONAL_LOCALE,
                         B2,
-                        null
+                        SpreadsheetCell.NO_LOCALE
                     )
                 )
         );
@@ -3216,7 +2499,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
             "{\n" +
                 "  \"A1\": {\n" +
                 "    \"type\": \"text\",\n" +
-                "    \"value\": \"Hello\"\n" +
+                "    \"value\": \"*output*\"\n" +
                 "  },\n" +
                 "  \"B2\": null\n" +
                 "}",
@@ -3224,9 +2507,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        TextNode.text("Hello"),
+                        OPTIONAL_OUTPUT,
                         B2,
-                        null
+                        SpreadsheetCell.NO_OUTPUT
                     )
                 )
         );
@@ -3244,9 +2527,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        PARSER_SELECTOR,
+                        OPTIONAL_PARSER_SELECTOR,
                         B2,
-                        null
+                        SpreadsheetCell.NO_PARSER
                     )
                 )
         );
@@ -3258,7 +2541,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
             SpreadsheetCellValueKind.STYLE,
             "{\n" +
                 "  \"A1\": \"color: black\",\n" +
-                "  \"B2\": null\n" +
+                "  \"B2\": \"\"\n" +
                 "}",
             SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.STYLE)
                 .setValue(
@@ -3266,7 +2549,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                         SpreadsheetSelection.A1,
                         TEXT_STYLE,
                         B2,
-                        null
+                        SpreadsheetCell.NO_STYLE
                     )
                 )
         );
@@ -3284,9 +2567,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        VALIDATOR_SELECTOR,
+                        OPTIONAL_VALIDATOR_SELECTOR,
                         B2,
-                        null
+                        SpreadsheetCell.NO_VALIDATOR
                     )
                 )
         );
@@ -3297,19 +2580,16 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         this.unmarshallAndCheck(
             SpreadsheetCellValueKind.VALUE,
             "{\n" +
-                "  \"A1\": {\n" +
-                "    \"type\": \"expression-number\",\n" +
-                "    \"value\": \"123.5\"\n" +
-                "  },\n" +
+                "  \"A1\": \"***value***\",\n" +
                 "  \"B2\": null\n" +
                 "}",
             SpreadsheetCellRange.EMPTY.setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE)
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        EXPRESSION_NUMBER_KIND.create(123.5),
+                        OPTIONAL_VALUE,
                         B2,
-                        null
+                        SpreadsheetFormula.NO_VALUE
                     )
                 )
         );
@@ -3327,9 +2607,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        VALUE_TYPE,
+                        OPTIONAL_VALUE_TYPE,
                         B2,
-                        null
+                        SpreadsheetCell.NO_VALUE_TYPE
                     )
                 )
         );
@@ -3568,9 +2848,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        CURRENCY,
+                        OPTIONAL_CURRENCY,
                         B2,
-                        null
+                        SpreadsheetCell.NO_CURRENCY
                     )
                 ),
             "{\n" +
@@ -3588,9 +2868,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        CURRENCY_EXCHANGE_RATER_SELECTOR,
+                        OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR,
                         B2,
-                        null
+                        SpreadsheetCell.NO_CURRENCY_EXCHANGE_RATER
                     )
                 ),
             "{\n" +
@@ -3608,9 +2888,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        DATE_TIME_SYMBOLS,
+                        OPTIONAL_DATE_TIME_SYMBOLS,
                         B2,
-                        null
+                        SpreadsheetCell.NO_DATETIME_SYMBOLS
                     )
                 ),
             "{\n" +
@@ -3679,9 +2959,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        DECIMAL_NUMBER_SYMBOLS,
+                        OPTIONAL_DECIMAL_NUMBER_SYMBOLS,
                         B2,
-                        null
+                        SpreadsheetCell.NO_DECIMAL_NUMBER_SYMBOLS
                     )
                 ),
             "{\n" +
@@ -3712,9 +2992,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        FORMATTER_SELECTOR,
+                        OPTIONAL_FORMATTER_SELECTOR,
                         B2,
-                        null
+                        SpreadsheetCell.NO_FORMATTER
                     )
                 ),
             "{\n" +
@@ -3734,12 +3014,12 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                         SpreadsheetSelection.A1,
                         SpreadsheetFormula.EMPTY.setText("=1+2"),
                         B2,
-                        null
+                        SpreadsheetFormula.EMPTY
                     )
                 ),
             "{\n" +
                 "  \"A1\": \"=1+2\",\n" +
-                "  \"B2\": null\n" +
+                "  \"B2\": \"\"\n" +
                 "}"
         );
     }
@@ -3752,9 +3032,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        LOCALE,
+                        OPTIONAL_LOCALE,
                         B2,
-                        null
+                        SpreadsheetCell.NO_LOCALE
                     )
                 ),
             "{\n" +
@@ -3772,15 +3052,15 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        TextNode.text("Hello"),
+                        OPTIONAL_OUTPUT,
                         B2,
-                        null
+                        SpreadsheetCell.NO_OUTPUT
                     )
                 ),
             "{\n" +
                 "  \"A1\": {\n" +
                 "    \"type\": \"text\",\n" +
-                "    \"value\": \"Hello\"\n" +
+                "    \"value\": \"*output*\"\n" +
                 "  },\n" +
                 "  \"B2\": null\n" +
                 "}"
@@ -3795,9 +3075,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        PARSER_SELECTOR,
+                        OPTIONAL_PARSER_SELECTOR,
                         B2,
-                        null
+                        SpreadsheetCell.NO_PARSER
                     )
                 ),
             "{\n" +
@@ -3817,12 +3097,12 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                         SpreadsheetSelection.A1,
                         TEXT_STYLE,
                         B2,
-                        null
+                        SpreadsheetCell.NO_STYLE
                     )
                 ),
             "{\n" +
                 "  \"A1\": \"color: black\",\n" +
-                "  \"B2\": null\n" +
+                "  \"B2\": \"\"\n" +
                 "}"
         );
     }
@@ -3835,9 +3115,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        VALIDATOR_SELECTOR,
+                        OPTIONAL_VALIDATOR_SELECTOR,
                         B2,
-                        null
+                        SpreadsheetCell.NO_VALIDATOR
                     )
                 ),
             "{\n" +
@@ -3855,16 +3135,13 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        EXPRESSION_NUMBER_KIND.create(123.5),
+                        OPTIONAL_VALUE,
                         B2,
-                        null
+                        SpreadsheetFormula.NO_VALUE
                     )
                 ),
             "{\n" +
-                "  \"A1\": {\n" +
-                "    \"type\": \"expression-number\",\n" +
-                "    \"value\": \"123.5\"\n" +
-                "  },\n" +
+                "  \"A1\": \"***value***\",\n" +
                 "  \"B2\": null\n" +
                 "}"
         );
@@ -3878,9 +3155,9 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                 .setValue(
                     Maps.of(
                         SpreadsheetSelection.A1,
-                        VALUE_TYPE,
+                        OPTIONAL_VALUE_TYPE,
                         B2,
-                        null
+                        SpreadsheetCell.NO_VALUE_TYPE
                     )
                 ),
             "{\n" +

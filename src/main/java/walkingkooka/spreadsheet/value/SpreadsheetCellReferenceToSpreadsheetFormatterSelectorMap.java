@@ -27,7 +27,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link Optional} {@link SpreadsheetFormatterSelector >} values.
@@ -53,7 +52,7 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap ext
         } else {
             final Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> copy = copy(
                 map,
-                Function.identity()
+                SpreadsheetCellValueKind.FORMATTER
             );
 
             spreadsheetCellReferenceToSpreadsheetFormatterSelectorMap = copy.isEmpty() ?
