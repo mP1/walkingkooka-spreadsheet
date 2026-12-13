@@ -73,17 +73,16 @@ public final class SpreadsheetCellReferenceToDateTimeSymbolsMap extends Spreadsh
 
     static SpreadsheetCellReferenceToDateTimeSymbolsMap unmarshall(final JsonNode jsonNode,
                                                                    final JsonNodeUnmarshallContext context) {
-        return (SpreadsheetCellReferenceToDateTimeSymbolsMap)
-            EMPTY.setMap(
-                unmarshallMap(
-                    jsonNode,
-                    (JsonNode value) -> context.unmarshallOptional(
-                        value,
-                        DateTimeSymbols.class
-                    ),
-                    context
-                )
-            );
+        return EMPTY.setMap(
+            unmarshallMap(
+                jsonNode,
+                (JsonNode value) -> context.unmarshallOptional(
+                    value,
+                    DateTimeSymbols.class
+                ),
+                context
+            )
+        );
     }
 
     static {

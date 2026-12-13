@@ -73,17 +73,16 @@ public final class SpreadsheetCellReferenceToValueTypeMap extends SpreadsheetCel
 
     static SpreadsheetCellReferenceToValueTypeMap unmarshall(final JsonNode jsonNode,
                                                              final JsonNodeUnmarshallContext context) {
-        return (SpreadsheetCellReferenceToValueTypeMap)
-            EMPTY.setMap(
-                unmarshallMap(
-                    jsonNode,
-                    (JsonNode value) -> context.unmarshallOptional(
-                        value,
-                        ValueType.class
-                    ),
-                    context
-                )
-            );
+        return EMPTY.setMap(
+            unmarshallMap(
+                jsonNode,
+                (JsonNode value) -> context.unmarshallOptional(
+                    value,
+                    ValueType.class
+                ),
+                context
+            )
+        );
     }
 
     static {

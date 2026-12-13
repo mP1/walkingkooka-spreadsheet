@@ -73,17 +73,16 @@ public final class SpreadsheetCellReferenceToCurrencyMap extends SpreadsheetCell
 
     static SpreadsheetCellReferenceToCurrencyMap unmarshall(final JsonNode jsonNode,
                                                             final JsonNodeUnmarshallContext context) {
-        return (SpreadsheetCellReferenceToCurrencyMap)
-            EMPTY.setMap(
-                unmarshallMap(
-                    jsonNode,
-                    (JsonNode value) -> context.unmarshallOptional(
-                        value,
-                        Currency.class
-                    ),
-                    context
-                )
-            );
+        return EMPTY.setMap(
+            unmarshallMap(
+                jsonNode,
+                (JsonNode value) -> context.unmarshallOptional(
+                    value,
+                    Currency.class
+                ),
+                context
+            )
+        );
     }
 
     static {

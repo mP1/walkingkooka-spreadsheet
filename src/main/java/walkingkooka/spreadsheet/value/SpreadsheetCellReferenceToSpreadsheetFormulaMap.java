@@ -73,17 +73,16 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormulaMap extends Sprea
 
     static SpreadsheetCellReferenceToSpreadsheetFormulaMap unmarshall(final JsonNode jsonNode,
                                                                       final JsonNodeUnmarshallContext context) {
-        return (SpreadsheetCellReferenceToSpreadsheetFormulaMap)
-            EMPTY.setMap(
-                unmarshallMap(
-                    jsonNode,
-                    (JsonNode value) -> context.unmarshall(
-                        value,
-                        SpreadsheetFormula.class
-                    ),
-                    context
-                )
-            );
+        return EMPTY.setMap(
+            unmarshallMap(
+                jsonNode,
+                (JsonNode value) -> context.unmarshall(
+                    value,
+                    SpreadsheetFormula.class
+                ),
+                context
+            )
+        );
     }
 
     static {
