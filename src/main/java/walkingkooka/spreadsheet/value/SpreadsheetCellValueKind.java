@@ -99,8 +99,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
-                                         final Object value) {
+        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
+                                        final Object value) {
             Objects.requireNonNull(value, "value");
 
             SpreadsheetCell spreadsheetCell = (SpreadsheetCell) value;
@@ -154,8 +154,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
-                                         final Object value) {
+        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
+                                        final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setCurrency(
                     Optional.ofNullable(
@@ -208,8 +208,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
-                                         final Object value) {
+        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
+                                        final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setCurrencyExchangeRater(
                     Optional.ofNullable(
@@ -262,8 +262,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
-                                         final Object value) {
+        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
+                                        final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setDateTimeSymbols(
                     Optional.ofNullable(
@@ -316,8 +316,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
-                                         final Object value) {
+        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
+                                        final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setDecimalNumberSymbols(
                     Optional.ofNullable(
@@ -371,8 +371,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
-                                         final Object value) {
+        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
+                                        final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setFormatter(
                     Optional.ofNullable(
@@ -431,8 +431,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
-                                         final Object value) {
+        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
+                                        final Object value) {
             return reference.setFormula(
                 null != value ?
                     (SpreadsheetFormula) value :
@@ -510,8 +510,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
-                                         final Object value) {
+        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
+                                        final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setLocale(
                     Optional.ofNullable(
@@ -564,8 +564,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
-                                         final Object value) {
+        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
+                                        final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setOutput(
                     Optional.ofNullable(
@@ -621,8 +621,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
-                                         final Object value) {
+        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
+                                        final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setParser(
                     Optional.ofNullable(
@@ -674,8 +674,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
-                                         final Object value) {
+        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
+                                        final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setStyle(
                     value instanceof TextStyle ?
@@ -728,8 +728,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
-                                         final Object value) {
+        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
+                                        final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setValidator(
                     Optional.ofNullable(
@@ -779,8 +779,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
-                                         final Object value) {
+        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
+                                        final Object value) {
             return reference.setFormula(
                 SpreadsheetFormula.EMPTY.setValue(
                     Optional.ofNullable(value)
@@ -836,8 +836,8 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
-                                         final Object value) {
+        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
+                                        final Object value) {
             return reference.setFormula(
                 SpreadsheetFormula.EMPTY.setValueType(
                     Optional.ofNullable(
@@ -964,24 +964,12 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     // spreadsheetCell..................................................................................................
 
     /**
-     * Returns or creates a {@link SpreadsheetCell}, using the nullable {@link SpreadsheetCellReference} and cell component.
-     * Note for {@link #CELL} does not allow null {@link SpreadsheetCell}.
+     * Uses the non null {@link SpreadsheetCellReference} and value to return a {@link SpreadsheetCell}. If this
+     * is a {@link #CELL} it will cast the value to {@link SpreadsheetCell}. For other {@link SpreadsheetCellValueKind}
+     * such as {@link #CURRENCY}, expect an {@link Optional} with or without a {@link Currency}.
      */
-    public final SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                                 final Object value) {
-        Objects.requireNonNull(reference, "reference");
-
-        return spreadsheetCell0(
-            reference.toAbsolute(),
-            value
-        );
-    }
-
-    /**
-     * Sub-classes should create a {@link SpreadsheetCell} with the provided {@link SpreadsheetCellReference}.
-     */
-    abstract SpreadsheetCell spreadsheetCell0(final SpreadsheetCellReference reference,
-                                              final Object value);
+    abstract SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
+                                             final Object value);
 
     // HasContentType...................................................................................................
 

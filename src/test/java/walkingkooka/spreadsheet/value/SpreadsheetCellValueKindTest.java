@@ -1192,7 +1192,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
                         .setFormula(SpreadsheetFormula.EMPTY)
                 )
             ),
-            "Different SpreadsheetCell B2 and $A$1"
+            "Different SpreadsheetCell B2 and A1"
         );
     }
 
