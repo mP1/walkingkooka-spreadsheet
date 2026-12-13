@@ -49,6 +49,8 @@ public final class SpreadsheetMediaTypes implements PublicStaticHelper {
 
     // json.............................................................................................................
 
+    public static final MediaType JSON = MediaType.APPLICATION_JSON;
+
     public static final MediaType JSON_CELL = SpreadsheetCell.CONTENT_TYPE;
 
     public static final MediaType JSON_CURRENCY = HasContentType.CURRENCY;
