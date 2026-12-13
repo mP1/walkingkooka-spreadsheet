@@ -548,9 +548,8 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
             printer.indent();
             {
                 if (SpreadsheetCellValueKind.CELL == kind) {
-                    for (final SpreadsheetCell cell : this.cells) {
-                        cell.printTree(printer);
-                    }
+                    this.cells();
+                    this.cells.printTree(printer);
                 } else {
                     for (final Entry<SpreadsheetCellReference, Object> referenceAndValue : this.value().entrySet()) {
                         printer.println(
