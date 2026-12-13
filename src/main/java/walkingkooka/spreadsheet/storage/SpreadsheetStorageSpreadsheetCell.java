@@ -111,7 +111,15 @@ final class SpreadsheetStorageSpreadsheetCell extends SpreadsheetStorage {
                 storageValue = StorageValue.with(path)
                     .setValue(
                         Optional.ofNullable(value)
-                    ).setContentType(kind.contentType());
+                    ).setContentType(
+                        Optional.of(
+                            SpreadsheetMediaTypes.MEMORY.setSuffix(
+                                Optional.of(
+                                    kind.cellValueType().getName()
+                                )
+                            )
+                        )
+                    );
             }
         }
 
