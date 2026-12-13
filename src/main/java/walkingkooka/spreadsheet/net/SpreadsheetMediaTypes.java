@@ -100,7 +100,7 @@ public final class SpreadsheetMediaTypes implements PublicStaticHelper {
 
     // object...........................................................................................................
 
-    private final static MediaType MEMORY = MediaType.parse("application/memory");
+    public final static MediaType MEMORY = MediaType.parse("application/memory");
 
     public static final MediaType MEMORY_CELL = object(SpreadsheetCell.class);
 
