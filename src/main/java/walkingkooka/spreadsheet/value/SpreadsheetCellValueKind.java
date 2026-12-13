@@ -893,7 +893,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
      * Getter that returns the {@link SpreadsheetCell} property type which is never {@link Optional}. Optional properties
      * will return the actual type rather than {@link Optional}, such as {@link DateTimeSymbols}.
      */
-    public final Class<?> cellValueType() {
+    final Class<?> cellValueType() {
         return this.cellValueType;
     }
 
