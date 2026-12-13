@@ -84,7 +84,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public SpreadsheetCell checkMapValue(final Object value) {
+        SpreadsheetCell checkMapValue(final Object value) {
             this.requireMapValue(
                 (v) -> v instanceof SpreadsheetCell,
                 value,
@@ -127,7 +127,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public Optional<Currency> checkMapValue(final Object value) {
+        Optional<Currency> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof Currency,
                 value,
@@ -164,7 +164,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public Optional<CurrencyExchangeRaterSelector> checkMapValue(final Object value) {
+        Optional<CurrencyExchangeRaterSelector> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof CurrencyExchangeRaterSelector,
                 value,
@@ -201,7 +201,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public Optional<DateTimeSymbols> checkMapValue(final Object value) {
+        Optional<DateTimeSymbols> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof DateTimeSymbols,
                 value,
@@ -238,7 +238,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public Optional<DecimalNumberSymbols> checkMapValue(final Object value) {
+        Optional<DecimalNumberSymbols> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof DecimalNumberSymbols,
                 value,
@@ -275,7 +275,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public Optional<SpreadsheetFormatterSelector> checkMapValue(final Object value) {
+        Optional<SpreadsheetFormatterSelector> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof SpreadsheetFormatterSelector,
                 value,
@@ -317,7 +317,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public SpreadsheetFormula checkMapValue(final Object value) {
+        SpreadsheetFormula checkMapValue(final Object value) {
             this.requireMapValue(
                 (v) -> v instanceof SpreadsheetFormula,
                 value,
@@ -357,7 +357,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public Optional<Locale> checkMapValue(final Object value) {
+        Optional<Locale> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof Locale,
                 value,
@@ -394,7 +394,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public Optional<TextNode> checkMapValue(final Object value) {
+        Optional<TextNode> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof TextNode,
                 value,
@@ -431,7 +431,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public Optional<SpreadsheetParserSelector> checkMapValue(final Object value) {
+        Optional<SpreadsheetParserSelector> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof SpreadsheetParserSelector,
                 value,
@@ -467,7 +467,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public TextStyle checkMapValue(final Object value) {
+        TextStyle checkMapValue(final Object value) {
             this.requireMapValue(
                 (v) -> v instanceof TextStyle,
                 value,
@@ -504,7 +504,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public Optional<ValidatorSelector> checkMapValue(final Object value) {
+        Optional<ValidatorSelector> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof ValidatorSelector,
                 value,
@@ -542,7 +542,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public Optional<Object> checkMapValue(final Object value) {
+        Optional<Object> checkMapValue(final Object value) {
             return Cast.to(value);
         }
 
@@ -576,7 +576,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         }
 
         @Override
-        public Optional<ValueType> checkMapValue(final Object value) {
+        Optional<ValueType> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof ValueType,
                 value,
@@ -665,7 +665,7 @@ public enum SpreadsheetCellValueKind implements HasContentType,
     /**
      * Checks the nullability and type of the value is correct, throwing an exception on failures.}
      */
-    public abstract Object checkMapValue(final Object value);
+    abstract Object checkMapValue(final Object value);
 
     final void requireOptionalMapValue(final Predicate<Object> predicate,
                                        final Object value,
