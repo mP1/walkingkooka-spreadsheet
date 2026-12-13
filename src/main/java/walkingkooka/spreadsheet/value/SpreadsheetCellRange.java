@@ -515,7 +515,16 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
 
     @Override
     public String toString() {
-        return this.range + " " + this.spreadsheetCellValueKind + " " + this.cells;
+        final SpreadsheetCellValueKind kind = this.spreadsheetCellValueKind;
+        return this.range +
+            " " +
+            kind +
+            " " +
+            (
+                SpreadsheetCellValueKind.CELL == kind ?
+                    this.cells() :
+                    this.value()
+            );
     }
 
     // CanBeEmpty.......................................................................................................

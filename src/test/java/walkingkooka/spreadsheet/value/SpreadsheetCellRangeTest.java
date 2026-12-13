@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.CanBeEmptyTesting;
 import walkingkooka.HasValueTesting;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
+import walkingkooka.ToStringTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.collect.set.Sets;
@@ -67,7 +68,8 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellRange, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting,
     TreePrintableTesting,
-    HasValueTesting {
+    HasValueTesting,
+    ToStringTesting {
 
     private final static SpreadsheetCellRangeReference RANGE = SpreadsheetSelection.parseCellRange("A1:b2");
 
@@ -3024,6 +3026,35 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 B2,
                 B2_CELL
             )
+        );
+    }
+
+    // toString.........................................................................................................
+
+    @Test
+    public void testToStringWhenCell() {
+        this.toStringAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CELL),
+            "A1:B2 CELL [A1 valueType=text/Text value=\"***value***\" currency=\"AUD\" currencyExchangeRater=\"test-currency-exchange-rater-111\" dateTimeSymbols=\"ampms=\"am\", \"pm\" monthNames=\"January\", \"February\", \"March\", \"April\", \"May\", \"June\", \"July\", \"August\", \"September\", \"October\", \"November\", \"December\" monthNameAbbreviations=\"Jan.\", \"Feb.\", \"Mar.\", \"Apr.\", \"May\", \"Jun.\", \"Jul.\", \"Aug.\", \"Sep.\", \"Oct.\", \"Nov.\", \"Dec.\" weekDayNames=\"Sunday\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\" weekDayNameAbbreviations=\"Sun.\", \"Mon.\", \"Tue.\", \"Wed.\", \"Thu.\", \"Fri.\", \"Sat.\"\" decimalNumberSymbols=\"negativeSign='-' positiveSign='+' zeroDigit='0' currencySymbol=\"$\" decimalSeparator='.' exponentSymbol=\"e\" groupSeparator=',' infinitySymbol=\"∞\" monetaryDecimalSeparator='.' nanSymbol=\"NaN\" percentSymbol='%' permillSymbol='‰'\" formatter=\"formatter-selector-111\" output=\"*output*\" locale=\"en_AU\" parser=\"parser-selector-111\" style={color=black} validator=\"absolute-url\", B2 \"=22\"]"
+        );
+    }
+
+    @Test
+    public void testToStringWhenCurrency() {
+        this.toStringAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY),
+            "A1:B2 CURRENCY {A1=AUD, B2=null}"
+        );
+    }
+
+    @Test
+    public void testToStringWhenLocale() {
+        this.toStringAndCheck(
+            this.createObject()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.LOCALE),
+            "A1:B2 LOCALE {A1=en_AU, B2=null}"
         );
     }
 
