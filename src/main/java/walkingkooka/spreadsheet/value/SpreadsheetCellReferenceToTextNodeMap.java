@@ -74,14 +74,13 @@ public final class SpreadsheetCellReferenceToTextNodeMap extends SpreadsheetCell
 
     static SpreadsheetCellReferenceToTextNodeMap unmarshall(final JsonNode jsonNode,
                                                             final JsonNodeUnmarshallContext context) {
-        return (SpreadsheetCellReferenceToTextNodeMap)
-            EMPTY.setMap(
-                unmarshallMap(
-                    jsonNode,
-                    context::unmarshallOptionalWithType,
-                    context
-                )
-            );
+        return EMPTY.setMap(
+            unmarshallMap(
+                jsonNode,
+                context::unmarshallOptionalWithType,
+                context
+            )
+        );
     }
 
     static {

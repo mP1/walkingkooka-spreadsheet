@@ -73,17 +73,16 @@ public final class SpreadsheetCellReferenceToValidatorSelectorMap extends Spread
 
     static SpreadsheetCellReferenceToValidatorSelectorMap unmarshall(final JsonNode jsonNode,
                                                                      final JsonNodeUnmarshallContext context) {
-        return (SpreadsheetCellReferenceToValidatorSelectorMap)
-            EMPTY.setMap(
-                unmarshallMap(
-                    jsonNode,
-                    (JsonNode value) -> context.unmarshallOptional(
-                        value,
-                        ValidatorSelector.class
-                    ),
-                    context
-                )
-            );
+        return EMPTY.setMap(
+            unmarshallMap(
+                jsonNode,
+                (JsonNode value) -> context.unmarshallOptional(
+                    value,
+                    ValidatorSelector.class
+                ),
+                context
+            )
+        );
     }
 
     static {

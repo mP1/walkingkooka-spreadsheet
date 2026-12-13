@@ -73,17 +73,16 @@ public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMap extend
 
     static SpreadsheetCellReferenceToSpreadsheetParserSelectorMap unmarshall(final JsonNode jsonNode,
                                                                              final JsonNodeUnmarshallContext context) {
-        return (SpreadsheetCellReferenceToSpreadsheetParserSelectorMap)
-            EMPTY.setMap(
-                unmarshallMap(
-                    jsonNode,
-                    (JsonNode value) -> context.unmarshallOptional(
-                        value,
-                        SpreadsheetParserSelector.class
-                    ),
-                    context
-                )
-            );
+        return EMPTY.setMap(
+            unmarshallMap(
+                jsonNode,
+                (JsonNode value) -> context.unmarshallOptional(
+                    value,
+                    SpreadsheetParserSelector.class
+                ),
+                context
+            )
+        );
     }
 
     static {

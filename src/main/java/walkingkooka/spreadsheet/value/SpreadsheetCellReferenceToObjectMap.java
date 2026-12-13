@@ -76,14 +76,13 @@ public final class SpreadsheetCellReferenceToObjectMap extends SpreadsheetCellRe
 
     static SpreadsheetCellReferenceToObjectMap unmarshall(final JsonNode jsonNode,
                                                           final JsonNodeUnmarshallContext context) {
-        return (SpreadsheetCellReferenceToObjectMap)
-            EMPTY.setMap(
-                unmarshallMap(
-                    jsonNode,
-                    context::unmarshallOptionalWithType,
-                    context
-                )
-            );
+        return EMPTY.setMap(
+            unmarshallMap(
+                jsonNode,
+                context::unmarshallOptionalWithType,
+                context
+            )
+        );
     }
 
     static {

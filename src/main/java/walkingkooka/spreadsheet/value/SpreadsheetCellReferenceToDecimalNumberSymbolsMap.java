@@ -73,17 +73,16 @@ public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMap extends Spr
 
     static SpreadsheetCellReferenceToDecimalNumberSymbolsMap unmarshall(final JsonNode jsonNode,
                                                                         final JsonNodeUnmarshallContext context) {
-        return (SpreadsheetCellReferenceToDecimalNumberSymbolsMap)
-            EMPTY.setMap(
-                unmarshallMap(
-                    jsonNode,
-                    (JsonNode value) -> context.unmarshallOptional(
-                        value,
-                        DecimalNumberSymbols.class
-                    ),
-                    context
-                )
-            );
+        return EMPTY.setMap(
+            unmarshallMap(
+                jsonNode,
+                (JsonNode value) -> context.unmarshallOptional(
+                    value,
+                    DecimalNumberSymbols.class
+                ),
+                context
+            )
+        );
     }
 
     static {
