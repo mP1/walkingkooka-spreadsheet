@@ -819,6 +819,21 @@ public enum SpreadsheetCellValueKind implements HasContentType,
         return Optional.ofNullable(spreadsheetCellValueKind);
     }
 
+    // fromCellValueType................................................................................................
+
+    /**
+     * Useful to find the {@link SpreadsheetCellValueKind} that contains the given {@link SpreadsheetCellValueKind#cellValueType}.
+     * This is useful to match the {@link MediaType#suffix()} against {@link SpreadsheetCellValueKind#cellValueType()}
+     * assuming the {@link MediaType} has been tested.
+     */
+    public static Optional<SpreadsheetCellValueKind> fromCellValueType(final String cellValueType) {
+        Objects.requireNonNull(cellValueType, "cellValueType");
+
+        return Arrays.stream(values())
+            .filter((SpreadsheetCellValueKind k) -> k.cellValueType.getSimpleName().equals(cellValueType))
+            .findFirst();
+    }
+
     // fromFileExtension................................................................................................
 
     /**

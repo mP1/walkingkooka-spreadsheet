@@ -379,6 +379,70 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         );
     }
 
+    // fromCellValueType................................................................................................
+
+    @Test
+    public void testFromCellValueTypeWithNullFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> SpreadsheetCellValueKind.fromCellValueType(null)
+        );
+    }
+
+    @Test
+    public void testFromCellValueTypeWithEmpty() {
+        this.fromCellValueTypeAndCheck("");
+    }
+
+    @Test
+    public void testFromCellValueTypeWithUnknown() {
+        this.fromCellValueTypeAndCheck("???");
+    }
+
+    @Test
+    public void testFromCellValueTypeWithWrongCase() {
+        this.fromCellValueTypeAndCheck("CURRENCY");
+    }
+
+    @Test
+    public void testFromCellValueTypeWithCell() {
+        this.fromCellValueTypeAndCheck(
+            SpreadsheetCell.class.getSimpleName(),
+            SpreadsheetCellValueKind.CELL
+        );
+    }
+
+    @Test
+    public void testFromCellValueTypeWithCurrency() {
+        this.fromCellValueTypeAndCheck(
+            Currency.class.getSimpleName(),
+            SpreadsheetCellValueKind.CURRENCY
+        );
+    }
+
+    private void fromCellValueTypeAndCheck(final String cellValueType) {
+        this.fromCellValueTypeAndCheck(
+            cellValueType,
+            Optional.empty()
+        );
+    }
+
+    private void fromCellValueTypeAndCheck(final String cellValueType,
+                                           final SpreadsheetCellValueKind expected) {
+        this.fromCellValueTypeAndCheck(
+            cellValueType,
+            Optional.of(expected)
+        );
+    }
+
+    private void fromCellValueTypeAndCheck(final String cellValueType,
+                                           final Optional<SpreadsheetCellValueKind> expected) {
+        this.checkEquals(
+            expected,
+            SpreadsheetCellValueKind.fromCellValueType(cellValueType)
+        );
+    }
+
     // cellValueType....................................................................................................
 
     @Test
