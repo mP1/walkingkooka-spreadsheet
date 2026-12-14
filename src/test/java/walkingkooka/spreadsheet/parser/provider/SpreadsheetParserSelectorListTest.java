@@ -216,7 +216,7 @@ public final class SpreadsheetParserSelectorListTest implements ImmutableListTes
     }
 
     @Override
-    public SpreadsheetParserSelectorList createHasCsvStringListTsvStringList() {
+    public SpreadsheetParserSelectorList createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
         return this.createList();
     }
 
