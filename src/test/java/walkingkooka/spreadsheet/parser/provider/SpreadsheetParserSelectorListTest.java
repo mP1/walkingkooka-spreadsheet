@@ -19,7 +19,7 @@ package walkingkooka.spreadsheet.parser.provider;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringListTsvStringListTesting2;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
@@ -38,7 +38,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetParserSelectorListTest implements ImmutableListTesting<SpreadsheetParserSelectorList, SpreadsheetParserSelector>,
-    HasCsvStringListTsvStringListTesting2<SpreadsheetParserSelectorList>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<SpreadsheetParserSelectorList>,
     HasOptionalSpreadsheetParserSelectorTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetParserSelectorList, JsonNodeMarshallContext>, SpreadsheetParserSelectorList, JsonNodeMarshallContext>,
 

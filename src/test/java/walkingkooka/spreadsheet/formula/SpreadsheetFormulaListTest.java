@@ -20,7 +20,7 @@ package walkingkooka.spreadsheet.formula;
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.iterator.IteratorTesting;
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringListTsvStringListTesting2;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.TsvStringList;
@@ -42,7 +42,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetFormulaListTest implements ImmutableListTesting<SpreadsheetFormulaList, SpreadsheetFormula>,
     IteratorTesting,
-    HasCsvStringListTsvStringListTesting2<SpreadsheetFormulaList>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<SpreadsheetFormulaList>,
     HasSpreadsheetCellValueKindTesting,
     HasTextTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetFormulaList, JsonNodeMarshallContext>, SpreadsheetFormulaList, JsonNodeMarshallContext>,

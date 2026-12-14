@@ -19,7 +19,7 @@ package walkingkooka.spreadsheet.formula;
 
 import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
-import walkingkooka.collect.list.HasCsvStringListTsvStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringList;
@@ -44,7 +44,7 @@ import java.util.stream.Collectors;
  */
 public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormula>
     implements ImmutableListDefaults<SpreadsheetFormulaList, SpreadsheetFormula>,
-    HasCsvStringListTsvStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     HasSpreadsheetCellValueKind,
     HasText {
 
@@ -167,7 +167,7 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
         // allow nulls
     }
 
-    // HasCsvStringListTsvStringList....................................................................................
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList....................................................................................
 
     /**
      * Note empty string values are encoded as an empty pair of double quotes, and null becomes an empty String. This is
