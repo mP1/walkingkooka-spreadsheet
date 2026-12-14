@@ -322,7 +322,7 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
     }
 
     @Override
-    public SpreadsheetFormulaList createHasCsvStringListTsvStringList() {
+    public SpreadsheetFormulaList createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
         return this.createList();
     }
 

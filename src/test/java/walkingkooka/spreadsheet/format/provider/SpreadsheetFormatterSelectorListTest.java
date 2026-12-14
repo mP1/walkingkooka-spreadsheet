@@ -273,7 +273,7 @@ public final class SpreadsheetFormatterSelectorListTest implements ImmutableList
     }
 
     @Override
-    public SpreadsheetFormatterSelectorList createHasCsvStringListTsvStringList() {
+    public SpreadsheetFormatterSelectorList createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
         return this.createList();
     }
 
