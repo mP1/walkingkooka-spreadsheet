@@ -18,7 +18,7 @@
 package walkingkooka.spreadsheet.parser.provider;
 
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringListTsvStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
@@ -41,7 +41,7 @@ import java.util.stream.Collectors;
  */
 public final class SpreadsheetParserSelectorList extends AbstractList<SpreadsheetParserSelector>
     implements ImmutableListDefaults<SpreadsheetParserSelectorList, SpreadsheetParserSelector>,
-    HasCsvStringListTsvStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     HasSpreadsheetCellValueKind {
 
     public static SpreadsheetParserSelectorList fromStringLikeList(final StringLikeList stringLikeList) {

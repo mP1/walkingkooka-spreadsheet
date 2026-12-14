@@ -19,7 +19,7 @@ package walkingkooka.spreadsheet.format.provider;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringListTsvStringListTesting2;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
@@ -41,7 +41,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetFormatterSelectorListTest implements ImmutableListTesting<SpreadsheetFormatterSelectorList, SpreadsheetFormatterSelector>,
-    HasCsvStringListTsvStringListTesting2<SpreadsheetFormatterSelectorList>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<SpreadsheetFormatterSelectorList>,
     HasOptionalSpreadsheetFormatterSelectorTesting,
     HasSpreadsheetCellTesting,
     HasSpreadsheetCellValueKindTesting,
