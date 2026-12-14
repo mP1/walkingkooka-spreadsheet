@@ -476,6 +476,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "  TEXT to NumberList (walkingkooka.convert.ConverterTextToCollectionListNumberList)\n" +
                 "  TEXT to Padding (walkingkooka.tree.text.convert.TreeTextConverterTextToPadding)\n" +
                 "  TEXT to Path (walkingkooka.convert.ConverterTextToPath)\n" +
+                "  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "  TEXT to Properties (walkingkooka.convert.ConverterTextToProperties)\n" +
                 "  TEXT to SELECTION (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetSelection)\n" +
                 "  TEXT to SpreadsheetComparatorSelector (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetComparatorSelector)\n" +
