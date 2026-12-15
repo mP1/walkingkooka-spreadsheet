@@ -800,6 +800,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "  to Number (walkingkooka.spreadsheet.convert.SpreadsheetConverterToNumber)\n" +
                 "  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "  to Properties (walkingkooka.convert.ConverterToProperties)\n" +
+                "  to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
                 "  to SpreadsheetFormatterSelector (walkingkooka.spreadsheet.convert.SpreadsheetConverterToSpreadsheetFormatterSelector)\n" +
                 "  to SpreadsheetParserSelector (walkingkooka.spreadsheet.convert.SpreadsheetConverterToSpreadsheetParserSelector)\n" +
                 "  to Styleable (walkingkooka.tree.text.convert.TreeTextConverterToStyleable)\n" +
