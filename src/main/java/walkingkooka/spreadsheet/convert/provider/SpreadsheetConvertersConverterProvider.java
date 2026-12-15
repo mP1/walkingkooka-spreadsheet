@@ -670,6 +670,11 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
                 converter = SpreadsheetConverters.textToPath();
                 break;
+            case TEXT_TO_PIPE_STRING_LIST_STRING:
+                this.noParameterCheck(copy);
+
+                converter = SpreadsheetConverters.textToPipeStringList();
+                break;
             case TEXT_TO_PROPERTIES_STRING:
                 this.noParameterCheck(copy);
 
@@ -1482,6 +1487,10 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
     private final static String TEXT_TO_PATH_STRING = "text-to-path";
 
     final static ConverterName TEXT_TO_PATH = ConverterName.with(TEXT_TO_PATH_STRING);
+
+    private final static String TEXT_TO_PIPE_STRING_LIST_STRING = "text-to-pipe-string-list";
+
+    final static ConverterName TEXT_TO_PIPE_STRING_LIST = ConverterName.with(TEXT_TO_PIPE_STRING_LIST_STRING);
 
     private final static String TEXT_TO_PROPERTIES_STRING = "text-to-properties";
 

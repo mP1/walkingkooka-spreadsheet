@@ -1278,6 +1278,13 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     public static Converter<SpreadsheetConverterContext> textToPath() {
         return Converters.textToPath();
     }
+
+    /**
+     * {@link Converters#textToPipeStringList()}
+     */
+    public static Converter<SpreadsheetConverterContext> textToPipeStringList() {
+        return Converters.textToPipeStringList();
+    }
     
     /**
      * {@link Converters#textToProperties}
