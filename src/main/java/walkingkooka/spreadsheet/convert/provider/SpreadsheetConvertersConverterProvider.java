@@ -915,6 +915,11 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
                 converter = SpreadsheetConverters.toSpreadsheetParserSelector();
                 break;
+            case TO_PIPE_STRING_LIST_STRING:
+                this.noParameterCheck(copy);
+
+                converter = SpreadsheetConverters.toPipeStringList();
+                break;
             case TO_PROPERTIES_STRING:
                 this.noParameterCheck(copy);
 
@@ -1683,6 +1688,10 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
     private final static String TO_PARSER_SELECTOR_STRING = "to-parser-selector";
 
     final static ConverterName TO_PARSER_SELECTOR = ConverterName.with(TO_PARSER_SELECTOR_STRING);
+
+    private final static String TO_PIPE_STRING_LIST_STRING = "to-pipe-string-list";
+
+    final static ConverterName TO_PIPE_STRING_LIST = ConverterName.with(TO_PIPE_STRING_LIST_STRING);
 
     private final static String TO_PROPERTIES_STRING = "to-properties";
 

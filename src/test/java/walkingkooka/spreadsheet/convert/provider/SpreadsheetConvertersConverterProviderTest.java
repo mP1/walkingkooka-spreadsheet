@@ -1280,6 +1280,14 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
     }
 
     @Test
+    public void testConverterSelectorWithToPipeStringList() {
+        this.converterAndCheck(
+            "to-pipe-string-list",
+            SpreadsheetConverters.toPipeStringList()
+        );
+    }
+    
+    @Test
     public void testConverterSelectorWithToSpreadsheetSelection() {
         this.converterAndCheck(
             "to-spreadsheet-selection",

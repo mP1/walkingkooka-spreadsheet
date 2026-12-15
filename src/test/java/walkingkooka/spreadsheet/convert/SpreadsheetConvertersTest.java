@@ -792,6 +792,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "  to HostAddress (walkingkooka.net.convert.NetConverterToHostAddress)\n" +
                 "  to MultiLineText (walkingkooka.convert.ConverterToMultiLineText)\n" +
                 "  to Number (walkingkooka.spreadsheet.convert.SpreadsheetConverterToNumber)\n" +
+                "  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "  to Properties (walkingkooka.convert.ConverterToProperties)\n" +
                 "  to SpreadsheetFormatterSelector (walkingkooka.spreadsheet.convert.SpreadsheetConverterToSpreadsheetFormatterSelector)\n" +
                 "  to SpreadsheetParserSelector (walkingkooka.spreadsheet.convert.SpreadsheetConverterToSpreadsheetParserSelector)\n" +
