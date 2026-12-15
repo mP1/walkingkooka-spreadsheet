@@ -968,6 +968,14 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
     }
 
     @Test
+    public void testConverterSelectorWithTextToSemiColonStringList() {
+        this.converterAndCheck(
+            "text-to-semi-colon-string-list",
+            SpreadsheetConverters.textToSemiColonStringList()
+        );
+    }
+
+    @Test
     public void testConverterSelectorWithTextToSpreadsheetComparatorSelector() {
         this.converterAndCheck(
             "text-to-spreadsheet-comparator-selector",

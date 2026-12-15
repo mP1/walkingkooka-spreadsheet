@@ -685,6 +685,11 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
                 converter = SpreadsheetConverters.textToProperties();
                 break;
+            case TEXT_TO_SEMI_COLON_STRING_LIST_STRING:
+                this.noParameterCheck(copy);
+
+                converter = SpreadsheetConverters.textToSemiColonStringList();
+                break;
             case TEXT_TO_SPREADSHEET_COMPARATOR_SELECTOR_STRING:
                 this.noParameterCheck(copy);
 
@@ -1510,6 +1515,10 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
     final static ConverterName TEXT_TO_PROPERTIES = ConverterName.with(TEXT_TO_PROPERTIES_STRING);
 
+    private final static String TEXT_TO_SEMI_COLON_STRING_LIST_STRING = "text-to-semi-colon-string-list";
+
+    final static ConverterName TEXT_TO_SEMI_COLON_STRING_LIST = ConverterName.with(TEXT_TO_SEMI_COLON_STRING_LIST_STRING);
+    
     private final static String TEXT_TO_SPREADSHEET_COMPARATOR_SELECTOR_STRING = "text-to-spreadsheet-comparator-selector";
 
     final static ConverterName TEXT_TO_SPREADSHEET_COMPARATOR_SELECTOR = ConverterName.with(TEXT_TO_SPREADSHEET_COMPARATOR_SELECTOR_STRING);
