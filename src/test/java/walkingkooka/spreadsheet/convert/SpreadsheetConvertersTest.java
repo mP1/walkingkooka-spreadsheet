@@ -360,6 +360,11 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "  SELECTION to SELECTION (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetSelectionToSpreadsheetSelection)\n" +
                 "  SELECTION to TEXT (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetSelectionToText)\n" +
                 "  ConverterCustomToString\n" +
+                "    \"SEMICOLON\"\n" +
+                "      ConverterCollection\n" +
+                "        to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
+                "        TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
+                "  ConverterCustomToString\n" +
                 "    \"SPREADSHEET METADATA\"\n" +
                 "      ConverterCollection\n" +
                 "        Properties to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterPropertiesToSpreadsheetMetadata)\n" +

@@ -657,6 +657,7 @@ public final class SpreadsheetEnvironmentContextSpreadsheetMetadataTest implemen
                 "      properties-to-decimal-number-symbols\n" +
                 "      properties-to-spreadsheet-metadata\n" +
                 "      properties-to-text-style\n" +
+                "      semi-colon\n" +
                 "      simple\n" +
                 "      spreadsheet-cell-set\n" +
                 "      spreadsheet-id-to-spreadsheet-metadata\n" +
@@ -1164,6 +1165,7 @@ public final class SpreadsheetEnvironmentContextSpreadsheetMetadataTest implemen
                 "          properties-to-decimal-number-symbols\n" +
                 "          properties-to-spreadsheet-metadata\n" +
                 "          properties-to-text-style\n" +
+                "          semi-colon\n" +
                 "          simple\n" +
                 "          spreadsheet-cell-set\n" +
                 "          spreadsheet-id-to-spreadsheet-metadata\n" +
