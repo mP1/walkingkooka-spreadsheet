@@ -1561,6 +1561,7 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/number-to-text number-to-text\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/object-to-text object-to-text\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/optional-to optional-to\n" +
+                "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/pipe pipe\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/plugins plugins\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/properties properties\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/properties-to-date-time-symbols properties-to-date-time-symbols\n" +
@@ -1636,7 +1637,9 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/text-to-object text-to-object\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/text-to-padding text-to-padding\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/text-to-path text-to-path\n" +
+                "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/text-to-pipe-string-list text-to-pipe-string-list\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/text-to-properties text-to-properties\n" +
+                "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/text-to-semi-colon-string-list text-to-semi-colon-string-list\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/text-to-spreadsheet-comparator-selector text-to-spreadsheet-comparator-selector\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/text-to-spreadsheet-formatter-selector text-to-spreadsheet-formatter-selector\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/text-to-spreadsheet-id text-to-spreadsheet-id\n" +
@@ -1684,7 +1687,9 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-multi-line-text to-multi-line-text\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-number to-number\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-parser-selector to-parser-selector\n" +
+                "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-pipe-string-list to-pipe-string-list\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-properties to-properties\n" +
+                "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-semi-colon-string-list to-semi-colon-string-list\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-spreadsheet-selection to-spreadsheet-selection\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-style to-style\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-styleable to-styleable\n" +
