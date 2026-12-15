@@ -1311,6 +1311,13 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     }
 
     /**
+     * {@link Converters#textToSemiColonStringList()}
+     */
+    public static Converter<SpreadsheetConverterContext> textToSemiColonStringList() {
+        return Converters.textToSemiColonStringList();
+    }
+
+    /**
      * {@see SpreadsheetConverterTextToSpreadsheetComparatorSelector}
      */
     public static Converter<SpreadsheetConverterContext> textToSpreadsheetComparatorSelector() {
