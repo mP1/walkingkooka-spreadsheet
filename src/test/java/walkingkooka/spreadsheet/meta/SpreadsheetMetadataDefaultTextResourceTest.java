@@ -260,6 +260,11 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "                  to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
                 "                  TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
                 "            ConverterCustomToString\n" +
+                "              \"PIPE\"\n" +
+                "                ConverterCollection\n" +
+                "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
+                "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
+                "            ConverterCustomToString\n" +
                 "              \"TSV\"\n" +
                 "                ConverterCollection\n" +
                 "                  to TsvStringList (walkingkooka.convert.ConverterToTsvStringList)\n" +
@@ -492,6 +497,11 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "                  to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
                 "                  TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
                 "            ConverterCustomToString\n" +
+                "              \"PIPE\"\n" +
+                "                ConverterCollection\n" +
+                "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
+                "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
+                "            ConverterCustomToString\n" +
                 "              \"TSV\"\n" +
                 "                ConverterCollection\n" +
                 "                  to TsvStringList (walkingkooka.convert.ConverterToTsvStringList)\n" +
@@ -673,6 +683,11 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "                ConverterCollection\n" +
                 "                  to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
                 "                  TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
+                "            ConverterCustomToString\n" +
+                "              \"PIPE\"\n" +
+                "                ConverterCollection\n" +
+                "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
+                "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "            ConverterCustomToString\n" +
                 "              \"TSV\"\n" +
                 "                ConverterCollection\n" +
@@ -897,6 +912,11 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "                  to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
                 "                  TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
                 "            ConverterCustomToString\n" +
+                "              \"PIPE\"\n" +
+                "                ConverterCollection\n" +
+                "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
+                "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
+                "            ConverterCustomToString\n" +
                 "              \"TSV\"\n" +
                 "                ConverterCollection\n" +
                 "                  to TsvStringList (walkingkooka.convert.ConverterToTsvStringList)\n" +
@@ -1008,6 +1028,11 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "                ConverterCollection\n" +
                 "                  to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
                 "                  TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
+                "            ConverterCustomToString\n" +
+                "              \"PIPE\"\n" +
+                "                ConverterCollection\n" +
+                "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
+                "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "            ConverterCustomToString\n" +
                 "              \"TSV\"\n" +
                 "                ConverterCollection\n" +
@@ -1146,6 +1171,11 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "                ConverterCollection\n" +
                 "                  to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
                 "                  TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
+                "            ConverterCustomToString\n" +
+                "              \"PIPE\"\n" +
+                "                ConverterCollection\n" +
+                "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
+                "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "            ConverterCustomToString\n" +
                 "              \"TSV\"\n" +
                 "                ConverterCollection\n" +

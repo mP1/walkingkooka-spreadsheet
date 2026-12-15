@@ -983,6 +983,7 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
             TEXT = namedCollection(
                 "TEXT",
                 csv(),
+                pipe(),
                 tsv(),
                 binaryToText(),
                 toMultiLineText(),

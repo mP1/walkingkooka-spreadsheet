@@ -25,6 +25,7 @@ import walkingkooka.HasCharsetTesting;
 import walkingkooka.collect.list.BooleanList;
 import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.PipeStringList;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.color.Color;
@@ -439,6 +440,11 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "              to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
                 "              TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
                 "        ConverterCustomToString\n" +
+                "          \"PIPE\"\n" +
+                "            ConverterCollection\n" +
+                "              to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
+                "              TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
+                "        ConverterCustomToString\n" +
                 "          \"TSV\"\n" +
                 "            ConverterCollection\n" +
                 "              to TsvStringList (walkingkooka.convert.ConverterToTsvStringList)\n" +
@@ -740,6 +746,11 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "                  ConverterCollection\n" +
                 "                    to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
                 "                    TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
+                "              ConverterCustomToString\n" +
+                "                \"PIPE\"\n" +
+                "                  ConverterCollection\n" +
+                "                    to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
+                "                    TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "              ConverterCustomToString\n" +
                 "                \"TSV\"\n" +
                 "                  ConverterCollection\n" +
@@ -4131,6 +4142,11 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "                  to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
                 "                  TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
                 "            ConverterCustomToString\n" +
+                "              \"PIPE\"\n" +
+                "                ConverterCollection\n" +
+                "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
+                "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
+                "            ConverterCustomToString\n" +
                 "              \"TSV\"\n" +
                 "                ConverterCollection\n" +
                 "                  to TsvStringList (walkingkooka.convert.ConverterToTsvStringList)\n" +
@@ -4239,6 +4255,21 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
             "Apple,Banana,\"333 444\"",
             CsvStringList.class,
             CsvStringList.EMPTY.setElements(
+                Lists.of(
+                    "Apple",
+                    "Banana",
+                    "333 444"
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testTextConvertStringToPipeStringList() {
+        this.textConvertAndCheck(
+            "Apple|Banana|\"333 444\"",
+            PipeStringList.class,
+            PipeStringList.EMPTY.setElements(
                 Lists.of(
                     "Apple",
                     "Banana",
@@ -4828,6 +4859,11 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "          ConverterCollection\n" +
                 "            to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
                 "            TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
+                "      ConverterCustomToString\n" +
+                "        \"PIPE\"\n" +
+                "          ConverterCollection\n" +
+                "            to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
+                "            TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "      ConverterCustomToString\n" +
                 "        \"TSV\"\n" +
                 "          ConverterCollection\n" +
