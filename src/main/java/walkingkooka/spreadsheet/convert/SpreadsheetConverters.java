@@ -1642,6 +1642,13 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     }
 
     /**
+     * {@link Converters#toPipeStringList()}
+     */
+    public static Converter<SpreadsheetConverterContext> toPipeStringList() {
+        return Converters.toPipeStringList();
+    }
+    
+    /**
      * {@see Converters#toProperties}
      */
     public static Converter<SpreadsheetConverterContext> toProperties() {
