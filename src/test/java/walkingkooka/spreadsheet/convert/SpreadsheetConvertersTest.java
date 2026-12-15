@@ -331,6 +331,11 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "  Number to TEXT (walkingkooka.spreadsheet.convert.SpreadsheetConverterNumberToText)\n" +
                 "  Optional to (walkingkooka.convert.ConverterOptionalTo)\n" +
                 "  ConverterCustomToString\n" +
+                "    \"PIPE\"\n" +
+                "      ConverterCollection\n" +
+                "        to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
+                "        TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
+                "  ConverterCustomToString\n" +
                 "    \"PLUGINS\"\n" +
                 "      ConverterCollection\n" +
                 "        to SpreadsheetFormatterSelector (walkingkooka.spreadsheet.convert.SpreadsheetConverterToSpreadsheetFormatterSelector)\n" +

@@ -408,6 +408,14 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
     }
 
     @Test
+    public void testConverterSelectorWithPipe() {
+        this.converterAndCheck(
+            "pipe",
+            SpreadsheetConverters.pipe()
+        );
+    }
+
+    @Test
     public void testConverterSelectorWithPlugins() {
         this.converterAndCheck(
             "plugins",
