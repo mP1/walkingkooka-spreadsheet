@@ -2148,7 +2148,7 @@ final class MissingConverterVerifier {
                         StorageValue.class,
                         SpreadsheetConvertersConverterProvider.STORAGE_BINARY_TO_STORAGE_VALUE_TSV,
                         storageValueTsv.setContentType(
-                            Optional.of(MediaType.TEXT_TAB_SEPARATED_VALUES)
+                            Optional.of(MediaType.TEXT_TSV)
                         )
                     );
 
@@ -2157,7 +2157,7 @@ final class MissingConverterVerifier {
                         StorageBinary.class,
                         SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_STORAGE_BINARY_TSV,
                         storageBinaryTsv.setContentType(
-                            Optional.of(MediaType.TEXT_TAB_SEPARATED_VALUES)
+                            Optional.of(MediaType.TEXT_TSV)
                         )
                     );
                 }
