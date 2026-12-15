@@ -19,6 +19,7 @@ package walkingkooka.spreadsheet.convert;
 
 import walkingkooka.Binary;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.PipeStringList;
 import walkingkooka.color.ColorContexts;
 import walkingkooka.color.convert.ColorConverters;
 import walkingkooka.convert.Converter;
@@ -584,6 +585,22 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
 
     private static Converter<SpreadsheetConverterContext> PLUGINS;
 
+    /**
+     * A converter that involves {@link PipeStringList}.
+     */
+    public static Converter<SpreadsheetConverterContext> pipe() {
+        if (null == PIPE) {
+            PIPE = namedCollection(
+                "PIPE",
+                toPipeStringList(),
+                textToPipeStringList()
+            );
+        }
+        return PIPE;
+    }
+
+    private static Converter<SpreadsheetConverterContext> PIPE;
+    
     /**
      * A converter for properties
      */
