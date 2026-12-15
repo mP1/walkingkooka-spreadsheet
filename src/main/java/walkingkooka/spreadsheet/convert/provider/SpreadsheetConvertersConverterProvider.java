@@ -935,6 +935,11 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
                 converter = SpreadsheetConverters.toProperties();
                 break;
+            case TO_SEMI_COLON_STRING_LIST_STRING:
+                this.noParameterCheck(copy);
+
+                converter = SpreadsheetConverters.toSemiColonStringList();
+                break;
             case TO_SPREADSHEET_SELECTION_STRING:
                 this.noParameterCheck(copy);
 
@@ -1714,6 +1719,10 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
     private final static String TO_PROPERTIES_STRING = "to-properties";
 
     final static ConverterName TO_PROPERTIES = ConverterName.with(TO_PROPERTIES_STRING);
+
+    private final static String TO_SEMI_COLON_STRING_LIST_STRING = "to-semi-colon-string-list";
+
+    final static ConverterName TO_SEMI_COLON_STRING_LIST = ConverterName.with(TO_SEMI_COLON_STRING_LIST_STRING);
 
     private final static String TO_SPREADSHEET_SELECTION_STRING = "to-spreadsheet-selection";
 

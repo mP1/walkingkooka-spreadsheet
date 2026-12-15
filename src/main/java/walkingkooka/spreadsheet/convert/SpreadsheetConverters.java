@@ -1680,6 +1680,13 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     }
 
     /**
+     * {@link Converters#toSemiColonStringList()}
+     */
+    public static Converter<SpreadsheetConverterContext> toSemiColonStringList() {
+        return Converters.toSemiColonStringList();
+    }
+    
+    /**
      * {@see SpreadsheetConverterToSpreadsheetSelection}
      */
     public static Converter<SpreadsheetConverterContext> toSpreadsheetSelection() {
