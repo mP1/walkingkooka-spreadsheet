@@ -651,6 +651,7 @@ public final class SpreadsheetEnvironmentContextSpreadsheetMetadataTest implemen
                 "      number-to-text\n" +
                 "      object-to-text\n" +
                 "      optional-to\n" +
+                "      pipe\n" +
                 "      plugins\n" +
                 "      properties\n" +
                 "      properties-to-date-time-symbols\n" +
@@ -726,7 +727,9 @@ public final class SpreadsheetEnvironmentContextSpreadsheetMetadataTest implemen
                 "      text-to-object\n" +
                 "      text-to-padding\n" +
                 "      text-to-path\n" +
+                "      text-to-pipe-string-list\n" +
                 "      text-to-properties\n" +
+                "      text-to-semi-colon-string-list\n" +
                 "      text-to-spreadsheet-comparator-selector\n" +
                 "      text-to-spreadsheet-formatter-selector\n" +
                 "      text-to-spreadsheet-id\n" +
@@ -774,7 +777,9 @@ public final class SpreadsheetEnvironmentContextSpreadsheetMetadataTest implemen
                 "      to-multi-line-text\n" +
                 "      to-number\n" +
                 "      to-parser-selector\n" +
+                "      to-pipe-string-list\n" +
                 "      to-properties\n" +
+                "      to-semi-colon-string-list\n" +
                 "      to-spreadsheet-selection\n" +
                 "      to-style\n" +
                 "      to-styleable\n" +
@@ -1159,6 +1164,7 @@ public final class SpreadsheetEnvironmentContextSpreadsheetMetadataTest implemen
                 "          number-to-text\n" +
                 "          object-to-text\n" +
                 "          optional-to\n" +
+                "          pipe\n" +
                 "          plugins\n" +
                 "          properties\n" +
                 "          properties-to-date-time-symbols\n" +
@@ -1234,7 +1240,9 @@ public final class SpreadsheetEnvironmentContextSpreadsheetMetadataTest implemen
                 "          text-to-object\n" +
                 "          text-to-padding\n" +
                 "          text-to-path\n" +
+                "          text-to-pipe-string-list\n" +
                 "          text-to-properties\n" +
+                "          text-to-semi-colon-string-list\n" +
                 "          text-to-spreadsheet-comparator-selector\n" +
                 "          text-to-spreadsheet-formatter-selector\n" +
                 "          text-to-spreadsheet-id\n" +
@@ -1282,7 +1290,9 @@ public final class SpreadsheetEnvironmentContextSpreadsheetMetadataTest implemen
                 "          to-multi-line-text\n" +
                 "          to-number\n" +
                 "          to-parser-selector\n" +
+                "          to-pipe-string-list\n" +
                 "          to-properties\n" +
+                "          to-semi-colon-string-list\n" +
                 "          to-spreadsheet-selection\n" +
                 "          to-style\n" +
                 "          to-styleable\n" +
