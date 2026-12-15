@@ -22,6 +22,7 @@ import walkingkooka.Either;
 import walkingkooka.collect.list.BooleanList;
 import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.PipeStringList;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.collect.map.Maps;
@@ -249,6 +250,13 @@ final class MissingConverterVerifier {
         Lists.of(
             TIME,
             null
+        )
+    );
+
+    private final static PipeStringList PIPE_STRING_LIST = PipeStringList.EMPTY.setElements(
+        Lists.of(
+            "Pipe 1",
+            "Pipe 2"
         )
     );
 
@@ -2421,6 +2429,14 @@ final class MissingConverterVerifier {
                 NumberList.class,
                 SpreadsheetConvertersConverterProvider.TEXT_TO_NUMBER_LIST,
                 IS_NUMBER_LIST
+            );
+
+            // text-to-pipe-string-list.................................................................................
+            verifier.addIfConversionFail(
+                PIPE_STRING_LIST.text(),
+                PipeStringList.class,
+                SpreadsheetConvertersConverterProvider.TEXT_TO_PIPE_STRING_LIST,
+                PIPE_STRING_LIST
             );
 
             // text-to-string-list..................................................................................
