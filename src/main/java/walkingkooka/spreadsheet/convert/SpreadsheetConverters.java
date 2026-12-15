@@ -646,6 +646,22 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     }
 
     /**
+     * A converter that involves {@link walkingkooka.collect.list.SemiColonStringList}.
+     */
+    public static Converter<SpreadsheetConverterContext> semiColon() {
+        if (null == SEMICOLON) {
+            SEMICOLON = namedCollection(
+                "SEMICOLON",
+                toSemiColonStringList(),
+                textToSemiColonStringList()
+            );
+        }
+        return SEMICOLON;
+    }
+
+    private static Converter<SpreadsheetConverterContext> SEMICOLON;
+    
+    /**
      * {@link Converters#simple()}
      */
     public static Converter<SpreadsheetConverterContext> simple() {
