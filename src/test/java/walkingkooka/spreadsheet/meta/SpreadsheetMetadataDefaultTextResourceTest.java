@@ -8795,6 +8795,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "    storage-value-to-storage-binary-environment\n" +
                 "    storage-value-to-storage-binary-expression\n" +
                 "    storage-value-to-storage-binary-json\n" +
+                "    storage-value-to-storage-binary-pipe-string-list\n" +
                 "    storage-value-to-storage-binary-properties\n" +
                 "    storage-value-to-storage-binary-tsv\n" +
                 "    storage-value-to-storage-binary-txt\n" +
@@ -9270,6 +9271,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "    storage-value-to-storage-binary-environment\n" +
                 "    storage-value-to-storage-binary-expression\n" +
                 "    storage-value-to-storage-binary-json\n" +
+                "    storage-value-to-storage-binary-pipe-string-list\n" +
                 "    storage-value-to-storage-binary-properties\n" +
                 "    storage-value-to-storage-binary-tsv\n" +
                 "    storage-value-to-storage-binary-txt\n" +

@@ -465,6 +465,11 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
                 converter = SpreadsheetConverters.storageValueToStorageBinaryJson();
                 break;
+            case STORAGE_VALUE_TO_STORAGE_BINARY_PIPE_STRING_LIST_STRING:
+                this.noParameterCheck(copy);
+
+                converter = SpreadsheetConverters.storageValueToStorageBinaryPipeStringList();
+                break;
             case STORAGE_VALUE_TO_STORAGE_BINARY_PROPERTIES_STRING:
                 this.noParameterCheck(copy);
 
@@ -1359,6 +1364,10 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
     final static ConverterName STORAGE_VALUE_TO_STORAGE_BINARY_JSON = ConverterName.with(STORAGE_VALUE_TO_STORAGE_BINARY_JSON_STRING);
 
+    private final static String STORAGE_VALUE_TO_STORAGE_BINARY_PIPE_STRING_LIST_STRING = "storage-value-to-storage-binary-pipe-string-list";
+
+    final static ConverterName STORAGE_VALUE_TO_STORAGE_BINARY_PIPE_STRING_LIST = ConverterName.with(STORAGE_VALUE_TO_STORAGE_BINARY_PIPE_STRING_LIST_STRING);
+
     private final static String STORAGE_VALUE_TO_STORAGE_BINARY_PROPERTIES_STRING = "storage-value-to-storage-binary-properties";
 
     final static ConverterName STORAGE_VALUE_TO_STORAGE_BINARY_PROPERTIES = ConverterName.with(STORAGE_VALUE_TO_STORAGE_BINARY_PROPERTIES_STRING);
@@ -1906,6 +1915,7 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
             converterInfo(STORAGE_VALUE_TO_STORAGE_BINARY_ENVIRONMENT),
             converterInfo(STORAGE_VALUE_TO_STORAGE_BINARY_EXPRESSION),
             converterInfo(STORAGE_VALUE_TO_STORAGE_BINARY_JSON),
+            converterInfo(STORAGE_VALUE_TO_STORAGE_BINARY_PIPE_STRING_LIST),
             converterInfo(STORAGE_VALUE_TO_STORAGE_BINARY_PROPERTIES),
             converterInfo(STORAGE_VALUE_TO_STORAGE_BINARY_TSV),
             converterInfo(STORAGE_VALUE_TO_STORAGE_BINARY_TXT),
