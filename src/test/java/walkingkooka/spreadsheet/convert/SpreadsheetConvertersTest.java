@@ -3473,6 +3473,88 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "      TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n"
         );
     }
+
+    // semiColonStringList..............................................................................................
+
+    @Test
+    public void testSemiColonStringListConvertStringToColorFails() {
+        this.convertFails(
+            SpreadsheetConverters.semiColonStringList(),
+            Color.BLACK.value(),
+            Color.class,
+            SEMI_COLON_STRING_LIST_CONVERTER_CONTEXT
+        );
+    }
+
+    final SemiColonStringList SEMICOLON_STRING_LIST = SemiColonStringList.parse("a;b;c");
+
+    @Test
+    public void testSemiColonStringListConvertStringToSemiColonStringList() {
+        this.semiColonStringListConvertAndCheck(
+            SEMICOLON_STRING_LIST.text(),
+            SEMICOLON_STRING_LIST
+        );
+    }
+
+    @Test
+    public void testSemiColonStringListConvertSemiColonStringListToSemiColonStringList() {
+        this.semiColonStringListConvertAndCheck(
+            SEMICOLON_STRING_LIST.text(),
+            SEMICOLON_STRING_LIST
+        );
+    }
+
+    private void semiColonStringListConvertAndCheck(final Object value,
+                                                    final SemiColonStringList expected) {
+        this.convertAndCheck(
+            SpreadsheetConverters.semiColonStringList(),
+            value,
+            SemiColonStringList.class,
+            SEMI_COLON_STRING_LIST_CONVERTER_CONTEXT,
+            expected
+        );
+    }
+
+    private final static SpreadsheetConverterContext SEMI_COLON_STRING_LIST_CONVERTER_CONTEXT = new FakeSpreadsheetConverterContext() {
+        @Override
+        public boolean canConvert(final Object value,
+                                  final Class<?> type) {
+            return this.converter.canConvert(
+                value,
+                type,
+                this
+            );
+        }
+
+        @Override
+        public <T> Either<T, String> convert(final Object value,
+                                             final Class<T> target) {
+            return this.converter.convert(
+                value,
+                target,
+                this
+            );
+        }
+
+        private final Converter<SpreadsheetConverterContext> converter = SpreadsheetConverters.collection(
+            Lists.of(
+                SpreadsheetConverters.simple(),
+                SpreadsheetConverters.text()
+            )
+        );
+    };
+
+    @Test
+    public void testSemiColonStringListStringListPrintTree() {
+        this.treePrintAndCheck(
+            SpreadsheetConverters.semiColonStringList(),
+            "ConverterCustomToString\n" +
+                "  \"SEMI-COLON STRING LIST\"\n" +
+                "    ConverterCollection\n" +
+                "      to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
+                "      TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n"
+        );
+    }
     
     // style............................................................................................................
 
