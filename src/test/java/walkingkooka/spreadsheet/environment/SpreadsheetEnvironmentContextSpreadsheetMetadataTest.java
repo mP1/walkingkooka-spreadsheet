@@ -673,6 +673,7 @@ public final class SpreadsheetEnvironmentContextSpreadsheetMetadataTest implemen
                 "      storage-binary-to-storage-value-environment\n" +
                 "      storage-binary-to-storage-value-expression\n" +
                 "      storage-binary-to-storage-value-json\n" +
+                "      storage-binary-to-storage-value-pipe-string-list\n" +
                 "      storage-binary-to-storage-value-properties\n" +
                 "      storage-binary-to-storage-value-tsv\n" +
                 "      storage-binary-to-storage-value-txt\n" +
@@ -1186,6 +1187,7 @@ public final class SpreadsheetEnvironmentContextSpreadsheetMetadataTest implemen
                 "          storage-binary-to-storage-value-environment\n" +
                 "          storage-binary-to-storage-value-expression\n" +
                 "          storage-binary-to-storage-value-json\n" +
+                "          storage-binary-to-storage-value-pipe-string-list\n" +
                 "          storage-binary-to-storage-value-properties\n" +
                 "          storage-binary-to-storage-value-tsv\n" +
                 "          storage-binary-to-storage-value-txt\n" +
