@@ -576,6 +576,14 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
     }
 
     @Test
+    public void testConverterSelectorWithStorageBinaryToStorageValuePipeStringList() {
+        this.converterAndCheck(
+            "storage-binary-to-storage-value-pipe-string-list",
+            SpreadsheetConverters.storageBinaryToStorageValuePipeStringList()
+        );
+    }
+    
+    @Test
     public void testConverterSelectorWithStorageBinaryToStorageValueProperties() {
         this.converterAndCheck(
             "storage-binary-to-storage-value-properties",
@@ -1583,6 +1591,7 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-binary-to-storage-value-environment storage-binary-to-storage-value-environment\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-binary-to-storage-value-expression storage-binary-to-storage-value-expression\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-binary-to-storage-value-json storage-binary-to-storage-value-json\n" +
+                "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-binary-to-storage-value-pipe-string-list storage-binary-to-storage-value-pipe-string-list\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-binary-to-storage-value-properties storage-binary-to-storage-value-properties\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-binary-to-storage-value-tsv storage-binary-to-storage-value-tsv\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-binary-to-storage-value-txt storage-binary-to-storage-value-txt\n" +
