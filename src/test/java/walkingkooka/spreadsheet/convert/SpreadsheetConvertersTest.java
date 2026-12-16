@@ -3392,6 +3392,88 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
         );
     }
 
+    // pipeStringList...................................................................................................
+
+    @Test
+    public void testPipeStringListConvertStringToColorFails() {
+        this.convertFails(
+            SpreadsheetConverters.pipeStringList(),
+            Color.BLACK.value(),
+            Color.class,
+            PIPE_STRING_LIST_CONVERTER_CONTEXT
+        );
+    }
+
+    final PipeStringList PIPE_STRING_LIST = PipeStringList.parse("a|b|c");
+
+    @Test
+    public void testPipeStringListConvertStringToPipeStringList() {
+        this.pipeStringListConvertAndCheck(
+            PIPE_STRING_LIST.text(),
+            PIPE_STRING_LIST
+        );
+    }
+
+    @Test
+    public void testPipeStringListConvertPipeStringListToPipeStringList() {
+        this.pipeStringListConvertAndCheck(
+            PIPE_STRING_LIST.text(),
+            PIPE_STRING_LIST
+        );
+    }
+
+    private void pipeStringListConvertAndCheck(final Object value,
+                                               final PipeStringList expected) {
+        this.convertAndCheck(
+            SpreadsheetConverters.pipeStringList(),
+            value,
+            PipeStringList.class,
+            PIPE_STRING_LIST_CONVERTER_CONTEXT,
+            expected
+        );
+    }
+
+    private final static SpreadsheetConverterContext PIPE_STRING_LIST_CONVERTER_CONTEXT = new FakeSpreadsheetConverterContext() {
+        @Override
+        public boolean canConvert(final Object value,
+                                  final Class<?> type) {
+            return this.converter.canConvert(
+                value,
+                type,
+                this
+            );
+        }
+
+        @Override
+        public <T> Either<T, String> convert(final Object value,
+                                             final Class<T> target) {
+            return this.converter.convert(
+                value,
+                target,
+                this
+            );
+        }
+
+        private final Converter<SpreadsheetConverterContext> converter = SpreadsheetConverters.collection(
+            Lists.of(
+                SpreadsheetConverters.simple(),
+                SpreadsheetConverters.text()
+            )
+        );
+    };
+
+    @Test
+    public void testPipeStringListStringListPrintTree() {
+        this.treePrintAndCheck(
+            SpreadsheetConverters.pipeStringList(),
+            "ConverterCustomToString\n" +
+                "  \"PIPE STRING LIST\"\n" +
+                "    ConverterCollection\n" +
+                "      to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
+                "      TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n"
+        );
+    }
+    
     // style............................................................................................................
 
     private final TextStyle STYLE = TextStyle.parse("background-color: red");
