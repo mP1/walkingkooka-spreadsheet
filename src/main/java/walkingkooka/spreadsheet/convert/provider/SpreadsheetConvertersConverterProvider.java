@@ -335,10 +335,10 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
                 converter = SpreadsheetConverters.propertiesToTextStyle();
                 break;
-            case SEMI_COLON_STRING:
+            case SEMI_COLON_STRING_LIST_STRING:
                 this.noParameterCheck(copy);
 
-                converter = SpreadsheetConverters.semiColon();
+                converter = SpreadsheetConverters.semiColonStringList();
                 break;
             case SIMPLE_STRING:
                 this.noParameterCheck(copy);
@@ -1265,9 +1265,9 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
     final static ConverterName PROPERTIES_TO_TEXT_STYLE = ConverterName.with(PROPERTIES_TO_TEXT_STYLE_STRING);
 
-    private final static String SEMI_COLON_STRING = "semi-colon";
+    private final static String SEMI_COLON_STRING_LIST_STRING = "semi-colon-string-list";
 
-    final static ConverterName SEMI_COLON = ConverterName.with(SEMI_COLON_STRING);
+    final static ConverterName SEMI_COLON_STRING_LIST = ConverterName.with(SEMI_COLON_STRING_LIST_STRING);
 
     private final static String SIMPLE_STRING = "simple";
 
@@ -1898,7 +1898,7 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
             converterInfo(PROPERTIES_TO_DECIMAL_NUMBER_SYMBOLS),
             converterInfo(PROPERTIES_TO_SPREADSHEET_METADATA),
             converterInfo(PROPERTIES_TO_TEXT_STYLE),
-            converterInfo(SEMI_COLON),
+            converterInfo(SEMI_COLON_STRING_LIST),
             converterInfo(SIMPLE),
             converterInfo(SPREADSHEET_CELL_SET),
             converterInfo(SPREADSHEET_ID_TO_SPREADSHEET_METADATA),

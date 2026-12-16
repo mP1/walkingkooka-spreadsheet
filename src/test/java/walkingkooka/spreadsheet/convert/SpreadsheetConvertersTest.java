@@ -363,7 +363,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "  SELECTION to SELECTION (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetSelectionToSpreadsheetSelection)\n" +
                 "  SELECTION to TEXT (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetSelectionToText)\n" +
                 "  ConverterCustomToString\n" +
-                "    \"SEMICOLON\"\n" +
+                "    \"SEMI-COLON STRING LIST\"\n" +
                 "      ConverterCollection\n" +
                 "        to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
                 "        TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
@@ -449,7 +449,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "              to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "              TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "        ConverterCustomToString\n" +
-                "          \"SEMICOLON\"\n" +
+                "          \"SEMI-COLON STRING LIST\"\n" +
                 "            ConverterCollection\n" +
                 "              to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
                 "              TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
@@ -761,7 +761,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "                    to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                    TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "              ConverterCustomToString\n" +
-                "                \"SEMICOLON\"\n" +
+                "                \"SEMI-COLON STRING LIST\"\n" +
                 "                  ConverterCollection\n" +
                 "                    to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
                 "                    TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
@@ -4161,7 +4161,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "            ConverterCustomToString\n" +
-                "              \"SEMICOLON\"\n" +
+                "              \"SEMI-COLON STRING LIST\"\n" +
                 "                ConverterCollection\n" +
                 "                  to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
                 "                  TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
@@ -4884,7 +4884,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "            to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "            TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "      ConverterCustomToString\n" +
-                "        \"SEMICOLON\"\n" +
+                "        \"SEMI-COLON STRING LIST\"\n" +
                 "          ConverterCollection\n" +
                 "            to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
                 "            TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
