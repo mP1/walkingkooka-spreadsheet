@@ -464,10 +464,10 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
     }
 
     @Test
-    public void testConverterSelectorWithSemiColon() {
+    public void testConverterSelectorWithSemiColonStringList() {
         this.converterAndCheck(
-            "semi-colon",
-            SpreadsheetConverters.semiColon()
+            "semi-colon-string-list",
+            SpreadsheetConverters.semiColonStringList()
         );
     }
 
@@ -1600,7 +1600,7 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/properties-to-decimal-number-symbols properties-to-decimal-number-symbols\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/properties-to-spreadsheet-metadata properties-to-spreadsheet-metadata\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/properties-to-text-style properties-to-text-style\n" +
-                "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/semi-colon semi-colon\n" +
+                "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/semi-colon-string-list semi-colon-string-list\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/simple simple\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/spreadsheet-cell-set spreadsheet-cell-set\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/spreadsheet-id-to-spreadsheet-metadata spreadsheet-id-to-spreadsheet-metadata\n" +

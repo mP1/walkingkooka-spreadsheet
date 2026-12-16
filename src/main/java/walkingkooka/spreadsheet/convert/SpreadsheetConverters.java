@@ -648,10 +648,10 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     /**
      * A converter that involves {@link walkingkooka.collect.list.SemiColonStringList}.
      */
-    public static Converter<SpreadsheetConverterContext> semiColon() {
+    public static Converter<SpreadsheetConverterContext> semiColonStringList() {
         if (null == SEMICOLON) {
             SEMICOLON = namedCollection(
-                "SEMICOLON",
+                "SEMI-COLON STRING LIST",
                 toSemiColonStringList(),
                 textToSemiColonStringList()
             );
@@ -1012,7 +1012,7 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
                 "TEXT",
                 csv(),
                 pipeStringList(),
-                semiColon(),
+                semiColonStringList(),
                 tsv(),
                 binaryToText(),
                 toMultiLineText(),

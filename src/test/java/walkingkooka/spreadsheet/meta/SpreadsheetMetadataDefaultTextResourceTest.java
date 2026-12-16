@@ -265,7 +265,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "            ConverterCustomToString\n" +
-                "              \"SEMICOLON\"\n" +
+                "              \"SEMI-COLON STRING LIST\"\n" +
                 "                ConverterCollection\n" +
                 "                  to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
                 "                  TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
@@ -507,7 +507,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "            ConverterCustomToString\n" +
-                "              \"SEMICOLON\"\n" +
+                "              \"SEMI-COLON STRING LIST\"\n" +
                 "                ConverterCollection\n" +
                 "                  to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
                 "                  TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
@@ -699,7 +699,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "            ConverterCustomToString\n" +
-                "              \"SEMICOLON\"\n" +
+                "              \"SEMI-COLON STRING LIST\"\n" +
                 "                ConverterCollection\n" +
                 "                  to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
                 "                  TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
@@ -932,7 +932,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "            ConverterCustomToString\n" +
-                "              \"SEMICOLON\"\n" +
+                "              \"SEMI-COLON STRING LIST\"\n" +
                 "                ConverterCollection\n" +
                 "                  to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
                 "                  TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
@@ -1054,7 +1054,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "            ConverterCustomToString\n" +
-                "              \"SEMICOLON\"\n" +
+                "              \"SEMI-COLON STRING LIST\"\n" +
                 "                ConverterCollection\n" +
                 "                  to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
                 "                  TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
@@ -1202,7 +1202,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "            ConverterCustomToString\n" +
-                "              \"SEMICOLON\"\n" +
+                "              \"SEMI-COLON STRING LIST\"\n" +
                 "                ConverterCollection\n" +
                 "                  to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
                 "                  TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
@@ -8769,7 +8769,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "    properties-to-decimal-number-symbols\n" +
                 "    properties-to-spreadsheet-metadata\n" +
                 "    properties-to-text-style\n" +
-                "    semi-colon\n" +
+                "    semi-colon-string-list\n" +
                 "    simple\n" +
                 "    spreadsheet-cell-set\n" +
                 "    spreadsheet-id-to-spreadsheet-metadata\n" +
@@ -9246,7 +9246,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "    properties-to-decimal-number-symbols\n" +
                 "    properties-to-spreadsheet-metadata\n" +
                 "    properties-to-text-style\n" +
-                "    semi-colon\n" +
+                "    semi-colon-string-list\n" +
                 "    simple\n" +
                 "    spreadsheet-cell-set\n" +
                 "    spreadsheet-id-to-spreadsheet-metadata\n" +
