@@ -26,6 +26,7 @@ import walkingkooka.collect.list.BooleanList;
 import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.PipeStringList;
+import walkingkooka.collect.list.SemiColonStringList;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.color.Color;
@@ -4293,6 +4294,21 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                     "Apple",
                     "Banana",
                     "333 444"
+                )
+            )
+        );
+    }
+
+    @Test
+    public void testTextConvertStringToSemiColonStringList() {
+        this.textConvertAndCheck(
+            "Semi1;Semi2;\"Semi 3 in quotes\"",
+            SemiColonStringList.class,
+            SemiColonStringList.EMPTY.setElements(
+                Lists.of(
+                    "Semi1",
+                    "Semi2",
+                    "Semi 3 in quotes"
                 )
             )
         );
