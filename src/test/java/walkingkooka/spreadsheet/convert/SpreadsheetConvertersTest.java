@@ -3022,214 +3022,6 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
         );
     }
 
-    // spreadsheetMetadata..............................................................................................
-
-    @Test
-    public void testSpreadsheetMetadataConvertStringToSpreadsheetCellReferenceFails() {
-        this.convertFails(
-            SpreadsheetConverters.spreadsheetMetadata(),
-            SpreadsheetSelection.A1.text(),
-            SpreadsheetCellReference.class,
-            createSpreadsheetMetadataConverterContext(LINE_ENDING)
-        );
-    }
-
-    private final static SpreadsheetMetadata SPREADSHEET_METADATA = SpreadsheetMetadata.EMPTY.set(
-        SpreadsheetMetadataPropertyName.SPREADSHEET_ID,
-        SpreadsheetId.with(1)
-    );
-
-    @Test
-    public void testSpreadsheetMetadataConvertSpreadsheetMetadataToString() {
-        this.spreadsheetMetadataConvertAndCheck(
-            SPREADSHEET_METADATA,
-            String.class,
-            LINE_ENDING,
-            "{\n" +
-                "  \"spreadsheetId\": \"1\"\n" +
-                "}"
-        );
-    }
-
-    @Test
-    public void testSpreadsheetMetadataConvertStringToSpreadsheetId() {
-        final SpreadsheetId id = SpreadsheetId.with(12345);
-
-        this.spreadsheetMetadataConvertAndCheck(
-            id.toString(),
-            id
-        );
-    }
-
-    @Test
-    public void testSpreadsheetMetadataConvertStringWithSpreadsheetMetadataToSpreadsheetMetadata() {
-        this.spreadsheetMetadataConvertAndCheck(
-            JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT.marshall(SPREADSHEET_METADATA)
-                .toString(),
-            SPREADSHEET_METADATA
-        );
-    }
-
-    @Test
-    public void testSpreadsheetMetadataConvertStringToSpreadsheetMetadataPropertyName() {
-        final SpreadsheetMetadataPropertyName<?> name = SpreadsheetMetadataPropertyName.SPREADSHEET_ID;
-
-        this.spreadsheetMetadataConvertAndCheck(
-            name.toString(),
-            name
-        );
-    }
-
-    @Test
-    public void testSpreadsheetMetadataConvertStringToSpreadsheetName() {
-        final SpreadsheetName name = SpreadsheetName.with("SpreadsheetName222");
-
-        this.spreadsheetMetadataConvertAndCheck(
-            name.toString(),
-            name
-        );
-    }
-
-    @Test
-    public void testSpreadsheetMetadataConvertStringWithSpreadsheetIdToSpreadsheetMetadata() {
-        this.spreadsheetMetadataConvertAndCheck(
-            SPREADSHEET_METADATA.getOrFail(SpreadsheetMetadataPropertyName.SPREADSHEET_ID)
-                .toString(),
-            SPREADSHEET_METADATA
-        );
-    }
-
-    @Test
-    public void testSpreadsheetMetadataConvertSpreadsheetIdToSpreadsheetMetadata() {
-        this.spreadsheetMetadataConvertAndCheck(
-            SPREADSHEET_METADATA.getOrFail(SpreadsheetMetadataPropertyName.SPREADSHEET_ID),
-            SPREADSHEET_METADATA
-        );
-    }
-
-    private void spreadsheetMetadataConvertAndCheck(final Object value,
-                                                    final Object expected) {
-        this.spreadsheetMetadataConvertAndCheck(
-            value,
-            expected.getClass(),
-            Cast.to(expected)
-        );
-    }
-
-    private <T> void spreadsheetMetadataConvertAndCheck(final Object value,
-                                                        final Class<T> type,
-                                                        final T expected) {
-        this.spreadsheetMetadataConvertAndCheck(
-            value,
-            type,
-            LINE_ENDING,
-            expected
-        );
-    }
-
-    private <T> void spreadsheetMetadataConvertAndCheck(final Object value,
-                                                        final Class<T> type,
-                                                        final LineEnding lineEnding,
-                                                        final T expected) {
-        this.convertAndCheck(
-            SpreadsheetConverters.spreadsheetMetadata(),
-            value,
-            type,
-            createSpreadsheetMetadataConverterContext(lineEnding),
-            expected
-        );
-    }
-
-    private static SpreadsheetConverterContext createSpreadsheetMetadataConverterContext(final LineEnding lineEnding) {
-        return new FakeSpreadsheetConverterContext() {
-            @Override
-            public boolean canConvert(final Object value,
-                                      final Class<?> type) {
-                return this.converter.canConvert(
-                    value,
-                    type,
-                    this
-                );
-            }
-
-            @Override
-            public <T> Either<T, String> convert(final Object value,
-                                                 final Class<T> target) {
-                return this.converter.convert(
-                    value,
-                    target,
-                    this
-                );
-            }
-
-            private final Converter<SpreadsheetConverterContext> converter = SpreadsheetConverters.collection(
-                Lists.of(
-                    SpreadsheetConverters.simple(),
-                    SpreadsheetConverters.text(),
-                    SpreadsheetConverters.json(),
-                    SpreadsheetConverters.textToSpreadsheetId(),
-                    SpreadsheetConverters.toMultiLineText()
-                )
-            );
-
-            @Override
-            public Optional<JsonString> typeName(final Class<?> type) {
-                return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT.typeName(type);
-            }
-
-            @Override
-            public JsonNode marshall(final Object object) {
-                return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT.marshall(object);
-            }
-
-            @Override
-            public <T> T unmarshall(final JsonNode json,
-                                    final Class<T> type) {
-                return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT.unmarshall(
-                    json,
-                    type
-                );
-            }
-
-            @Override
-            public Optional<SpreadsheetMetadata> loadMetadata(final SpreadsheetId id) {
-                return Optional.ofNullable(
-                    SPREADSHEET_METADATA.getOrFail(SpreadsheetMetadataPropertyName.SPREADSHEET_ID)
-                        .equals(id) ?
-                        SPREADSHEET_METADATA :
-                        null
-                );
-            }
-
-            @Override
-            public Indentation indentation() {
-                return INDENTATION;
-            }
-
-            @Override
-            public LineEnding lineEnding() {
-                return lineEnding;
-            }
-        };
-    }
-
-    @Test
-    public void testSpreadsheetMetadataPrintTree() {
-        this.treePrintAndCheck(
-            SpreadsheetConverters.spreadsheetMetadata(),
-            "ConverterCustomToString\n" +
-                "  \"SPREADSHEET METADATA\"\n" +
-                "    ConverterCollection\n" +
-                "      Properties to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterPropertiesToSpreadsheetMetadata)\n" +
-                "      TEXT to SpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetId)\n" +
-                "      SpreadsheetId to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetIdToSpreadsheetMetadata)\n" +
-                "      SpreadsheetMetadata to TEXT (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetMetadataToText)\n" +
-                "      TEXT to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetMetadata)\n" +
-                "      TEXT to SpreadsheetMetadataPropertyName (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetMetadataPropertyName)\n" +
-                "      TEXT to SpreadsheetName (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetName)\n"
-        );
-    }
-
     // plugins..........................................................................................................
 
     @Test
@@ -3555,7 +3347,215 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "      TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n"
         );
     }
-    
+
+    // spreadsheetMetadata..............................................................................................
+
+    @Test
+    public void testSpreadsheetMetadataConvertStringToSpreadsheetCellReferenceFails() {
+        this.convertFails(
+            SpreadsheetConverters.spreadsheetMetadata(),
+            SpreadsheetSelection.A1.text(),
+            SpreadsheetCellReference.class,
+            createSpreadsheetMetadataConverterContext(LINE_ENDING)
+        );
+    }
+
+    private final static SpreadsheetMetadata SPREADSHEET_METADATA = SpreadsheetMetadata.EMPTY.set(
+        SpreadsheetMetadataPropertyName.SPREADSHEET_ID,
+        SpreadsheetId.with(1)
+    );
+
+    @Test
+    public void testSpreadsheetMetadataConvertSpreadsheetMetadataToString() {
+        this.spreadsheetMetadataConvertAndCheck(
+            SPREADSHEET_METADATA,
+            String.class,
+            LINE_ENDING,
+            "{\n" +
+                "  \"spreadsheetId\": \"1\"\n" +
+                "}"
+        );
+    }
+
+    @Test
+    public void testSpreadsheetMetadataConvertStringToSpreadsheetId() {
+        final SpreadsheetId id = SpreadsheetId.with(12345);
+
+        this.spreadsheetMetadataConvertAndCheck(
+            id.toString(),
+            id
+        );
+    }
+
+    @Test
+    public void testSpreadsheetMetadataConvertStringWithSpreadsheetMetadataToSpreadsheetMetadata() {
+        this.spreadsheetMetadataConvertAndCheck(
+            JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT.marshall(SPREADSHEET_METADATA)
+                .toString(),
+            SPREADSHEET_METADATA
+        );
+    }
+
+    @Test
+    public void testSpreadsheetMetadataConvertStringToSpreadsheetMetadataPropertyName() {
+        final SpreadsheetMetadataPropertyName<?> name = SpreadsheetMetadataPropertyName.SPREADSHEET_ID;
+
+        this.spreadsheetMetadataConvertAndCheck(
+            name.toString(),
+            name
+        );
+    }
+
+    @Test
+    public void testSpreadsheetMetadataConvertStringToSpreadsheetName() {
+        final SpreadsheetName name = SpreadsheetName.with("SpreadsheetName222");
+
+        this.spreadsheetMetadataConvertAndCheck(
+            name.toString(),
+            name
+        );
+    }
+
+    @Test
+    public void testSpreadsheetMetadataConvertStringWithSpreadsheetIdToSpreadsheetMetadata() {
+        this.spreadsheetMetadataConvertAndCheck(
+            SPREADSHEET_METADATA.getOrFail(SpreadsheetMetadataPropertyName.SPREADSHEET_ID)
+                .toString(),
+            SPREADSHEET_METADATA
+        );
+    }
+
+    @Test
+    public void testSpreadsheetMetadataConvertSpreadsheetIdToSpreadsheetMetadata() {
+        this.spreadsheetMetadataConvertAndCheck(
+            SPREADSHEET_METADATA.getOrFail(SpreadsheetMetadataPropertyName.SPREADSHEET_ID),
+            SPREADSHEET_METADATA
+        );
+    }
+
+    private void spreadsheetMetadataConvertAndCheck(final Object value,
+                                                    final Object expected) {
+        this.spreadsheetMetadataConvertAndCheck(
+            value,
+            expected.getClass(),
+            Cast.to(expected)
+        );
+    }
+
+    private <T> void spreadsheetMetadataConvertAndCheck(final Object value,
+                                                        final Class<T> type,
+                                                        final T expected) {
+        this.spreadsheetMetadataConvertAndCheck(
+            value,
+            type,
+            LINE_ENDING,
+            expected
+        );
+    }
+
+    private <T> void spreadsheetMetadataConvertAndCheck(final Object value,
+                                                        final Class<T> type,
+                                                        final LineEnding lineEnding,
+                                                        final T expected) {
+        this.convertAndCheck(
+            SpreadsheetConverters.spreadsheetMetadata(),
+            value,
+            type,
+            createSpreadsheetMetadataConverterContext(lineEnding),
+            expected
+        );
+    }
+
+    private static SpreadsheetConverterContext createSpreadsheetMetadataConverterContext(final LineEnding lineEnding) {
+        return new FakeSpreadsheetConverterContext() {
+            @Override
+            public boolean canConvert(final Object value,
+                                      final Class<?> type) {
+                return this.converter.canConvert(
+                    value,
+                    type,
+                    this
+                );
+            }
+
+            @Override
+            public <T> Either<T, String> convert(final Object value,
+                                                 final Class<T> target) {
+                return this.converter.convert(
+                    value,
+                    target,
+                    this
+                );
+            }
+
+            private final Converter<SpreadsheetConverterContext> converter = SpreadsheetConverters.collection(
+                Lists.of(
+                    SpreadsheetConverters.simple(),
+                    SpreadsheetConverters.text(),
+                    SpreadsheetConverters.json(),
+                    SpreadsheetConverters.textToSpreadsheetId(),
+                    SpreadsheetConverters.toMultiLineText()
+                )
+            );
+
+            @Override
+            public Optional<JsonString> typeName(final Class<?> type) {
+                return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT.typeName(type);
+            }
+
+            @Override
+            public JsonNode marshall(final Object object) {
+                return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT.marshall(object);
+            }
+
+            @Override
+            public <T> T unmarshall(final JsonNode json,
+                                    final Class<T> type) {
+                return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT.unmarshall(
+                    json,
+                    type
+                );
+            }
+
+            @Override
+            public Optional<SpreadsheetMetadata> loadMetadata(final SpreadsheetId id) {
+                return Optional.ofNullable(
+                    SPREADSHEET_METADATA.getOrFail(SpreadsheetMetadataPropertyName.SPREADSHEET_ID)
+                        .equals(id) ?
+                        SPREADSHEET_METADATA :
+                        null
+                );
+            }
+
+            @Override
+            public Indentation indentation() {
+                return INDENTATION;
+            }
+
+            @Override
+            public LineEnding lineEnding() {
+                return lineEnding;
+            }
+        };
+    }
+
+    @Test
+    public void testSpreadsheetMetadataPrintTree() {
+        this.treePrintAndCheck(
+            SpreadsheetConverters.spreadsheetMetadata(),
+            "ConverterCustomToString\n" +
+                "  \"SPREADSHEET METADATA\"\n" +
+                "    ConverterCollection\n" +
+                "      Properties to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterPropertiesToSpreadsheetMetadata)\n" +
+                "      TEXT to SpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetId)\n" +
+                "      SpreadsheetId to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetIdToSpreadsheetMetadata)\n" +
+                "      SpreadsheetMetadata to TEXT (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetMetadataToText)\n" +
+                "      TEXT to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetMetadata)\n" +
+                "      TEXT to SpreadsheetMetadataPropertyName (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetMetadataPropertyName)\n" +
+                "      TEXT to SpreadsheetName (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetName)\n"
+        );
+    }
+
     // style............................................................................................................
 
     private final TextStyle STYLE = TextStyle.parse("background-color: red");
