@@ -23,6 +23,7 @@ import walkingkooka.collect.list.BooleanList;
 import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.PipeStringList;
+import walkingkooka.collect.list.SemiColonStringList;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.collect.map.Maps;
@@ -257,6 +258,13 @@ final class MissingConverterVerifier {
         Lists.of(
             "Pipe 1",
             "Pipe 2"
+        )
+    );
+
+    private final static SemiColonStringList SEMI_COLON_STRING_LIST = SemiColonStringList.EMPTY.setElements(
+        Lists.of(
+            "SemiColon 1",
+            "SemiColon 2"
         )
     );
 
@@ -2437,6 +2445,14 @@ final class MissingConverterVerifier {
                 PipeStringList.class,
                 SpreadsheetConvertersConverterProvider.TEXT_TO_PIPE_STRING_LIST,
                 PIPE_STRING_LIST
+            );
+
+            // text-to-semi-colon-string-list.................................................................................
+            verifier.addIfConversionFail(
+                SEMI_COLON_STRING_LIST.text(),
+                SemiColonStringList.class,
+                SpreadsheetConvertersConverterProvider.TEXT_TO_SEMI_COLON_STRING_LIST,
+                SEMI_COLON_STRING_LIST
             );
 
             // text-to-string-list..................................................................................

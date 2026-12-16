@@ -984,6 +984,7 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
                 "TEXT",
                 csv(),
                 pipe(),
+                semiColon(),
                 tsv(),
                 binaryToText(),
                 toMultiLineText(),

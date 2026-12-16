@@ -1061,6 +1061,11 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "            ConverterCustomToString\n" +
+                "              \"SEMICOLON\"\n" +
+                "                ConverterCollection\n" +
+                "                  to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
+                "                  TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
+                "            ConverterCustomToString\n" +
                 "              \"TSV\"\n" +
                 "                ConverterCollection\n" +
                 "                  to TsvStringList (walkingkooka.convert.ConverterToTsvStringList)\n" +
@@ -1298,6 +1303,11 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "            ConverterCustomToString\n" +
+                "              \"SEMICOLON\"\n" +
+                "                ConverterCollection\n" +
+                "                  to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
+                "                  TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
+                "            ConverterCustomToString\n" +
                 "              \"TSV\"\n" +
                 "                ConverterCollection\n" +
                 "                  to TsvStringList (walkingkooka.convert.ConverterToTsvStringList)\n" +
@@ -1484,6 +1494,11 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "                ConverterCollection\n" +
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
+                "            ConverterCustomToString\n" +
+                "              \"SEMICOLON\"\n" +
+                "                ConverterCollection\n" +
+                "                  to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
+                "                  TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
                 "            ConverterCustomToString\n" +
                 "              \"TSV\"\n" +
                 "                ConverterCollection\n" +
@@ -1713,6 +1728,11 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
                 "            ConverterCustomToString\n" +
+                "              \"SEMICOLON\"\n" +
+                "                ConverterCollection\n" +
+                "                  to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
+                "                  TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
+                "            ConverterCustomToString\n" +
                 "              \"TSV\"\n" +
                 "                ConverterCollection\n" +
                 "                  to TsvStringList (walkingkooka.convert.ConverterToTsvStringList)\n" +
@@ -1823,6 +1843,11 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "                ConverterCollection\n" +
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
+                "            ConverterCustomToString\n" +
+                "              \"SEMICOLON\"\n" +
+                "                ConverterCollection\n" +
+                "                  to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
+                "                  TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
                 "            ConverterCustomToString\n" +
                 "              \"TSV\"\n" +
                 "                ConverterCollection\n" +
@@ -1966,6 +1991,11 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "                ConverterCollection\n" +
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
+                "            ConverterCustomToString\n" +
+                "              \"SEMICOLON\"\n" +
+                "                ConverterCollection\n" +
+                "                  to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
+                "                  TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
                 "            ConverterCustomToString\n" +
                 "              \"TSV\"\n" +
                 "                ConverterCollection\n" +
