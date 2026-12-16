@@ -420,6 +420,11 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
                 converter = SpreadsheetConverters.storageBinaryToStorageValueProperties();
                 break;
+            case STORAGE_BINARY_TO_STORAGE_VALUE_SEMI_COLON_STRING_LIST_STRING:
+                this.noParameterCheck(copy);
+
+                converter = SpreadsheetConverters.storageBinaryToStorageValueSemiColonStringList();
+                break;
             case STORAGE_BINARY_TO_STORAGE_VALUE_TSV_STRING:
                 this.noParameterCheck(copy);
 
@@ -1318,6 +1323,10 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
     final static ConverterName STORAGE_BINARY_TO_STORAGE_VALUE_PROPERTIES = ConverterName.with(STORAGE_BINARY_TO_STORAGE_VALUE_PROPERTIES_STRING);
 
+    private final static String STORAGE_BINARY_TO_STORAGE_VALUE_SEMI_COLON_STRING_LIST_STRING = "storage-binary-to-storage-value-semi-colon-string-list";
+
+    final static ConverterName STORAGE_BINARY_TO_STORAGE_VALUE_SEMI_COLON_STRING_LIST = ConverterName.with(STORAGE_BINARY_TO_STORAGE_VALUE_SEMI_COLON_STRING_LIST_STRING);
+
     private final static String STORAGE_BINARY_TO_STORAGE_VALUE_TSV_STRING = "storage-binary-to-storage-value-tsv";
 
     final static ConverterName STORAGE_BINARY_TO_STORAGE_VALUE_TSV = ConverterName.with(STORAGE_BINARY_TO_STORAGE_VALUE_TSV_STRING);
@@ -1888,6 +1897,7 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
             converterInfo(STORAGE_BINARY_TO_STORAGE_VALUE_JSON),
             converterInfo(STORAGE_BINARY_TO_STORAGE_VALUE_PIPE_STRING_LIST),
             converterInfo(STORAGE_BINARY_TO_STORAGE_VALUE_PROPERTIES),
+            converterInfo(STORAGE_BINARY_TO_STORAGE_VALUE_SEMI_COLON_STRING_LIST),
             converterInfo(STORAGE_BINARY_TO_STORAGE_VALUE_TSV),
             converterInfo(STORAGE_BINARY_TO_STORAGE_VALUE_TXT),
             converterInfo(STORAGE_VALUE_INFO_LIST_TO_TEXT),

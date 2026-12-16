@@ -425,6 +425,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "  StorageBinary *.json | application/json to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedJson)\n" +
                 "  StorageBinary *.properties | text/x-java-properties to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedProperties)\n" +
                 "  StorageBinary *.psv | text/psv to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedPipeStringList)\n" +
+                "  StorageBinary *.ssv | text/ssv to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedSemiColon)\n" +
                 "  StorageBinary *.tsv | text/tsv to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTsv)\n" +
                 "  StorageBinary *.txt | text/plain to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTxt)\n" +
                 "  StorageValue(Binary) to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryBinary)\n" +
