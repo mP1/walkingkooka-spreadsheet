@@ -588,18 +588,18 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     /**
      * A converter that involves {@link PipeStringList}.
      */
-    public static Converter<SpreadsheetConverterContext> pipe() {
-        if (null == PIPE) {
-            PIPE = namedCollection(
-                "PIPE",
+    public static Converter<SpreadsheetConverterContext> pipeStringList() {
+        if (null == PIPE_STRING_LIST) {
+            PIPE_STRING_LIST = namedCollection(
+                "PIPE STRING LIST",
                 toPipeStringList(),
                 textToPipeStringList()
             );
         }
-        return PIPE;
+        return PIPE_STRING_LIST;
     }
 
-    private static Converter<SpreadsheetConverterContext> PIPE;
+    private static Converter<SpreadsheetConverterContext> PIPE_STRING_LIST;
     
     /**
      * A converter for properties
@@ -1011,7 +1011,7 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
             TEXT = namedCollection(
                 "TEXT",
                 csv(),
-                pipe(),
+                pipeStringList(),
                 semiColon(),
                 tsv(),
                 binaryToText(),

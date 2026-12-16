@@ -1056,7 +1056,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "                  to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
                 "                  TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
                 "            ConverterCustomToString\n" +
-                "              \"PIPE\"\n" +
+                "              \"PIPE STRING LIST\"\n" +
                 "                ConverterCollection\n" +
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
@@ -1298,7 +1298,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "                  to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
                 "                  TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
                 "            ConverterCustomToString\n" +
-                "              \"PIPE\"\n" +
+                "              \"PIPE STRING LIST\"\n" +
                 "                ConverterCollection\n" +
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
@@ -1490,7 +1490,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "                  to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
                 "                  TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
                 "            ConverterCustomToString\n" +
-                "              \"PIPE\"\n" +
+                "              \"PIPE STRING LIST\"\n" +
                 "                ConverterCollection\n" +
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
@@ -1723,7 +1723,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "                  to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
                 "                  TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
                 "            ConverterCustomToString\n" +
-                "              \"PIPE\"\n" +
+                "              \"PIPE STRING LIST\"\n" +
                 "                ConverterCollection\n" +
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
@@ -1839,7 +1839,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "                  to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
                 "                  TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
                 "            ConverterCustomToString\n" +
-                "              \"PIPE\"\n" +
+                "              \"PIPE STRING LIST\"\n" +
                 "                ConverterCollection\n" +
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
@@ -1987,7 +1987,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "                  to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
                 "                  TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
                 "            ConverterCustomToString\n" +
-                "              \"PIPE\"\n" +
+                "              \"PIPE STRING LIST\"\n" +
                 "                ConverterCollection\n" +
                 "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
                 "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
@@ -2145,7 +2145,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "    number-to-text\n" +
                 "    object-to-text\n" +
                 "    optional-to\n" +
-                "    pipe\n" +
+                "    pipe-string-list\n" +
                 "    plugins\n" +
                 "    properties\n" +
                 "    properties-to-date-time-symbols\n" +
@@ -2633,7 +2633,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "    number-to-text\n" +
                 "    object-to-text\n" +
                 "    optional-to\n" +
-                "    pipe\n" +
+                "    pipe-string-list\n" +
                 "    plugins\n" +
                 "    properties\n" +
                 "    properties-to-date-time-symbols\n" +
