@@ -824,6 +824,13 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     }
 
     /**
+     * {see StorageConverterStorageBinaryToStorageValueSharedSemiColon}
+     */
+    public static <C extends StorageConverterContext> Converter<C> storageBinaryToStorageValueSemiColonStringList() {
+        return StorageConverters.storageBinaryToStorageValueSemiColonStringList();
+    }
+
+    /**
      * {see StorageConverterStorageBinaryToStorageValueSharedTsv}
      */
     public static <C extends SpreadsheetConverterContext> Converter<C> storageBinaryToStorageValueTsv() {
