@@ -408,10 +408,10 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
     }
 
     @Test
-    public void testConverterSelectorWithPipe() {
+    public void testConverterSelectorWithPipeStringList() {
         this.converterAndCheck(
-            "pipe",
-            SpreadsheetConverters.pipe()
+            "pipe-string-list",
+            SpreadsheetConverters.pipeStringList()
         );
     }
 
@@ -1593,7 +1593,7 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/number-to-text number-to-text\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/object-to-text object-to-text\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/optional-to optional-to\n" +
-                "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/pipe pipe\n" +
+                "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/pipe-string-list pipe-string-list\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/plugins plugins\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/properties properties\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/properties-to-date-time-symbols properties-to-date-time-symbols\n" +

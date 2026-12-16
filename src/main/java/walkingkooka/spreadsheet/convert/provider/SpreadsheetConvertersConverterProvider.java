@@ -300,10 +300,10 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
                 converter = SpreadsheetConverters.optionalTo();
                 break;
-            case PIPE_STRING:
+            case PIPE_STRING_LIST_STRING:
                 this.noParameterCheck(copy);
 
-                converter = SpreadsheetConverters.pipe();
+                converter = SpreadsheetConverters.pipeStringList();
                 break;
             case PLUGINS_STRING:
                 this.noParameterCheck(copy);
@@ -1237,9 +1237,9 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
     final static ConverterName OPTIONAL_TO = ConverterName.with(OPTIONAL_TO_STRING);
 
-    private final static String PIPE_STRING = "pipe";
+    private final static String PIPE_STRING_LIST_STRING = "pipe-string-list";
 
-    final static ConverterName PIPE = ConverterName.with(PIPE_STRING);
+    final static ConverterName PIPE = ConverterName.with(PIPE_STRING_LIST_STRING);
 
     private final static String PLUGINS_STRING = "plugins";
 

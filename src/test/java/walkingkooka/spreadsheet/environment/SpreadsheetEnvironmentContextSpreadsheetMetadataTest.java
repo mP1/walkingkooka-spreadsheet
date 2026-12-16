@@ -651,7 +651,7 @@ public final class SpreadsheetEnvironmentContextSpreadsheetMetadataTest implemen
                 "      number-to-text\n" +
                 "      object-to-text\n" +
                 "      optional-to\n" +
-                "      pipe\n" +
+                "      pipe-string-list\n" +
                 "      plugins\n" +
                 "      properties\n" +
                 "      properties-to-date-time-symbols\n" +
@@ -1168,7 +1168,7 @@ public final class SpreadsheetEnvironmentContextSpreadsheetMetadataTest implemen
                 "          number-to-text\n" +
                 "          object-to-text\n" +
                 "          optional-to\n" +
-                "          pipe\n" +
+                "          pipe-string-list\n" +
                 "          plugins\n" +
                 "          properties\n" +
                 "          properties-to-date-time-symbols\n" +
