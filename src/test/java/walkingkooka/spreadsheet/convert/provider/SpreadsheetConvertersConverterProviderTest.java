@@ -680,6 +680,14 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
     }
 
     @Test
+    public void testConverterSelectorWithStorageValueToStorageBinarySemiColonStringList() {
+        this.converterAndCheck(
+            "storage-value-to-storage-binary-semi-colon-string-list",
+            SpreadsheetConverters.storageValueToStorageBinarySemiColonStringList()
+        );
+    }
+
+    @Test
     public void testConverterSelectorWithStorageValueToStorageBinaryTsv() {
         this.converterAndCheck(
             "storage-value-to-storage-binary-tsv",
@@ -1620,6 +1628,7 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-storage-binary-json storage-value-to-storage-binary-json\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-storage-binary-pipe-string-list storage-value-to-storage-binary-pipe-string-list\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-storage-binary-properties storage-value-to-storage-binary-properties\n" +
+                "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-storage-binary-semi-colon-string-list storage-value-to-storage-binary-semi-colon-string-list\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-storage-binary-tsv storage-value-to-storage-binary-tsv\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-storage-binary-txt storage-value-to-storage-binary-txt\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/style style\n" +
