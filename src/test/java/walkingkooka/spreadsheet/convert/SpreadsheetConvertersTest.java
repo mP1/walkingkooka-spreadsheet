@@ -3703,7 +3703,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 .setValue(
                     Optional.of(PIPE_STRING_LIST)
                 ).setContentType(
-                    Optional.of(MediaType.TEXT_PIPE)
+                    Optional.of(MediaType.TEXT_PIPE_STRING_LIST)
                 )
         );
     }
