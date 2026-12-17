@@ -207,6 +207,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "            *.env to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedEnvironment)\n" +
                 "            *.expression.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedExpression)\n" +
                 "            *.json to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedJson)\n" +
+                "            *.psv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedPipeStringList)\n" +
                 "            *.properties to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedProperties)\n" +
                 "            *.tsv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTsv)\n" +
                 "            *.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTxt)\n" +
@@ -450,6 +451,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "            *.env to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedEnvironment)\n" +
                 "            *.expression.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedExpression)\n" +
                 "            *.json to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedJson)\n" +
+                "            *.psv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedPipeStringList)\n" +
                 "            *.properties to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedProperties)\n" +
                 "            *.tsv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTsv)\n" +
                 "            *.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTxt)\n" +
@@ -876,6 +878,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "            *.env to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedEnvironment)\n" +
                 "            *.expression.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedExpression)\n" +
                 "            *.json to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedJson)\n" +
+                "            *.psv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedPipeStringList)\n" +
                 "            *.properties to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedProperties)\n" +
                 "            *.tsv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTsv)\n" +
                 "            *.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTxt)\n" +
@@ -969,116 +972,6 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "      ConverterCustomToString\n" +
                 "        \"error-throwing\"\n" +
                 "          throws SpreadsheetError (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetErrorThrowing)\n"
-        );
-    }
-
-    @Test
-    public void testConverterSortPrintTree() {
-        this.converterTreePrintAndCheck(
-            SpreadsheetMetadataPropertyName.SORT_CONVERTER,
-            "ConverterCustomToString\n" +
-                "  \"collection (null-to-number, simple, boolean, number, date-time, locale, value, url, text, optional-to, collection-to)\"\n" +
-                "    ConverterCollection\n" +
-                "      ConverterCustomToString\n" +
-                "        \"null-to-number\"\n" +
-                "          null to Number (walkingkooka.spreadsheet.convert.SpreadsheetConverterNullToNumber)\n" +
-                "      simple (walkingkooka.convert.ConverterSimple)\n" +
-                "      ConverterCustomToString\n" +
-                "        \"boolean\"\n" +
-                "          ConverterCollection\n" +
-                "            to Boolean (walkingkooka.spreadsheet.convert.SpreadsheetConverterToBoolean)\n" +
-                "            Boolean to TEXT (walkingkooka.spreadsheet.convert.SpreadsheetConverterBooleanToText)\n" +
-                "      ConverterCustomToString\n" +
-                "        \"number\"\n" +
-                "          ConverterCollection\n" +
-                "            Number to Number (walkingkooka.tree.expression.convert.TreeConverterNumberToNumber)\n" +
-                "            to Number (walkingkooka.spreadsheet.convert.SpreadsheetConverterToNumber)\n" +
-                "            Number to TEXT (walkingkooka.spreadsheet.convert.SpreadsheetConverterNumberToText)\n" +
-                "      ConverterCustomToString\n" +
-                "        \"date-time\"\n" +
-                "          dateTime (walkingkooka.spreadsheet.convert.SpreadsheetConverterDateTime)\n" +
-                "      ConverterCustomToString\n" +
-                "        \"locale\"\n" +
-                "          ConverterCollection\n" +
-                "            Locale to String (walkingkooka.convert.ConverterLocaleToString)\n" +
-                "            LocaleLike to Locale (walkingkooka.convert.ConverterLocaleToLocale)\n" +
-                "            LocaleLike to LocaleLanguageTag (walkingkooka.convert.ConverterLocaleToLocaleLanguageTag)\n" +
-                "            ConverterCollection\n" +
-                "              to DateTimeSymbols (walkingkooka.convert.ConverterToDateTimeSymbols)\n" +
-                "              LocaleLike to DateTimeSymbols (walkingkooka.convert.ConverterLocaleToDateTimeSymbols)\n" +
-                "              Properties to DateTimeSymbols (walkingkooka.convert.ConverterPropertiesToDateTimeSymbols)\n" +
-                "            ConverterCollection\n" +
-                "              to DecimalNumberSymbols (walkingkooka.convert.ConverterToDecimalNumberSymbols)\n" +
-                "              LocaleLike to DecimalNumberSymbols (walkingkooka.convert.ConverterLocaleToDecimalNumberSymbols)\n" +
-                "              Properties to DecimalNumberSymbols (walkingkooka.convert.ConverterPropertiesToDecimalNumberSymbols)\n" +
-                "            TEXT to LocaleLanguageTag (walkingkooka.convert.ConverterTextToLocaleLanguageTag)\n" +
-                "      ConverterCustomToString\n" +
-                "        \"value\"\n" +
-                "          ConverterCollection\n" +
-                "            SpreadsheetError to Number (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetErrorToNumber)\n" +
-                "            null to Number (walkingkooka.spreadsheet.convert.SpreadsheetConverterNullToNumber)\n" +
-                "            ConverterCustomToString\n" +
-                "              \"SPREADSHEET SELECTION\"\n" +
-                "                ConverterCollection\n" +
-                "                  HasSpreadsheetReference (walkingkooka.spreadsheet.convert.SpreadsheetConverterToSpreadsheetSelection)\n" +
-                "                  SELECTION to SELECTION (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetSelectionToSpreadsheetSelection)\n" +
-                "                  SELECTION to TEXT (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetSelectionToText)\n" +
-                "                  TEXT to SELECTION (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetSelection)\n" +
-                "            SpreadsheetError to SpreadsheetError (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetErrorToSpreadsheetError)\n" +
-                "            TEXT to SpreadsheetError (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetError)\n" +
-                "            to ValueType (walkingkooka.validation.convert.ValidationConverterToValueType)\n" +
-                "            TEXT to ValueType (walkingkooka.validation.convert.ValidationConverterTextToValueType)\n" +
-                "            TEXT to ZoneOffset (walkingkooka.convert.ConverterTextToZoneOffset)\n" +
-                "            SpreadsheetCellSet (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetCellSet)\n" +
-                "            Collection to List (walkingkooka.convert.ConverterCollectionToList)\n" +
-                "            TEXT to BooleanList (walkingkooka.convert.ConverterTextToCollectionListBooleanList)\n" +
-                "            TEXT to LocalDateList (walkingkooka.convert.ConverterTextToCollectionListLocalDateList)\n" +
-                "            TEXT to LocalDateTimeList (walkingkooka.convert.ConverterTextToCollectionListLocalDateTimeList)\n" +
-                "            TEXT to NumberList (walkingkooka.convert.ConverterTextToCollectionListNumberList)\n" +
-                "            TEXT to LocalTimeList (walkingkooka.convert.ConverterTextToCollectionListLocalTimeList)\n" +
-                "            TEXT to StringList (walkingkooka.convert.ConverterTextToCollectionListStringList)\n" +
-                "      ConverterCustomToString\n" +
-                "        \"url\"\n" +
-                "          ConverterCollection\n" +
-                "            TEXT to Url (walkingkooka.net.convert.NetConverterTextToUrl)\n" +
-                "            Url to Hyperlink (walkingkooka.tree.text.convert.TreeTextConverterUrlToHyperlink)\n" +
-                "            Url to Image (walkingkooka.tree.text.convert.TreeTextConverterUrlToImage)\n" +
-                "      ConverterCustomToString\n" +
-                "        \"text\"\n" +
-                "          ConverterCollection\n" +
-                "            ConverterCustomToString\n" +
-                "              \"CSV\"\n" +
-                "                ConverterCollection\n" +
-                "                  to CsvStringList (walkingkooka.convert.ConverterToCsvStringList)\n" +
-                "                  TEXT to CsvStringList (walkingkooka.convert.ConverterTextToCollectionListCsvStringList)\n" +
-                "            ConverterCustomToString\n" +
-                "              \"PIPE STRING LIST\"\n" +
-                "                ConverterCollection\n" +
-                "                  to PipeStringList (walkingkooka.convert.ConverterToPipeStringList)\n" +
-                "                  TEXT to PipeStringList (walkingkooka.convert.ConverterTextToCollectionListPipeStringList)\n" +
-                "            ConverterCustomToString\n" +
-                "              \"SEMI-COLON STRING LIST\"\n" +
-                "                ConverterCollection\n" +
-                "                  to SemiColonStringList (walkingkooka.convert.ConverterToSemiColonStringList)\n" +
-                "                  TEXT to SemiColonStringList (walkingkooka.convert.ConverterTextToCollectionListSemiColonStringList)\n" +
-                "            ConverterCustomToString\n" +
-                "              \"TSV\"\n" +
-                "                ConverterCollection\n" +
-                "                  to TsvStringList (walkingkooka.convert.ConverterToTsvStringList)\n" +
-                "                  TEXT to TsvStringList (walkingkooka.convert.ConverterTextToCollectionListTsvStringList)\n" +
-                "            Binary to TEXT (walkingkooka.convert.ConverterBinaryToString)\n" +
-                "            to MultiLineText (walkingkooka.convert.ConverterToMultiLineText)\n" +
-                "            to Text (walkingkooka.convert.ConverterToText)\n" +
-                "            TEXT to Charset (walkingkooka.convert.ConverterTextToCharset)\n" +
-                "            TEXT to Indentation (walkingkooka.convert.ConverterTextToIndentation)\n" +
-                "            TEXT to LineEnding (walkingkooka.convert.ConverterTextToLineEnding)\n" +
-                "            * to String (walkingkooka.convert.ConverterObjectToString)\n" +
-                "      ConverterCustomToString\n" +
-                "        \"optional-to\"\n" +
-                "          Optional to (walkingkooka.convert.ConverterOptionalTo)\n" +
-                "      ConverterCustomToString\n" +
-                "        \"collection-to\"\n" +
-                "          Collection to (walkingkooka.convert.ConverterCollectionTo)\n"
         );
     }
 

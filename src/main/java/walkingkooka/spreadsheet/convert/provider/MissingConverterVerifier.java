@@ -2123,17 +2123,25 @@ final class MissingConverterVerifier {
                         )
                     );
 
-                    final StorageValue storageValuePipe = StorageValue.with(
-                        STORAGE_PATH_PIPE_STRING_LIST
-                    ).setValue(
-                        Optional.of(PIPE_STRING_LIST)
-                    );
+                    final StorageValue storageValuePipeStringList = StorageValue.with(STORAGE_PATH_PIPE_STRING_LIST)
+                        .setValue(
+                            Optional.of(PIPE_STRING_LIST)
+                        );
 
                     verifier.addIfConversionFail(
                         storageBinaryPipeStringList,
                         StorageValue.class,
                         SpreadsheetConvertersConverterProvider.STORAGE_BINARY_TO_STORAGE_VALUE_PIPE_STRING_LIST,
-                        storageValuePipe.setContentType(
+                        storageValuePipeStringList.setContentType(
+                            Optional.of(MediaType.TEXT_PIPE)
+                        )
+                    );
+
+                    verifier.addIfConversionFail(
+                        storageValuePipeStringList,
+                        StorageBinary.class,
+                        SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_STORAGE_BINARY_PIPE_STRING_LIST,
+                        storageBinaryPipeStringList.setContentType(
                             Optional.of(MediaType.TEXT_PIPE)
                         )
                     );
