@@ -68,6 +68,7 @@ import walkingkooka.math.HasOptionalDecimalNumberSymbols;
 import walkingkooka.math.NumberList;
 import walkingkooka.net.AbsoluteUrl;
 import walkingkooka.net.Url;
+import walkingkooka.net.header.MediaType;
 import walkingkooka.net.header.MediaTypeDetectorTesting;
 import walkingkooka.props.Properties;
 import walkingkooka.reflect.ClassTesting2;
@@ -107,6 +108,7 @@ import walkingkooka.spreadsheet.value.SpreadsheetValueType;
 import walkingkooka.storage.HasUserDirectorieses;
 import walkingkooka.storage.StorageBinary;
 import walkingkooka.storage.StoragePath;
+import walkingkooka.storage.StorageValue;
 import walkingkooka.storage.convert.StorageConverterContexts;
 import walkingkooka.template.TemplateValueName;
 import walkingkooka.text.BinaryTextContextTesting;
@@ -151,6 +153,7 @@ import java.math.BigInteger;
 import java.math.MathContext;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -3556,6 +3559,557 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
         );
     }
 
+    // storage..........................................................................................................
+
+    @Test
+    public void testStorageConvertStringToColorFails() {
+        this.convertFails(
+            SpreadsheetConverters.storage(),
+            Color.BLACK.value(),
+            Color.class,
+            STORAGE_CONVERTER_CONTEXT
+        );
+    }
+
+    @Test
+    public void testStorageConvertStringToPath() {
+        final Path path = Path.of("/path1/storage2");
+
+        this.storageConvertAndCheck(
+            path.toString(),
+            Path.class,
+            path
+        );
+    }
+
+    @Test
+    public void testStorageConvertStringToStoragePath() {
+        final StoragePath storagePath = StoragePath.parse("/path1/storage2");
+
+        this.storageConvertAndCheck(
+            storagePath.text(),
+            storagePath
+        );
+    }
+    
+    @Test
+    public void testStorageConvertStorageBinaryToStoragePathCsvStringList() {
+        final StoragePath storagePath = StoragePath.parse("/file.csv");
+
+        this.storageConvertAndCheck(
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    CSV_STRING_LIST.text()
+                        .getBytes(CHARSET)
+                )
+            ),
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(CSV_STRING_LIST)
+                ).setContentType(
+                    Optional.of(MediaType.TEXT_CSV)
+                )
+        );
+    }
+
+    @Test
+    public void testStorageConvertStorageBinaryToStorageValueEnvironment() {
+        final StoragePath storagePath = StoragePath.parse("/file.env");
+
+        final Environment environment = Environment.empty()
+            .set(
+                EnvironmentValueName.INDENTATION,
+                Indentation.SPACES2
+            );
+
+        this.storageConvertAndCheck(
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    environment.text(STORAGE_CONVERTER_CONTEXT)
+                        .getBytes(CHARSET)
+                )
+            ),
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(environment)
+                ).setContentType(
+                    Optional.of(MediaType.TEXT_ENV)
+                )
+        );
+    }
+
+    @Test
+    public void testStorageConvertStorageBinaryToStorageValueExpression() {
+        final StoragePath storagePath = StoragePath.parse("/file.expression.txt");
+
+        this.storageConvertAndCheck(
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    EXPRESSION.toString()
+                        .getBytes(CHARSET)
+                )
+            ),
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(EXPRESSION)
+                ).setContentType(
+                    Optional.of(MediaType.EXPRESSION)
+                )
+        );
+    }
+
+    @Test
+    public void testStorageConvertStorageBinaryToStorageValueJson() {
+        final StoragePath storagePath = StoragePath.parse("/file.json");
+        final JsonNode jsonNode = JsonNode.parse("{ \"a\": \"b\" }");
+
+        this.storageConvertAndCheck(
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    jsonNode.toString()
+                        .getBytes(CHARSET)
+                )
+            ),
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(jsonNode)
+                ).setContentType(
+                    Optional.of(MediaType.APPLICATION_JSON)
+                )
+        );
+    }
+
+    @Test
+    public void testStorageConvertStorageBinaryToStorageValueProperties() {
+        final StoragePath storagePath = StoragePath.parse("/file.properties");
+        final Properties properties = Properties.parse("a=b\nc=d");
+
+        this.storageConvertAndCheck(
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    properties.toString()
+                        .getBytes(CHARSET)
+                )
+            ),
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(properties)
+                ).setContentType(
+                    Optional.of(MediaType.TEXT_PROPERTIES)
+                )
+        );
+    }
+
+    @Test
+    public void testStorageConvertStorageBinaryToStorageValueTsvStringList() {
+        final StoragePath storagePath = StoragePath.parse("/file.tsv");
+
+        this.storageConvertAndCheck(
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    TSV_STRING_LIST.text()
+                        .getBytes(CHARSET)
+                )
+            ),
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(TSV_STRING_LIST)
+                ).setContentType(
+                    Optional.of(MediaType.TEXT_TSV)
+                )
+        );
+    }
+
+    @Test
+    public void testStorageConvertStorageBinaryToStorageValueString() {
+        final StoragePath storagePath = StoragePath.parse("/file.txt");
+        final String text = "Hello\nWorld\r";
+
+        this.storageConvertAndCheck(
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    text.getBytes(CHARSET)
+                )
+            ),
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(text)
+                ).setContentType(
+                    Optional.of(MediaType.TEXT_PLAIN)
+                )
+        );
+    }
+
+    @Test
+    public void testStorageConvertStorageBinaryToStorageValueBinary() {
+        final StoragePath storagePath = StoragePath.parse("/file.bin");
+        final Binary binary = Binary.with(
+            "Hello".getBytes(CHARSET)
+        );
+
+        this.storageConvertAndCheck(
+            StorageBinary.with(
+                storagePath,
+                binary
+            ),
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(binary)
+                ).setContentType(
+                    Optional.of(MediaType.BINARY)
+                )
+        );
+    }
+
+    @Test
+    public void testStorageConvertStorageValueToStorageBinaryCsvStringList() {
+        final StoragePath storagePath = StoragePath.parse("/file.csv");
+
+        this.storageConvertAndCheck(
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(CSV_STRING_LIST)
+                ),
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    CSV_STRING_LIST.text()
+                        .getBytes(CHARSET)
+                )
+            ).setContentType(
+                Optional.of(MediaType.TEXT_CSV)
+            )
+        );
+    }
+
+    @Test
+    public void testStorageConvertStorageValueToStorageBinaryEnvironment() {
+        final StoragePath storagePath = StoragePath.parse("/file.env");
+
+        final Environment environment = Environment.empty()
+            .set(
+                EnvironmentValueName.INDENTATION,
+                Indentation.SPACES2
+            );
+
+        this.storageConvertAndCheck(
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(environment)
+                ),
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    environment.text(STORAGE_CONVERTER_CONTEXT)
+                        .getBytes(CHARSET)
+                )
+            ).setContentType(
+                Optional.of(MediaType.TEXT_ENV)
+            )
+        );
+    }
+
+    @Test
+    public void testStorageConvertStorageValueToStorageBinaryJson() {
+        final StoragePath storagePath = StoragePath.parse("/file.json");
+
+        final JsonNode jsonNode = JsonNode.parse("{ \"a\": \"b\" }");
+
+
+        this.storageConvertAndCheck(
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(jsonNode)
+                ),
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    jsonNode.toString()
+                        .getBytes(CHARSET)
+                )
+            ).setContentType(
+                Optional.of(MediaType.APPLICATION_JSON)
+            )
+        );
+    }
+
+    @Test
+    public void testStorageConvertStorageValueToStorageBinaryExpression() {
+        final StoragePath storagePath = StoragePath.parse("/file.expression.txt");
+
+        this.storageConvertAndCheck(
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(EXPRESSION)
+                ),
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    EXPRESSION.text()
+                        .getBytes(CHARSET)
+                )
+            ).setContentType(
+                Optional.of(MediaType.EXPRESSION)
+            )
+        );
+    }
+
+    @Test
+    public void testStorageConvertStorageValueToStorageBinaryProperties() {
+        final StoragePath storagePath = StoragePath.parse("/file.properties");
+
+        final Properties properties = Properties.parse("a=b\nc=d");
+
+        this.storageConvertAndCheck(
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(properties)
+                ),
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    properties.text()
+                        .getBytes(CHARSET)
+                )
+            ).setContentType(
+                Optional.of(MediaType.TEXT_PROPERTIES)
+            )
+        );
+    }
+
+    @Test
+    public void testStorageConvertStorageValueToStorageBinaryTsvStringList() {
+        final StoragePath storagePath = StoragePath.parse("/file.tsv");
+
+        this.storageConvertAndCheck(
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(TSV_STRING_LIST)
+                ),
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    TSV_STRING_LIST.text()
+                        .getBytes(CHARSET)
+                )
+            ).setContentType(
+                Optional.of(MediaType.TEXT_TSV)
+            )
+        );
+    }
+
+    @Test
+    public void testStorageConvertStorageValueToStorageBinaryTxt() {
+        final StoragePath storagePath = StoragePath.parse("/file.txt");
+
+        final String text = "Hello\nWorld";
+
+        this.storageConvertAndCheck(
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(text)
+                ),
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    text.getBytes(CHARSET)
+                )
+            ).setContentType(
+                Optional.of(MediaType.TEXT_PLAIN)
+            )
+        );
+    }
+
+    @Test
+    public void testStorageConvertStorageValueToStorageBinaryBinary() {
+        final StoragePath storagePath = StoragePath.parse("/file.binary");
+
+        final Binary binary = Binary.with(
+            "0123".getBytes(CHARSET)
+        );
+
+        this.storageConvertAndCheck(
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(binary)
+                ),
+            StorageBinary.with(
+                storagePath,
+                binary
+            )
+        );
+    }
+
+    private void storageConvertAndCheck(final Object value,
+                                        final Object expected) {
+        this.storageConvertAndCheck(
+            value,
+            expected.getClass(),
+            Cast.to(expected)
+        );
+    }
+
+    private <T> void storageConvertAndCheck(final Object value,
+                                            final Class<T> type,
+                                            final T expected) {
+        this.convertAndCheck(
+            STORAGE_CONVERTER_CONTEXT.converter(),
+            value,
+            type,
+            STORAGE_CONVERTER_CONTEXT,
+            expected
+        );
+    }
+
+    private final static SpreadsheetConverterContext STORAGE_CONVERTER_CONTEXT = new FakeSpreadsheetConverterContext() {
+
+        @Override
+        public boolean canConvert(final Object value,
+                                  final Class<?> type) {
+            return this.converter.canConvert(
+                value,
+                type,
+                this
+            );
+        }
+
+        @Override
+        public <T> Either<T, String> convert(final Object value,
+                                             final Class<T> target) {
+            return this.converter.convert(
+                value,
+                target,
+                this
+            );
+        }
+
+        @Override
+        public Converter<SpreadsheetConverterContext> converter() {
+            return this.converter;
+        }
+
+        private final Converter<SpreadsheetConverterContext> converter = SpreadsheetConverters.collection(
+            Lists.of(
+                SpreadsheetConverters.simple(),
+                SpreadsheetConverters.properties(),
+                SpreadsheetConverters.environment(),
+                SpreadsheetConverters.expression(),
+                SpreadsheetConverters.json(),
+                SpreadsheetConverters.storage(),
+                SpreadsheetConverters.text(),
+                SpreadsheetConverters.binary()
+            )
+        );
+
+        @Override
+        public Charset charset() {
+            return CHARSET;
+        }
+
+        @Override
+        public LineEnding lineEnding() {
+            return LINE_ENDING;
+        }
+
+        @Override
+        public char decimalSeparator() {
+            return '.';
+        }
+
+        @Override
+        public char negativeSign() {
+            return '-';
+        }
+
+        @Override
+        public char percentSymbol() {
+            return '%';
+        }
+
+        @Override
+        public char positiveSign() {
+            return '+';
+        }
+
+        @Override
+        public char valueSeparator() {
+            return ',';
+        }
+
+        @Override
+        public char zeroDigit() {
+            return '0';
+        }
+
+        @Override
+        public ExpressionNumberKind expressionNumberKind() {
+            return EXPRESSION_NUMBER_KIND;
+        }
+
+        @Override
+        public EnvironmentValueName<?> parseEnvironmentValueName(String name) {
+            return SPREADSHEET_ENVIRONMENT_CONTEXT.parseEnvironmentValueName(name);
+        }
+
+        @Override
+        public Optional<JsonString> typeName(final Class<?> type) {
+            return JSON_NODE_MARSHALL_CONTEXT.typeName(type);
+        }
+
+        @Override
+        public <T> T unmarshall(final JsonNode jsonNode,
+                                final Class<T> type) {
+            return JSON_NODE_UNMARSHALL_CONTEXT.unmarshall(
+                jsonNode,
+                type
+            );
+        }
+
+        @Override
+        public MediaType detect(final String filename,
+                                final Binary content) {
+            return MEDIA_TYPE_DETECTOR.detect(
+                filename,
+                content
+            );
+        }
+    };
+
+    @Test
+    public void testStoragePrintTree() {
+        this.treePrintAndCheck(
+            SpreadsheetConverters.storage(),
+            "ConverterCustomToString\n" +
+                "  \"STORAGE\"\n" +
+                "    ConverterCollection\n" +
+                "      TEXT to StoragePath (walkingkooka.storage.convert.StorageConverterTextToStoragePath)\n" +
+                "      TEXT to Path (walkingkooka.convert.ConverterTextToPath)\n" +
+                "      StorageBinary *.csv | text/csv to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedCsv)\n" +
+                "      StorageBinary *.env | text/x-env to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedEnvironment)\n" +
+                "      StorageBinary *.expression.txt | text/expression to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedExpression)\n" +
+                "      StorageBinary *.json | application/json to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedJson)\n" +
+                "      StorageBinary *.properties | text/x-java-properties to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedProperties)\n" +
+                "      StorageBinary *.tsv | text/tsv to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTsv)\n" +
+                "      StorageBinary *.txt | text/plain to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTxt)\n" +
+                "      * to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueBinary)\n" +
+                "      *.csv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedCsv)\n" +
+                "      *.env to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedEnvironment)\n" +
+                "      *.expression.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedExpression)\n" +
+                "      *.json to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedJson)\n" +
+                "      *.properties to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedProperties)\n" +
+                "      *.tsv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTsv)\n" +
+                "      *.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTxt)\n" +
+                "      StorageValue(Binary) to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryBinary)\n"
+        );
+    }
+    
     // style............................................................................................................
 
     private final TextStyle STYLE = TextStyle.parse("background-color: red");
