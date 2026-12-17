@@ -410,6 +410,8 @@ final class MissingConverterVerifier {
 
     private final static StoragePath STORAGE_PATH_JSON = StoragePath.parse("/file1/file2.json");
 
+    private final static StoragePath STORAGE_PATH_PIPE_STRING_LIST = StoragePath.parse("/file1/file2.psv");
+
     private final static StoragePath STORAGE_PATH_PROPERTIES = StoragePath.parse("/file1/file2.properties");
 
     private final static StoragePath STORAGE_PATH_TSV = StoragePath.parse("/file.tsv");
@@ -2108,6 +2110,31 @@ final class MissingConverterVerifier {
                         SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_STORAGE_BINARY_JSON,
                         storageBinaryJson.setContentType(
                             Optional.of(MediaType.APPLICATION_JSON)
+                        )
+                    );
+                }
+
+                {
+                    final StorageBinary storageBinaryPipeStringList = StorageBinary.with(
+                        STORAGE_PATH_PIPE_STRING_LIST,
+                        Binary.with(
+                            PIPE_STRING_LIST.text()
+                                .getBytes(charset)
+                        )
+                    );
+
+                    final StorageValue storageValuePipe = StorageValue.with(
+                        STORAGE_PATH_PIPE_STRING_LIST
+                    ).setValue(
+                        Optional.of(PIPE_STRING_LIST)
+                    );
+
+                    verifier.addIfConversionFail(
+                        storageBinaryPipeStringList,
+                        StorageValue.class,
+                        SpreadsheetConvertersConverterProvider.STORAGE_BINARY_TO_STORAGE_VALUE_PIPE_STRING_LIST,
+                        storageValuePipe.setContentType(
+                            Optional.of(MediaType.TEXT_PIPE)
                         )
                     );
                 }
