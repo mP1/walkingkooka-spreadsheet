@@ -409,6 +409,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "        *.json to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedJson)\n" +
                 "        *.psv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedPipeStringList)\n" +
                 "        *.properties to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedProperties)\n" +
+                "        *.ssv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedSemiColonStringList)\n" +
                 "        *.tsv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTsv)\n" +
                 "        *.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTxt)\n" +
                 "        StorageValue(Binary) to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryBinary)\n" +
@@ -3930,6 +3931,27 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
     }
 
     @Test
+    public void testStorageConvertStorageValueToStorageBinarySemiColonStringList() {
+        final StoragePath storagePath = StoragePath.parse("/file.ssv");
+
+        this.storageConvertAndCheck(
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(SEMICOLON_STRING_LIST)
+                ),
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    SEMICOLON_STRING_LIST.text()
+                        .getBytes(CHARSET)
+                )
+            ).setContentType(
+                Optional.of(MediaType.TEXT_SEMI_COLON_LIST)
+            )
+        );
+    }
+    
+    @Test
     public void testStorageConvertStorageValueToStorageBinaryTsvStringList() {
         final StoragePath storagePath = StoragePath.parse("/file.tsv");
 
@@ -4152,6 +4174,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "      *.json to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedJson)\n" +
                 "      *.psv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedPipeStringList)\n" +
                 "      *.properties to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedProperties)\n" +
+                "      *.ssv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedSemiColonStringList)\n" +
                 "      *.tsv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTsv)\n" +
                 "      *.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTxt)\n" +
                 "      StorageValue(Binary) to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryBinary)\n"
