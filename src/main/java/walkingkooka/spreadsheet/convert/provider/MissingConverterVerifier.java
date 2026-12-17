@@ -414,6 +414,8 @@ final class MissingConverterVerifier {
 
     private final static StoragePath STORAGE_PATH_PROPERTIES = StoragePath.parse("/file1/file2.properties");
 
+    private final static StoragePath STORAGE_PATH_SEMI_COLON_STRING_LIST = StoragePath.parse("/file1/file2.ssv");
+
     private final static StoragePath STORAGE_PATH_TSV = StoragePath.parse("/file.tsv");
 
     private final static StorageValue STORAGE_VALUE_BINARY = StorageValue.with(STORAGE_PATH_BINARY)
@@ -2176,6 +2178,30 @@ final class MissingConverterVerifier {
                         SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_STORAGE_BINARY_PROPERTIES,
                         storageBinaryProperties.setContentType(
                             Optional.of(MediaType.TEXT_PROPERTIES)
+                        )
+                    );
+                }
+
+                {
+                    final StorageBinary storageBinarySemi_ColonStringList = StorageBinary.with(
+                        STORAGE_PATH_SEMI_COLON_STRING_LIST,
+                        Binary.with(
+                            SEMI_COLON_STRING_LIST.text()
+                                .getBytes(charset)
+                        )
+                    );
+
+                    final StorageValue storageValueSemi_ColonStringList = StorageValue.with(STORAGE_PATH_SEMI_COLON_STRING_LIST)
+                        .setValue(
+                            Optional.of(SEMI_COLON_STRING_LIST)
+                        );
+
+                    verifier.addIfConversionFail(
+                        storageBinarySemi_ColonStringList,
+                        StorageValue.class,
+                        SpreadsheetConvertersConverterProvider.STORAGE_BINARY_TO_STORAGE_VALUE_SEMI_COLON_STRING_LIST,
+                        storageValueSemi_ColonStringList.setContentType(
+                            Optional.of(MediaType.TEXT_SEMI_COLON_LIST)
                         )
                     );
                 }
