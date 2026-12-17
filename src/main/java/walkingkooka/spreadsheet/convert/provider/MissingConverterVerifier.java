@@ -2204,6 +2204,15 @@ final class MissingConverterVerifier {
                             Optional.of(MediaType.TEXT_SEMI_COLON_LIST)
                         )
                     );
+
+                    verifier.addIfConversionFail(
+                        storageValueSemi_ColonStringList,
+                        StorageBinary.class,
+                        SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_STORAGE_BINARY_SEMI_COLON_STRING_LIST,
+                        storageBinarySemi_ColonStringList.setContentType(
+                            Optional.of(MediaType.TEXT_SEMI_COLON_LIST)
+                        )
+                    );
                 }
 
                 {
