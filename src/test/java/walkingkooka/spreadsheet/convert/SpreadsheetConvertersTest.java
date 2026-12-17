@@ -397,6 +397,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "        StorageBinary *.env | text/x-env to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedEnvironment)\n" +
                 "        StorageBinary *.expression.txt | text/expression to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedExpression)\n" +
                 "        StorageBinary *.json | application/json to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedJson)\n" +
+                "        StorageBinary *.psv | text/psv to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedPipeStringList)\n" +
                 "        StorageBinary *.properties | text/x-java-properties to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedProperties)\n" +
                 "        StorageBinary *.tsv | text/tsv to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTsv)\n" +
                 "        StorageBinary *.txt | text/plain to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTxt)\n" +
@@ -3684,6 +3685,27 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
     }
 
     @Test
+    public void testStorageConvertStorageBinaryToStorageValuePipeStringList() {
+        final StoragePath storagePath = StoragePath.parse("/file.psv");
+
+        this.storageConvertAndCheck(
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    PIPE_STRING_LIST.text()
+                        .getBytes(CHARSET)
+                )
+            ),
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(PIPE_STRING_LIST)
+                ).setContentType(
+                    Optional.of(MediaType.TEXT_PIPE)
+                )
+        );
+    }
+
+    @Test
     public void testStorageConvertStorageBinaryToStorageValueProperties() {
         final StoragePath storagePath = StoragePath.parse("/file.properties");
         final Properties properties = Properties.parse("a=b\nc=d");
@@ -4095,6 +4117,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "      StorageBinary *.env | text/x-env to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedEnvironment)\n" +
                 "      StorageBinary *.expression.txt | text/expression to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedExpression)\n" +
                 "      StorageBinary *.json | application/json to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedJson)\n" +
+                "      StorageBinary *.psv | text/psv to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedPipeStringList)\n" +
                 "      StorageBinary *.properties | text/x-java-properties to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedProperties)\n" +
                 "      StorageBinary *.tsv | text/tsv to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTsv)\n" +
                 "      StorageBinary *.txt | text/plain to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTxt)\n" +
