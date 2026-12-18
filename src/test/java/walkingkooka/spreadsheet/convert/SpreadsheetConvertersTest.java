@@ -3746,7 +3746,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 .setValue(
                     Optional.of(SEMICOLON_STRING_LIST)
                 ).setContentType(
-                    Optional.of(MediaType.TEXT_SEMI_COLON_LIST)
+                    Optional.of(MediaType.TEXT_SEMI_COLON_STRING_LIST)
                 )
         );
     }
@@ -3967,7 +3967,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                         .getBytes(CHARSET)
                 )
             ).setContentType(
-                Optional.of(MediaType.TEXT_SEMI_COLON_LIST)
+                Optional.of(MediaType.TEXT_SEMI_COLON_STRING_LIST)
             )
         );
     }
