@@ -3908,6 +3908,27 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
     }
 
     @Test
+    public void testStorageConvertStorageValueToStorageBinaryPipeStringList() {
+        final StoragePath storagePath = StoragePath.parse("/file.psv");
+
+        this.storageConvertAndCheck(
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(PIPE_STRING_LIST)
+                ),
+            StorageBinary.with(
+                storagePath,
+                Binary.with(
+                    PIPE_STRING_LIST.text()
+                        .getBytes(CHARSET)
+                )
+            ).setContentType(
+                Optional.of(MediaType.TEXT_PIPE_STRING_LIST)
+            )
+        );
+    }
+
+    @Test
     public void testStorageConvertStorageValueToStorageBinaryProperties() {
         final StoragePath storagePath = StoragePath.parse("/file.properties");
 
