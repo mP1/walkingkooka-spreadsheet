@@ -2201,7 +2201,7 @@ final class MissingConverterVerifier {
                         StorageValue.class,
                         SpreadsheetConvertersConverterProvider.STORAGE_BINARY_TO_STORAGE_VALUE_SEMI_COLON_STRING_LIST,
                         storageValueSemi_ColonStringList.setContentType(
-                            Optional.of(MediaType.TEXT_SEMI_COLON_LIST)
+                            Optional.of(MediaType.TEXT_SEMI_COLON_STRING_LIST)
                         )
                     );
 
@@ -2210,7 +2210,7 @@ final class MissingConverterVerifier {
                         StorageBinary.class,
                         SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_STORAGE_BINARY_SEMI_COLON_STRING_LIST,
                         storageBinarySemi_ColonStringList.setContentType(
-                            Optional.of(MediaType.TEXT_SEMI_COLON_LIST)
+                            Optional.of(MediaType.TEXT_SEMI_COLON_STRING_LIST)
                         )
                     );
                 }
