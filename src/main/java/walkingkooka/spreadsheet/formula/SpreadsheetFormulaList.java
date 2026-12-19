@@ -19,6 +19,7 @@ package walkingkooka.spreadsheet.formula;
 
 import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
@@ -167,24 +168,28 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
         // allow nulls
     }
 
-    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList....................................................................................
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
     /**
      * Note empty string values are encoded as an empty pair of double quotes, and null becomes an empty String. This is
      * necessary so that null and empty string have different representations.
      */
     @Override
-    public CsvStringList csvStringList() {
-        return CsvStringList.makeCsvStringList(
-            this.formulas,
-            (final String string) ->
-                null == string ?
-                    "" :
-                    string.isEmpty() ?
-                        "\"\"" :
-                        DelimiterSeparatedValuesKind.COMMA.escape(string)
+    public <T extends DelimiterStringList> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
 
-        );
+        return (T) delimiterSeparatedValuesKind.empty()
+            .setElements(
+                this.formulas.stream()
+                    .map(
+                        (final String string) ->
+                            null == string ?
+                                "" :
+                                string.isEmpty() ?
+                                    "\"\"" :
+                                    DelimiterSeparatedValuesKind.COMMA.escape(string)
+                    ).collect(Collectors.toList())
+            );
     }
 
     // HasText..........................................................................................................

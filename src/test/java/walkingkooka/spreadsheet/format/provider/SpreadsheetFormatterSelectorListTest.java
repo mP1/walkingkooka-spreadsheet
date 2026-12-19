@@ -252,6 +252,34 @@ public final class SpreadsheetFormatterSelectorListTest implements ImmutableList
         );
     }
 
+    // HasPipeStringList................................................................................................
+
+    @Test
+    public void testPipeStringListWithNotEmptyListIncludesNull() {
+        this.pipeStringListAndCheck(
+            SpreadsheetFormatterSelectorList.EMPTY.concat(FORMATTER_SELECTOR)
+                .concat(null)
+                .concat(DIFFERENT_FORMATTER_SELECTOR),
+            "\"formatter-selector-111\"\n" +
+                "\n" +
+                "\"different-formatter-selector-222\""
+        );
+    }
+
+    // HasSemiColonStringList...........................................................................................
+
+    @Test
+    public void testSemiColonStringListWithNotEmptyListIncludesNull() {
+        this.semiColonStringListAndCheck(
+            SpreadsheetFormatterSelectorList.EMPTY.concat(FORMATTER_SELECTOR)
+                .concat(null)
+                .concat(DIFFERENT_FORMATTER_SELECTOR),
+            "\"formatter-selector-111\"\n" +
+                "\n" +
+                "\"different-formatter-selector-222\""
+        );
+    }
+
     // HasTsvStringList.................................................................................................
 
     @Test
