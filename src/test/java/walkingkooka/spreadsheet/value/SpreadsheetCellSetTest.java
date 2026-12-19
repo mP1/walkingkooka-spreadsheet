@@ -55,7 +55,7 @@ public final class SpreadsheetCellSetTest implements ImmutableSortedSetTesting<S
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellSet, JsonNodeMarshallContext>, SpreadsheetCellSet, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellSet, JsonNodeUnmarshallContext>, SpreadsheetCellSet, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellSet, JsonNodeMarshallUnmarshallContext>,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<SpreadsheetCellSet>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<SpreadsheetCellSet, SpreadsheetCell>,
     HashCodeEqualsDefinedTesting2<SpreadsheetCellSet>,
     HasSpreadsheetCellTesting,
     HasSpreadsheetCellValueKindTesting,

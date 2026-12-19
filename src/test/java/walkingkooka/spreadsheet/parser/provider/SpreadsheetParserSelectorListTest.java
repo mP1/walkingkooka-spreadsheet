@@ -38,7 +38,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetParserSelectorListTest implements ImmutableListTesting<SpreadsheetParserSelectorList, SpreadsheetParserSelector>,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<SpreadsheetParserSelectorList>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<SpreadsheetParserSelectorList, SpreadsheetParserSelector>,
     HasOptionalSpreadsheetParserSelectorTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetParserSelectorList, JsonNodeMarshallContext>, SpreadsheetParserSelectorList, JsonNodeMarshallContext>,
 

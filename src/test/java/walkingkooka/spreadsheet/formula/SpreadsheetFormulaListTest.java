@@ -42,7 +42,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetFormulaListTest implements ImmutableListTesting<SpreadsheetFormulaList, SpreadsheetFormula>,
     IteratorTesting,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<SpreadsheetFormulaList>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<SpreadsheetFormulaList, SpreadsheetFormula>,
     HasSpreadsheetCellValueKindTesting,
     HasTextTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetFormulaList, JsonNodeMarshallContext>, SpreadsheetFormulaList, JsonNodeMarshallContext>,

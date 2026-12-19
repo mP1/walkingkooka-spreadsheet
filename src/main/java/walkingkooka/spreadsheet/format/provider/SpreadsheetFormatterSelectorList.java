@@ -41,7 +41,7 @@ import java.util.stream.Collectors;
  */
 public final class SpreadsheetFormatterSelectorList extends AbstractList<SpreadsheetFormatterSelector>
     implements ImmutableListDefaults<SpreadsheetFormatterSelectorList, SpreadsheetFormatterSelector>,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList<SpreadsheetFormatterSelector>,
     HasSpreadsheetCellValueKind {
 
     public static SpreadsheetFormatterSelectorList fromStringLikeList(final StringLikeList stringLikeList) {
