@@ -19,7 +19,7 @@ package walkingkooka.spreadsheet.value;
 
 import walkingkooka.collect.iterator.Iterators;
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.set.ImmutableSortedSetDefaults;
 import walkingkooka.collect.set.SortedSets;
@@ -54,7 +54,7 @@ import java.util.stream.Collectors;
  * ignored.
  */
 public final class SpreadsheetCellSet extends AbstractSet<SpreadsheetCell> implements ImmutableSortedSetDefaults<SpreadsheetCellSet, SpreadsheetCell>,
-    HasCsvStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     HasSpreadsheetCellValueKind,
     HasUrlFragment,
     TreePrintable {
