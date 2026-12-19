@@ -54,7 +54,7 @@ import java.util.stream.Collectors;
  * ignored.
  */
 public final class SpreadsheetCellSet extends AbstractSet<SpreadsheetCell> implements ImmutableSortedSetDefaults<SpreadsheetCellSet, SpreadsheetCell>,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList<SpreadsheetCell>,
     HasSpreadsheetCellValueKind,
     HasUrlFragment,
     TreePrintable {

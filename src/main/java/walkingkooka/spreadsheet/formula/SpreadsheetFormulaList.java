@@ -44,7 +44,7 @@ import java.util.stream.Collectors;
  */
 public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormula>
     implements ImmutableListDefaults<SpreadsheetFormulaList, SpreadsheetFormula>,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList<SpreadsheetFormula>,
     HasSpreadsheetCellValueKind,
     HasText {
 
