@@ -41,7 +41,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetFormatterSelectorListTest implements ImmutableListTesting<SpreadsheetFormatterSelectorList, SpreadsheetFormatterSelector>,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<SpreadsheetFormatterSelectorList, SpreadsheetFormatterSelector>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<SpreadsheetFormatterSelectorList>,
     HasOptionalSpreadsheetFormatterSelectorTesting,
     HasSpreadsheetCellTesting,
     HasSpreadsheetCellValueKindTesting,
