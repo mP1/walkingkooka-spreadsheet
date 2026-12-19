@@ -41,7 +41,7 @@ import java.util.stream.Collectors;
  */
 public final class SpreadsheetParserSelectorList extends AbstractList<SpreadsheetParserSelector>
     implements ImmutableListDefaults<SpreadsheetParserSelectorList, SpreadsheetParserSelector>,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringList<SpreadsheetParserSelector>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     HasSpreadsheetCellValueKind {
 
     public static SpreadsheetParserSelectorList fromStringLikeList(final StringLikeList stringLikeList) {
