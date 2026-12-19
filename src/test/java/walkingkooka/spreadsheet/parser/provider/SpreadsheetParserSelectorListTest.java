@@ -183,6 +183,34 @@ public final class SpreadsheetParserSelectorListTest implements ImmutableListTes
         );
     }
 
+    // HasPipeStringList................................................................................................
+
+    @Test
+    public void testPipeStringListWithNotEmptyIncludesNull() {
+        this.pipeStringListAndCheck(
+            SpreadsheetParserSelectorList.EMPTY.concat(PARSER_SELECTOR)
+                .concat(null)
+                .concat(DIFFERENT_PARSER_SELECTOR),
+            "\"parser-selector-111\"\n" +
+                "\n" +
+                "\"different-parser-selector-222\""
+        );
+    }
+
+    // HasSemiColonStringList...........................................................................................
+
+    @Test
+    public void testSemiColonStringListWithNotEmptyIncludesNull() {
+        this.semiColonStringListAndCheck(
+            SpreadsheetParserSelectorList.EMPTY.concat(PARSER_SELECTOR)
+                .concat(null)
+                .concat(DIFFERENT_PARSER_SELECTOR),
+            "\"parser-selector-111\"\n" +
+                "\n" +
+                "\"different-parser-selector-222\""
+        );
+    }
+    
     // HasTsvStringList.................................................................................................
 
     @Test

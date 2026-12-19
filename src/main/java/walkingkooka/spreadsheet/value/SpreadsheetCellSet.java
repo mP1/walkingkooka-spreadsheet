@@ -18,7 +18,8 @@
 package walkingkooka.spreadsheet.value;
 
 import walkingkooka.collect.iterator.Iterators;
-import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.set.ImmutableSortedSetDefaults;
@@ -333,17 +334,21 @@ public final class SpreadsheetCellSet extends AbstractSet<SpreadsheetCell> imple
         }
     }
 
-    // HasCsvStringList.................................................................................................
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
     @Override
-    public CsvStringList csvStringList() {
-        return CsvStringList.EMPTY.setElements(
-            this.stream()
-                .map(
-                    (SpreadsheetCell spreadsheetCell) -> spreadsheetCell.csvStringList()
-                        .text()
-                ).collect(Collectors.toList())
-        );
+    public <T extends DelimiterStringList> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
+
+        return (T) delimiterSeparatedValuesKind.empty()
+            .setElements(
+                this.stream()
+                    .map(
+                        (final SpreadsheetCell spreadsheetCell) -> null == spreadsheetCell ?
+                            "" :
+                            spreadsheetCell.text()
+                    ).collect(Collectors.toList())
+            );
     }
 
     // HasSpreadsheetCellValueKind......................................................................................

@@ -297,6 +297,54 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
         );
     }
 
+    // HasPipeStringList................................................................................................
+
+    @Test
+    public void testPipeStringList() {
+        this.pipeStringListAndCheck(
+            SpreadsheetFormulaList.EMPTY.setElements(ELEMENTS),
+            "111|222|333|444|555"
+        );
+    }
+
+    @Test
+    public void testPipeStringListIncludesNull() {
+        this.pipeStringListAndCheck(
+            SpreadsheetFormulaList.EMPTY.setElements(
+                Lists.of(
+                    SPREADSHEET_FORMULA1,
+                    null,
+                    SPREADSHEET_FORMULA3
+                )
+            ),
+            "111||333"
+        );
+    }
+
+    // HasSemiColonStringList...........................................................................................
+
+    @Test
+    public void testSemiColonStringList() {
+        this.semiColonStringListAndCheck(
+            SpreadsheetFormulaList.EMPTY.setElements(ELEMENTS),
+            "111;222;333;444;555"
+        );
+    }
+
+    @Test
+    public void testSemiColonStringListIncludesNull() {
+        this.semiColonStringListAndCheck(
+            SpreadsheetFormulaList.EMPTY.setElements(
+                Lists.of(
+                    SPREADSHEET_FORMULA1,
+                    null,
+                    SPREADSHEET_FORMULA3
+                )
+            ),
+            "111;;333"
+        );
+    }
+
     // HasTsvStringList.................................................................................................
 
     @Test

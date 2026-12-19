@@ -18,6 +18,8 @@
 package walkingkooka.spreadsheet.parser.provider;
 
 import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
@@ -115,19 +117,21 @@ public final class SpreadsheetParserSelectorList extends AbstractList<Spreadshee
 
     private final List<SpreadsheetParserSelector> list;
 
-    // HasCsvString.....................................................................................................
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
-    /**
-     * Returns a {@link CsvStringList}, with each value a single {@link SpreadsheetParserSelector} after converting to CSV.
-     */
     @Override
-    public CsvStringList csvStringList() {
-        return CsvStringList.makeCsvStringList(
-            this.list,
-            (final SpreadsheetParserSelector selector) -> null != selector ?
-                selector.text() :
-                ""
-        );
+    public <T extends DelimiterStringList> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
+
+        return (T) delimiterSeparatedValuesKind.empty()
+            .setElements(
+                this.stream()
+                    .map(
+                        (final SpreadsheetParserSelector selector) -> null == selector ?
+                            "" :
+                            selector.text()
+                    ).collect(Collectors.toList())
+            );
     }
 
     // json.............................................................................................................
