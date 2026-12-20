@@ -343,7 +343,23 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
     }
 
     @Test
-    public void testToDelimiterStringWithString() {
+    public void testToDelimiterStringWithDouble() {
+        this.toDelimiterStringAndCheck(
+            12.5,
+            "12.5"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringWithEmptyString() {
+        this.toDelimiterStringAndCheck(
+            "",
+            "\"\""
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringWithNonEmptyString() {
         this.toDelimiterStringAndCheck(
             "Hello",
             "\"Hello\""
