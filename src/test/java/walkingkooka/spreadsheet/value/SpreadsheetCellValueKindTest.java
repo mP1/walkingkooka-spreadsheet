@@ -677,7 +677,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     private void valueMapTypeAndCheck(final SpreadsheetCellValueKind kind,
-                                      final Class<? extends SpreadsheetCellReferenceToMap> expected) {
+                                      final Class<? extends SpreadsheetCellReferenceToMap<?>> expected) {
         this.checkEquals(
             expected,
             kind.valueMapType(),
