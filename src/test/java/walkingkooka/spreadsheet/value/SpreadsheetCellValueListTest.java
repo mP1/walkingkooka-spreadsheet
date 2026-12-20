@@ -19,8 +19,10 @@ package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.iterator.IteratorTesting;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.net.HasAbsoluteUrlTesting;
 import walkingkooka.tree.expression.HasExpressionNumberKindTesting;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
@@ -30,13 +32,16 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
+import walkingkooka.tree.text.TextStyleList;
 
 import java.time.LocalDate;
 import java.util.List;
 
 public final class SpreadsheetCellValueListTest implements ImmutableListTesting<SpreadsheetCellValueList, Object>,
     IteratorTesting,
+    HasAbsoluteUrlTesting,
     HasExpressionNumberKindTesting,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<SpreadsheetCellValueList>,
     HasSpreadsheetCellValueKindTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetCellValueList, JsonNodeMarshallContext>, SpreadsheetCellValueList, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellValueList, JsonNodeUnmarshallContext>, SpreadsheetCellValueList, JsonNodeUnmarshallContext>,
@@ -259,6 +264,109 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
         this.spreadsheetCellValueKindAndCheck(
             SpreadsheetCellValueList.EMPTY.setElements(ELEMENTS),
             SpreadsheetCellValueKind.VALUE
+        );
+    }
+
+    // HasCsvStringList.................................................................................................
+
+    @Test
+    public void testCsvStringListWithEmpty() {
+        this.csvStringListAndCheck(
+            TextStyleList.EMPTY,
+            ""
+        );
+    }
+
+    @Test
+    public void testCsvStringListWithNotEmpty() {
+        this.csvStringListAndCheck(
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
+            "111," +
+                "," +
+                "\"{\n  \"\"type\"\": \"\"local-date\"\",\n  \"\"value\"\": \"\"2000-03-03\"\"\n}\""
+        );
+    }
+
+    // HasPipeStringList................................................................................................
+
+    @Test
+    public void testPipeStringList() {
+        this.pipeStringListAndCheck(
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
+            "111|" +
+                "|" +
+                "\"{\n  \"\"type\"\": \"\"local-date\"\",\n  \"\"value\"\": \"\"2000-03-03\"\"\n}\""
+        );
+    }
+
+    // HasSemiColonStringList...........................................................................................
+
+    @Test
+    public void testSemiColonStringList() {
+        this.semiColonStringListAndCheck(
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
+            "111;" +
+                ";" +
+                "\"{\n  \"\"type\"\": \"\"local-date\"\",\n  \"\"value\"\": \"\"2000-03-03\"\"\n}\""
+        );
+    }
+
+    // HasTsvStringList.................................................................................................
+
+    @Test
+    public void testTsvStringList() {
+        this.tsvStringListAndCheck(
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
+            "111\t" +
+                "\t" +
+                "\"{\n  \"\"type\"\": \"\"local-date\"\",\n  \"\"value\"\": \"\"2000-03-03\"\"\n}\""
+        );
+    }
+
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
+
+    @Override
+    public SpreadsheetCellValueList createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
+        return SpreadsheetCellValueList.EMPTY.concat(VALUE1)
+            .concat(null)
+            .concat(VALUE3);
+    }
+
+    // toDelimiterString................................................................................................
+
+    @Test
+    public void testToDelimiterStringWithNull() {
+        this.toDelimiterStringAndCheck(
+            null,
+            ""
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringWithString() {
+        this.toDelimiterStringAndCheck(
+            "Hello",
+            "\"Hello\""
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringWithAbsoluteUrl() {
+        this.toDelimiterStringAndCheck(
+            ABSOLUTE_URL,
+            "{\n" +
+                "  \"type\": \"absolute-url\",\n" +
+                "  \"value\": \"https://example.com\"\n" +
+                "}"
+        );
+    }
+
+    private void toDelimiterStringAndCheck(final Object value,
+                                           final String expected) {
+        this.checkEquals(
+            SpreadsheetCellValueList.toDelimiterString(value),
+            expected,
+            () -> String.valueOf(value)
         );
     }
 
