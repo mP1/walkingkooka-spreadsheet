@@ -490,6 +490,42 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
         );
     }
 
+    @Test
+    public void testCsvStringListFromStringLikeList() {
+        final CsvStringList csvStringList = CsvStringList.parse(
+            "\"\"\"ABC\"\"\"," +
+                "," +
+                "\"{\n" +
+                "  \"\"type\"\": \"\"local-date\"\",\n" +
+                "  \"\"value\"\": \"\"2000-03-03\"\"\n" +
+                "}\"," +
+                "\"\"\"\"\"\""
+        );
+
+        this.csvStringListAndCheck(
+            SpreadsheetCellValueList.fromStringLikeList(csvStringList),
+            csvStringList
+        );
+    }
+
+    @Test
+    public void testPipeStringListFromStringLikeList() {
+        final PipeStringList pipeStringList = PipeStringList.parse(
+            "\"\"\"ABC\"\"\"|" +
+                "|" +
+                "\"{\n" +
+                "  \"\"type\"\": \"\"local-date\"\",\n" +
+                "  \"\"value\"\": \"\"2000-03-03\"\"\n" +
+                "}\"|" +
+                "\"\"\"\"\"\""
+        );
+
+        this.pipeStringListAndCheck(
+            SpreadsheetCellValueList.fromStringLikeList(pipeStringList),
+            pipeStringList
+        );
+    }
+
     // json.............................................................................................................
 
     @Test
