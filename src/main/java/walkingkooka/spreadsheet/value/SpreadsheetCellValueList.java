@@ -17,23 +17,30 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContexts;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.AbstractList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * An {@link walkingkooka.collect.list.ImmutableList} that may contain nullable {@link Object} and can any value type.
  */
 public final class SpreadsheetCellValueList extends AbstractList<Object>
     implements ImmutableListDefaults<SpreadsheetCellValueList, Object>,
-    HasSpreadsheetCellValueKind {
+    HasSpreadsheetCellValueKind,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList {
 
     /**
      * Empty singleton
@@ -102,6 +109,36 @@ public final class SpreadsheetCellValueList extends AbstractList<Object>
     public SpreadsheetCellValueKind spreadsheetCellValueKind() {
         return SpreadsheetCellValueKind.VALUE;
     }
+
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
+
+    @Override
+    public <T extends DelimiterStringList<T>> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
+
+        return (T) delimiterSeparatedValuesKind.empty()
+            .setElements(
+                this.stream()
+                    .map(
+                        SpreadsheetCellValueList::toDelimiterString
+                    ).collect(Collectors.toList())
+            );
+    }
+
+    /**
+     * Handles converting individual nullable {@link Object} into a {@link String} which will appear within a
+     * {@link DelimiterStringList}.
+     * <br>
+     * This exists mostly to assist {@link SpreadsheetCell#toDelimiterString}.
+     */
+    public static String toDelimiterString(final Object value) {
+        return null == value ?
+            "" :
+            JSON_NODE_MARSHALL_CONTEXT.marshallWithType(value)
+                .toString();
+    }
+
+    private final static JsonNodeMarshallContext JSON_NODE_MARSHALL_CONTEXT = JsonNodeMarshallContexts.basic();
 
     // json.............................................................................................................
 
