@@ -22,12 +22,18 @@ import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.StringLikeList;
+import walkingkooka.currency.CurrencyLocaleContexts;
+import walkingkooka.text.CharSequences;
+import walkingkooka.tree.expression.ExpressionNumberKind;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContexts;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContexts;
 
+import java.math.MathContext;
 import java.util.AbstractList;
 import java.util.Collection;
 import java.util.List;
@@ -41,6 +47,38 @@ public final class SpreadsheetCellValueList extends AbstractList<Object>
     implements ImmutableListDefaults<SpreadsheetCellValueList, Object>,
     HasSpreadsheetCellValueKind,
     HasCsvStringListPipeStringListSemiColonStringListTsvStringList {
+
+    public static SpreadsheetCellValueList fromStringLikeList(final StringLikeList stringLikeList) {
+        Objects.requireNonNull(stringLikeList, "stringLikeList");
+
+        return EMPTY.setElements(
+            stringLikeList.stream()
+                .map(SpreadsheetCellValueList::fromString)
+                .collect(Collectors.toList())
+        );
+    }
+
+    /**
+     * Handles converting individual {@link String} including null / empty into {@link Object} value instance.
+     * <br>
+     * This exists primarily to support {@link SpreadsheetCell#fromDelimiterStringList}
+     */
+    public static Object fromString(final String string) {
+        return CharSequences.isNullOrEmpty(string) ?
+            null :
+            JSON_NODE_UNMARSHALL_CONTEXT.unmarshallWithType(
+                JsonNode.parse(string)
+            );
+    }
+
+    private final static JsonNodeUnmarshallContext JSON_NODE_UNMARSHALL_CONTEXT = JsonNodeUnmarshallContexts.basic(
+        ExpressionNumberKind.BIG_DECIMAL,
+        (final String name) -> {
+            throw new UnsupportedOperationException();
+        }, // CanParseEnvironmentValueName
+        CurrencyLocaleContexts.fake(), // CurrencyCodeLanguageTagContext
+        MathContext.DECIMAL32
+    );
 
     /**
      * Empty singleton

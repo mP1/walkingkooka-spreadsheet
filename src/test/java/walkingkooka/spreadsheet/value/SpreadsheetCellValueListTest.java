@@ -19,9 +19,15 @@ package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.iterator.IteratorTesting;
+import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.PipeStringList;
+import walkingkooka.collect.list.SemiColonStringList;
+import walkingkooka.collect.list.StringLikeList;
+import walkingkooka.collect.list.StringList;
+import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.net.HasAbsoluteUrlTesting;
 import walkingkooka.tree.expression.HasExpressionNumberKindTesting;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
@@ -35,6 +41,8 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.time.LocalDate;
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetCellValueListTest implements ImmutableListTesting<SpreadsheetCellValueList, Object>,
     IteratorTesting,
@@ -382,6 +390,94 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
             SpreadsheetCellValueList.toDelimiterString(value),
             expected,
             () -> String.valueOf(value)
+        );
+    }
+
+    // fromStringLikeList...............................................................................................
+
+    @Test
+    public void testFromStringLikeListWithNullFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> SpreadsheetCellValueList.fromStringLikeList(null)
+        );
+    }
+
+    @Test
+    public void testFromStringLikeListWithEmpty() {
+        this.fromStringLikeList(
+            StringList.EMPTY,
+            SpreadsheetCellValueList.EMPTY
+        );
+    }
+
+    @Test
+    public void testFromStringLikeListWithCsvStringListNotEmpty() {
+        this.fromStringLikeList(
+            CsvStringList.parse(
+                "\"\"\"ABC\"\"\"," +
+                    "," +
+                    "\"{\n" +
+                    "  \"\"type\"\": \"\"local-date\"\",\n" +
+                    "  \"\"value\"\": \"\"2000-03-03\"\"\n" +
+                    "}\""
+            ),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    @Test
+    public void testFromStringLikeListWithPipeStringList() {
+        this.fromStringLikeList(
+            PipeStringList.parse(
+                "\"\"\"ABC\"\"\"|" +
+                    "|" +
+                    "\"{\n" +
+                    "  \"\"type\"\": \"\"local-date\"\",\n" +
+                    "  \"\"value\"\": \"\"2000-03-03\"\"\n" +
+                    "}\""
+            ),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    @Test
+    public void testFromStringLikeListWithSemiStringList() {
+        this.fromStringLikeList(
+            SemiColonStringList.parse(
+                "\"\"\"ABC\"\"\";" +
+                    ";" +
+                    "\"{\n" +
+                    "  \"\"type\"\": \"\"local-date\"\",\n" +
+                    "  \"\"value\"\": \"\"2000-03-03\"\"\n" +
+                    "}\""
+
+            ),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    @Test
+    public void testFromStringLikeListWithTsvStringList() {
+        this.fromStringLikeList(
+            TsvStringList.parse(
+                "\"\"\"ABC\"\"\"\t" +
+                    "\t" +
+                    "\"{\n" +
+                    "  \"\"type\"\": \"\"local-date\"\",\n" +
+                    "  \"\"value\"\": \"\"2000-03-03\"\"\n" +
+                    "}\""
+            ),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    private void fromStringLikeList(final StringLikeList strings,
+                                    final SpreadsheetCellValueList expected) {
+        this.checkEquals(
+            expected,
+            SpreadsheetCellValueList.fromStringLikeList(strings),
+            strings::toString
         );
     }
 
