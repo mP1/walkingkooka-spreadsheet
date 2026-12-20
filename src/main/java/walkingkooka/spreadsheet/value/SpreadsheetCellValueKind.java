@@ -594,7 +594,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
     };
 
     SpreadsheetCellValueKind(final Class<?> cellValueType,
-                             final Class<? extends SpreadsheetCellReferenceToMap> valueMapType) {
+                             final Class<? extends SpreadsheetCellReferenceToMap<?>> valueMapType) {
         final String name = this.name();
 
         final String fileExtensionText = "CELL".equals(name) ?
