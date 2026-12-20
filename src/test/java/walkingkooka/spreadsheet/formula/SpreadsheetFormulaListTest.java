@@ -20,10 +20,10 @@ package walkingkooka.spreadsheet.formula;
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.iterator.IteratorTesting;
 import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
-import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.spreadsheet.value.HasSpreadsheetCellValueKindTesting;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.text.HasTextTesting;
@@ -440,151 +440,113 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
         );
     }
 
-    // fromCsvStringList...............................................................................................
+    // fromDelimiterStringList..........................................................................................
 
     @Test
-    public void testFromCsvStringListWithNullFails() {
+    public void testFromDelimiterStringListWithNullFails() {
         assertThrows(
             NullPointerException.class,
-            () -> SpreadsheetFormulaList.fromCsvStringList(null)
+            () -> SpreadsheetFormulaList.fromDelimiterStringList(null)
         );
     }
 
     @Test
-    public void testFromCsvStringListWithEmpty() {
-        this.fromCsvStringList(
+    public void testFromDelimiterStringListWithCsvStringListEmpty() {
+        this.fromDelimiterStringList(
             CsvStringList.EMPTY,
             SpreadsheetFormulaList.EMPTY
         );
     }
 
     @Test
-    public void testFromCsvStringListWithNotEmpty() {
+    public void testFromDelimiterStringListWithCsvStringList() {
         final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
             .concat(SPREADSHEET_FORMULA2);
 
-        this.fromCsvStringList(
+        this.fromDelimiterStringList(
             spreadsheetFormulaList.csvStringList(),
             spreadsheetFormulaList
         );
     }
 
     @Test
-    public void testFromCsvStringListWithNotEmptyWithEmptyString() {
+    public void testFromDelimiterStringListWithCsvStringListNotEmptyWithEmptyString() {
         final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
             .concat(SpreadsheetFormula.EMPTY)
             .concat(SPREADSHEET_FORMULA2);
 
-        this.fromCsvStringList(
+        this.fromDelimiterStringList(
             spreadsheetFormulaList.csvStringList(),
             spreadsheetFormulaList
         );
     }
 
     @Test
-    public void testFromCsvStringListWithNotEmptyWithEmptyQuotedString() {
+    public void testFromDelimiterStringListWithCsvStringListNotEmptyWithEmptyQuotedString() {
         final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
             .concat(SpreadsheetFormula.EMPTY.setText("\"\""))
             .concat(SPREADSHEET_FORMULA2);
 
-        this.fromCsvStringList(
+        this.fromDelimiterStringList(
             spreadsheetFormulaList.csvStringList(),
             spreadsheetFormulaList
         );
     }
 
     @Test
-    public void testFromCsvStringListWithFormulaExpression() {
+    public void testFromDelimiterStringListWithCsvStringListWithFormulaExpression() {
         final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
             .concat(SpreadsheetFormula.EMPTY.setText("1+2+concat(\"hello\").concat(\"world\")"))
             .concat(SPREADSHEET_FORMULA2);
 
-        this.fromCsvStringList(
+        this.fromDelimiterStringList(
             spreadsheetFormulaList.csvStringList(),
             spreadsheetFormulaList
         );
     }
 
-    private void fromCsvStringList(final CsvStringList strings,
-                                   final SpreadsheetFormulaList expected) {
-        this.checkEquals(
-            expected,
-            SpreadsheetFormulaList.fromCsvStringList(strings),
-            strings::toString
-        );
-    }
-
-    // fromTsvStringList...............................................................................................
-
     @Test
-    public void testFromTsvStringListWithNullFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> SpreadsheetFormulaList.fromTsvStringList(null)
-        );
-    }
-
-    @Test
-    public void testFromTsvStringListWithEmpty() {
-        this.fromTsvStringList(
-            TsvStringList.EMPTY,
-            SpreadsheetFormulaList.EMPTY
-        );
-    }
-
-    @Test
-    public void testFromTsvStringListWithNotEmpty() {
-        final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
-            .concat(SPREADSHEET_FORMULA2);
-
-        this.fromTsvStringList(
-            spreadsheetFormulaList.tsvStringList(),
-            spreadsheetFormulaList
-        );
-    }
-
-    @Test
-    public void testFromTsvStringListWithNotEmptyWithEmptyString() {
-        final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
-            .concat(SpreadsheetFormula.EMPTY)
-            .concat(SPREADSHEET_FORMULA2);
-
-        this.fromTsvStringList(
-            spreadsheetFormulaList.tsvStringList(),
-            spreadsheetFormulaList
-        );
-    }
-
-    @Test
-    public void testFromTsvStringListWithNotEmptyWithEmptyQuotedString() {
-        final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
-            .concat(SpreadsheetFormula.EMPTY.setText("\"\""))
-            .concat(SPREADSHEET_FORMULA2);
-
-        this.fromTsvStringList(
-            spreadsheetFormulaList.tsvStringList(),
-            spreadsheetFormulaList
-        );
-    }
-
-    @Test
-    public void testFromTsvStringListWithFormulaExpression() {
+    public void testFromDelimiterStringListWithPipeStringListWithFormulaExpression() {
         final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
             .concat(SpreadsheetFormula.EMPTY.setText("1+2+concat(\"hello\").concat(\"world\")"))
             .concat(SPREADSHEET_FORMULA2);
 
-        this.fromTsvStringList(
+        this.fromDelimiterStringList(
+            spreadsheetFormulaList.pipeStringList(),
+            spreadsheetFormulaList
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithSemiColonStringListWithFormulaExpression() {
+        final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
+            .concat(SpreadsheetFormula.EMPTY.setText("1+2+concat(\"hello\").concat(\"world\")"))
+            .concat(SPREADSHEET_FORMULA2);
+
+        this.fromDelimiterStringList(
+            spreadsheetFormulaList.semiColonStringList(),
+            spreadsheetFormulaList
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithTsvStringListWithFormulaExpression() {
+        final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
+            .concat(SpreadsheetFormula.EMPTY.setText("1+2+concat(\"hello\").concat(\"world\")"))
+            .concat(SPREADSHEET_FORMULA2);
+
+        this.fromDelimiterStringList(
             spreadsheetFormulaList.tsvStringList(),
             spreadsheetFormulaList
         );
     }
 
-    private void fromTsvStringList(final TsvStringList strings,
-                                   final SpreadsheetFormulaList expected) {
+    private void fromDelimiterStringList(final DelimiterStringList<?> delimiterStringList,
+                                         final SpreadsheetFormulaList expected) {
         this.checkEquals(
             expected,
-            SpreadsheetFormulaList.fromTsvStringList(strings),
-            strings::toString
+            SpreadsheetFormulaList.fromDelimiterStringList(delimiterStringList),
+            delimiterStringList::toString
         );
     }
 

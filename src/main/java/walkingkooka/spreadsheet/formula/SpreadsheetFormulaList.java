@@ -17,14 +17,12 @@
 
 package walkingkooka.spreadsheet.formula;
 
-import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
 import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringList;
-import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.spreadsheet.value.HasSpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.text.HasText;
@@ -54,29 +52,13 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
      */
     public final static SpreadsheetFormulaList EMPTY = new SpreadsheetFormulaList(Lists.empty());
 
-    public static SpreadsheetFormulaList fromCsvStringList(final CsvStringList csvStringList) {
-        Objects.requireNonNull(csvStringList, "csvStringList");
+    public static SpreadsheetFormulaList fromDelimiterStringList(final DelimiterStringList<?> delimiterStringList) {
+        Objects.requireNonNull(delimiterStringList, "delimiterStringList");
 
-        return fromDelimiterSeparatedValues(
-            csvStringList,
-            csvStringList.delimiterSeparatedValuesKind()
-        );
-    }
-
-    public static SpreadsheetFormulaList fromTsvStringList(final TsvStringList tsvStringList) {
-        Objects.requireNonNull(tsvStringList, "tsvStringList");
-
-        return fromDelimiterSeparatedValues(
-            tsvStringList,
-            tsvStringList.delimiterSeparatedValuesKind()
-        );
-    }
-
-    private static SpreadsheetFormulaList fromDelimiterSeparatedValues(final List<String> strings,
-                                                                       final DelimiterSeparatedValuesKind<?> kind) {
+        final DelimiterSeparatedValuesKind<?> kind = delimiterStringList.delimiterSeparatedValuesKind();
 
         return new SpreadsheetFormulaList(
-            strings.stream()
+            delimiterStringList.stream()
                 .map(
                     (final String string) -> {
                         final String decoded;
