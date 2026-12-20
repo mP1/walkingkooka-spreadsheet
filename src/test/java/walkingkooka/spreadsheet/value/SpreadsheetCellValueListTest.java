@@ -47,7 +47,7 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetCellValueList, JsonNodeUnmarshallContext>, SpreadsheetCellValueList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetCellValueList, JsonNodeMarshallUnmarshallContext> {
 
-    private final static Object VALUE1 = "111";
+    private final static Object VALUE1 = "ABC";
 
     private final static Object VALUE2 = EXPRESSION_NUMBER_KIND.create(222);
 
@@ -55,7 +55,7 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
 
     private final static Object VALUE4 = 444;
 
-    private final static Object VALUE5 = 555;
+    private final static Object VALUE5 = 555.5;
 
     // get..............................................................................................................
 
@@ -253,7 +253,7 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
     public void testToString() {
         this.toStringAndCheck(
             SpreadsheetCellValueList.EMPTY.setElements(ELEMENTS),
-            "[111, 222, 2000-03-03, 444, 555]"
+            "[ABC, 222, 2000-03-03, 444, 555.5]"
         );
     }
 
@@ -281,7 +281,7 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
     public void testCsvStringListWithNotEmpty() {
         this.csvStringListAndCheck(
             this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
-            "111," +
+            "ABC," +
                 "," +
                 "\"{\n  \"\"type\"\": \"\"local-date\"\",\n  \"\"value\"\": \"\"2000-03-03\"\"\n}\""
         );
@@ -293,7 +293,7 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
     public void testPipeStringList() {
         this.pipeStringListAndCheck(
             this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
-            "111|" +
+            "ABC|" +
                 "|" +
                 "\"{\n  \"\"type\"\": \"\"local-date\"\",\n  \"\"value\"\": \"\"2000-03-03\"\"\n}\""
         );
@@ -305,7 +305,7 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
     public void testSemiColonStringList() {
         this.semiColonStringListAndCheck(
             this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
-            "111;" +
+            "ABC;" +
                 ";" +
                 "\"{\n  \"\"type\"\": \"\"local-date\"\",\n  \"\"value\"\": \"\"2000-03-03\"\"\n}\""
         );
@@ -317,7 +317,7 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
     public void testTsvStringList() {
         this.tsvStringListAndCheck(
             this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
-            "111\t" +
+            "ABC\t" +
                 "\t" +
                 "\"{\n  \"\"type\"\": \"\"local-date\"\",\n  \"\"value\"\": \"\"2000-03-03\"\"\n}\""
         );
@@ -377,7 +377,7 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
         this.marshallAndCheck(
             this.createJsonNodeMarshallingValue(),
             "[\n" +
-                "  \"111\",\n" +
+                "  \"ABC\",\n" +
                 "  {\n" +
                 "    \"type\": \"expression-number\",\n" +
                 "    \"value\": \"222\"\n" +
@@ -390,10 +390,7 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
                 "    \"type\": \"int\",\n" +
                 "    \"value\": 444\n" +
                 "  },\n" +
-                "  {\n" +
-                "    \"type\": \"int\",\n" +
-                "    \"value\": 555\n" +
-                "  }\n" +
+                "  555.5" +
                 "]"
         );
     }
