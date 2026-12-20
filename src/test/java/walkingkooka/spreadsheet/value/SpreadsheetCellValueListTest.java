@@ -32,7 +32,6 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
-import walkingkooka.tree.text.TextStyleList;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -272,7 +271,7 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
     @Test
     public void testCsvStringListWithEmpty() {
         this.csvStringListAndCheck(
-            TextStyleList.EMPTY,
+            SpreadsheetCellValueList.EMPTY,
             ""
         );
     }
