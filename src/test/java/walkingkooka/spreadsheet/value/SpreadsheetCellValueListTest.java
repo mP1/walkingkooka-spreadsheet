@@ -442,7 +442,7 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
     }
 
     @Test
-    public void testFromStringLikeListWithSemiStringList() {
+    public void testFromStringLikeListWithSemiColonStringList() {
         this.fromStringLikeList(
             SemiColonStringList.parse(
                 "\"\"\"ABC\"\"\";" +
