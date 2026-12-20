@@ -175,7 +175,7 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
      * necessary so that null and empty string have different representations.
      */
     @Override
-    public <T extends DelimiterStringList> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+    public <T extends DelimiterStringList<T>> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
         Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
 
         return (T) delimiterSeparatedValuesKind.empty()
