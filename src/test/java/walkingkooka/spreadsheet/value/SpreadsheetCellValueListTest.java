@@ -290,7 +290,8 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
             this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
             "ABC," +
                 "," +
-                "\"{\n  \"\"type\"\": \"\"local-date\"\",\n  \"\"value\"\": \"\"2000-03-03\"\"\n}\""
+                "\"{\n  \"\"type\"\": \"\"local-date\"\",\n  \"\"value\"\": \"\"2000-03-03\"\"\n}\"," +
+                "\"\""
         );
     }
 
@@ -302,7 +303,8 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
             this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
             "ABC|" +
                 "|" +
-                "\"{\n  \"\"type\"\": \"\"local-date\"\",\n  \"\"value\"\": \"\"2000-03-03\"\"\n}\""
+                "\"{\n  \"\"type\"\": \"\"local-date\"\",\n  \"\"value\"\": \"\"2000-03-03\"\"\n}\"|" +
+                "\"\""
         );
     }
 
@@ -314,7 +316,8 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
             this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
             "ABC;" +
                 ";" +
-                "\"{\n  \"\"type\"\": \"\"local-date\"\",\n  \"\"value\"\": \"\"2000-03-03\"\"\n}\""
+                "\"{\n  \"\"type\"\": \"\"local-date\"\",\n  \"\"value\"\": \"\"2000-03-03\"\"\n}\";" +
+                "\"\""
         );
     }
 
@@ -326,7 +329,8 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
             this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
             "ABC\t" +
                 "\t" +
-                "\"{\n  \"\"type\"\": \"\"local-date\"\",\n  \"\"value\"\": \"\"2000-03-03\"\"\n}\""
+                "\"{\n  \"\"type\"\": \"\"local-date\"\",\n  \"\"value\"\": \"\"2000-03-03\"\"\n}\"\t" +
+                "\"\""
         );
     }
 
@@ -336,7 +340,8 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
     public SpreadsheetCellValueList createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
         return SpreadsheetCellValueList.EMPTY.concat(VALUE1)
             .concat(null)
-            .concat(VALUE3);
+            .concat(VALUE3)
+            .concat("");
     }
 
     // toDelimiterString................................................................................................
@@ -420,7 +425,8 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
                     "\"{\n" +
                     "  \"\"type\"\": \"\"local-date\"\",\n" +
                     "  \"\"value\"\": \"\"2000-03-03\"\"\n" +
-                    "}\""
+                    "}\"," +
+                    "\"\"\"\"\"\""
             ),
             this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
         );
@@ -435,7 +441,8 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
                     "\"{\n" +
                     "  \"\"type\"\": \"\"local-date\"\",\n" +
                     "  \"\"value\"\": \"\"2000-03-03\"\"\n" +
-                    "}\""
+                    "}\"|" +
+                    "\"\"\"\"\"\""
             ),
             this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
         );
@@ -450,7 +457,8 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
                     "\"{\n" +
                     "  \"\"type\"\": \"\"local-date\"\",\n" +
                     "  \"\"value\"\": \"\"2000-03-03\"\"\n" +
-                    "}\""
+                    "}\";" +
+                    "\"\"\"\"\"\""
 
             ),
             this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
@@ -466,7 +474,8 @@ public final class SpreadsheetCellValueListTest implements ImmutableListTesting<
                     "\"{\n" +
                     "  \"\"type\"\": \"\"local-date\"\",\n" +
                     "  \"\"value\"\": \"\"2000-03-03\"\"\n" +
-                    "}\""
+                    "}\"\t" +
+                    "\"\"\"\"\"\""
             ),
             this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
         );
