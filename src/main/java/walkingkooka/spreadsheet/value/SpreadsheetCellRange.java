@@ -222,7 +222,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
 
         final SpreadsheetCellReferenceToMap<Object> spreadsheetCellReferenceToMap;
         if(value instanceof SpreadsheetCellReferenceToMap) {
-            spreadsheetCellReferenceToMap = (SpreadsheetCellReferenceToMap)value;
+            spreadsheetCellReferenceToMap = (SpreadsheetCellReferenceToMap<Object>)value;
 
             final SpreadsheetCellValueKind newSpreadsheetCellValueKind = spreadsheetCellReferenceToMap.spreadsheetCellValueKind();
 
