@@ -30,6 +30,7 @@ import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContexts;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContexts;
 
@@ -46,7 +47,8 @@ import java.util.stream.Collectors;
 public final class SpreadsheetCellValueList extends AbstractList<Object>
     implements ImmutableListDefaults<SpreadsheetCellValueList, Object>,
     HasSpreadsheetCellValueKind,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringList {
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     public static SpreadsheetCellValueList fromStringLikeList(final StringLikeList stringLikeList) {
         Objects.requireNonNull(stringLikeList, "stringLikeList");
@@ -189,7 +191,10 @@ public final class SpreadsheetCellValueList extends AbstractList<Object>
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshallCollectionWithType(this);
     }
 
