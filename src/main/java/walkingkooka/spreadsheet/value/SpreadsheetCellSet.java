@@ -344,9 +344,8 @@ public final class SpreadsheetCellSet extends AbstractSet<SpreadsheetCell> imple
             .setElements(
                 this.stream()
                     .map(
-                        (final SpreadsheetCell spreadsheetCell) -> null == spreadsheetCell ?
-                            "" :
-                            spreadsheetCell.text()
+                        (final SpreadsheetCell spreadsheetCell) -> spreadsheetCell.toDelimiterStringList(delimiterSeparatedValuesKind)
+                            .text()
                     ).collect(Collectors.toList())
             );
     }
