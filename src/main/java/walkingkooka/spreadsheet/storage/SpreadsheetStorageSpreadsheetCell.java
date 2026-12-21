@@ -88,7 +88,7 @@ final class SpreadsheetStorageSpreadsheetCell extends SpreadsheetStorage {
                         value = null;
                         break;
                     case 1:
-                        value = kind.cellValue(
+                        value = kind.spreadsheetCellValue(
                             cells.isEmpty() ?
                                 null :
                                 cells.iterator()
