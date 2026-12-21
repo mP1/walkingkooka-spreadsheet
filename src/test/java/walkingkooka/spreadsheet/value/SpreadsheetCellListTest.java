@@ -605,6 +605,16 @@ public final class SpreadsheetCellListTest implements ImmutableListTesting<Sprea
     }
 
     @Test
+    public void testFromDelimiterStringListWithCsvStringListRoundtrip() {
+        final SpreadsheetCellList spreadsheetCellList = this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList();
+
+        this.fromDelimiterStringList(
+            spreadsheetCellList.csvStringList(),
+            spreadsheetCellList
+        );
+    }
+
+    @Test
     public void testFromDelimiterStringListWithPipeStringList() {
         this.fromDelimiterStringList(
             PipeStringList.parse(
@@ -619,6 +629,16 @@ public final class SpreadsheetCellListTest implements ImmutableListTesting<Sprea
                     "}\"\"|different-parser-selector-222|color: white|email-address||Number\""
             ),
             this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithPipeStringListRoundtrip() {
+        final SpreadsheetCellList spreadsheetCellList = this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList();
+
+        this.fromDelimiterStringList(
+            spreadsheetCellList.pipeStringList(),
+            spreadsheetCellList
         );
     }
 
@@ -641,6 +661,16 @@ public final class SpreadsheetCellListTest implements ImmutableListTesting<Sprea
     }
 
     @Test
+    public void testFromDelimiterStringListWithSemiColonStringListRoundtrip() {
+        final SpreadsheetCellList spreadsheetCellList = this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList();
+
+        this.fromDelimiterStringList(
+            spreadsheetCellList.semiColonStringList(),
+            spreadsheetCellList
+        );
+    }
+
+    @Test
     public void testFromDelimiterStringListWithTsvStringList() {
         this.fromDelimiterStringList(
             TsvStringList.parse(
@@ -655,6 +685,16 @@ public final class SpreadsheetCellListTest implements ImmutableListTesting<Sprea
                     "}\"\"\tdifferent-parser-selector-222\tcolor: white\temail-address\t\tNumber\""
             ),
             this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithTsvStringListRoundtrip() {
+        final SpreadsheetCellList spreadsheetCellList = this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList();
+
+        this.fromDelimiterStringList(
+            spreadsheetCellList.tsvStringList(),
+            spreadsheetCellList
         );
     }
 
