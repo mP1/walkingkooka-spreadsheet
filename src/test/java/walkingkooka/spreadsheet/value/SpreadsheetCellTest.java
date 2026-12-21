@@ -4296,12 +4296,6 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
 
     @Test
     public void testPipeStringList() {
-        System.out.println(
-            this.createObject()
-                .semiColonStringList()
-                .text()
-        );
-
         this.pipeStringListAndCheck(
             this.createObject(),
             "A1|" +
