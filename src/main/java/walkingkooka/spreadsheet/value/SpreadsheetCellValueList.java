@@ -169,7 +169,7 @@ public final class SpreadsheetCellValueList extends AbstractList<Object>
      * Handles converting individual nullable {@link Object} into a {@link String} which will appear within a
      * {@link DelimiterStringList}.
      * <br>
-     * This exists mostly to assist {@link SpreadsheetCell#toDelimiterString}.
+     * This exists mostly to assist {@link SpreadsheetCell#toDelimiterStringList(DelimiterSeparatedValuesKind)}.
      */
     public static String toDelimiterString(final Object value) {
         return null == value ?
