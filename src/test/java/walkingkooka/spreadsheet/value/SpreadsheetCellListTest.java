@@ -20,9 +20,13 @@ package walkingkooka.spreadsheet.value;
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.iterator.IteratorTesting;
 import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.PipeStringList;
+import walkingkooka.collect.list.SemiColonStringList;
+import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
@@ -34,6 +38,8 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class SpreadsheetCellListTest implements ImmutableListTesting<SpreadsheetCellList, SpreadsheetCell>,
     IteratorTesting,
@@ -559,6 +565,105 @@ public final class SpreadsheetCellListTest implements ImmutableListTesting<Sprea
                 null,
                 CELL2
             )
+        );
+    }
+
+    // fromDelimiterStringList..........................................................................................
+
+    @Test
+    public void testFromDelimiterStringListWithNullFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> SpreadsheetCell.fromDelimiterStringList(null)
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithCsvStringListEmpty() {
+        this.fromDelimiterStringList(
+            CsvStringList.EMPTY,
+            SpreadsheetCellList.EMPTY
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithCsvStringList() {
+        this.fromDelimiterStringList(
+            CsvStringList.parse(
+                "\"A1,,AUD,test-currency-exchange-rater-111,\"\"\"\"\"\"am,pm\"\"\"\",\"\"\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\"\"\",\"\"\"\"Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.\"\"\"\",\"\"\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\"\"\",\"\"\"\"Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.\"\"\"\"\"\",\"\"-,+,0,$,.,e,\"\"\"\",\"\"\"\",∞,.,NaN,%,‰\"\",formatter-selector-111,en-AU,\"\"{\n" +
+                    "  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n" +
+                    "  \"\"\"\"value\"\"\"\": \"\"\"\"*output*\"\"\"\"\n" +
+                    "}\"\",parser-selector-111,color: black,absolute-url,,Text\"\n" +
+                    "\n" +
+                    "\"B2,,NZD,test-different-currency-exchange-rater-222,\"\"\"\"\"\"AM,PM\"\"\"\",\"\"\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\"\"\",\"\"\"\"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\"\"\"\",\"\"\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\"\"\",\"\"\"\"Sun,Mon,Tue,Wed,Thu,Fri,Sat\"\"\"\"\"\",\"\"-,+,0,$,.,E,\"\"\"\",\"\"\"\",∞,.,NaN,%,‰\"\",different-formatter-selector-222,en-NZ,\"\"{\n" +
+                    "  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n" +
+                    "  \"\"\"\"value\"\"\"\": \"\"\"\"*different-output*\"\"\"\"\n" +
+                    "}\"\",different-parser-selector-222,color: white,email-address,,Number\""
+            ),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithPipeStringList() {
+        this.fromDelimiterStringList(
+            PipeStringList.parse(
+                "\"A1||AUD|test-currency-exchange-rater-111|\"\"\"\"\"\"am|pm\"\"\"\"|\"\"\"\"January|February|March|April|May|June|July|August|September|October|November|December\"\"\"\"|\"\"\"\"Jan.|Feb.|Mar.|Apr.|May|Jun.|Jul.|Aug.|Sep.|Oct.|Nov.|Dec.\"\"\"\"|\"\"\"\"Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday\"\"\"\"|\"\"\"\"Sun.|Mon.|Tue.|Wed.|Thu.|Fri.|Sat.\"\"\"\"\"\"|\"\"-|+|0|$|.|e|,|∞|.|NaN|%|‰\"\"|formatter-selector-111|en-AU|\"\"{\n" +
+                    "  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n" +
+                    "  \"\"\"\"value\"\"\"\": \"\"\"\"*output*\"\"\"\"\n" +
+                    "}\"\"|parser-selector-111|color: black|absolute-url||Text\"\n" +
+                    "\n" +
+                    "\"B2||NZD|test-different-currency-exchange-rater-222|\"\"\"\"\"\"AM|PM\"\"\"\"|\"\"\"\"January|February|March|April|May|June|July|August|September|October|November|December\"\"\"\"|\"\"\"\"Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec\"\"\"\"|\"\"\"\"Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday\"\"\"\"|\"\"\"\"Sun|Mon|Tue|Wed|Thu|Fri|Sat\"\"\"\"\"\"|\"\"-|+|0|$|.|E|,|∞|.|NaN|%|‰\"\"|different-formatter-selector-222|en-NZ|\"\"{\n" +
+                    "  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n" +
+                    "  \"\"\"\"value\"\"\"\": \"\"\"\"*different-output*\"\"\"\"\n" +
+                    "}\"\"|different-parser-selector-222|color: white|email-address||Number\""
+            ),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithSemiColonStringList() {
+        this.fromDelimiterStringList(
+            SemiColonStringList.parse(
+                "\"A1;;AUD;test-currency-exchange-rater-111;\"\"\"\"\"\"am;pm\"\"\"\";\"\"\"\"January;February;March;April;May;June;July;August;September;October;November;December\"\"\"\";\"\"\"\"Jan.;Feb.;Mar.;Apr.;May;Jun.;Jul.;Aug.;Sep.;Oct.;Nov.;Dec.\"\"\"\";\"\"\"\"Sunday;Monday;Tuesday;Wednesday;Thursday;Friday;Saturday\"\"\"\";\"\"\"\"Sun.;Mon.;Tue.;Wed.;Thu.;Fri.;Sat.\"\"\"\"\"\";\"\"-;+;0;$;.;e;,;∞;.;NaN;%;‰\"\";formatter-selector-111;en-AU;\"\"{\n" +
+                    "  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n" +
+                    "  \"\"\"\"value\"\"\"\": \"\"\"\"*output*\"\"\"\"\n" +
+                    "}\"\";parser-selector-111;color: black;absolute-url;;Text\"\n" +
+                    "\n" +
+                    "\"B2;;NZD;test-different-currency-exchange-rater-222;\"\"\"\"\"\"AM;PM\"\"\"\";\"\"\"\"January;February;March;April;May;June;July;August;September;October;November;December\"\"\"\";\"\"\"\"Jan;Feb;Mar;Apr;May;Jun;Jul;Aug;Sep;Oct;Nov;Dec\"\"\"\";\"\"\"\"Sunday;Monday;Tuesday;Wednesday;Thursday;Friday;Saturday\"\"\"\";\"\"\"\"Sun;Mon;Tue;Wed;Thu;Fri;Sat\"\"\"\"\"\";\"\"-;+;0;$;.;E;,;∞;.;NaN;%;‰\"\";different-formatter-selector-222;en-NZ;\"\"{\n" +
+                    "  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n" +
+                    "  \"\"\"\"value\"\"\"\": \"\"\"\"*different-output*\"\"\"\"\n" +
+                    "}\"\";different-parser-selector-222;color: white;email-address;;Number\""
+            ),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithTsvStringList() {
+        this.fromDelimiterStringList(
+            TsvStringList.parse(
+                "\"A1\t\tAUD\ttest-currency-exchange-rater-111\t\"\"\"\"\"\"am\tpm\"\"\"\"\t\"\"\"\"January\tFebruary\tMarch\tApril\tMay\tJune\tJuly\tAugust\tSeptember\tOctober\tNovember\tDecember\"\"\"\"\t\"\"\"\"Jan.\tFeb.\tMar.\tApr.\tMay\tJun.\tJul.\tAug.\tSep.\tOct.\tNov.\tDec.\"\"\"\"\t\"\"\"\"Sunday\tMonday\tTuesday\tWednesday\tThursday\tFriday\tSaturday\"\"\"\"\t\"\"\"\"Sun.\tMon.\tTue.\tWed.\tThu.\tFri.\tSat.\"\"\"\"\"\"\t\"\"-\t+\t0\t$\t.\te\t,\t∞\t.\tNaN\t%\t‰\"\"\tformatter-selector-111\ten-AU\t\"\"{\n" +
+                    "  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n" +
+                    "  \"\"\"\"value\"\"\"\": \"\"\"\"*output*\"\"\"\"\n" +
+                    "}\"\"\tparser-selector-111\tcolor: black\tabsolute-url\t\tText\"\n" +
+                    "\n" +
+                    "\"B2\t\tNZD\ttest-different-currency-exchange-rater-222\t\"\"\"\"\"\"AM\tPM\"\"\"\"\t\"\"\"\"January\tFebruary\tMarch\tApril\tMay\tJune\tJuly\tAugust\tSeptember\tOctober\tNovember\tDecember\"\"\"\"\t\"\"\"\"Jan\tFeb\tMar\tApr\tMay\tJun\tJul\tAug\tSep\tOct\tNov\tDec\"\"\"\"\t\"\"\"\"Sunday\tMonday\tTuesday\tWednesday\tThursday\tFriday\tSaturday\"\"\"\"\t\"\"\"\"Sun\tMon\tTue\tWed\tThu\tFri\tSat\"\"\"\"\"\"\t\"\"-\t+\t0\t$\t.\tE\t,\t∞\t.\tNaN\t%\t‰\"\"\tdifferent-formatter-selector-222\ten-NZ\t\"\"{\n" +
+                    "  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n" +
+                    "  \"\"\"\"value\"\"\"\": \"\"\"\"*different-output*\"\"\"\"\n" +
+                    "}\"\"\tdifferent-parser-selector-222\tcolor: white\temail-address\t\tNumber\""
+            ),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    private void fromDelimiterStringList(final DelimiterStringList<?> delimiterStringList,
+                                         final SpreadsheetCellList expected) {
+        this.checkEquals(
+            expected,
+            SpreadsheetCellList.fromDelimiterStringList(delimiterStringList),
+            delimiterStringList::toString
         );
     }
 
