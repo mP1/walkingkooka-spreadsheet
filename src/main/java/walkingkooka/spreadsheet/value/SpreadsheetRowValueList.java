@@ -1,0 +1,114 @@
+/*
+ * Copyright 2019 Miroslav Pokorny (github.com/mP1)
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+package walkingkooka.spreadsheet.value;
+
+import walkingkooka.collect.list.Lists;
+import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
+import walkingkooka.spreadsheet.reference.SpreadsheetColumnReference;
+
+import java.util.AbstractList;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * A mutable {@link List} that holds nullable values within a {@link SpreadsheetCellRangeReference}.
+ */
+final class SpreadsheetRowValueList<T> extends AbstractList<T> {
+
+    static <T> SpreadsheetRowValueList<T> with(final SpreadsheetCellRangeReference spreadsheetCellRangeReference) {
+        Objects.requireNonNull(spreadsheetCellRangeReference, "spreadsheetCellRangeReference");
+
+        final int height = spreadsheetCellRangeReference.height();
+        if (height != 1) {
+            throw new IllegalArgumentException("Expected 1 row got " + height + " " + spreadsheetCellRangeReference);
+        }
+
+        return new SpreadsheetRowValueList<>(
+            spreadsheetCellRangeReference.toRelative()
+        );
+    }
+
+    private SpreadsheetRowValueList(final SpreadsheetCellRangeReference range) {
+        super();
+        this.range = range;
+        this.values = Lists.autoExpandArray();
+    }
+
+
+    /**
+     * Computes the index of the {@link #values} given the {@link SpreadsheetColumnReference}.
+     */
+    private int toIndex(final SpreadsheetColumnReference column) {
+        Objects.requireNonNull(column, "column");
+
+        final SpreadsheetCellRangeReference range = this.range;
+
+        // Invalid column A not within B1:B99
+        if (false == range.testColumn(column)) {
+            throw new IllegalArgumentException("Invalid column " + column + " not within " + range.toStringMaybeStar());
+        }
+
+        return column.value() - range.begin()
+            .column()
+            .value();
+    }
+
+    T getColumn(final SpreadsheetColumnReference spreadsheetColumnReference) {
+        return this.get(
+            this.toIndex(spreadsheetColumnReference)
+        );
+    }
+
+    void setColumn(final SpreadsheetColumnReference spreadsheetColumnReference,
+                   final T value) {
+        this.values.set(
+            this.toIndex(spreadsheetColumnReference),
+            value
+        );
+    }
+
+    // List.............................................................................................................
+
+    @Override
+    public T get(final int index) {
+        final List<T> values = this.values;
+
+        final int size = this.size();
+        if(index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index " + index + " < 0 or >= " + size);
+        }
+
+        // let values.get handle with negative index throw IndexOutOfBoundsException
+        return values.get(index);
+    }
+
+    @Override
+    public int size() {
+        return (int) this.range.count();
+    }
+
+    /**
+     * The bounds of all cells.
+     */
+    private final SpreadsheetCellRangeReference range;
+
+    /**
+     * A list that contains the actual values.
+     */
+    private final List<T> values;
+}
