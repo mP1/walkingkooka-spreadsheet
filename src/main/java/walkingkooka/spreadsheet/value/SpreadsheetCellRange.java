@@ -158,7 +158,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
 
             for (final Entry<SpreadsheetCellReference, Object> cellAndValue : this.value.entrySet()) {
                 cells.add(
-                    kind.spreadsheetCell(
+                    kind.spreadsheetCellSetValue(
                         cellAndValue.getKey(),
                         cellAndValue.getValue()
                     )
@@ -457,7 +457,7 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
 
                     copy.put(
                         spreadsheetCellReference,
-                        spreadsheetCellValueKind.spreadsheetCell(
+                        spreadsheetCellValueKind.spreadsheetCellSetValue(
                             spreadsheetCellReference,
                             referenceAndValue.getValue()
                         )
