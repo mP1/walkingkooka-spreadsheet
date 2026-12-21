@@ -442,7 +442,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     // cellValueType....................................................................................................
 
     @Test
-    public void testCellValueTypeWithCell() {
+    public void testSpreadsheetCellValueTypeWithCell() {
         this.cellValueTypeAndCheck(
             SpreadsheetCellValueKind.CELL,
             SpreadsheetCell.class
@@ -450,7 +450,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueTypeWithCurrency() {
+    public void testSpreadsheetCellValueTypeWithCurrency() {
         this.cellValueTypeAndCheck(
             SpreadsheetCellValueKind.CURRENCY,
             Currency.class
@@ -458,7 +458,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueTypeWithCurrencyExchangeRater() {
+    public void testSpreadsheetCellValueTypeWithCurrencyExchangeRater() {
         this.cellValueTypeAndCheck(
             SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
             CurrencyExchangeRaterSelector.class
@@ -466,7 +466,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueTypeWithDateTimeSymbols() {
+    public void testSpreadsheetCellValueTypeWithDateTimeSymbols() {
         this.cellValueTypeAndCheck(
             SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
             DateTimeSymbols.class
@@ -474,7 +474,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueTypeWithDecimalNumberSymbols() {
+    public void testSpreadsheetCellValueTypeWithDecimalNumberSymbols() {
         this.cellValueTypeAndCheck(
             SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
             DecimalNumberSymbols.class
@@ -482,7 +482,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueTypeWithFormatter() {
+    public void testSpreadsheetCellValueTypeWithFormatter() {
         this.cellValueTypeAndCheck(
             SpreadsheetCellValueKind.FORMATTER,
             SpreadsheetFormatterSelector.class
@@ -490,7 +490,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueTypeWithFormula() {
+    public void testSpreadsheetCellValueTypeWithFormula() {
         this.cellValueTypeAndCheck(
             SpreadsheetCellValueKind.FORMULA,
             SpreadsheetFormula.class
@@ -498,7 +498,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueTypeWithLocale() {
+    public void testSpreadsheetCellValueTypeWithLocale() {
         this.cellValueTypeAndCheck(
             SpreadsheetCellValueKind.LOCALE,
             Locale.class
@@ -506,7 +506,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueTypeWithOutput() {
+    public void testSpreadsheetCellValueTypeWithOutput() {
         this.cellValueTypeAndCheck(
             SpreadsheetCellValueKind.OUTPUT,
             TextNode.class
@@ -514,7 +514,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueTypeWithParser() {
+    public void testSpreadsheetCellValueTypeWithParser() {
         this.cellValueTypeAndCheck(
             SpreadsheetCellValueKind.PARSER,
             SpreadsheetParserSelector.class
@@ -522,7 +522,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueTypeWithStyle() {
+    public void testSpreadsheetCellValueTypeWithStyle() {
         this.cellValueTypeAndCheck(
             SpreadsheetCellValueKind.STYLE,
             TextStyle.class
@@ -530,7 +530,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueTypeWithValidator() {
+    public void testSpreadsheetCellValueTypeWithValidator() {
         this.cellValueTypeAndCheck(
             SpreadsheetCellValueKind.VALIDATOR,
             ValidatorSelector.class
@@ -538,7 +538,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueTypeWithValue() {
+    public void testSpreadsheetCellValueTypeWithValue() {
         this.cellValueTypeAndCheck(
             SpreadsheetCellValueKind.VALUE,
             Object.class
@@ -546,7 +546,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueTypeWithValueType() {
+    public void testSpreadsheetCellValueTypeWithValueType() {
         this.cellValueTypeAndCheck(
             SpreadsheetCellValueKind.VALUE_TYPE,
             ValueType.class
@@ -685,14 +685,14 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         );
     }
 
-    // cellValue........................................................................................................
+    // spreadsheetCellValue.............................................................................................
 
     @Test
-    public void testCellValue() {
+    public void testSpreadsheetCellValue() {
         final Set<Object> values = Sets.hash();
         for (final SpreadsheetCellValueKind kind : SpreadsheetCellValueKind.values()) {
             final Object value = values.add(
-                kind.cellValue(SPREADSHEET_CELL)
+                kind.spreadsheetCellValue(SPREADSHEET_CELL)
             );
             this.checkNotEquals(
                 Optional.empty(),
@@ -709,24 +709,24 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueWithCell() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithCell() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.CELL,
             SPREADSHEET_CELL
         );
     }
 
     @Test
-    public void testCellValueWithCurrency() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithCurrency() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.CURRENCY,
             CURRENCY
         );
     }
 
     @Test
-    public void testCellValueWithCurrencyMissing() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithCurrencyMissing() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.CURRENCY,
             SPREADSHEET_CELL.setCurrency(HasOptionalCurrency.NO_CURRENCY),
             null
@@ -734,16 +734,16 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueWithCurrencyExchangeRater() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithCurrencyExchangeRater() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
             CURRENCY_EXCHANGE_RATER_SELECTOR
         );
     }
 
     @Test
-    public void testCellValueWithCurrencyExchangeRaterMissing() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithCurrencyExchangeRaterMissing() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
             SPREADSHEET_CELL.setCurrencyExchangeRater(SpreadsheetCell.NO_CURRENCY_EXCHANGE_RATER),
             null
@@ -751,16 +751,16 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueWithDateTimeSymbols() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithDateTimeSymbols() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
             DATE_TIME_SYMBOLS
         );
     }
 
     @Test
-    public void testCellValueWithDateTimeSymbolsMissing() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithDateTimeSymbolsMissing() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
             SPREADSHEET_CELL.setDateTimeSymbols(SpreadsheetCell.NO_DATETIME_SYMBOLS),
             null
@@ -768,16 +768,16 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueWithDecimalNumberSymbols() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithDecimalNumberSymbols() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
             DECIMAL_NUMBER_SYMBOLS
         );
     }
 
     @Test
-    public void testCellValueWithDecimalNumberSymbolsMissing() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithDecimalNumberSymbolsMissing() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
             SPREADSHEET_CELL.setDecimalNumberSymbols(SpreadsheetCell.NO_DECIMAL_NUMBER_SYMBOLS),
             null
@@ -785,10 +785,10 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueWithFormulaWithOnlyText() {
+    public void testSpreadsheetCellValueWithFormulaWithOnlyText() {
         final SpreadsheetFormula spreadsheetFormula = SpreadsheetFormula.EMPTY.setText("=1+2");
 
-        this.cellValueAndCheck(
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.FORMULA,
             SpreadsheetSelection.A1.setFormula(spreadsheetFormula),
             spreadsheetFormula
@@ -796,7 +796,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueWithFormulaWithMoreThanText() {
+    public void testSpreadsheetCellValueWithFormulaWithMoreThanText() {
         final SpreadsheetFormula spreadsheetFormula = SPREADSHEET_CELL.formula();
 
         // must have value/valuetype etc...
@@ -812,7 +812,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
             VALUE_TYPE
         );
 
-        this.cellValueAndCheck(
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.FORMULA,
             SpreadsheetFormula.EMPTY.setText(
                 spreadsheetFormula.text()
@@ -821,16 +821,16 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueWithFormatter() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithFormatter() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.FORMATTER,
             FORMATTER_SELECTOR
         );
     }
 
     @Test
-    public void testCellValueWithFormatterMissing() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithFormatterMissing() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.FORMATTER,
             SPREADSHEET_CELL.setFormatter(SpreadsheetCell.NO_FORMATTER),
             null
@@ -838,16 +838,16 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueWithLocale() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithLocale() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.LOCALE,
             LOCALE
         );
     }
 
     @Test
-    public void testCellValueWithLocaleMissing() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithLocaleMissing() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.LOCALE,
             SPREADSHEET_CELL.setLocale(SpreadsheetCell.NO_LOCALE),
             null
@@ -855,8 +855,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueWithOutput() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithOutput() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.OUTPUT,
             SPREADSHEET_CELL.output()
                 .orElse(null)
@@ -864,8 +864,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueWithOutputMissing() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithOutputMissing() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.OUTPUT,
             SPREADSHEET_CELL.setOutput(SpreadsheetCell.NO_OUTPUT),
             null
@@ -873,16 +873,16 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueWithParser() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithParser() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.PARSER,
             PARSER_SELECTOR
         );
     }
 
     @Test
-    public void testCellValueWithParserMissing() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithParserMissing() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.PARSER,
             SPREADSHEET_CELL.setParser(SpreadsheetCell.NO_PARSER),
             null
@@ -890,24 +890,24 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueWithStyle() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithStyle() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.STYLE,
             SPREADSHEET_CELL.style()
         );
     }
 
     @Test
-    public void testCellValueWithValidator() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithValidator() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.VALIDATOR,
             VALIDATOR_SELECTOR
         );
     }
 
     @Test
-    public void testCellValueWithValidatorMissing() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithValidatorMissing() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.VALIDATOR,
             SPREADSHEET_CELL.setValidator(SpreadsheetCell.NO_VALIDATOR),
             null
@@ -915,10 +915,10 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueWithValue() {
+    public void testSpreadsheetCellValueWithValue() {
         final Object value = "*OUTPUT*";
 
-        this.cellValueAndCheck(
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.VALUE,
             SPREADSHEET_CELL.setFormula(
                 SPREADSHEET_CELL.formula()
@@ -931,8 +931,8 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueWithValueMissing() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithValueMissing() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.VALUE,
             SPREADSHEET_CELL.setFormula(
                 SpreadsheetFormula.EMPTY
@@ -942,16 +942,16 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testCellValueWithValueType() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithValueType() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.VALUE_TYPE,
             VALUE_TYPE
         );
     }
 
     @Test
-    public void testCellValueWithValueTypeMissing() {
-        this.cellValueAndCheck(
+    public void testSpreadsheetCellValueWithValueTypeMissing() {
+        this.spreadsheetCellValueAndCheck(
             SpreadsheetCellValueKind.VALUE_TYPE,
             SPREADSHEET_CELL.setFormula(
                 SPREADSHEET_CELL.formula()
@@ -961,21 +961,21 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         );
     }
 
-    private void cellValueAndCheck(final SpreadsheetCellValueKind kind,
-                                   final Object expected) {
-        this.cellValueAndCheck(
+    private void spreadsheetCellValueAndCheck(final SpreadsheetCellValueKind kind,
+                                              final Object expected) {
+        this.spreadsheetCellValueAndCheck(
             kind,
             SPREADSHEET_CELL,
             expected
         );
     }
 
-    private void cellValueAndCheck(final SpreadsheetCellValueKind kind,
-                                   final SpreadsheetCell cell,
-                                   final Object expected) {
+    private void spreadsheetCellValueAndCheck(final SpreadsheetCellValueKind kind,
+                                              final SpreadsheetCell cell,
+                                              final Object expected) {
         this.checkEquals(
             expected,
-            kind.cellValue(cell),
+            kind.spreadsheetCellValue(cell),
             cell::toString
         );
     }

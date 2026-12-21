@@ -76,7 +76,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public SpreadsheetCell cellValue(final SpreadsheetCell cell) {
+        public SpreadsheetCell spreadsheetCellValue(final SpreadsheetCell cell) {
             return cell;
         }
 
@@ -118,7 +118,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public Currency cellValue(final SpreadsheetCell cell) {
+        public Currency spreadsheetCellValue(final SpreadsheetCell cell) {
             return cell.currency()
                 .orElse(null);
         }
@@ -155,7 +155,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public CurrencyExchangeRaterSelector cellValue(final SpreadsheetCell cell) {
+        public CurrencyExchangeRaterSelector spreadsheetCellValue(final SpreadsheetCell cell) {
             return cell.currencyExchangeRater()
                 .orElse(null);
         }
@@ -192,7 +192,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public DateTimeSymbols cellValue(final SpreadsheetCell cell) {
+        public DateTimeSymbols spreadsheetCellValue(final SpreadsheetCell cell) {
             return cell.dateTimeSymbols()
                 .orElse(null);
         }
@@ -229,7 +229,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public DecimalNumberSymbols cellValue(final SpreadsheetCell cell) {
+        public DecimalNumberSymbols spreadsheetCellValue(final SpreadsheetCell cell) {
             return cell.decimalNumberSymbols()
                 .orElse(null);
         }
@@ -266,7 +266,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public SpreadsheetFormatterSelector cellValue(final SpreadsheetCell cell) {
+        public SpreadsheetFormatterSelector spreadsheetCellValue(final SpreadsheetCell cell) {
             return cell.formatter()
                 .orElse(null);
         }
@@ -308,7 +308,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
          */
 
         @Override
-        public SpreadsheetFormula cellValue(final SpreadsheetCell cell) {
+        public SpreadsheetFormula spreadsheetCellValue(final SpreadsheetCell cell) {
             return cell.formula()
                 .clearNotText();
         }
@@ -348,7 +348,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public Locale cellValue(final SpreadsheetCell cell) {
+        public Locale spreadsheetCellValue(final SpreadsheetCell cell) {
             return cell.locale()
                 .orElse(null);
         }
@@ -385,7 +385,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public TextNode cellValue(final SpreadsheetCell cell) {
+        public TextNode spreadsheetCellValue(final SpreadsheetCell cell) {
             return cell.output()
                 .orElse(null);
         }
@@ -422,7 +422,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public SpreadsheetParserSelector cellValue(final SpreadsheetCell cell) {
+        public SpreadsheetParserSelector spreadsheetCellValue(final SpreadsheetCell cell) {
             return cell.parser()
                 .orElse(null);
         }
@@ -459,7 +459,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public TextStyle cellValue(final SpreadsheetCell cell) {
+        public TextStyle spreadsheetCellValue(final SpreadsheetCell cell) {
             return cell.style();
         }
 
@@ -495,7 +495,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
         
         @Override
-        public ValidatorSelector cellValue(final SpreadsheetCell cell) {
+        public ValidatorSelector spreadsheetCellValue(final SpreadsheetCell cell) {
             return cell.validator()
                 .orElse(null);
         }
@@ -532,7 +532,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
         
         @Override
-        public Object cellValue(final SpreadsheetCell cell) {
+        public Object spreadsheetCellValue(final SpreadsheetCell cell) {
             return cell.formula()
                 .value()
                 .orElse(null);
@@ -566,7 +566,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
         
         @Override
-        public ValueType cellValue(final SpreadsheetCell cell) {
+        public ValueType spreadsheetCellValue(final SpreadsheetCell cell) {
             return cell.formula()
                 .valueType()
                 .orElse(null);
@@ -667,7 +667,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
      * Getter that returns the property or the entire {@link SpreadsheetCell} using this {@link SpreadsheetCellValueKind}
      * to select. If a property is absent or {@link Optional#empty()} null will be returned
      */
-    public abstract Object cellValue(final SpreadsheetCell cell);
+    public abstract Object spreadsheetCellValue(final SpreadsheetCell cell);
 
     // checkValue.......................................................................................................
 
