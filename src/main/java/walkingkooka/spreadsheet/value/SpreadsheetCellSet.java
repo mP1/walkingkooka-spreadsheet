@@ -60,6 +60,21 @@ public final class SpreadsheetCellSet extends AbstractSet<SpreadsheetCell> imple
     HasUrlFragment,
     TreePrintable {
 
+    public static SpreadsheetCellSet fromDelimiterStringList(final DelimiterStringList<?> delimiterStringList) {
+        Objects.requireNonNull(delimiterStringList, "delimiterStringList");
+
+        final DelimiterSeparatedValuesKind<?> kind = delimiterStringList.delimiterSeparatedValuesKind();
+
+        return EMPTY.setElements(
+            delimiterStringList.stream()
+                .map(
+                    (final String string) -> SpreadsheetCell.fromDelimiterStringList(
+                        kind.parse(string)
+                    )
+                ).collect(Collectors.toList())
+        );
+    }
+
     /**
      * Empty constant
      */
