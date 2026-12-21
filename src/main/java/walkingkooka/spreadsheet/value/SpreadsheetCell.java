@@ -1075,87 +1075,88 @@ public final class SpreadsheetCell implements CanBeEmpty,
             .orElse("");
     }
 
-    // parse............................................................................................................
+    // fromDelimiterStringList..........................................................................................
 
-    /**
-     * Parses the CSV text back into a {@link SpreadsheetCell}. This is the inverse of {@link #text()}.
-     */
-    public static SpreadsheetCell parse(final String csv) {
-        Objects.requireNonNull(csv, "csv");
+    public static SpreadsheetCell fromDelimiterStringList(final DelimiterStringList<?> delimiterStringList) {
+        Objects.requireNonNull(delimiterStringList, "delimiterStringList");
 
-        final CsvStringList list = CsvStringList.parse(csv);
-
-        final int count = list.size();
+        final int count = delimiterStringList.size();
         if (14 != count) {
             throw new IllegalArgumentException("Expected 14 tokens but got " + count);
         }
 
+        final DelimiterSeparatedValuesKind<?> kind = delimiterStringList.delimiterSeparatedValuesKind();
+
         final SpreadsheetCellReference cell = SpreadsheetSelection.parseCell(
-            list.get(0)
+            delimiterStringList.get(0)
         );
 
         SpreadsheetFormula formula = SpreadsheetFormula.EMPTY.setText(
-            list.get(1)
+            delimiterStringList.get(1)
         );
 
         final Optional<Currency> currency = parseCellComponent(
-            list.get(2),
+            delimiterStringList.get(2),
             Currency::getInstance
         );
 
         final Optional<CurrencyExchangeRaterSelector> currencyExchangeRater = parseCellComponent(
-            list.get(3),
+            delimiterStringList.get(3),
             CurrencyExchangeRaterSelector::parse
         );
 
         final Optional<DateTimeSymbols> dateTimeSymbols = parseCellComponent(
-            list.get(4),
-            DateTimeSymbols::parse
+            delimiterStringList.get(4),
+            (final String string) -> DateTimeSymbols.fromDelimiterStringList(
+                kind.parse(string)
+            )
         );
 
         final Optional<DecimalNumberSymbols> decimalNumberSymbols = parseCellComponent(
-            list.get(5),
-            DecimalNumberSymbols::parse
+            delimiterStringList.get(5),
+            (final String string) -> DecimalNumberSymbols.fromStringsLikeList(
+                kind.parse(string)
+            )
         );
 
         final Optional<SpreadsheetFormatterSelector> formatter = parseCellComponent(
-            list.get(6),
+            delimiterStringList.get(6),
             SpreadsheetFormatterSelector::parse
         );
 
         final Optional<Locale> locale = parseCellComponent(
-            list.get(7),
+            delimiterStringList.get(7),
             Locale::forLanguageTag
         );
 
         final Optional<TextNode> output = Optional.ofNullable(
             TextNodeList.fromString(
-                list.get(8)
+                delimiterStringList.get(8)
             )
         );
 
         final Optional<SpreadsheetParserSelector> parser = parseCellComponent(
-            list.get(9),
+            delimiterStringList.get(9),
             SpreadsheetParserSelector::parse
         );
 
         final TextStyle style = TextStyle.parse(
-            list.get(10)
+            delimiterStringList.get(10)
         );
 
         final Optional<ValidatorSelector> validator = parseCellComponent(
-            list.get(11),
+            delimiterStringList.get(11),
             ValidatorSelector::parse
         );
 
         final Optional<Object> value = Optional.ofNullable(
             SpreadsheetCellValueList.fromString(
-                list.get(12)
+                delimiterStringList.get(12)
             )
         );
 
         final Optional<ValueType> valueType = parseCellComponent(
-            list.get(13),
+            delimiterStringList.get(13),
             ValueType::parseOrFail
         );
 
@@ -1179,6 +1180,19 @@ public final class SpreadsheetCell implements CanBeEmpty,
             text.isEmpty() ?
                 null :
                 componentParser.apply(text)
+        );
+    }
+
+    // parse............................................................................................................
+
+    /**
+     * Parses the CSV text back into a {@link SpreadsheetCell}. This is the inverse of {@link #text()}.
+     */
+    public static SpreadsheetCell parse(final String csv) {
+        Objects.requireNonNull(csv, "csv");
+
+        return fromDelimiterStringList(
+            CsvStringList.parse(csv)
         );
     }
 
