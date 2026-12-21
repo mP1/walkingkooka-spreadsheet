@@ -21,8 +21,13 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.CanBeEmptyTesting;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
+import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.PipeStringList;
+import walkingkooka.collect.list.SemiColonStringList;
+import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.color.Color;
 import walkingkooka.currency.CanHaveCurrencyValueTesting;
 import walkingkooka.currency.CurrencyValue;
@@ -4384,6 +4389,113 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
     @Override
     public SpreadsheetCell createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
         return this.createCell();
+    }
+
+    // fromDelimiterStringList..........................................................................................
+
+    @Test
+    public void testFromDelimiterStringListWithNullFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> SpreadsheetCell.fromDelimiterStringList(null)
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithCsvStringList() {
+        this.fromDelimiterStringList(
+            CsvStringList.parse(
+                "A1," +
+                    "=1+2," +
+                    "AUD," +
+                    "test-currency-exchange-rater-111," +
+                    "\"\"\"am,pm\"\",\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\",\"\"Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.\"\",\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\",\"\"Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.\"\"\"," +
+                    "\"-,+,0,$,.,e,\"\",\"\",∞,.,NaN,%,‰\"," +
+                    "formatter-selector-111," +
+                    "en-AU," +
+                    "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"output-text\"\"\n}\"," +
+                    "parser-selector-111," +
+                    "\"color: black\"," +
+                    "absolute-url," +
+                    ","
+            ),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithPipeStringList() {
+        this.fromDelimiterStringList(
+            PipeStringList.parse(
+                "A1|" +
+                    "=1+2|" +
+                    "AUD|" +
+                    "test-currency-exchange-rater-111|" +
+                    "\"\"\"am|pm\"\"|\"\"January|February|March|April|May|June|July|August|September|October|November|December\"\"|\"\"Jan.|Feb.|Mar.|Apr.|May|Jun.|Jul.|Aug.|Sep.|Oct.|Nov.|Dec.\"\"|\"\"Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday\"\"|\"\"Sun.|Mon.|Tue.|Wed.|Thu.|Fri.|Sat.\"\"\"|" +
+                    "\"-|+|0|$|.|e|,|∞|.|NaN|%|‰\"|" +
+                    "formatter-selector-111|" +
+                    "en-AU|" +
+                    "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"output-text\"\"\n}\"|" +
+                    "parser-selector-111|" +
+                    "\"color: black\"|" +
+                    "absolute-url|" +
+                    "|"
+            ),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithSemiColonStringList() {
+        this.fromDelimiterStringList(
+            SemiColonStringList.parse(
+                "A1;" +
+                    "=1+2;" +
+                    "AUD;" +
+                    "test-currency-exchange-rater-111;" +
+                    "\"\"\"am;pm\"\";\"\"January;February;March;April;May;June;July;August;September;October;November;December\"\";\"\"Jan.;Feb.;Mar.;Apr.;May;Jun.;Jul.;Aug.;Sep.;Oct.;Nov.;Dec.\"\";\"\"Sunday;Monday;Tuesday;Wednesday;Thursday;Friday;Saturday\"\";\"\"Sun.;Mon.;Tue.;Wed.;Thu.;Fri.;Sat.\"\"\";" +
+                    "\"-;+;0;$;.;e;,;∞;.;NaN;%;‰\";" +
+                    "formatter-selector-111;" +
+                    "en-AU;" +
+                    "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"output-text\"\"\n}\";" +
+                    "parser-selector-111;" +
+                    "color: black;" +
+                    "absolute-url;" +
+                    ";"
+            ),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithTsvStringList() {
+        this.fromDelimiterStringList(
+            TsvStringList.parse(
+                "A1\t" +
+                    "=1+2\t" +
+                    "AUD\t" +
+                    "test-currency-exchange-rater-111\t" +
+                    "\"\"\"am\tpm\"\"\t\"\"January\tFebruary\tMarch\tApril\tMay\tJune\tJuly\tAugust\tSeptember\tOctober\tNovember\tDecember\"\"\t\"\"Jan.\tFeb.\tMar.\tApr.\tMay\tJun.\tJul.\tAug.\tSep.\tOct.\tNov.\tDec.\"\"\t\"\"Sunday\tMonday\tTuesday\tWednesday\tThursday\tFriday\tSaturday\"\"\t\"\"Sun.\tMon.\tTue.\tWed.\tThu.\tFri.\tSat.\"\"\"\t" +
+                    "\"-\t+\t0\t$\t.\te\t,\t∞\t.\tNaN\t%\t‰\"\t" +
+                    "formatter-selector-111\t" +
+                    "en-AU\t" +
+                    "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"output-text\"\"\n}\"\t" +
+                    "parser-selector-111\t" +
+                    "\"color: black\"\t" +
+                    "absolute-url\t" +
+                    "\t"
+            ),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList()
+        );
+    }
+
+    private void fromDelimiterStringList(final DelimiterStringList<?> delimiterStringList,
+                                         final SpreadsheetCell expected) {
+        this.checkEquals(
+            expected,
+            SpreadsheetCell.fromDelimiterStringList(delimiterStringList),
+            delimiterStringList::toString
+        );
     }
 
     // HasExpression....................................................................................................
