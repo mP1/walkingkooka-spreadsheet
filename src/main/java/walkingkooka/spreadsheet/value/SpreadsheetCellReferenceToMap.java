@@ -71,6 +71,8 @@ abstract public class SpreadsheetCellReferenceToMap<T> extends AbstractMap<Sprea
         this.cellReferenceToValue = cellReferenceToValue;
     }
 
+    // Map..............................................................................................................
+
     @Override
     public final int size() {
         return this.cellReferenceToValue.size();
