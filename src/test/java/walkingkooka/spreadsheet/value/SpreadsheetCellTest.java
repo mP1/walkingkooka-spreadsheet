@@ -1202,7 +1202,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
     }
 
     private void outputAndCheck(final SpreadsheetCell cell,
-                                        final Optional<TextNode> formatted) {
+                                final Optional<TextNode> formatted) {
         this.checkEquals(
             formatted,
             cell.output(),
@@ -2226,7 +2226,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
             this.createCell()
                 .setStyle(TEXT_STYLE)
                 .setOutput(OUTPUT),
-                "{\n" +
+            "{\n" +
                 "  \"A1\": {\n" +
                 "    \"formula\": \"=1+2\",\n" +
                 "    \"currency\": \"AUD\",\n" +
