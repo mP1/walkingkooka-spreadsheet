@@ -22,6 +22,7 @@ import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.text.CharSequences;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
@@ -139,6 +140,25 @@ public final class SpreadsheetCellList extends AbstractList<SpreadsheetCell>
         );
     }
 
+    // fromDelimiterStringList..........................................................................................
+
+    public static SpreadsheetCellList fromDelimiterStringList(final DelimiterStringList<?> delimiterStringList) {
+        Objects.requireNonNull(delimiterStringList, "delimiterStringList");
+
+        final DelimiterSeparatedValuesKind<?> kind = delimiterStringList.delimiterSeparatedValuesKind();
+
+        return EMPTY.setElements(
+            delimiterStringList.stream()
+                .map(
+                    (final String string) -> CharSequences.isNullOrEmpty(string) ?
+                        null :
+                        SpreadsheetCell.fromDelimiterStringList(
+                            kind.parse(string)
+                        )
+                ).collect(Collectors.toList())
+        );
+    }
+    
     // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
     @Override
