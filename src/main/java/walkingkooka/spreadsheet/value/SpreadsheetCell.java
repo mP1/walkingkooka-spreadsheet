@@ -1170,7 +1170,7 @@ public final class SpreadsheetCell implements CanBeEmpty,
             .setParser(parser)
             .setStyle(style)
             .setValidator(validator)
-            .setOutput(output); // must be last otherwse other components will be cleared.
+            .setOutput(output); // must be last otherwise other components will be cleared.
     }
 
     private static <TT> Optional<TT> parseCellComponent(final String text,
