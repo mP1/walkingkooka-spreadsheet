@@ -91,8 +91,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                        final Object value) {
+        SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
+                                                final Object value) {
             Objects.requireNonNull(value, "value");
 
             SpreadsheetCell spreadsheetCell = (SpreadsheetCell) value;
@@ -134,8 +134,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                        final Object value) {
+        SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
+                                                final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setCurrency(
                     Cast.to(value)
@@ -171,8 +171,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                        final Object value) {
+        SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
+                                                final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setCurrencyExchangeRater(
                     Cast.to(value)
@@ -208,8 +208,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                        final Object value) {
+        SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
+                                                final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setDateTimeSymbols(
                     Cast.to(value)
@@ -245,8 +245,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                        final Object value) {
+        SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
+                                                final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setDecimalNumberSymbols(
                     Cast.to(value)
@@ -283,8 +283,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                        final Object value) {
+        SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
+                                                final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setFormatter(
                     Cast.to(value)
@@ -326,8 +326,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                        final Object value) {
+        SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
+                                                final Object value) {
             return reference.setFormula(
                 null != value ?
                     (SpreadsheetFormula) value :
@@ -364,8 +364,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                        final Object value) {
+        SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
+                                                final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setLocale(
                     Cast.to(value)
@@ -401,8 +401,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                        final Object value) {
+        SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
+                                                final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setOutput(
                     Cast.to(value)
@@ -438,8 +438,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                        final Object value) {
+        SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
+                                                final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setParser(
                     Cast.to(value)
@@ -474,8 +474,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                        final Object value) {
+        SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
+                                                final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setStyle(
                     Cast.to(value)
@@ -511,8 +511,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                        final Object value) {
+        SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
+                                                final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
                 .setValidator(
                     Cast.to(value)
@@ -544,8 +544,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                        final Object value) {
+        SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
+                                                final Object value) {
             return reference.setFormula(
                 SpreadsheetFormula.EMPTY.setValue(
                     Cast.to(value)
@@ -583,8 +583,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                        final Object value) {
+        SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
+                                                final Object value) {
             return reference.setFormula(
                 SpreadsheetFormula.EMPTY.setValueType(
                     Cast.to(value)
@@ -710,8 +710,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
      * is a {@link #CELL} it will cast the value to {@link SpreadsheetCell}. For other {@link SpreadsheetCellValueKind}
      * such as {@link #CURRENCY}, expect an {@link Optional} with or without a {@link Currency}.
      */
-    abstract SpreadsheetCell spreadsheetCell(final SpreadsheetCellReference reference,
-                                             final Object value);
+    abstract SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
+                                                     final Object value);
 
     // fileExtension....................................................................................................
 
