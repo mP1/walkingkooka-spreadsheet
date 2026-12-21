@@ -21,8 +21,7 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.CanBeEmptyTesting;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
-import walkingkooka.collect.list.HasCsvStringListTesting;
-import walkingkooka.collect.list.HasTsvStringListTesting;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.color.Color;
 import walkingkooka.currency.CanHaveCurrencyValueTesting;
@@ -95,8 +94,7 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
     CanHaveCurrencyValueTesting,
     CanReplaceReferencesTesting2<SpreadsheetCell>,
     HashCodeEqualsDefinedTesting2<SpreadsheetCell>,
-    HasCsvStringListTesting,
-    HasTsvStringListTesting,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<SpreadsheetCell>,
     HasContentTypeTesting,
     HasExpressionTesting,
     HasOptionalCurrencyTesting,
@@ -1295,7 +1293,23 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
                         ).textNode()
                 )
             ),
-            "A1,,,,,,,,\"{\"\"type\"\": \"\"text-style-node\"\",\"\"value\"\": {\"\"styles\"\": {\"\"color\"\": \"\"#123456\"\"},\"\"children\"\": [{\"\"type\"\": \"\"text\"\",\"\"value\"\": \"\"Output-text\"\"}]}}\",,,,\"{\"\"type\"\": \"\"int\"\",\"\"value\"\": 123}\",Text"
+            "A1,,,,,,,,\"{\n" +
+                "  \"\"type\"\": \"\"text-style-node\"\",\n" +
+                "  \"\"value\"\": {\n" +
+                "    \"\"styles\"\": {\n" +
+                "      \"\"color\"\": \"\"#123456\"\"\n" +
+                "    },\n" +
+                "    \"\"children\"\": [\n" +
+                "      {\n" +
+                "        \"\"type\"\": \"\"text\"\",\n" +
+                "        \"\"value\"\": \"\"Output-text\"\"\n" +
+                "      }\n" +
+                "    ]\n" +
+                "  }\n" +
+                "}\",,,,\"{\n" +
+                "  \"\"type\"\": \"\"int\"\",\n" +
+                "  \"\"value\"\": 123\n" +
+                "}\",Text"
         );
     }
 
@@ -1327,7 +1341,23 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
                             ).textNode()
                     )
                 ),
-            "A1,123,AUD,test-currency-exchange-rater-111,\"\"\"am,pm\"\",\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\",\"\"Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.\"\",\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\",\"\"Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.\"\"\",\"-,+,0,$,.,e,\"\",\"\",∞,.,NaN,%,‰\",formatter-selector-111,en-AU,\"{\"\"type\"\": \"\"text-style-node\"\",\"\"value\"\": {\"\"styles\"\": {\"\"color\"\": \"\"#123456\"\"},\"\"children\"\": [{\"\"type\"\": \"\"text\"\",\"\"value\"\": \"\"Output-text\"\"}]}}\",parser-selector-111,color: black,hello-validator,\"{\"\"type\"\": \"\"int\"\",\"\"value\"\": 123}\","
+            "A1,123,AUD,test-currency-exchange-rater-111,\"\"\"am,pm\"\",\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\",\"\"Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.\"\",\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\",\"\"Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.\"\"\",\"-,+,0,$,.,e,\"\",\"\",∞,.,NaN,%,‰\",formatter-selector-111,en-AU,\"{\n" +
+                "  \"\"type\"\": \"\"text-style-node\"\",\n" +
+                "  \"\"value\"\": {\n" +
+                "    \"\"styles\"\": {\n" +
+                "      \"\"color\"\": \"\"#123456\"\"\n" +
+                "    },\n" +
+                "    \"\"children\"\": [\n" +
+                "      {\n" +
+                "        \"\"type\"\": \"\"text\"\",\n" +
+                "        \"\"value\"\": \"\"Output-text\"\"\n" +
+                "      }\n" +
+                "    ]\n" +
+                "  }\n" +
+                "}\",parser-selector-111,color: black,hello-validator,\"{\n" +
+                "  \"\"type\"\": \"\"int\"\",\n" +
+                "  \"\"value\"\": 123\n" +
+                "}\","
         );
     }
 
@@ -4230,20 +4260,19 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
     public void testCsvStringList() {
         this.csvStringListAndCheck(
             this.createObject(),
-            "A1\n" +
-                "=1+2\n" +
-                "AUD\n" +
-                "test-currency-exchange-rater-111\n" +
-                "\"\"\"am,pm\"\",\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\",\"\"Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.\"\",\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\",\"\"Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.\"\"\"\n" +
-                "\"-,+,0,$,.,e,\"\",\"\",∞,.,NaN,%,‰\"\n" +
-                "formatter-selector-111\n" +
-                "en-AU\n" +
-                "\"{\"\"type\"\": \"\"text\"\",\"\"value\"\": \"\"output-text\"\"}\"\n" +
-                "parser-selector-111\n" +
-                "color: black\n" +
-                "absolute-url\n" +
-                "\n" +
-                "\n"
+            "A1," +
+                "=1+2," +
+                "AUD," +
+                "test-currency-exchange-rater-111," +
+                "\"\"\"am,pm\"\",\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\",\"\"Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.\"\",\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\",\"\"Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.\"\"\"," +
+                "\"-,+,0,$,.,e,\"\",\"\",∞,.,NaN,%,‰\"," +
+                "formatter-selector-111," +
+                "en-AU," +
+                "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"output-text\"\"\n}\"," +
+                "parser-selector-111," +
+                "\"color: black\"," +
+                "absolute-url," +
+                ","
         );
     }
 
@@ -4258,37 +4287,103 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
         );
     }
 
-    // HasTsvStringList.................................................................................................
+    // HasPipeStringList................................................................................................
 
     @Test
-    public void testTsvStringListWithOnlyReferenceAndFormula() {
-        this.tsvStringListAndCheck(
-            SpreadsheetSelection.A1.setFormula(
-                SpreadsheetFormula.EMPTY.setText("=1+2")
-            ),
-            "A1\t=1+2\t\t\t\t\t\t\t\t\t\t\t\t"
+    public void testPipeStringList() {
+        System.out.println(
+            this.createObject()
+                .semiColonStringList()
+                .text()
+        );
+
+        this.pipeStringListAndCheck(
+            this.createObject(),
+            "A1|" +
+                "=1+2|" +
+                "AUD|" +
+                "test-currency-exchange-rater-111|" +
+                "\"\"\"am|pm\"\"|\"\"January|February|March|April|May|June|July|August|September|October|November|December\"\"|\"\"Jan.|Feb.|Mar.|Apr.|May|Jun.|Jul.|Aug.|Sep.|Oct.|Nov.|Dec.\"\"|\"\"Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday\"\"|\"\"Sun.|Mon.|Tue.|Wed.|Thu.|Fri.|Sat.\"\"\"|" +
+                "\"-|+|0|$|.|e|,|∞|.|NaN|%|‰\"|" +
+                "formatter-selector-111|" +
+                "en-AU|" +
+                "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"output-text\"\"\n}\"|" +
+                "parser-selector-111|" +
+                "\"color: black\"|" +
+                "absolute-url|" +
+                "|"
         );
     }
+
+    // HasSemiColonStringList...........................................................................................
+
+    @Test
+    public void testSemiColonStringList() {
+        this.semiColonStringListAndCheck(
+            this.createObject(),
+            "A1;" +
+                "=1+2;" +
+                "AUD;" +
+                "test-currency-exchange-rater-111;" +
+                "\"\"\"am;pm\"\";\"\"January;February;March;April;May;June;July;August;September;October;November;December\"\";\"\"Jan.;Feb.;Mar.;Apr.;May;Jun.;Jul.;Aug.;Sep.;Oct.;Nov.;Dec.\"\";\"\"Sunday;Monday;Tuesday;Wednesday;Thursday;Friday;Saturday\"\";\"\"Sun.;Mon.;Tue.;Wed.;Thu.;Fri.;Sat.\"\"\";" +
+                "\"-;+;0;$;.;e;,;∞;.;NaN;%;‰\";" +
+                "formatter-selector-111;" +
+                "en-AU;" +
+                "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"output-text\"\"\n}\";" +
+                "parser-selector-111;" +
+                "color: black;" +
+                "absolute-url;" +
+                ";"
+        );
+    }
+
+    // HasTsvStringList.................................................................................................
 
     @Test
     public void testTsvStringList() {
         this.tsvStringListAndCheck(
             this.createObject(),
-            "A1\n" +
-                "=1+2\n" +
-                "AUD\n" +
-                "test-currency-exchange-rater-111\n" +
-                "\"\"\"am\tpm\"\"\t\"\"January\tFebruary\tMarch\tApril\tMay\tJune\tJuly\tAugust\tSeptember\tOctober\tNovember\tDecember\"\"\t\"\"Jan.\tFeb.\tMar.\tApr.\tMay\tJun.\tJul.\tAug.\tSep.\tOct.\tNov.\tDec.\"\"\t\"\"Sunday\tMonday\tTuesday\tWednesday\tThursday\tFriday\tSaturday\"\"\t\"\"Sun.\tMon.\tTue.\tWed.\tThu.\tFri.\tSat.\"\"\"\n" +
-                "\"-\t+\t0\t$\t.\te\t,\t∞\t.\tNaN\t%\t‰\"\n" +
-                "formatter-selector-111\n" +
-                "en-AU\n" +
-                "\"{\"\"type\"\": \"\"text\"\",\"\"value\"\": \"\"output-text\"\"}\"\n" +
-                "parser-selector-111\n" +
-                "color: black\n" +
-                "absolute-url\n" +
-                "\n" +
-                "\n"
+            "A1\t" +
+                "=1+2\t" +
+                "AUD\t" +
+                "test-currency-exchange-rater-111\t" +
+                "\"\"\"am\tpm\"\"\t\"\"January\tFebruary\tMarch\tApril\tMay\tJune\tJuly\tAugust\tSeptember\tOctober\tNovember\tDecember\"\"\t\"\"Jan.\tFeb.\tMar.\tApr.\tMay\tJun.\tJul.\tAug.\tSep.\tOct.\tNov.\tDec.\"\"\t\"\"Sunday\tMonday\tTuesday\tWednesday\tThursday\tFriday\tSaturday\"\"\t\"\"Sun.\tMon.\tTue.\tWed.\tThu.\tFri.\tSat.\"\"\"\t" +
+                "\"-\t+\t0\t$\t.\te\t,\t∞\t.\tNaN\t%\t‰\"\t" +
+                "formatter-selector-111\t" +
+                "en-AU\t" +
+                "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"output-text\"\"\n}\"\t" +
+                "parser-selector-111\t" +
+                "\"color: black\"\t" +
+                "absolute-url\t" +
+                "\t"
         );
+    }
+
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
+
+    @Override
+    public void testCsvStringListAndTsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testPipeStringListAndTsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testSemiColonStringListAndTsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testTsvStringListAndCsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public SpreadsheetCell createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
+        return this.createCell();
     }
 
     // HasExpression....................................................................................................
