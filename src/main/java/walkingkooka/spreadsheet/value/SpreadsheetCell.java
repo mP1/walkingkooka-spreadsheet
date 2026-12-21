@@ -22,20 +22,17 @@ import walkingkooka.Cast;
 import walkingkooka.ToStringBuilder;
 import walkingkooka.UsesToStringBuilder;
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringList;
-import walkingkooka.collect.list.HasTsvStringList;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.Lists;
-import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.currency.CanHaveCurrencyValue;
-import walkingkooka.currency.CurrencyCode;
-import walkingkooka.currency.CurrencyCodeLanguageTagContext;
 import walkingkooka.currency.CurrencyExchangeRater;
 import walkingkooka.currency.HasOptionalCurrency;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.currency.provider.HasOptionalCurrencyExchangeRaterSelector;
 import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.datetime.HasOptionalDateTimeSymbols;
-import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.math.HasOptionalDecimalNumberSymbols;
 import walkingkooka.net.header.HasContentType;
@@ -51,29 +48,23 @@ import walkingkooka.spreadsheet.reference.HasSpreadsheetReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.text.HasText;
-import walkingkooka.text.Indentation;
-import walkingkooka.text.LineEnding;
 import walkingkooka.text.printer.IndentingPrinter;
-import walkingkooka.text.printer.Printer;
-import walkingkooka.text.printer.Printers;
 import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.tree.expression.Expression;
-import walkingkooka.tree.expression.ExpressionNumberKind;
 import walkingkooka.tree.expression.HasExpression;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallContexts;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContexts;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallException;
 import walkingkooka.tree.json.patch.Patchable;
 import walkingkooka.tree.text.HasTextNode;
 import walkingkooka.tree.text.HasTextStyle;
 import walkingkooka.tree.text.TextNode;
+import walkingkooka.tree.text.TextNodeList;
 import walkingkooka.tree.text.TextStyle;
 import walkingkooka.util.HasOptionalLocale;
 import walkingkooka.validation.HasOptionalValueType;
@@ -83,11 +74,9 @@ import walkingkooka.validation.ValueType;
 import walkingkooka.validation.provider.HasOptionalValidatorSelector;
 import walkingkooka.validation.provider.ValidatorSelector;
 
-import java.math.MathContext;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.Currency;
-import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
@@ -100,8 +89,7 @@ public final class SpreadsheetCell implements CanBeEmpty,
     CanHaveCurrencyValue,
     CanReplaceReferences<SpreadsheetCell>,
     HasContentType,
-    HasCsvStringList,
-    HasTsvStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     HasOptionalCurrency,
     HasOptionalCurrencyExchangeRaterSelector,
     HasOptionalDateTimeSymbols,
@@ -1030,99 +1018,60 @@ public final class SpreadsheetCell implements CanBeEmpty,
             .text();
     }
 
-    // HasCsvStringList.................................................................................................
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
     @Override
-    public CsvStringList csvStringList() {
-        return CsvStringList.EMPTY.setElements(
-            this.toStringList(SpreadsheetCell::toCsv)
-        );
-    }
+    public <T extends DelimiterStringList<T>> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
 
-    private static String toCsv(final Optional<?> has) {
-        return has.map(
-            (Object h) -> ((HasCsvStringList)h).csvStringList()
-                .text()
-        ).orElse("");
-    }
-
-    // HasTsvStringList.................................................................................................
-
-    @Override
-    public TsvStringList tsvStringList() {
-        return TsvStringList.EMPTY.setElements(
-            this.toStringList(SpreadsheetCell::toTsv)
-        );
-    }
-
-    private static String toTsv(final Optional<?> has) {
-        return has.map(
-            (Object h) -> ((HasTsvStringList) h).tsvStringList()
-                .text()
-        ).orElse("");
-    }
-
-    private List<String> toStringList(final Function<Optional<?>, String> property) {
         final SpreadsheetFormula formula = this.formula;
 
-        return Lists.of(
-            this.reference()
-                .text(), // cell reference
-            formula.text(),
-            this.currency.map(Currency::toString)
-                .orElse(""),
-            toText(this.currencyExchangeRater),
-            property.apply(this.dateTimeSymbols),
-            property.apply(this.decimalNumberSymbols),
-            toText(this.formatter),
-            this.locale.map(Locale::toLanguageTag)
-                .orElse(""),
-            toJsonText(this.output),
-            toText(this.parser),
-            this.style.text(),
-            toText(this.validator),
-            toJsonText(
-                formula.value()
-            ),
-            toText(
-                formula.valueType()
-            )
-        );
+        return (T)
+            delimiterSeparatedValuesKind.empty()
+                .setElements(
+                    Lists.of(
+                        this.reference()
+                            .text(), // cell reference
+                        formula.text(),
+                        this.currency.map(Currency::getCurrencyCode)
+                            .orElse(""),
+                        toString(this.currencyExchangeRater),
+                        toString(
+                            this.dateTimeSymbols,
+                            delimiterSeparatedValuesKind
+                        ),
+                        toString(
+                            this.decimalNumberSymbols,
+                            delimiterSeparatedValuesKind
+                        ),
+                        toString(this.formatter),
+                        this.locale.map(Locale::toLanguageTag)
+                            .orElse(""),
+                        this.output.map(SpreadsheetCellValueList::toDelimiterString)
+                            .orElse(""),
+                        toString(this.parser),
+                        this.style.text(),
+                        toString(
+                            this.validator
+                        ),
+                        this.formula.value()
+                            .map(SpreadsheetCellValueList::toDelimiterString)
+                            .orElse(""),
+                        toString(
+                            formula.valueType()
+                        )
+                    )
+                );
     }
 
-    private static String toJsonText(final Optional<?> value) {
-        String json = "";
-
-        if (value.isPresent()) {
-            final JsonNode jsonNode = MARSHALL_CONTEXT.marshallWithType(value.get());
-
-            final StringBuilder builder = new StringBuilder();
-            final Printer printer = Printers.stringBuilder(
-                builder,
-                LineEnding.NONE
-            );
-
-            jsonNode.printJson(
-                printer.indenting(Indentation.EMPTY)
-            );
-
-            json = builder.toString();
-        }
-
-        return json;
+    private static <T extends DelimiterStringList<T>> String toString(final Optional<? extends HasCsvStringListPipeStringListSemiColonStringListTsvStringList> has,
+                                                                      final DelimiterSeparatedValuesKind<T> kind) {
+        return has.map((HasCsvStringListPipeStringListSemiColonStringListTsvStringList h) -> h.toDelimiterStringList(kind).text())
+            .orElse("");
     }
 
-    /**
-     * The {@link SpreadsheetFormula#value()} and {@link #output()} will both be marshalled to JSON
-     * before being included in the CSV {@link #text()}.
-     */
-    private final static JsonNodeMarshallContext MARSHALL_CONTEXT = JsonNodeMarshallContexts.basic();
-
-    /**
-     * Converts the {@link Optional} holding {@link HasText} into a token or returns an empty string.
-     */
-    private static String toText(final Optional<? extends HasText> hasText) {
-        return hasText.map(HasText::text)
+    private static String toString(final Optional<? extends HasText> has) {
+        return has.map((HasText h) -> h.text())
             .orElse("");
     }
 
@@ -1179,8 +1128,10 @@ public final class SpreadsheetCell implements CanBeEmpty,
             Locale::forLanguageTag
         );
 
-        final Optional<TextNode> output = unmarshallCellComponentWithType(
-            list.get(8)
+        final Optional<TextNode> output = Optional.ofNullable(
+            TextNodeList.fromString(
+                list.get(8)
+            )
         );
 
         final Optional<SpreadsheetParserSelector> parser = parseCellComponent(
@@ -1197,8 +1148,10 @@ public final class SpreadsheetCell implements CanBeEmpty,
             ValidatorSelector::parse
         );
 
-        final Optional<Object> value = unmarshallCellComponentWithType(
-            list.get(12)
+        final Optional<Object> value = Optional.ofNullable(
+            SpreadsheetCellValueList.fromString(
+                list.get(12)
+            )
         );
 
         final Optional<ValueType> valueType = parseCellComponent(
@@ -1228,42 +1181,6 @@ public final class SpreadsheetCell implements CanBeEmpty,
                 componentParser.apply(text)
         );
     }
-
-    private static <TT> Optional<TT> unmarshallCellComponentWithType(final String text) {
-        return Optional.ofNullable(
-            text.isEmpty() ?
-                null :
-                UNMARSHALL_CONTEXT.unmarshallWithType(
-                    JsonNode.parse(text)
-                )
-        );
-    }
-
-    private final static JsonNodeUnmarshallContext UNMARSHALL_CONTEXT = JsonNodeUnmarshallContexts.basic(
-        ExpressionNumberKind.BIG_DECIMAL,
-        (String name) -> {
-            throw new UnsupportedOperationException();
-        }, // CanParseEnvironmentValueName
-        new CurrencyCodeLanguageTagContext() {
-            @Override
-            public Optional<Currency> currencyForCurrencyCode(final CurrencyCode currencyCode) {
-                return Optional.ofNullable(
-                    Currency.getInstance(
-                        currencyCode.value())
-                );
-            }
-
-            @Override
-            public Optional<Locale> localeForLanguageTag(final LocaleLanguageTag languageTag) {
-                return Optional.of(
-                    Locale.forLanguageTag(
-                        languageTag.value()
-                    )
-                );
-            }
-        },
-        MathContext.UNLIMITED
-    );
 
     // TreePrintable....................................................................................................
 
