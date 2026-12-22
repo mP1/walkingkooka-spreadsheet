@@ -64,6 +64,16 @@ public final class SpreadsheetRowValueListTest implements ListTesting2<Spreadshe
         );
     }
 
+    @Test
+    public void testWith() {
+        final SpreadsheetRowValueList<String> list = this.createList();
+        this.checkEquals(
+            SpreadsheetSelection.parseRow("3"),
+            list.row(),
+            "row"
+        );
+    }
+
     // size.............................................................................................................
 
     @Test
