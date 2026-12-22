@@ -19,6 +19,8 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
@@ -29,6 +31,12 @@ import java.util.Optional;
 
 public final class SpreadsheetCellReferenceToObjectMapTest extends SpreadsheetCellReferenceToMapTestCase<SpreadsheetCellReferenceToObjectMap, Optional<Object>> {
 
+    private final static Optional<Object> OPTIONAL_VALUE = Optional.of(
+        NOW.toLocalDate()
+    );
+
+    private final static Optional<Object> OPTIONAL_DIFFERENT_VALUE = Optional.empty();
+    
     @Override
     public SpreadsheetCellReferenceToObjectMap createMap(final Map<SpreadsheetCellReference, Optional<Object>> map) {
         return new SpreadsheetCellReferenceToObjectMap(map);
@@ -36,16 +44,76 @@ public final class SpreadsheetCellReferenceToObjectMapTest extends SpreadsheetCe
 
     @Override
     Optional<Object> value1() {
-        return Optional.of(
-            NOW.toLocalDate()
-        );
+        return OPTIONAL_VALUE;
     }
 
     @Override
     Optional<Object> value2() {
-        return Optional.empty();
+        return OPTIONAL_DIFFERENT_VALUE;
     }
 
+    // toDelimiterStringList............................................................................................
+
+    @Test
+    public void testToDelimiterStringListFirstRowComma() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_VALUE,
+                E4,
+                OPTIONAL_DIFFERENT_VALUE
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"local-date\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"1999-12-31\"\"\"\"\n}\"\n" +
+                "\",,\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowPipe() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_VALUE,
+                E4,
+                OPTIONAL_DIFFERENT_VALUE
+            ),
+            DelimiterSeparatedValuesKind.PIPE,
+            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"local-date\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"1999-12-31\"\"\"\"\n}\"\n" +
+                "\"||\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowSemiColon() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_VALUE,
+                E4,
+                OPTIONAL_DIFFERENT_VALUE
+            ),
+            DelimiterSeparatedValuesKind.SEMI_COLON,
+            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"local-date\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"1999-12-31\"\"\"\"\n}\"\n" +
+                "\";;\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowTab() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_VALUE,
+                E4,
+                OPTIONAL_DIFFERENT_VALUE
+            ),
+            DelimiterSeparatedValuesKind.TAB,
+            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"local-date\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"1999-12-31\"\"\"\"\n}\"\n" +
+                "\"\t\t\"\n"
+        );
+    }
+    
     // HasSpreadsheetCellValueKind......................................................................................
 
     @Test

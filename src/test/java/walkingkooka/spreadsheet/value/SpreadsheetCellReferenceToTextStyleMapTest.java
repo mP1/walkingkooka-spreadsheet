@@ -19,6 +19,8 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -41,6 +43,68 @@ public final class SpreadsheetCellReferenceToTextStyleMapTest extends Spreadshee
     @Override
     public TextStyle value2() {
         return TextStyle.EMPTY;
+    }
+
+    // toDelimiterStringList............................................................................................
+
+    @Test
+    public void testToDelimiterStringListFirstRowComma() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                TEXT_STYLE,
+                E4,
+                DIFFERENT_TEXT_STYLE
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "\"color: black\"\n" +
+                "\",,color: white\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowPipe() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                TEXT_STYLE,
+                E4,
+                DIFFERENT_TEXT_STYLE
+            ),
+            DelimiterSeparatedValuesKind.PIPE,
+            "\"color: black\"\n" +
+                "\"||color: white\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowSemiColon() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                TEXT_STYLE,
+                E4,
+                DIFFERENT_TEXT_STYLE
+            ),
+            DelimiterSeparatedValuesKind.SEMI_COLON,
+            "\"color: black\"\n" +
+                "\";;color: white\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowTab() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                TEXT_STYLE,
+                E4,
+                DIFFERENT_TEXT_STYLE
+            ),
+            DelimiterSeparatedValuesKind.TAB,
+            "\"color: black\"\n" +
+                "\"\t\tcolor: white\"\n"
+        );
     }
 
     // json.............................................................................................................

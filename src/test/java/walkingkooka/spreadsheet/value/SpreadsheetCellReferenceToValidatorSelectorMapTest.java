@@ -19,6 +19,8 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -44,6 +46,68 @@ public final class SpreadsheetCellReferenceToValidatorSelectorMapTest extends Sp
         return Optional.empty();
     }
 
+    // toDelimiterStringList............................................................................................
+
+    @Test
+    public void testToDelimiterStringListFirstRowComma() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_VALIDATOR_SELECTOR,
+                E4,
+                OPTIONAL_DIFFERENT_VALIDATOR_SELECTOR
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "\"absolute-url\"\n" +
+                "\",,email-address\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowPipe() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_VALIDATOR_SELECTOR,
+                E4,
+                OPTIONAL_DIFFERENT_VALIDATOR_SELECTOR
+            ),
+            DelimiterSeparatedValuesKind.PIPE,
+            "\"absolute-url\"\n" +
+                "\"||email-address\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowSemiColon() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_VALIDATOR_SELECTOR,
+                E4,
+                OPTIONAL_DIFFERENT_VALIDATOR_SELECTOR
+            ),
+            DelimiterSeparatedValuesKind.SEMI_COLON,
+            "\"absolute-url\"\n" +
+                "\";;email-address\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowTab() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_VALIDATOR_SELECTOR,
+                E4,
+                OPTIONAL_DIFFERENT_VALIDATOR_SELECTOR
+            ),
+            DelimiterSeparatedValuesKind.TAB,
+            "\"absolute-url\"\n" +
+                "\"\t\temail-address\"\n"
+        );
+    }
+    
     // HasSpreadsheetCellValueKind......................................................................................
 
     @Test

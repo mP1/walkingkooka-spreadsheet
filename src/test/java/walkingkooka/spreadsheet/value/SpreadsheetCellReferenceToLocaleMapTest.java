@@ -19,6 +19,8 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -44,6 +46,68 @@ public final class SpreadsheetCellReferenceToLocaleMapTest extends SpreadsheetCe
         return Optional.empty();
     }
 
+    // toDelimiterStringList............................................................................................
+
+    @Test
+    public void testToDelimiterStringListFirstRowComma() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_LOCALE,
+                E4,
+                OPTIONAL_DIFFERENT_LOCALE
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "\"en-AU\"\n" +
+                "\",,en-NZ\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowPipe() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_LOCALE,
+                E4,
+                OPTIONAL_DIFFERENT_LOCALE
+            ),
+            DelimiterSeparatedValuesKind.PIPE,
+            "\"en-AU\"\n" +
+                "\"||en-NZ\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowSemiColon() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_LOCALE,
+                E4,
+                OPTIONAL_DIFFERENT_LOCALE
+            ),
+            DelimiterSeparatedValuesKind.SEMI_COLON,
+            "\"en-AU\"\n" +
+                "\";;en-NZ\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowTab() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_LOCALE,
+                E4,
+                OPTIONAL_DIFFERENT_LOCALE
+            ),
+            DelimiterSeparatedValuesKind.TAB,
+            "\"en-AU\"\n" +
+                "\"\t\ten-NZ\"\n"
+        );
+    }
+    
     // HasSpreadsheetCellValueKind......................................................................................
 
     @Test

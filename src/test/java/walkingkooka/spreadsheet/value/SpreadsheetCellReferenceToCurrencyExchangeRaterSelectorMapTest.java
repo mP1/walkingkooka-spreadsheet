@@ -19,6 +19,8 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.map.Maps;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
@@ -42,6 +44,68 @@ public final class SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMapTes
     @Override
     Optional<CurrencyExchangeRaterSelector> value2() {
         return Optional.empty();
+    }
+
+    // toDelimiterStringList............................................................................................
+
+    @Test
+    public void testToDelimiterStringListFirstRowComma() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR,
+                E4,
+                OPTIONAL_DIFFERENT_CURRENCY_EXCHANGE_RATER_SELECTOR
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "test-currency-exchange-rater-111\n" +
+                "\",,test-different-currency-exchange-rater-222\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowPipe() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR,
+                E4,
+                OPTIONAL_DIFFERENT_CURRENCY_EXCHANGE_RATER_SELECTOR
+            ),
+            DelimiterSeparatedValuesKind.PIPE,
+            "test-currency-exchange-rater-111\n" +
+                "\"||test-different-currency-exchange-rater-222\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowSemiColon() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR,
+                E4,
+                OPTIONAL_DIFFERENT_CURRENCY_EXCHANGE_RATER_SELECTOR
+            ),
+            DelimiterSeparatedValuesKind.SEMI_COLON,
+            "test-currency-exchange-rater-111\n" +
+                "\";;test-different-currency-exchange-rater-222\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowTab() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR,
+                E4,
+                OPTIONAL_DIFFERENT_CURRENCY_EXCHANGE_RATER_SELECTOR
+            ),
+            DelimiterSeparatedValuesKind.TAB,
+            "test-currency-exchange-rater-111\n" +
+                "\"\t\ttest-different-currency-exchange-rater-222\"\n"
+        );
     }
 
     // HasSpreadsheetCellValueKind......................................................................................

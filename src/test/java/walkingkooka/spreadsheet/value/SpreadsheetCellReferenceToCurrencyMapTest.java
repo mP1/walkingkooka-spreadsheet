@@ -18,6 +18,8 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -41,6 +43,125 @@ public final class SpreadsheetCellReferenceToCurrencyMapTest extends Spreadsheet
     @Override
     Optional<Currency> value2() {
         return Optional.empty();
+    }
+
+    // toDelimiterStringList............................................................................................
+
+    @Test
+    public void testToDelimiterStringListOneCurrencyFirstRow() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_CURRENCY
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "AUD"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListOnCurrencySecondRow() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C4,
+                OPTIONAL_CURRENCY
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "\n" +
+            "AUD"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListOneCurrencyLastRow() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C7,
+                OPTIONAL_CURRENCY
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "\n" + // 3
+                "\n" + // 4
+                "\n" + // 5
+                "\n" + // 6
+            "AUD" // 7
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListMultipleCurrenciesSameRow() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_CURRENCY,
+                D3,
+                OPTIONAL_DIFFERENT_CURRENCY
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "\"AUD,NZD\""
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListSeveralCurrenciesDifferentRows() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_CURRENCY,
+                E3,
+                OPTIONAL_DIFFERENT_CURRENCY
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "\"AUD,,NZD\""
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListSeveralCurrenciesDifferentRows2() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                D3,
+                OPTIONAL_CURRENCY,
+                E3,
+                OPTIONAL_DIFFERENT_CURRENCY
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "\",AUD,NZD\""
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListSeveralCurrenciesDifferentRows3() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_CURRENCY,
+                E4,
+                OPTIONAL_DIFFERENT_CURRENCY
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "AUD\n" + // 3
+                "\",,NZD\"" // 4
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListSeveralCurrenciesDifferentRows4() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_CURRENCY,
+                D3,
+                OPTIONAL_DIFFERENT_CURRENCY,
+                E4,
+                Optional.of(
+                    Currency.getInstance("CAD")
+                )
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "\"AUD,NZD\"\n" + // 3
+                "\",,CAD\"" // 4
+        );
     }
 
     // HasSpreadsheetCellValueKind......................................................................................

@@ -19,6 +19,8 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.map.Maps;
 import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
@@ -44,6 +46,68 @@ public final class SpreadsheetCellReferenceToDecimalNumberSymbolsMapTest extends
         return Optional.empty();
     }
 
+    // toDelimiterStringList............................................................................................
+
+    @Test
+    public void testToDelimiterStringListFirstRowComma() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_DECIMAL_NUMBER_SYMBOLS,
+                E4,
+                OPTIONAL_DIFFERENT_DECIMAL_NUMBER_SYMBOLS
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "\"-,+,0,$,.,e,\"\"\"\",\"\"\"\",∞,.,NaN,%,‰\"\n" +
+                "\",,\"\"-,+,0,$,.,E,\"\"\"\",\"\"\"\",∞,.,NaN,%,‰\"\"\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowPipe() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_DECIMAL_NUMBER_SYMBOLS,
+                E4,
+                OPTIONAL_DIFFERENT_DECIMAL_NUMBER_SYMBOLS
+            ),
+            DelimiterSeparatedValuesKind.PIPE,
+            "\"-|+|0|$|.|e|,|∞|.|NaN|%|‰\"\n" +
+                "\"||\"\"-|+|0|$|.|E|,|∞|.|NaN|%|‰\"\"\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowSemiColon() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_DECIMAL_NUMBER_SYMBOLS,
+                E4,
+                OPTIONAL_DIFFERENT_DECIMAL_NUMBER_SYMBOLS
+            ),
+            DelimiterSeparatedValuesKind.SEMI_COLON,
+            "\"-;+;0;$;.;e;,;∞;.;NaN;%;‰\"\n" +
+                "\";;\"\"-;+;0;$;.;E;,;∞;.;NaN;%;‰\"\"\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowTab() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_DECIMAL_NUMBER_SYMBOLS,
+                E4,
+                OPTIONAL_DIFFERENT_DECIMAL_NUMBER_SYMBOLS
+            ),
+            DelimiterSeparatedValuesKind.TAB,
+            "\"-\t+\t0\t$\t.\te\t,\t∞\t.\tNaN\t%\t‰\"\n" +
+                "\"\t\t\"\"-\t+\t0\t$\t.\tE\t,\t∞\t.\tNaN\t%\t‰\"\"\"\n"
+        );
+    }
+    
     // HasSpreadsheetCellValueKind......................................................................................
 
     @Test
