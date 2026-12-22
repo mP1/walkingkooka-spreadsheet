@@ -443,6 +443,67 @@ public final class SpreadsheetRowValueListTest implements ListTesting2<Spreadshe
         return SpreadsheetRowValueList.with(RANGE);
     }
 
+    // removeTrailingNulls..............................................................................................
+
+    @Test
+    public void testRemoveTrailingNullsWhenEmpty() {
+        this.removeTrailingNullsAndCheck(
+            SpreadsheetRowValueList.with(RANGE)
+        );
+    }
+
+    @Test
+    public void testRemoveTrailingNullsWhenNotEmpty() {
+        final SpreadsheetRowValueList<String> list = this.createList();
+
+        list.setColumn(
+            SpreadsheetSelection.parseColumn("G"),
+            "GG"
+        );
+
+        this.removeTrailingNullsAndCheck(
+            list,
+            null, // C
+            null, // D
+            null, // E
+            null, // F
+            "GG"
+        );
+    }
+
+    @Test
+    public void testRemoveTrailingNullsWhenSomeTrailingNulls() {
+        final SpreadsheetRowValueList<String> list = this.createList();
+
+        list.setColumn(
+            SpreadsheetSelection.parseColumn("E"),
+            "EE"
+        );
+
+        this.removeTrailingNullsAndCheck(
+            list,
+            null, // C
+            null, // D
+            "EE" // E
+        );
+    }
+
+    private void removeTrailingNullsAndCheck(final SpreadsheetRowValueList<String> list,
+                                             final String... expected) {
+        this.removeTrailingNullsAndCheck(
+            list,
+            Lists.of(expected)
+        );
+    }
+
+    private void removeTrailingNullsAndCheck(final SpreadsheetRowValueList<String> list,
+                                             final List<String> expected) {
+        this.checkEquals(
+            expected,
+            list.removeTrailingNulls()
+        );
+    }
+
     // hashCode/equals..................................................................................................
 
     @Test

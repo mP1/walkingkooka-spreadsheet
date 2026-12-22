@@ -17,6 +17,7 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.collect.list.AutoExpandArrayList;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetColumnReference;
@@ -90,6 +91,15 @@ final class SpreadsheetRowValueList<T> extends AbstractList<T> {
             .row();
     }
 
+    /**
+     * Returns a read-only {@link List} with all trailing nulls removed.
+     */
+    List<T> removeTrailingNulls() {
+        final AutoExpandArrayList<T> values = this.values;
+        values.removeTrailingNulls();
+        return Lists.readOnly(values);
+    }
+
     // List.............................................................................................................
 
     @Override
@@ -118,5 +128,5 @@ final class SpreadsheetRowValueList<T> extends AbstractList<T> {
     /**
      * A list that contains the actual values.
      */
-    private final List<T> values;
+    private final AutoExpandArrayList<T> values;
 }
