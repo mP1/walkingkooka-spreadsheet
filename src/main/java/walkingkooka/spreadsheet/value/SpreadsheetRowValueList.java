@@ -20,6 +20,7 @@ package walkingkooka.spreadsheet.value;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetColumnReference;
+import walkingkooka.spreadsheet.reference.SpreadsheetRowReference;
 
 import java.util.AbstractList;
 import java.util.List;
@@ -80,6 +81,14 @@ final class SpreadsheetRowValueList<T> extends AbstractList<T> {
             this.toIndex(spreadsheetColumnReference),
             value
         );
+    }
+
+    /**
+     * Getter that returns the current {@link SpreadsheetRowReference row}
+     */
+    SpreadsheetRowReference row() {
+        return this.range.begin()
+            .row();
     }
 
     // List.............................................................................................................
