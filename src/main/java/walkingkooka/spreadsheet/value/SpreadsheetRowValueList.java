@@ -50,7 +50,6 @@ final class SpreadsheetRowValueList<T> extends AbstractList<T> {
         this.values = Lists.autoExpand();
     }
 
-
     /**
      * Computes the index of the {@link #values} given the {@link SpreadsheetColumnReference}.
      */
@@ -98,7 +97,7 @@ final class SpreadsheetRowValueList<T> extends AbstractList<T> {
         final List<T> values = this.values;
 
         final int size = this.size();
-        if(index < 0 || index >= size) {
+        if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("Index " + index + " < 0 or >= " + size);
         }
 
