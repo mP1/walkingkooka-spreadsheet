@@ -47,7 +47,7 @@ final class SpreadsheetRowValueList<T> extends AbstractList<T> {
     private SpreadsheetRowValueList(final SpreadsheetCellRangeReference range) {
         super();
         this.range = range;
-        this.values = Lists.autoExpandArray();
+        this.values = Lists.autoExpand();
     }
 
 
