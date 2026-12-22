@@ -18,6 +18,8 @@
 package walkingkooka.spreadsheet.value;
 
 import walkingkooka.Cast;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.currency.CurrencyList;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelectorList;
@@ -91,6 +93,14 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
+        <T extends DelimiterStringList<T>> String mapValueToDelimiterStringListElement(final Object value,
+                                                                                       final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+            return this.checkMapValue(value)
+                .toDelimiterStringList(delimiterSeparatedValuesKind)
+                .text();
+        }
+
+        @Override
         SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
                                                 final Object value) {
             Objects.requireNonNull(value, "value");
@@ -134,6 +144,14 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
+        <T extends DelimiterStringList<T>> String mapValueToDelimiterStringListElement(final Object value,
+                                                                                       final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+            return this.checkMapValue(value)
+                .map(Currency::getCurrencyCode)
+                .orElse("");
+        }
+
+        @Override
         SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
                                                 final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
@@ -168,6 +186,14 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 CurrencyExchangeRaterSelector.class
             );
             return Cast.to(value);
+        }
+
+        @Override
+        <T extends DelimiterStringList<T>> String mapValueToDelimiterStringListElement(final Object value,
+                                                                                       final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+            return this.checkMapValue(value)
+                .map(CurrencyExchangeRaterSelector::text)
+                .orElse("");
         }
 
         @Override
@@ -208,6 +234,15 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
+        <T extends DelimiterStringList<T>> String mapValueToDelimiterStringListElement(final Object value,
+                                                                                       final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+            return this.checkMapValue(value)
+                .map((final DateTimeSymbols dateTimeSymbols) -> dateTimeSymbols.toDelimiterStringList(delimiterSeparatedValuesKind)
+                    .text()
+                ).orElse("");
+        }
+
+        @Override
         SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
                                                 final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
@@ -242,6 +277,15 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 DecimalNumberSymbols.class
             );
             return Cast.to(value);
+        }
+
+        @Override
+        <T extends DelimiterStringList<T>> String mapValueToDelimiterStringListElement(final Object value,
+                                                                                       final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+            return this.checkMapValue(value)
+                .map((final DecimalNumberSymbols decimalNumberSymbols) -> decimalNumberSymbols.toDelimiterStringList(delimiterSeparatedValuesKind)
+                    .text()
+                ).orElse("");
         }
 
         @Override
@@ -280,6 +324,14 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
             );
 
             return Cast.to(value);
+        }
+
+        @Override
+        <T extends DelimiterStringList<T>> String mapValueToDelimiterStringListElement(final Object value,
+                                                                                       final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+            return this.checkMapValue(value)
+                .map(SpreadsheetFormatterSelector::text)
+                .orElse("");
         }
 
         @Override
@@ -326,6 +378,13 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
+        <T extends DelimiterStringList<T>> String mapValueToDelimiterStringListElement(final Object value,
+                                                                                       final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+            return this.checkMapValue(value)
+                .text();
+        }
+
+        @Override
         SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
                                                 final Object value) {
             return reference.setFormula(
@@ -361,6 +420,14 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 Locale.class
             );
             return Cast.to(value);
+        }
+
+        @Override
+        <T extends DelimiterStringList<T>> String mapValueToDelimiterStringListElement(final Object value,
+                                                                                       final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+            return this.checkMapValue(value)
+                .map(Locale::toLanguageTag)
+                .orElse("");
         }
 
         @Override
@@ -401,6 +468,14 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
+        <T extends DelimiterStringList<T>> String mapValueToDelimiterStringListElement(final Object value,
+                                                                                       final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+            return this.checkMapValue(value)
+                .map(TextNodeList::toDelimiterString)
+                .orElse("");
+        }
+
+        @Override
         SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
                                                 final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
@@ -438,6 +513,14 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
+        <T extends DelimiterStringList<T>> String mapValueToDelimiterStringListElement(final Object value,
+                                                                                       final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+            return this.checkMapValue(value)
+                .map(SpreadsheetParserSelector::text)
+                .orElse("");
+        }
+
+        @Override
         SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
                                                 final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
@@ -471,6 +554,13 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 TextStyle.class
             );
             return (TextStyle) value;
+        }
+
+        @Override
+        <T extends DelimiterStringList<T>> String mapValueToDelimiterStringListElement(final Object value,
+                                                                                       final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+            return this.checkMapValue(value)
+                .text();
         }
 
         @Override
@@ -511,6 +601,14 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
+        <T extends DelimiterStringList<T>> String mapValueToDelimiterStringListElement(final Object value,
+                                                                                       final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+            return this.checkMapValue(value)
+                .map(ValidatorSelector::text)
+                .orElse("");
+        }
+
+        @Override
         SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
                                                 final Object value) {
             return reference.setFormula(SpreadsheetFormula.EMPTY)
@@ -541,6 +639,15 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         @Override
         Optional<Object> checkMapValue(final Object value) {
             return Cast.to(value);
+        }
+
+        @Override
+        <T extends DelimiterStringList<T>> String mapValueToDelimiterStringListElement(final Object value,
+                                                                                       final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+            return this.checkMapValue(value)
+                .map(
+                    SpreadsheetCellValueList::toDelimiterString
+                ).orElse("");
         }
 
         @Override
@@ -580,6 +687,14 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 ValueType.class
             );
             return Cast.to(value);
+        }
+
+        @Override
+        <T extends DelimiterStringList<T>> String mapValueToDelimiterStringListElement(final Object value,
+                                                                                       final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+            return this.checkMapValue(value)
+                .map(ValueType::text)
+                .orElse("");
         }
 
         @Override
@@ -702,6 +817,14 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
             throw new IllegalArgumentException("Required " + requiredType.getSimpleName() + " got " + value.getClass().getSimpleName());
         }
     }
+
+    // mapValueToDelimiterStringListElement.............................................................................
+
+    /**
+     * Handles turning the value into a {@link String} and is used by {@link SpreadsheetCellReferenceToMap} values.
+     */
+    abstract <T extends DelimiterStringList<T>> String mapValueToDelimiterStringListElement(final Object value,
+                                                                                            final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind);
 
     // spreadsheetCell..................................................................................................
 
