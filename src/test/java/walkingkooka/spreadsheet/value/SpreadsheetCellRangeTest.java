@@ -23,6 +23,7 @@ import walkingkooka.Cast;
 import walkingkooka.HasValueTesting;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.collect.set.Sets;
@@ -63,6 +64,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SpreadsheetCellRangeTest implements PublicClassTesting<SpreadsheetCellRange>,
     CanBeEmptyTesting,
     HashCodeEqualsDefinedTesting2<SpreadsheetCellRange>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<SpreadsheetCellRange>,
     HasSpreadsheetMetadataTesting,
     HasSpreadsheetCellValueKindTesting,
     JsonNodeMarshallableTesting2<SpreadsheetCellRange, JsonNodeMarshallContext>,
@@ -3169,6 +3171,203 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
             )
         );
     }
+
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
+
+    @Test
+    public void testCsvStringListWhenCell() {
+        this.csvStringListAndCheck(
+            this.createJsonNodeMarshallable(),
+            "\"A1,,AUD,test-currency-exchange-rater-111,\"\"\"\"\"\"\"\"\"\"\"\"am,pm\"\"\"\"\"\"\"\",\"\"\"\"\"\"\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\"\"\"\"\"\"\",\"\"\"\"\"\"\"\"Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.\"\"\"\"\"\"\"\",\"\"\"\"\"\"\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\"\"\"\"\"\"\",\"\"\"\"\"\"\"\"Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.\"\"\"\"\"\"\"\"\"\"\"\",\"\"\"\"-,+,0,$,.,e,\"\"\"\"\"\"\"\",\"\"\"\"\"\"\"\",∞,.,NaN,%,‰\"\"\"\",formatter-selector-111,en-AU,\"\"\"\"{\n  \"\"\"\"\"\"\"\"type\"\"\"\"\"\"\"\": \"\"\"\"\"\"\"\"text\"\"\"\"\"\"\"\",\n  \"\"\"\"\"\"\"\"value\"\"\"\"\"\"\"\": \"\"\"\"\"\"\"\"*output*\"\"\"\"\"\"\"\"\n}\"\"\"\",parser-selector-111,color: black,absolute-url,\"\"\"\"\"\"\"\"\"\"\"\"***value***\"\"\"\"\"\"\"\"\"\"\"\",Text\"\n" +
+                "\",\"\"B2,=22,,,,,,,,,,,,\"\"\"\n"
+        );
+    }
+
+    @Test
+    public void testCsvStringListWhenCurrency() {
+        this.csvStringListAndCheck(
+            this.createJsonNodeMarshallable()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY),
+            "\"AUD\"\n" +
+                "\",\"\n"
+        );
+    }
+
+    @Test
+    public void testCsvStringListWhenCurrencyExchangeRater() {
+        this.csvStringListAndCheck(
+            this.createJsonNodeMarshallable()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER),
+                "test-currency-exchange-rater-111\n" +
+                "\",\"\n"
+        );
+    }
+
+    @Test
+    public void testCsvStringListWhenDateTimeSymbols() {
+        this.csvStringListAndCheck(
+            this.createJsonNodeMarshallable()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.DATE_TIME_SYMBOLS),
+            "\"\"\"\"\"\"\"am,pm\"\"\"\",\"\"\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\"\"\",\"\"\"\"Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.\"\"\"\",\"\"\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\"\"\",\"\"\"\"Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.\"\"\"\"\"\"\"\n" +
+                "\",\"\n"
+        );
+    }
+
+    @Test
+    public void testCsvStringListWhenDecimalNumberSymbols() {
+        this.csvStringListAndCheck(
+            this.createJsonNodeMarshallable()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS),
+            "\"-,+,0,$,.,e,\"\"\"\",\"\"\"\",∞,.,NaN,%,‰\"\n" +
+                "\",\"\n"
+        );
+    }
+
+    @Test
+    public void testCsvStringListWhenFormatter() {
+        this.csvStringListAndCheck(
+            this.createJsonNodeMarshallable()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMATTER),
+            "formatter-selector-111\n" +
+                "\",\"\n"
+        );
+    }
+
+    @Test
+    public void testCsvStringListWhenFormula() {
+        this.csvStringListAndCheck(
+            this.createJsonNodeMarshallable()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMULA),
+            "\"\"\n" +
+                "\",=22\"\n"
+        );
+    }
+
+    @Test
+    public void testCsvStringListWhenLocale() {
+        this.csvStringListAndCheck(
+            this.createJsonNodeMarshallable()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.LOCALE),
+            "en-AU\n" +
+                "\",\"\n"
+        );
+    }
+
+    @Test
+    public void testCsvStringListWhenOutput() {
+        this.csvStringListAndCheck(
+            this.createJsonNodeMarshallable()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.OUTPUT),
+            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"*output*\"\"\"\"\n}\"\n" +
+                "\",\"\n"
+        );
+    }
+
+    @Test
+    public void testCsvStringListWhenParser() {
+        this.csvStringListAndCheck(
+            this.createJsonNodeMarshallable()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.PARSER),
+            "parser-selector-111\n" +
+                "\",\"\n"
+        );
+    }
+
+    @Test
+    public void testCsvStringListWhenStyle() {
+        this.csvStringListAndCheck(
+            this.createJsonNodeMarshallable()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.STYLE),
+            "color: black\n" +
+                "\",\"\n"
+        );
+    }
+
+    @Test
+    public void testCsvStringListWhenValidator() {
+        this.csvStringListAndCheck(
+            this.createJsonNodeMarshallable()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALIDATOR),
+            "absolute-url\n" +
+                "\",\"\n"
+        );
+    }
+
+    @Test
+    public void testCsvStringListWhenValue() {
+        this.csvStringListAndCheck(
+            this.createJsonNodeMarshallable()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE),
+            "\"\"\"\"\"\"\"***value***\"\"\"\"\"\"\"\n" +
+                "\",\"\n"
+        );
+    }
+
+    @Test
+    public void testCsvStringListWhenValueType() {
+        this.csvStringListAndCheck(
+            this.createJsonNodeMarshallable()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE_TYPE),
+            "Text\n" +
+                "\",\"\n"
+        );
+    }
+
+    @Test
+    public void testPipeStringListWhenValueType() {
+        this.pipeStringListAndCheck(
+            this.createJsonNodeMarshallable()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE_TYPE),
+            "Text\n" +
+                "\"|\"\n"
+        );
+    }
+
+    @Test
+    public void testSemiColonStringListWhenValueType() {
+        this.semiColonStringListAndCheck(
+            this.createJsonNodeMarshallable()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE_TYPE),
+            "Text\n" +
+                "\";\"\n"
+        );
+    }
+
+    @Test
+    public void testTsvStringListWhenValueType() {
+        this.tsvStringListAndCheck(
+            this.createJsonNodeMarshallable()
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE_TYPE),
+            "Text\n" +
+                "\"\t\"\n"
+        );
+    }
+
+    @Override
+    public SpreadsheetCellRange createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
+        return this.createJsonNodeMarshallingValue();
+    }
+
+    @Override
+    public void testCsvStringListAndTsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testPipeStringListAndTsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testSemiColonStringListAndTsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testTsvStringListAndCsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
 
     // toString.........................................................................................................
 

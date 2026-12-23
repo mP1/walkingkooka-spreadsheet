@@ -20,6 +20,9 @@ package walkingkooka.spreadsheet.value;
 import walkingkooka.CanBeEmpty;
 import walkingkooka.Cast;
 import walkingkooka.HasValue;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.collect.set.SortedSets;
@@ -59,6 +62,7 @@ import java.util.stream.Collectors;
  */
 public final class SpreadsheetCellRange implements CanBeEmpty,
     HasSpreadsheetCellValueKind,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     HasValue<Map<SpreadsheetCellReference, Object>>,
     JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable {
@@ -490,6 +494,20 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
             // Unable to SORT A1:B2 with FORMULA require CELL"
             throw new IllegalStateException("Unable to " + operation + " " + this.range.toStringMaybeStar() + " with " + kind + " require " + SpreadsheetCellValueKind.CELL);
         }
+    }
+
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
+
+    @Override
+    public <T extends DelimiterStringList<T>> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
+
+        // lazy Map create
+        this.value();
+        return this.value.toDelimiterStringList(
+            this.range,
+            delimiterSeparatedValuesKind
+        );
     }
 
     // Object...........................................................................................................
