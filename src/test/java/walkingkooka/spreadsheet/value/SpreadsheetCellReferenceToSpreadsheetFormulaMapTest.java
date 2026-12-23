@@ -19,6 +19,8 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
@@ -28,6 +30,10 @@ import java.util.Map;
 
 public final class SpreadsheetCellReferenceToSpreadsheetFormulaMapTest extends SpreadsheetCellReferenceToMapTestCase<SpreadsheetCellReferenceToSpreadsheetFormulaMap, SpreadsheetFormula> {
 
+    private final static SpreadsheetFormula FORMULA = SpreadsheetFormula.EMPTY.setText("=1+2");
+
+    private final static SpreadsheetFormula DIFFERENT_FORMULA = SpreadsheetFormula.EMPTY;
+
     @Override
     public SpreadsheetCellReferenceToSpreadsheetFormulaMap createMap(final Map<SpreadsheetCellReference, SpreadsheetFormula> map) {
         return new SpreadsheetCellReferenceToSpreadsheetFormulaMap(map);
@@ -35,12 +41,74 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormulaMapTest extends S
 
     @Override
     SpreadsheetFormula value1() {
-        return SpreadsheetFormula.EMPTY.setText("=1+2");
+        return FORMULA;
     }
 
     @Override
     SpreadsheetFormula value2() {
-        return SpreadsheetFormula.EMPTY;
+        return DIFFERENT_FORMULA;
+    }
+
+    // toDelimiterStringList............................................................................................
+
+    @Test
+    public void testToDelimiterStringListFirstRowComma() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                FORMULA,
+                E4,
+                DIFFERENT_FORMULA
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "=1+2\n" +
+                "\",,\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowPipe() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                FORMULA,
+                E4,
+                DIFFERENT_FORMULA
+            ),
+            DelimiterSeparatedValuesKind.PIPE,
+            "=1+2\n" +
+                "\"||\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowSemiColon() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                FORMULA,
+                E4,
+                DIFFERENT_FORMULA
+            ),
+            DelimiterSeparatedValuesKind.SEMI_COLON,
+            "=1+2\n" +
+                "\";;\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowTab() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                FORMULA,
+                E4,
+                DIFFERENT_FORMULA
+            ),
+            DelimiterSeparatedValuesKind.TAB,
+            "=1+2\n" +
+                "\"\t\t\"\n"
+        );
     }
 
     // HasSpreadsheetCellValueKind......................................................................................

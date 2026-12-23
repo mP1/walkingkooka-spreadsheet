@@ -19,6 +19,8 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -44,6 +46,68 @@ public final class SpreadsheetCellReferenceToValueTypeMapTest extends Spreadshee
         return Optional.empty();
     }
 
+    // toDelimiterStringList............................................................................................
+
+    @Test
+    public void testToDelimiterStringListFirstRowComma() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_VALUE_TYPE,
+                E4,
+                OPTIONAL_DIFFERENT_VALUE_TYPE
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "Text\n" +
+                "\",,Number\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowPipe() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_VALUE_TYPE,
+                E4,
+                OPTIONAL_DIFFERENT_VALUE_TYPE
+            ),
+            DelimiterSeparatedValuesKind.PIPE,
+            "Text\n" +
+                "\"||Number\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowSemiColon() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_VALUE_TYPE,
+                E4,
+                OPTIONAL_DIFFERENT_VALUE_TYPE
+            ),
+            DelimiterSeparatedValuesKind.SEMI_COLON,
+            "Text\n" +
+                "\";;Number\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowTab() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_VALUE_TYPE,
+                E4,
+                OPTIONAL_DIFFERENT_VALUE_TYPE
+            ),
+            DelimiterSeparatedValuesKind.TAB,
+            "Text\n" +
+                "\"\t\tNumber\"\n"
+        );
+    }
+    
     // HasSpreadsheetCellValueKind......................................................................................
 
     @Test

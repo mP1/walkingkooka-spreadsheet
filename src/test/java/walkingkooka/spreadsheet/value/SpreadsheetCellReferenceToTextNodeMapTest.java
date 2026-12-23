@@ -19,6 +19,8 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -42,6 +44,68 @@ public final class SpreadsheetCellReferenceToTextNodeMapTest extends Spreadsheet
     @Override
     Optional<TextNode> value2() {
         return Optional.empty();
+    }
+
+    // toDelimiterStringList............................................................................................
+
+    @Test
+    public void testToDelimiterStringListFirstRowComma() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_OUTPUT,
+                E4,
+                OPTIONAL_DIFFERENT_OUTPUT
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"*output*\"\"\"\"\n}\"\n" +
+                "\",,\"\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"*different-output*\"\"\"\"\n}\"\"\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowPipe() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_OUTPUT,
+                E4,
+                OPTIONAL_DIFFERENT_OUTPUT
+            ),
+            DelimiterSeparatedValuesKind.PIPE,
+            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"*output*\"\"\"\"\n}\"\n" +
+                "\"||\"\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"*different-output*\"\"\"\"\n}\"\"\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowSemiColon() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_OUTPUT,
+                E4,
+                OPTIONAL_DIFFERENT_OUTPUT
+            ),
+            DelimiterSeparatedValuesKind.SEMI_COLON,
+            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"*output*\"\"\"\"\n}\"\n" +
+                "\";;\"\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"*different-output*\"\"\"\"\n}\"\"\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowTab() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_OUTPUT,
+                E4,
+                OPTIONAL_DIFFERENT_OUTPUT
+            ),
+            DelimiterSeparatedValuesKind.TAB,
+            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"*output*\"\"\"\"\n}\"\n" +
+                "\"\t\t\"\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"*different-output*\"\"\"\"\n}\"\"\"\n"
+        );
     }
 
     // HasSpreadsheetCellValueKind......................................................................................

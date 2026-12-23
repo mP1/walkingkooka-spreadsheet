@@ -17,13 +17,21 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
+import walkingkooka.collect.list.DelimiterStringListBuilder;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.set.Sets;
 import walkingkooka.net.HasUrlFragment;
 import walkingkooka.net.UrlFragment;
+import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
+import walkingkooka.spreadsheet.reference.SpreadsheetColumnRangeReference;
+import walkingkooka.spreadsheet.reference.SpreadsheetColumnReference;
+import walkingkooka.spreadsheet.reference.SpreadsheetRowReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
+import walkingkooka.text.CharSequences;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
@@ -37,6 +45,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link SpreadsheetCell} values.
@@ -69,6 +78,133 @@ abstract public class SpreadsheetCellReferenceToMap<T> extends AbstractMap<Sprea
 
     SpreadsheetCellReferenceToMap(final Map<SpreadsheetCellReference, T> cellReferenceToValue) {
         this.cellReferenceToValue = cellReferenceToValue;
+    }
+
+    /**
+     * Builds a {@link DelimiterStringList} selected by the given {@link DelimiterSeparatedValuesKind}. For non {@link SpreadsheetCell}
+     * values, a row will hold all values, with empty trailing columns deleted.
+     */
+    final <DSL extends DelimiterStringList<DSL>> DSL toDelimiterStringList(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                           final DelimiterSeparatedValuesKind<DSL> delimiterSeparatedValuesKind) {
+        final DelimiterStringListBuilder<DSL> builder = delimiterSeparatedValuesKind.builder();
+
+        final SpreadsheetColumnRangeReference columnRange = spreadsheetCellRangeReference.columnRange();
+
+        final SpreadsheetCellValueKind spreadsheetCellValueKind = this.spreadsheetCellValueKind();
+
+        SpreadsheetRowValueList<String> rowValueList = null;
+
+        for (final Entry<SpreadsheetCellReference, T> cellReferenceAndValue : this.entrySet()) {
+            final SpreadsheetCellReference cellReference = cellReferenceAndValue.getKey();
+            final SpreadsheetColumnReference columnReference = cellReference.column();
+            final SpreadsheetRowReference rowReference = cellReference.row();
+            final T value = cellReferenceAndValue.getValue();
+
+            if (null == rowValueList) {
+                // insert empty rows
+                emptyRows(
+                    builder,
+                    rowReference.value() -
+                        spreadsheetCellRangeReference.begin()
+                            .row()
+                            .value()
+                );
+
+                // save first non empty row
+                rowValueList = SpreadsheetRowValueList.with(
+                    columnRange.setRowRange(
+                        rowReference.toRowRange()
+                    )
+                );
+                rowValueList.setColumn(
+                    columnReference,
+                    spreadsheetCellValueKind.mapValueToDelimiterStringListElement(
+                        value,
+                        delimiterSeparatedValuesKind
+                    )
+                );
+                continue;
+            }
+
+            // check if $cellReference belongs to $rowValueList
+            final SpreadsheetRowReference rowValueListRow = rowValueList.row();
+            if (rowReference.equalsIgnoreReferenceKind(rowValueListRow)) {
+                rowValueList.setColumn(
+                    columnReference,
+                    spreadsheetCellValueKind.mapValueToDelimiterStringListElement(
+                        value,
+                        delimiterSeparatedValuesKind
+                    )
+                );
+                continue;
+            }
+
+            // convert $rowValueList to DelimiterStringList
+            final DSL rowDelimiterSeparatedList = (DSL) delimiterSeparatedValuesKind.empty()
+                .setElements(
+                    rowValueList.removeTrailingNulls()
+                        .stream()
+                        .map(
+                            (final String string) -> CharSequences.isNullOrEmpty(string) ?
+                                "" :
+                                string
+                        ).collect(Collectors.toList())
+                );
+
+            builder.token(
+                rowDelimiterSeparatedList.text()
+            );
+
+            // must be different row, insert empty rows
+            emptyRows(
+                builder,
+                rowReference.value() - rowValueListRow.value() - 1
+            );
+
+            // start new empty row
+            rowValueList = SpreadsheetRowValueList.with(
+                columnRange.setRowRange(
+                    rowReference.toRowRange()
+                )
+            );
+
+            // add new value
+            rowValueList.setColumn(
+                columnReference,
+                spreadsheetCellValueKind.mapValueToDelimiterStringListElement(
+                    value,
+                    delimiterSeparatedValuesKind
+                )
+            );
+        }
+
+        // might have unsaved row
+        // convert $rowValueList to DelimiterStringList
+        final DSL rowDelimiterSeparatedList = (DSL) delimiterSeparatedValuesKind.empty()
+            .setElements(
+                rowValueList.removeTrailingNulls()
+                    .stream()
+                    .map(
+                        (final String string) -> CharSequences.isNullOrEmpty(string) ?
+                            "" :
+                            string
+                    ).collect(Collectors.toList())
+            );
+
+        builder.token(
+            rowDelimiterSeparatedList.text()
+        );
+
+        final DSL all = (DSL) builder.build()
+            .removeTrailingNullOrEmptyStrings();
+        return all.setAllLineBreaks();
+    }
+
+    private void emptyRows(final DelimiterStringListBuilder<?> builder,
+                           final int count) {
+        for (int i = 0; i < count; i++) {
+            builder.token("");
+        }
     }
 
     // Map..............................................................................................................

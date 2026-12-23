@@ -19,6 +19,8 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
@@ -42,6 +44,68 @@ public final class SpreadsheetCellReferenceToSpreadsheetParserSelectorMapTest ex
     @Override
     Optional<SpreadsheetParserSelector> value2() {
         return Optional.empty();
+    }
+
+    // toDelimiterStringList............................................................................................
+
+    @Test
+    public void testToDelimiterStringListFirstRowComma() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_PARSER_SELECTOR,
+                E4,
+                OPTIONAL_DIFFERENT_PARSER_SELECTOR
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "parser-selector-111\n" +
+                "\",,different-parser-selector-222\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowPipe() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_PARSER_SELECTOR,
+                E4,
+                OPTIONAL_DIFFERENT_PARSER_SELECTOR
+            ),
+            DelimiterSeparatedValuesKind.PIPE,
+            "parser-selector-111\n" +
+                "\"||different-parser-selector-222\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowSemiColon() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_PARSER_SELECTOR,
+                E4,
+                OPTIONAL_DIFFERENT_PARSER_SELECTOR
+            ),
+            DelimiterSeparatedValuesKind.SEMI_COLON,
+            "parser-selector-111\n" +
+                "\";;different-parser-selector-222\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowTab() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_PARSER_SELECTOR,
+                E4,
+                OPTIONAL_DIFFERENT_PARSER_SELECTOR
+            ),
+            DelimiterSeparatedValuesKind.TAB,
+            "parser-selector-111\n" +
+                "\"\t\tdifferent-parser-selector-222\"\n"
+        );
     }
 
     // HasSpreadsheetCellValueKind......................................................................................

@@ -19,6 +19,8 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.map.Maps;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
@@ -44,6 +46,68 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMapTest
         return Optional.empty();
     }
 
+    // toDelimiterStringList............................................................................................
+
+    @Test
+    public void testToDelimiterStringListFirstRowComma() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_FORMATTER_SELECTOR,
+                E4,
+                OPTIONAL_DIFFERENT_FORMATTER_SELECTOR
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "formatter-selector-111\n" +
+                "\",,different-formatter-selector-222\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowPipe() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_FORMATTER_SELECTOR,
+                E4,
+                OPTIONAL_DIFFERENT_FORMATTER_SELECTOR
+            ),
+            DelimiterSeparatedValuesKind.PIPE,
+            "formatter-selector-111\n" +
+                "\"||different-formatter-selector-222\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowSemiColon() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_FORMATTER_SELECTOR,
+                E4,
+                OPTIONAL_DIFFERENT_FORMATTER_SELECTOR
+            ),
+            DelimiterSeparatedValuesKind.SEMI_COLON,
+            "formatter-selector-111\n" +
+                "\";;different-formatter-selector-222\"\n"
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListFirstRowTab() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                OPTIONAL_FORMATTER_SELECTOR,
+                E4,
+                OPTIONAL_DIFFERENT_FORMATTER_SELECTOR
+            ),
+            DelimiterSeparatedValuesKind.TAB,
+            "formatter-selector-111\n" +
+                "\"\t\tdifferent-formatter-selector-222\"\n"
+        );
+    }
+    
     // HasSpreadsheetCellValueKind......................................................................................
 
     @Test

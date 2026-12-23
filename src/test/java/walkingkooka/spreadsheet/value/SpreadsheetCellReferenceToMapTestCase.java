@@ -18,11 +18,14 @@
 package walkingkooka.spreadsheet.value;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.map.MapTesting2;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.net.HasUrlFragmentTesting;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.meta.HasSpreadsheetMetadataTesting;
+import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
@@ -52,7 +55,7 @@ public abstract class SpreadsheetCellReferenceToMapTestCase<M extends Spreadshee
 
     final static SpreadsheetCellReference KEY1 = SpreadsheetCellReference.A1;
 
-    final static SpreadsheetCellReference KEY2 = KEY1.addRow(1);
+    final static SpreadsheetCellReference KEY2 = KEY1.addRow(1); // B1
     
     SpreadsheetCellReferenceToMapTestCase() {
         super();
@@ -215,6 +218,110 @@ public abstract class SpreadsheetCellReferenceToMapTestCase<M extends Spreadshee
     abstract V value1();
 
     abstract V value2();
+
+    // toDelimiterStringList............................................................................................
+
+    final static SpreadsheetCellReference C3 = SpreadsheetSelection.parseCell("C3");
+    final static SpreadsheetCellReference D3 = SpreadsheetSelection.parseCell("D3");
+    final static SpreadsheetCellReference E3 = SpreadsheetSelection.parseCell("E3");
+    final static SpreadsheetCellReference C4 = SpreadsheetSelection.parseCell("C4");
+    final static SpreadsheetCellReference E4 = SpreadsheetSelection.parseCell("E4");
+    final static SpreadsheetCellReference C7 = SpreadsheetSelection.parseCell("C7");
+    final static SpreadsheetCellReference F7 = SpreadsheetSelection.parseCell("F7");
+
+    final static SpreadsheetCellRangeReference RANGE = SpreadsheetSelection.parseCellRange("C3:F7");
+
+    final <DSL extends DelimiterStringList<DSL>> void toDelimiterStringListAndCheck(final Map<SpreadsheetCellReference, V> map,
+                                                                                    final DelimiterSeparatedValuesKind<DSL> delimiterSeparatedValuesKind,
+                                                                                    final String expected) {
+        this.toDelimiterStringListAndCheck(
+            map,
+            delimiterSeparatedValuesKind,
+            delimiterSeparatedValuesKind.parse(expected)
+        );
+    }
+
+    final <DSL extends DelimiterStringList<DSL>> void toDelimiterStringListAndCheck(final Map<SpreadsheetCellReference, V> map,
+                                                                                    final DelimiterSeparatedValuesKind<DSL> delimiterSeparatedValuesKind,
+                                                                                    final DSL expected) {
+        this.toDelimiterStringListAndCheck(
+            this.createMap(map),
+            RANGE,
+            delimiterSeparatedValuesKind,
+            expected
+        );
+    }
+
+    final <DSL extends DelimiterStringList<DSL>> void toDelimiterStringListAndCheck(final M map,
+                                                                                    final DelimiterSeparatedValuesKind<DSL> delimiterSeparatedValuesKind,
+                                                                                    final String expected) {
+        this.toDelimiterStringListAndCheck(
+            map,
+            delimiterSeparatedValuesKind,
+            delimiterSeparatedValuesKind.parse(expected)
+        );
+    }
+
+    final <DSL extends DelimiterStringList<DSL>> void toDelimiterStringListAndCheck(final M map,
+                                                                                    final DelimiterSeparatedValuesKind<DSL> delimiterSeparatedValuesKind,
+                                                                                    final DSL expected) {
+        this.toDelimiterStringListAndCheck(
+            map,
+            RANGE,
+            delimiterSeparatedValuesKind,
+            expected
+        );
+    }
+
+    final <DSL extends DelimiterStringList<DSL>> void toDelimiterStringListAndCheck(final Map<SpreadsheetCellReference, V> map,
+                                                                                    final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                    final DelimiterSeparatedValuesKind<DSL> delimiterSeparatedValuesKind,
+                                                                                    final String expected) {
+        this.toDelimiterStringListAndCheck(
+            map,
+            spreadsheetCellRangeReference,
+            delimiterSeparatedValuesKind,
+            delimiterSeparatedValuesKind.parse(expected)
+        );
+    }
+
+    final <DSL extends DelimiterStringList<DSL>> void toDelimiterStringListAndCheck(final Map<SpreadsheetCellReference, V> map,
+                                                                                    final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                    final DelimiterSeparatedValuesKind<DSL> delimiterSeparatedValuesKind,
+                                                                                    final DSL expected) {
+        this.toDelimiterStringListAndCheck(
+            map,
+            spreadsheetCellRangeReference,
+            delimiterSeparatedValuesKind,
+            expected
+        );
+    }
+
+    final <DSL extends DelimiterStringList<DSL>> void toDelimiterStringListAndCheck(final M map,
+                                                                                    final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                    final DelimiterSeparatedValuesKind<DSL> delimiterSeparatedValuesKind,
+                                                                                    final String expected) {
+        this.toDelimiterStringListAndCheck(
+            map,
+            spreadsheetCellRangeReference,
+            delimiterSeparatedValuesKind,
+            delimiterSeparatedValuesKind.parse(expected)
+        );
+    }
+
+    final <DSL extends DelimiterStringList<DSL>> void toDelimiterStringListAndCheck(final M map,
+                                                                                    final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                    final DelimiterSeparatedValuesKind<DSL> delimiterSeparatedValuesKind,
+                                                                                    final DSL expected) {
+        this.checkEquals(
+            expected,
+            map.toDelimiterStringList(
+                spreadsheetCellRangeReference,
+                delimiterSeparatedValuesKind
+            ),
+            () -> spreadsheetCellRangeReference + " " + delimiterSeparatedValuesKind
+        );
+    }
 
     // json.............................................................................................................
 
