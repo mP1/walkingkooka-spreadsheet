@@ -64,8 +64,7 @@ public final class SpreadsheetCellReferenceToObjectMapTest extends SpreadsheetCe
                 OPTIONAL_DIFFERENT_VALUE
             ),
             DelimiterSeparatedValuesKind.COMMA,
-            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"local-date\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"1999-12-31\"\"\"\"\n}\"\n" +
-                "\",,\"\n"
+            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"local-date\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"1999-12-31\"\"\"\"\n}\"\n"
         );
     }
 
@@ -79,8 +78,7 @@ public final class SpreadsheetCellReferenceToObjectMapTest extends SpreadsheetCe
                 OPTIONAL_DIFFERENT_VALUE
             ),
             DelimiterSeparatedValuesKind.PIPE,
-            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"local-date\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"1999-12-31\"\"\"\"\n}\"\n" +
-                "\"||\"\n"
+            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"local-date\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"1999-12-31\"\"\"\"\n}\"\n"
         );
     }
 
@@ -94,8 +92,7 @@ public final class SpreadsheetCellReferenceToObjectMapTest extends SpreadsheetCe
                 OPTIONAL_DIFFERENT_VALUE
             ),
             DelimiterSeparatedValuesKind.SEMI_COLON,
-            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"local-date\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"1999-12-31\"\"\"\"\n}\"\n" +
-                "\";;\"\n"
+            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"local-date\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"1999-12-31\"\"\"\"\n}\"\n"
         );
     }
 
@@ -109,8 +106,7 @@ public final class SpreadsheetCellReferenceToObjectMapTest extends SpreadsheetCe
                 OPTIONAL_DIFFERENT_VALUE
             ),
             DelimiterSeparatedValuesKind.TAB,
-            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"local-date\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"1999-12-31\"\"\"\"\n}\"\n" +
-                "\"\t\t\"\n"
+            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"local-date\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"1999-12-31\"\"\"\"\n}\"\n"
         );
     }
     

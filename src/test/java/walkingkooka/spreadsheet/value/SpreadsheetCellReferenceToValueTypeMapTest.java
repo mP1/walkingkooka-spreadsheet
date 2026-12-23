@@ -58,8 +58,8 @@ public final class SpreadsheetCellReferenceToValueTypeMapTest extends Spreadshee
                 OPTIONAL_DIFFERENT_VALUE_TYPE
             ),
             DelimiterSeparatedValuesKind.COMMA,
-            "Text\n" +
-                "\",,Number\"\n"
+            "text/Text\n" +
+                "\",,number/Number\"\n"
         );
     }
 
@@ -73,8 +73,8 @@ public final class SpreadsheetCellReferenceToValueTypeMapTest extends Spreadshee
                 OPTIONAL_DIFFERENT_VALUE_TYPE
             ),
             DelimiterSeparatedValuesKind.PIPE,
-            "Text\n" +
-                "\"||Number\"\n"
+            "text/Text\n" +
+                "\"||number/Number\"\n"
         );
     }
 
@@ -88,8 +88,8 @@ public final class SpreadsheetCellReferenceToValueTypeMapTest extends Spreadshee
                 OPTIONAL_DIFFERENT_VALUE_TYPE
             ),
             DelimiterSeparatedValuesKind.SEMI_COLON,
-            "Text\n" +
-                "\";;Number\"\n"
+            "text/Text\n" +
+                "\";;number/Number\"\n"
         );
     }
 
@@ -103,8 +103,8 @@ public final class SpreadsheetCellReferenceToValueTypeMapTest extends Spreadshee
                 OPTIONAL_DIFFERENT_VALUE_TYPE
             ),
             DelimiterSeparatedValuesKind.TAB,
-            "Text\n" +
-                "\"\t\tNumber\"\n"
+            "text/Text\n" +
+                "\"\t\tnumber/Number\"\n"
         );
     }
     
