@@ -20,6 +20,7 @@ package walkingkooka.spreadsheet.value;
 import walkingkooka.Cast;
 import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
 import walkingkooka.collect.list.DelimiterStringList;
+import walkingkooka.collect.list.ImmutableList;
 import walkingkooka.currency.CurrencyList;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelectorList;
@@ -32,8 +33,11 @@ import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.math.DecimalNumberSymbolsList;
 import walkingkooka.net.header.MediaType;
 import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
+import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelectorList;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
+import walkingkooka.spreadsheet.formula.SpreadsheetFormulaList;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
+import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelectorList;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.text.CaseKind;
@@ -68,8 +72,10 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
 
     CELL(
         SpreadsheetCell.class,
-        SpreadsheetCellReferenceToSpreadsheetCellMap.class
+        SpreadsheetCellReferenceToSpreadsheetCellMap.class,
+        SpreadsheetCellList.EMPTY
     ) {
+
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
             return SpreadsheetCellReferenceToSpreadsheetCellMap.EMPTY.setMap(
@@ -118,7 +124,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
 
     CURRENCY(
         Currency.class,
-        SpreadsheetCellReferenceToCurrencyMap.class
+        SpreadsheetCellReferenceToCurrencyMap.class,
+        CurrencyList.EMPTY
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -163,7 +170,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
 
     CURRENCY_EXCHANGE_RATER(
         CurrencyExchangeRaterSelector.class,
-        SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.class
+        SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.class,
+        CurrencyExchangeRaterSelectorList.EMPTY
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -208,7 +216,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
 
     DATE_TIME_SYMBOLS(
         DateTimeSymbols.class,
-        SpreadsheetCellReferenceToDateTimeSymbolsMap.class
+        SpreadsheetCellReferenceToDateTimeSymbolsMap.class,
+        DateTimeSymbolsList.EMPTY
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -254,7 +263,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
 
     DECIMAL_NUMBER_SYMBOLS(
         DecimalNumberSymbols.class,
-        SpreadsheetCellReferenceToDecimalNumberSymbolsMap.class
+        SpreadsheetCellReferenceToDecimalNumberSymbolsMap.class,
+        DecimalNumberSymbolsList.EMPTY
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -300,7 +310,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
 
     FORMATTER(
         SpreadsheetFormatterSelector.class,
-        SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.class
+        SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.class,
+        SpreadsheetFormatterSelectorList.EMPTY
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -346,7 +357,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
 
     FORMULA(
         SpreadsheetFormula.class,
-        SpreadsheetCellReferenceToSpreadsheetFormulaMap.class
+        SpreadsheetCellReferenceToSpreadsheetFormulaMap.class,
+        SpreadsheetFormulaList.EMPTY
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -397,7 +409,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
 
     LOCALE(
         Locale.class,
-        SpreadsheetCellReferenceToLocaleMap.class
+        SpreadsheetCellReferenceToLocaleMap.class,
+        LocaleList.EMPTY
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -442,7 +455,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
 
     OUTPUT(
         TextNode.class,
-        SpreadsheetCellReferenceToTextNodeMap.class
+        SpreadsheetCellReferenceToTextNodeMap.class,
+        TextNodeList.EMPTY
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -487,7 +501,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
 
     PARSER(
         SpreadsheetParserSelector.class,
-        SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.class
+        SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.class,
+        SpreadsheetParserSelectorList.EMPTY
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -532,7 +547,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
 
     STYLE(
         TextStyle.class,
-        SpreadsheetCellReferenceToTextStyleMap.class
+        SpreadsheetCellReferenceToTextStyleMap.class,
+        TextStyleList.EMPTY
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -575,7 +591,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
 
     VALIDATOR(
         ValidatorSelector.class,
-        SpreadsheetCellReferenceToValidatorSelectorMap.class
+        SpreadsheetCellReferenceToValidatorSelectorMap.class,
+        ValidatorSelectorList.EMPTY
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -620,7 +637,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
 
     VALUE(
         Object.class,
-        SpreadsheetCellReferenceToObjectMap.class
+        SpreadsheetCellReferenceToObjectMap.class,
+        SpreadsheetCellValueList.EMPTY
     ) {
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -663,7 +681,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
 
     VALUE_TYPE(
         ValueType.class,
-        SpreadsheetCellReferenceToValueTypeMap.class
+        SpreadsheetCellReferenceToValueTypeMap.class,
+        ValueTypeList.EMPTY
     ) {
         @Override
             public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -709,7 +728,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
     };
 
     SpreadsheetCellValueKind(final Class<?> cellValueType,
-                             final Class<? extends SpreadsheetCellReferenceToMap<?>> valueMapType) {
+                             final Class<? extends SpreadsheetCellReferenceToMap<?>> valueMapType,
+                             final ImmutableList<?> emptyList) {
         final String name = this.name();
 
         final String fileExtensionText = "CELL".equals(name) ?
@@ -730,6 +750,8 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         this.cellValueType = cellValueType;
 
         this.valueMapType = valueMapType;
+
+        this.emptyList = emptyList;
     }
 
 
@@ -854,6 +876,14 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
     }
 
     private final String fileExtensionText;
+
+    // emptyList........................................................................................................
+
+    public final ImmutableList<? super Object> emptyList() {
+        return Cast.to(this.emptyList);
+    }
+
+    private final ImmutableList<?> emptyList;
 
     // fromList.........................................................................................................
 

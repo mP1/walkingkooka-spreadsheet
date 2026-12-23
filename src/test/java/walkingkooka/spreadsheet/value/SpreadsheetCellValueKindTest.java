@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.Cast;
 import walkingkooka.HasValueTesting;
 import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.ListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.collect.set.Sets;
@@ -93,12 +94,109 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     HasSpreadsheetCellTesting,
     HasSpreadsheetCellValueKindTesting,
     HasValueTesting,
+    ListTesting,
     JsonNodeMarshallContextTesting,
     JsonNodeUnmarshallContextTesting,
     ParseStringTesting<SpreadsheetCellValueKind>,
     PublicClassTesting<SpreadsheetCellValueKind> {
 
     private final static Optional<Object> OPTIONAL_VALUE = Optional.of("***value***");
+
+    // emptyList........................................................................................................
+
+    @Test
+    public void testListAllEmpty() {
+        for (final SpreadsheetCellValueKind kind : SpreadsheetCellValueKind.values()) {
+            this.isEmptyAndCheck(
+                kind.emptyList(),
+                true
+            );
+        }
+    }
+
+    @Test
+    public void testListWhenCell() {
+        SpreadsheetCellValueKind.CELL.emptyList()
+            .concat(SPREADSHEET_CELL);
+    }
+
+    @Test
+    public void testListWhenCurrency() {
+        SpreadsheetCellValueKind.CURRENCY.emptyList()
+            .concat(CURRENCY);
+    }
+
+    @Test
+    public void testListWhenCurrencyExchangeRater() {
+        SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER.emptyList()
+            .concat(CURRENCY_EXCHANGE_RATER_SELECTOR);
+    }
+
+    @Test
+    public void testListWhenDateTimeSymbols() {
+        SpreadsheetCellValueKind.DATE_TIME_SYMBOLS.emptyList()
+            .concat(DATE_TIME_SYMBOLS);
+    }
+
+    @Test
+    public void testListWhenDecimalNumberSymbols() {
+        SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS.emptyList()
+            .concat(DECIMAL_NUMBER_SYMBOLS);
+    }
+
+    @Test
+    public void testListWhenFormatter() {
+        SpreadsheetCellValueKind.FORMATTER.emptyList()
+            .concat(FORMATTER_SELECTOR);
+    }
+
+    @Test
+    public void testListWhenFormula() {
+        SpreadsheetCellValueKind.FORMULA.emptyList()
+            .concat(FORMULA);
+    }
+
+    @Test
+    public void testListWhenLocale() {
+        SpreadsheetCellValueKind.LOCALE.emptyList()
+            .concat(LOCALE);
+    }
+
+    @Test
+    public void testListWhenOutput() {
+        SpreadsheetCellValueKind.OUTPUT.emptyList()
+            .concat(OUTPUT);
+    }
+
+    @Test
+    public void testListWhenParser() {
+        SpreadsheetCellValueKind.PARSER.emptyList()
+            .concat(PARSER_SELECTOR);
+    }
+
+    @Test
+    public void testListWhenStyle() {
+        SpreadsheetCellValueKind.STYLE.emptyList()
+            .concat(TEXT_STYLE);
+    }
+
+    @Test
+    public void testListWhenValidator() {
+        SpreadsheetCellValueKind.VALIDATOR.emptyList()
+            .concat(VALIDATOR_SELECTOR);
+    }
+
+    @Test
+    public void testListWhenValue() {
+        SpreadsheetCellValueKind.VALUE.emptyList()
+            .concat(123);
+    }
+
+    @Test
+    public void testListWhenValueType() {
+        SpreadsheetCellValueKind.VALUE_TYPE.emptyList()
+            .concat(VALUE_TYPE);
+    }
 
     // map..............................................................................................................
 
