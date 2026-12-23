@@ -25,6 +25,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.spreadsheet.value.HasSpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
+import walkingkooka.text.CharSequences;
 import walkingkooka.text.HasText;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
@@ -55,24 +56,7 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
     public static SpreadsheetFormulaList fromDelimiterStringList(final DelimiterStringList<?> delimiterStringList) {
         Objects.requireNonNull(delimiterStringList, "delimiterStringList");
 
-        final DelimiterSeparatedValuesKind<?> kind = delimiterStringList.delimiterSeparatedValuesKind();
-
-        return new SpreadsheetFormulaList(
-            delimiterStringList.stream()
-                .map(
-                    (final String string) -> {
-                        final String decoded;
-
-                        if (string.isEmpty()) {
-                            decoded = null;
-                        } else {
-                            decoded = kind.unescape(string);
-                        }
-
-                        return decoded;
-                    }
-                ).collect(Collectors.toList())
-        );
+        return new SpreadsheetFormulaList(delimiterStringList);
     }
 
     // @VisibleForTesting
@@ -152,10 +136,6 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
 
     // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
-    /**
-     * Note empty string values are encoded as an empty pair of double quotes, and null becomes an empty String. This is
-     * necessary so that null and empty string have different representations.
-     */
     @Override
     public <T extends DelimiterStringList<T>> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
         Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
@@ -165,11 +145,9 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
                 this.formulas.stream()
                     .map(
                         (final String string) ->
-                            null == string ?
+                            CharSequences.isNullOrEmpty(string) ?
                                 "" :
-                                string.isEmpty() ?
-                                    "\"\"" :
-                                    DelimiterSeparatedValuesKind.COMMA.escape(string)
+                                string
                     ).collect(Collectors.toList())
             );
     }

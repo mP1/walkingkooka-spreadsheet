@@ -408,7 +408,7 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
                     SPREADSHEET_FORMULA3
                 )
             ),
-            "111,\"\"\"\"\"\",333" // empty double quoted inside double quotes
+            "111,,333"
         );
     }
 
@@ -422,7 +422,7 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
                     SPREADSHEET_FORMULA3
                 )
             ),
-            "111,\"\"\"\"\"\"\"\"\"\"\"\"\"\",333"
+            "111,\"\"\"\"\"\",333"
         );
     }
 
@@ -436,7 +436,7 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
                     SPREADSHEET_FORMULA3
                 )
             ),
-            "111,\"\"\"\"\"\"\"hello\"\"\"\"\"\"\",333"
+            "111,\"\"\"hello\"\"\",333"
         );
     }
 
