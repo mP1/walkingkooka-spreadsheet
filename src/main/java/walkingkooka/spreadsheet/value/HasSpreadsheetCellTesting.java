@@ -50,6 +50,9 @@ public interface HasSpreadsheetCellTesting extends HasContentTypeTesting,
     TextNode OUTPUT = TextNode.text("*output*");
     Optional<TextNode> OPTIONAL_OUTPUT = Optional.of(OUTPUT);
 
+    TextNode DIFFERENT_OUTPUT = TextNode.text("*different-output*");
+    Optional<TextNode> OPTIONAL_DIFFERENT_OUTPUT = Optional.of(DIFFERENT_OUTPUT);
+
     SpreadsheetCell SPREADSHEET_CELL = REFERENCE.setFormula(
             SpreadsheetFormula.EMPTY.setValueType(OPTIONAL_VALUE_TYPE)
         ).setCurrency(OPTIONAL_CURRENCY)
@@ -74,11 +77,7 @@ public interface HasSpreadsheetCellTesting extends HasContentTypeTesting,
         .setParser(OPTIONAL_DIFFERENT_PARSER_SELECTOR)
         .setStyle(DIFFERENT_TEXT_STYLE)
         .setValidator(OPTIONAL_DIFFERENT_VALIDATOR_SELECTOR)
-        .setOutput(
-            Optional.of(
-                TextNode.text("*different-output*")
-            )
-        );
+        .setOutput(OPTIONAL_DIFFERENT_OUTPUT);
 
     Optional<SpreadsheetCell> OPTIONAL_SPREADSHEET_CELL = Optional.of(SPREADSHEET_CELL);
 
