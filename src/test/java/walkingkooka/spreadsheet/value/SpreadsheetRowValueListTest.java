@@ -21,16 +21,24 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.Cast;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.collect.iterator.IteratorTesting;
+import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.ListTesting2;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.PipeStringList;
+import walkingkooka.currency.HasCurrencyTesting;
 import walkingkooka.reflect.PackagePrivateClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetColumnReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.text.CharSequences;
+import walkingkooka.util.HasLocaleTesting;
 
+import java.util.Currency;
 import java.util.List;
+import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -38,6 +46,8 @@ public final class SpreadsheetRowValueListTest implements ListTesting2<Spreadshe
     IteratorTesting,
     HashCodeEqualsDefinedTesting2<SpreadsheetRowValueList<String>>,
     PackagePrivateClassTesting<SpreadsheetRowValueList<String>>,
+    HasCurrencyTesting,
+    HasLocaleTesting,
     ThrowableTesting {
 
     // C D E F G
@@ -501,6 +511,70 @@ public final class SpreadsheetRowValueListTest implements ListTesting2<Spreadshe
         this.checkEquals(
             expected,
             list.removeTrailingNulls()
+        );
+    }
+
+    // toDelimiterStringList............................................................................................
+
+    @Test
+    public void testToDelimiterStringListWhenCommaAndCurrency() {
+        final SpreadsheetRowValueList<Currency> spreadsheetRowValueList = SpreadsheetRowValueList.with(RANGE);
+
+        spreadsheetRowValueList.setColumn(
+            RANGE.begin()
+                .column(),
+            CURRENCY
+        );
+        spreadsheetRowValueList.setColumn(
+            RANGE.begin()
+                .column()
+                .add(1),
+            DIFFERENT_CURRENCY
+        );
+
+        this.toDelimiterStringListAndCheck(
+            spreadsheetRowValueList,
+            DelimiterSeparatedValuesKind.COMMA,
+            SpreadsheetCellValueKind.CURRENCY,
+            CsvStringList.parse("AUD,NZD")
+        );
+    }
+
+    @Test
+    public void testToDelimiterStringListWhenPipeAndLocale() {
+        final SpreadsheetRowValueList<Locale> spreadsheetRowValueList = SpreadsheetRowValueList.with(RANGE);
+
+        spreadsheetRowValueList.setColumn(
+            RANGE.begin()
+                .column(),
+            LOCALE
+        );
+        spreadsheetRowValueList.setColumn(
+            RANGE.begin()
+                .column()
+                .add(2),
+            DIFFERENT_LOCALE
+        );
+
+        this.toDelimiterStringListAndCheck(
+            spreadsheetRowValueList,
+            DelimiterSeparatedValuesKind.PIPE,
+            SpreadsheetCellValueKind.LOCALE,
+            PipeStringList.parse("en-AU||en-NZ")
+        );
+    }
+
+    private <DSL extends DelimiterStringList<DSL>> void toDelimiterStringListAndCheck(final SpreadsheetRowValueList<?> spreadsheetRowValueList,
+                                                                                      final DelimiterSeparatedValuesKind<DSL> delimiterSeparatedValuesKind,
+                                                                                      final SpreadsheetCellValueKind spreadsheetCellValueKind,
+                                                                                      final DSL expected) {
+        this.checkEquals(
+            expected,
+            spreadsheetRowValueList.toDelimiterStringList(
+                delimiterSeparatedValuesKind,
+                spreadsheetCellValueKind
+            ),
+            () -> spreadsheetRowValueList + " " + delimiterSeparatedValuesKind + " " + spreadsheetCellValueKind
         );
     }
 
