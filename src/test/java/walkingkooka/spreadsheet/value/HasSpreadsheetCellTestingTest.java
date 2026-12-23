@@ -86,6 +86,38 @@ public final class HasSpreadsheetCellTestingTest implements HasSpreadsheetCellTe
         );
     }
 
+    @Test
+    public void testOutputConstants() {
+        this.checkNotEquals(
+            OUTPUT,
+            DIFFERENT_OUTPUT
+        );
+    }
+
+    @Test
+    public void testOptionalOutputConstants() {
+        this.checkNotEquals(
+            OPTIONAL_OUTPUT,
+            OPTIONAL_DIFFERENT_OUTPUT
+        );
+    }
+
+    @Test
+    public void testOutputOptionalOutputConstants() {
+        this.checkEquals(
+            OUTPUT,
+            OPTIONAL_OUTPUT.get()
+        );
+    }
+
+    @Test
+    public void testDifferentOutputOptionalDifferentOutputConstants() {
+        this.checkEquals(
+            DIFFERENT_OUTPUT,
+            OPTIONAL_DIFFERENT_OUTPUT.get()
+        );
+    }
+
     // class............................................................................................................
 
     @Override
