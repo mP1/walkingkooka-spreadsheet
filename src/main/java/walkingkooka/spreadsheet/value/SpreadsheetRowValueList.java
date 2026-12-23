@@ -17,7 +17,12 @@
 
 package walkingkooka.spreadsheet.value;
 
+import walkingkooka.Cast;
 import walkingkooka.collect.list.AutoExpandArrayList;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
+import walkingkooka.collect.list.ImmutableList;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetColumnReference;
@@ -98,6 +103,29 @@ final class SpreadsheetRowValueList<T> extends AbstractList<T> {
         final AutoExpandArrayList<T> values = this.values;
         values.removeTrailingNulls();
         return Lists.readOnly(values);
+    }
+
+    // toDelimiterStringList............................................................................................
+
+    /**
+     * Helpful for converting the values which may include null into a {@link DelimiterStringList} using the corresponding
+     * {@link List}, such as {@link SpreadsheetCellList} for {@link SpreadsheetCellValueKind#CELL}.
+     */
+    <DSL extends DelimiterStringList<DSL>> DSL toDelimiterStringList(final DelimiterSeparatedValuesKind<DSL> delimiterSeparatedValuesKind,
+                                                                     final SpreadsheetCellValueKind spreadsheetCellValueKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
+        Objects.requireNonNull(spreadsheetCellValueKind, "spreadsheetCellValueKind");
+
+        ImmutableList<T> list = Cast.to(
+            spreadsheetCellValueKind.emptyList()
+        );
+
+        list = list.setElements(
+            this.removeTrailingNulls()
+        );
+
+        return ((HasCsvStringListPipeStringListSemiColonStringListTsvStringList) list)
+            .toDelimiterStringList(delimiterSeparatedValuesKind);
     }
 
     // List.............................................................................................................
