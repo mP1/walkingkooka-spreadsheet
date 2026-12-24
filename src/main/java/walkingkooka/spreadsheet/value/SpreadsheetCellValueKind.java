@@ -691,7 +691,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
      */
     public abstract Object spreadsheetCellValue(final SpreadsheetCell cell);
 
-    // checkValue.......................................................................................................
+    // checkMapValue....................................................................................................
 
     /**
      * Checks the nullability and type of the value is correct, throwing an exception on failures.}
