@@ -612,6 +612,21 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
     };
 
+    // fromCellValueType................................................................................................
+
+    /**
+     * Useful to find the {@link SpreadsheetCellValueKind} that contains the given {@link SpreadsheetCellValueKind#cellValueType}.
+     * This is useful to match the {@link MediaType#suffix()} against {@link SpreadsheetCellValueKind#cellValueType()}
+     * assuming the {@link MediaType} has been tested.
+     */
+    public static Optional<SpreadsheetCellValueKind> fromCellValueType(final String cellValueType) {
+        Objects.requireNonNull(cellValueType, "cellValueType");
+
+        return Arrays.stream(values())
+            .filter((SpreadsheetCellValueKind k) -> k.cellValueType.getName().equals(cellValueType))
+            .findFirst();
+    }
+
     SpreadsheetCellValueKind(final Class<?> cellValueType,
                              final Class<? extends SpreadsheetCellReferenceToMap<?>> valueMapType,
                              final ImmutableList<?> emptyList) {
@@ -639,6 +654,22 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         this.emptyList = emptyList;
     }
 
+    // contains.........................................................................................................
+
+    /**
+     * Tests if this {@link SpreadsheetCellValueKind} contains the value for given {@link SpreadsheetCellValueKind}.
+     * This will be used to disable PASTE menu items, for example if the clipboard contains a {@link #CELL},
+     * then all {@link SpreadsheetCellValueKind} are available. If the clipboard contains a {@link #CURRENCY} then only
+     * {@link #CELL} or {@link #CURRENCY} should be enabled.
+     */
+    public final boolean contains(final SpreadsheetCellValueKind contains) {
+        return null != contains &&
+            (
+                CELL.equals(this) ||
+                    CELL.equals(contains) ||
+                    this.equals(contains)
+            );
+    }
 
     // cellValueType....................................................................................................
 
@@ -659,37 +690,12 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
 
     private final Class<?> valueMapType;
 
-    // contains.........................................................................................................
-
-    /**
-     * Tests if this {@link SpreadsheetCellValueKind} contains the value for given {@link SpreadsheetCellValueKind}.
-     * This will be used to disable PASTE menu items, for example if the clipboard contains a {@link #CELL},
-     * then all {@link SpreadsheetCellValueKind} are available. If the clipboard contains a {@link #CURRENCY} then only
-     * {@link #CELL} or {@link #CURRENCY} should be enabled.
-     */
-    public final boolean contains(final SpreadsheetCellValueKind contains) {
-        return null != contains &&
-            (
-                CELL.equals(this) ||
-                    CELL.equals(contains) ||
-                    this.equals(contains)
-            );
-    }
-
     // Map..............................................................................................................
 
     /**
      * Returns a {@link Map} with the given {@link Map} values.
      */
     public abstract SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map);
-
-    // spreadsheetCellValue.............................................................................................
-
-    /**
-     * Getter that returns the property or the entire {@link SpreadsheetCell} using this {@link SpreadsheetCellValueKind}
-     * to select. If a property is absent or {@link Optional#empty()} null will be returned
-     */
-    public abstract Object spreadsheetCellValue(final SpreadsheetCell cell);
 
     // checkMapValue....................................................................................................
 
@@ -725,6 +731,14 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
     }
 
+    // spreadsheetCellValue.............................................................................................
+
+    /**
+     * Getter that returns the property or the entire {@link SpreadsheetCell} using this {@link SpreadsheetCellValueKind}
+     * to select. If a property is absent or {@link Optional#empty()} null will be returned
+     */
+    public abstract Object spreadsheetCellValue(final SpreadsheetCell cell);
+
     // spreadsheetCellSetValue..........................................................................................
 
     /**
@@ -734,25 +748,6 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
      */
     abstract SpreadsheetCell spreadsheetCellSetValue(final SpreadsheetCellReference reference,
                                                      final Object value);
-
-    // fileExtension....................................................................................................
-
-    /**
-     * Parses the given file extension trying to match a {@link SpreadsheetCellValueKind}.
-     */
-    public static SpreadsheetCellValueKind parseFileExtension(final String fileExtension) {
-        Objects.requireNonNull(fileExtension, "fileExtension");
-
-        final SpreadsheetCellValueKind spreadsheetCellValueKind = fromFileExtensionOrNull(fileExtension);
-
-        if (null == spreadsheetCellValueKind) {
-            throw new IllegalArgumentException("Unknown file extension " + CharSequences.quote(fileExtension));
-        }
-
-        return spreadsheetCellValueKind;
-    }
-
-    private final String fileExtensionText;
 
     // emptyList........................................................................................................
 
@@ -820,20 +815,24 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         return Optional.ofNullable(spreadsheetCellValueKind);
     }
 
-    // fromCellValueType................................................................................................
+    // fileExtension....................................................................................................
 
     /**
-     * Useful to find the {@link SpreadsheetCellValueKind} that contains the given {@link SpreadsheetCellValueKind#cellValueType}.
-     * This is useful to match the {@link MediaType#suffix()} against {@link SpreadsheetCellValueKind#cellValueType()}
-     * assuming the {@link MediaType} has been tested.
+     * Parses the given file extension trying to match a {@link SpreadsheetCellValueKind}.
      */
-    public static Optional<SpreadsheetCellValueKind> fromCellValueType(final String cellValueType) {
-        Objects.requireNonNull(cellValueType, "cellValueType");
+    public static SpreadsheetCellValueKind parseFileExtension(final String fileExtension) {
+        Objects.requireNonNull(fileExtension, "fileExtension");
 
-        return Arrays.stream(values())
-            .filter((SpreadsheetCellValueKind k) -> k.cellValueType.getName().equals(cellValueType))
-            .findFirst();
+        final SpreadsheetCellValueKind spreadsheetCellValueKind = fromFileExtensionOrNull(fileExtension);
+
+        if (null == spreadsheetCellValueKind) {
+            throw new IllegalArgumentException("Unknown file extension " + CharSequences.quote(fileExtension));
+        }
+
+        return spreadsheetCellValueKind;
     }
+
+    private final String fileExtensionText;
 
     // fromFileExtension................................................................................................
 
