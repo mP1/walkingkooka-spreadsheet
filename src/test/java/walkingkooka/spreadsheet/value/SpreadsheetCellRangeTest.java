@@ -27,6 +27,9 @@ import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringLi
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.collect.set.Sets;
+import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
+import walkingkooka.datetime.DateTimeSymbols;
+import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.spreadsheet.compare.SpreadsheetComparatorContext;
@@ -34,8 +37,10 @@ import walkingkooka.spreadsheet.compare.SpreadsheetComparatorContexts;
 import walkingkooka.spreadsheet.compare.SpreadsheetComparators;
 import walkingkooka.spreadsheet.compare.provider.SpreadsheetColumnOrRowSpreadsheetComparators;
 import walkingkooka.spreadsheet.compare.provider.SpreadsheetComparatorProviders;
+import walkingkooka.spreadsheet.format.provider.SpreadsheetFormatterSelector;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.meta.HasSpreadsheetMetadataTesting;
+import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
@@ -49,9 +54,12 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.tree.text.TextNode;
 import walkingkooka.tree.text.TextStyle;
+import walkingkooka.validation.ValueType;
+import walkingkooka.validation.provider.ValidatorSelector;
 
 import java.util.Currency;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -1229,83 +1237,91 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
             )
         );
     }
-/*
+
     @Test
     public void testSetValueWithDifferentCurrencyExchangeRater() {
-        final Map<SpreadsheetCellReference, Object> value = Map.of(
+        final Map<SpreadsheetCellReference, Optional<CurrencyExchangeRaterSelector>> value = Map.of(
             B2_CELL.reference(),
-            DIFFERENT_CURRENCY_EXCHANGE_RATER_SELECTOR
+            OPTIONAL_DIFFERENT_CURRENCY_EXCHANGE_RATER_SELECTOR
         );
 
         this.setValueAndCheck(
             this.createObject()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER),
-            value,
+            Cast.to(value),
             new SpreadsheetCellRange(
                 RANGE,
                 SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
                 null,
-                value
+                Cast.to(
+                    SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.EMPTY.setMap(value)
+                )
             )
         );
     }
 
     @Test
     public void testSetValueWithDifferentDateTimeSymbol() {
-        final Map<SpreadsheetCellReference, Object> value = Map.of(
+        final Map<SpreadsheetCellReference, Optional<DateTimeSymbols>> value = Map.of(
             B2_CELL.reference(),
-            DIFFERENT_DATE_TIME_SYMBOLS
+            OPTIONAL_DIFFERENT_DATE_TIME_SYMBOLS
         );
 
         this.setValueAndCheck(
             this.createObject()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.DATE_TIME_SYMBOLS),
-            value,
+            Cast.to(value),
             new SpreadsheetCellRange(
                 RANGE,
                 SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
                 null,
-                value
+                Cast.to(
+                    SpreadsheetCellReferenceToDateTimeSymbolsMap.EMPTY.setMap(value)
+                )
             )
         );
     }
 
     @Test
     public void testSetValueWithDifferentDecimalNumberSymbol() {
-        final Map<SpreadsheetCellReference, Object> value = Map.of(
+        final Map<SpreadsheetCellReference, Optional<DecimalNumberSymbols>> value = Map.of(
             B2_CELL.reference(),
-            DIFFERENT_DECIMAL_NUMBER_SYMBOLS
+            OPTIONAL_DIFFERENT_DECIMAL_NUMBER_SYMBOLS
         );
 
         this.setValueAndCheck(
             this.createObject()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS),
-            value,
+            Cast.to(value),
             new SpreadsheetCellRange(
                 RANGE,
                 SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
                 null,
-                value
+                Cast.to(
+                    SpreadsheetCellReferenceToDecimalNumberSymbolsMap.EMPTY.setMap(value)
+                )
             )
         );
     }
 
     @Test
     public void testSetValueWithDifferentFormatter() {
-        final Map<SpreadsheetCellReference, Object> value = Map.of(
+        final Map<SpreadsheetCellReference, Optional<SpreadsheetFormatterSelector>> value = Map.of(
             B2_CELL.reference(),
-            DIFFERENT_FORMATTER_SELECTOR
+            OPTIONAL_DIFFERENT_FORMATTER_SELECTOR
         );
 
         this.setValueAndCheck(
             this.createObject()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMATTER),
-            value,
+            Cast.to(value),
             new SpreadsheetCellRange(
                 RANGE,
                 SpreadsheetCellValueKind.FORMATTER,
                 null,
-                value
+                Cast.to(
+                    SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.EMPTY.setMap(value)
+                )
             )
         );
     }
@@ -1314,7 +1330,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
     public void testSetValueWithDifferentFormulaWithOnlyText() {
         final SpreadsheetFormula spreadsheetFormula = SpreadsheetFormula.EMPTY.setText("=1+2");
 
-        final Map<SpreadsheetCellReference, Object> value = Map.of(
+        final Map<SpreadsheetCellReference, SpreadsheetFormula> value = Map.of(
             B2,
             spreadsheetFormula
         );
@@ -1328,12 +1344,14 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                         B2.setFormula(SpreadsheetFormula.EMPTY)
                     )
                 ),
-            value,
+            Cast.to(value),
             new SpreadsheetCellRange(
                 RANGE,
                 SpreadsheetCellValueKind.FORMULA,
                 null,
-                value
+                Cast.to(
+                    SpreadsheetCellReferenceToSpreadsheetFormulaMap.EMPTY.setMap(value)
+                )
             )
         );
     }
@@ -1354,9 +1372,13 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 RANGE,
                 SpreadsheetCellValueKind.FORMULA,
                 null,
-                Map.of(
-                    B2,
-                    SpreadsheetFormula.EMPTY.setText(formulaText)
+                Cast.to(
+                    SpreadsheetCellReferenceToSpreadsheetFormulaMap.EMPTY.setMap(
+                        Map.of(
+                            B2,
+                            SpreadsheetFormula.EMPTY.setText(formulaText)
+                        )
+                    )
                 )
             )
         );
@@ -1364,67 +1386,73 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
 
     @Test
     public void testSetValueWithDifferentLocale() {
-        final Map<SpreadsheetCellReference, Object> value = Map.of(
+        final Map<SpreadsheetCellReference, Optional<Locale>> value = Map.of(
             B2_CELL.reference(),
-            DIFFERENT_LOCALE
+            OPTIONAL_DIFFERENT_LOCALE
         );
 
         this.setValueAndCheck(
             this.createObject()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.LOCALE),
-            value,
+            Cast.to(value),
             new SpreadsheetCellRange(
                 RANGE,
                 SpreadsheetCellValueKind.LOCALE,
                 null,
-                value
+                Cast.to(
+                    SpreadsheetCellReferenceToLocaleMap.EMPTY.setMap(value)
+                )
             )
         );
     }
 
     @Test
     public void testSetValueWithDifferentOutput() {
-        final Map<SpreadsheetCellReference, Object> value = Map.of(
+        final Map<SpreadsheetCellReference, Optional<TextNode>> value = Map.of(
             B2_CELL.reference(),
-            TextNode.text("*** Different Output ***")
+            OPTIONAL_DIFFERENT_OUTPUT
         );
 
         this.setValueAndCheck(
             this.createObject()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.OUTPUT),
-            value,
+            Cast.to(value),
             new SpreadsheetCellRange(
                 RANGE,
                 SpreadsheetCellValueKind.OUTPUT,
                 null,
-                value
+                Cast.to(
+                    SpreadsheetCellReferenceToTextNodeMap.EMPTY.setMap(value)
+                )
             )
         );
     }
 
     @Test
     public void testSetValueWithDifferentParser() {
-        final Map<SpreadsheetCellReference, Object> value = Map.of(
+        final Map<SpreadsheetCellReference, Optional<SpreadsheetParserSelector>> value = Map.of(
             B2_CELL.reference(),
-            DIFFERENT_PARSER_SELECTOR
+            OPTIONAL_DIFFERENT_PARSER_SELECTOR
         );
 
         this.setValueAndCheck(
             this.createObject()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.PARSER),
-            value,
+            Cast.to(value),
             new SpreadsheetCellRange(
                 RANGE,
                 SpreadsheetCellValueKind.PARSER,
                 null,
-                value
+                Cast.to(
+                    SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.EMPTY.setMap(value)
+                )
             )
         );
     }
 
     @Test
     public void testSetValueWithDifferentStyle() {
-        final Map<SpreadsheetCellReference, Object> value = Map.of(
+        final Map<SpreadsheetCellReference, TextStyle> value = Map.of(
             B2_CELL.reference(),
             DIFFERENT_TEXT_STYLE
         );
@@ -1432,52 +1460,58 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.setValueAndCheck(
             this.createObject()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.STYLE),
-            value,
+            Cast.to(value),
             new SpreadsheetCellRange(
                 RANGE,
                 SpreadsheetCellValueKind.STYLE,
                 null,
-                value
+                Cast.to(
+                    SpreadsheetCellReferenceToTextStyleMap.EMPTY.setMap(value)
+                )
             )
         );
     }
 
     @Test
     public void testSetValueWithDifferentValidator() {
-        final Map<SpreadsheetCellReference, Object> value = Map.of(
+        final Map<SpreadsheetCellReference, Optional<ValidatorSelector>> value = Map.of(
             B2_CELL.reference(),
-            DIFFERENT_VALIDATOR_SELECTOR
+            OPTIONAL_DIFFERENT_VALIDATOR_SELECTOR
         );
 
         this.setValueAndCheck(
             this.createObject()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALIDATOR),
-            value,
+            Cast.to(value),
             new SpreadsheetCellRange(
                 RANGE,
                 SpreadsheetCellValueKind.VALIDATOR,
                 null,
-                value
+                Cast.to(
+                    SpreadsheetCellReferenceToValidatorSelectorMap.EMPTY.setMap(value)
+                )
             )
         );
     }
 
     @Test
     public void testSetValueWithDifferentValue() {
-        final Map<SpreadsheetCellReference, Object> value = Map.of(
+        final Map<SpreadsheetCellReference, Optional<Object>> value = Map.of(
             B2_CELL.reference(),
-            "*** Different Value ***"
+            OPTIONAL_VALUE
         );
 
         this.setValueAndCheck(
             this.createObject()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE),
-            value,
+            Cast.to(value),
             new SpreadsheetCellRange(
                 RANGE,
                 SpreadsheetCellValueKind.VALUE,
                 null,
-                value
+                Cast.to(
+                    SpreadsheetCellReferenceToObjectMap.EMPTY.setMap(value)
+                )
             )
         );
     }
@@ -1492,7 +1526,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.setValueAndCheck(
             this.createObject()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE_TYPE),
-            valueType,
+            Cast.to(valueType),
             new SpreadsheetCellRange(
                 RANGE,
                 SpreadsheetCellValueKind.VALUE_TYPE,
@@ -1503,9 +1537,9 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
             )
         );
     }
-*/
+
     private void setValueAndCheck(final SpreadsheetCellRange spreadsheetCellRange,
-                                  final Map<SpreadsheetCellReference, Object> value,
+                                  final Map<SpreadsheetCellReference, ? super Object> value,
                                   final SpreadsheetCellRange expected) {
         final SpreadsheetCellRange actual = spreadsheetCellRange.setValue(value);
 
