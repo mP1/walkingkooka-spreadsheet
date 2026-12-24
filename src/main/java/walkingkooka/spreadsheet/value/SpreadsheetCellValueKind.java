@@ -725,7 +725,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
     }
 
-    // spreadsheetCell..................................................................................................
+    // spreadsheetCellSetValue..........................................................................................
 
     /**
      * Uses the non null {@link SpreadsheetCellReference} and value to return a {@link SpreadsheetCell}. If this
