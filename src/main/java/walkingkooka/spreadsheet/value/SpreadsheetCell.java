@@ -1144,10 +1144,9 @@ public final class SpreadsheetCell implements CanBeEmpty,
             SpreadsheetParserSelector::parse
         );
 
-        final String styleString = delimiterStringList.getStringOrNull(10);
-        final TextStyle style = CharSequences.isNullOrEmpty(styleString) ?
-            TextStyle.EMPTY :
-            TextStyle.parse(styleString);
+        final TextStyle style = TextStyle.parse(
+            delimiterStringList.getStringOrEmpty(10)
+        );
 
         final Optional<ValidatorSelector> validator = parseCellComponent(
             delimiterStringList.getStringOrNull(11),
