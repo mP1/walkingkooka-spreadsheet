@@ -170,7 +170,7 @@ public abstract class SpreadsheetCellReferenceToMapTestCase<M extends Spreadshee
     }
 
     @Test
-    public void testPutFails() {
+    public final void testPutFails() {
         this.putFails(
             this.createMap(),
             KEY1,
