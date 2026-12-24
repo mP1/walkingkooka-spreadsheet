@@ -29,8 +29,7 @@ import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -45,7 +44,7 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
     HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<SpreadsheetFormulaList>,
     HasSpreadsheetCellValueKindTesting,
     HasTextTesting,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetFormulaList, JsonNodeMarshallContext>, SpreadsheetFormulaList, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<SpreadsheetFormulaList, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<SpreadsheetFormulaList, JsonNodeUnmarshallContext>, SpreadsheetFormulaList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<SpreadsheetFormulaList, JsonNodeMarshallUnmarshallContext> {
 
@@ -569,9 +568,8 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
     }
 
     @Override
-    public JsonNodeMarshaller<SpreadsheetFormulaList, JsonNodeMarshallContext> createJsonNodeMarshaller() {
-        return (final SpreadsheetFormulaList spreadsheetFormulaList,
-                final JsonNodeMarshallContext context) -> context.marshall(spreadsheetFormulaList);
+    public SpreadsheetFormulaList createJsonNodeMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
