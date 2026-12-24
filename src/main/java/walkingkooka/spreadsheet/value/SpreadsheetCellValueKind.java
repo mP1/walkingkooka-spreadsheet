@@ -683,7 +683,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
      */
     public abstract SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map);
 
-    // cellValue........................................................................................................
+    // spreadsheetCellValue.............................................................................................
 
     /**
      * Getter that returns the property or the entire {@link SpreadsheetCell} using this {@link SpreadsheetCellValueKind}
