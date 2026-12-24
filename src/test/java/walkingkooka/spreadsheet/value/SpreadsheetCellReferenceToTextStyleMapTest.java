@@ -63,6 +63,20 @@ public final class SpreadsheetCellReferenceToTextStyleMapTest extends Spreadshee
     }
 
     @Test
+    public void testToDelimiterStringListFirstRowCommaAndEmpty() {
+        this.toDelimiterStringListAndCheck(
+            Maps.of(
+                C3,
+                TEXT_STYLE,
+                C4,
+                TextStyle.EMPTY
+            ),
+            DelimiterSeparatedValuesKind.COMMA,
+            "\"color: black\"\n"
+        );
+    }
+
+    @Test
     public void testToDelimiterStringListFirstRowPipe() {
         this.toDelimiterStringListAndCheck(
             Maps.of(

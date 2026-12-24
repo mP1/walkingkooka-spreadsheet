@@ -24,6 +24,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.set.Sets;
 import walkingkooka.net.HasUrlFragment;
 import walkingkooka.net.UrlFragment;
+import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetColumnRangeReference;
@@ -31,21 +32,21 @@ import walkingkooka.spreadsheet.reference.SpreadsheetColumnReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetRowReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
-import walkingkooka.text.CharSequences;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContexts;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.text.TextStyle;
 
 import java.util.AbstractMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
-import java.util.stream.Collectors;
 
 /**
  * An immutable {@link Map} with {@link SpreadsheetCellReference} keys and {@link SpreadsheetCell} values.
@@ -92,13 +93,16 @@ abstract public class SpreadsheetCellReferenceToMap<T> extends AbstractMap<Sprea
 
         final SpreadsheetCellValueKind spreadsheetCellValueKind = this.spreadsheetCellValueKind();
 
-        SpreadsheetRowValueList<String> rowValueList = null;
+        SpreadsheetRowValueList<Object> rowValueList = null;
 
         for (final Entry<SpreadsheetCellReference, T> cellReferenceAndValue : this.entrySet()) {
             final SpreadsheetCellReference cellReference = cellReferenceAndValue.getKey();
             final SpreadsheetColumnReference columnReference = cellReference.column();
             final SpreadsheetRowReference rowReference = cellReference.row();
-            final T value = cellReferenceAndValue.getValue();
+
+            final Object value = valueOrNull(
+                cellReferenceAndValue.getValue()
+            );
 
             if (null == rowValueList) {
                 // insert empty rows
@@ -118,10 +122,7 @@ abstract public class SpreadsheetCellReferenceToMap<T> extends AbstractMap<Sprea
                 );
                 rowValueList.setColumn(
                     columnReference,
-                    spreadsheetCellValueKind.mapValueToDelimiterStringListElement(
-                        value,
-                        delimiterSeparatedValuesKind
-                    )
+                    value
                 );
                 continue;
             }
@@ -131,10 +132,7 @@ abstract public class SpreadsheetCellReferenceToMap<T> extends AbstractMap<Sprea
             if (rowReference.equalsIgnoreReferenceKind(rowValueListRow)) {
                 rowValueList.setColumn(
                     columnReference,
-                    spreadsheetCellValueKind.mapValueToDelimiterStringListElement(
-                        value,
-                        delimiterSeparatedValuesKind
-                    )
+                    value
                 );
                 continue;
             }
@@ -142,13 +140,10 @@ abstract public class SpreadsheetCellReferenceToMap<T> extends AbstractMap<Sprea
             // convert $rowValueList to DelimiterStringList
             final DSL rowDelimiterSeparatedList = (DSL) delimiterSeparatedValuesKind.empty()
                 .setElements(
-                    rowValueList.removeTrailingNulls()
-                        .stream()
-                        .map(
-                            (final String string) -> CharSequences.isNullOrEmpty(string) ?
-                                "" :
-                                string
-                        ).collect(Collectors.toList())
+                    rowValueList.toDelimiterStringList(
+                        delimiterSeparatedValuesKind,
+                        spreadsheetCellValueKind
+                    )
                 );
 
             builder.token(
@@ -171,10 +166,7 @@ abstract public class SpreadsheetCellReferenceToMap<T> extends AbstractMap<Sprea
             // add new value
             rowValueList.setColumn(
                 columnReference,
-                spreadsheetCellValueKind.mapValueToDelimiterStringListElement(
-                    value,
-                    delimiterSeparatedValuesKind
-                )
+                value
             );
         }
 
@@ -182,13 +174,10 @@ abstract public class SpreadsheetCellReferenceToMap<T> extends AbstractMap<Sprea
         // convert $rowValueList to DelimiterStringList
         final DSL rowDelimiterSeparatedList = (DSL) delimiterSeparatedValuesKind.empty()
             .setElements(
-                rowValueList.removeTrailingNulls()
-                    .stream()
-                    .map(
-                        (final String string) -> CharSequences.isNullOrEmpty(string) ?
-                            "" :
-                            string
-                    ).collect(Collectors.toList())
+                rowValueList.toDelimiterStringList(
+                    delimiterSeparatedValuesKind,
+                    spreadsheetCellValueKind
+                )
             );
 
         builder.token(
@@ -198,6 +187,18 @@ abstract public class SpreadsheetCellReferenceToMap<T> extends AbstractMap<Sprea
         final DSL all = (DSL) builder.build()
             .removeTrailingNullOrEmptyStrings();
         return all.setAllLineBreaks();
+    }
+
+    /**
+     * Unwrap {@link Optional} into just the value or null when empty. {@link TextStyle#EMPTY} and
+     * {@link SpreadsheetFormula#EMPTY} are also transformed to null.
+     */
+    private Object valueOrNull(final T value) {
+        return value instanceof Optional ?
+            ((Optional<?>) value).orElse(null) :
+            SpreadsheetFormula.EMPTY.equals(value) || TextStyle.EMPTY.equals(value) ?
+                null :
+                value;
     }
 
     private void emptyRows(final DelimiterStringListBuilder<?> builder,

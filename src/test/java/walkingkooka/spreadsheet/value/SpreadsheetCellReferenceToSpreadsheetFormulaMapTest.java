@@ -61,8 +61,7 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormulaMapTest extends S
                 DIFFERENT_FORMULA
             ),
             DelimiterSeparatedValuesKind.COMMA,
-            "=1+2\n" +
-                "\",,\"\n"
+            "=1+2"
         );
     }
 
@@ -76,8 +75,7 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormulaMapTest extends S
                 DIFFERENT_FORMULA
             ),
             DelimiterSeparatedValuesKind.PIPE,
-            "=1+2\n" +
-                "\"||\"\n"
+            "=1+2"
         );
     }
 
@@ -91,8 +89,7 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormulaMapTest extends S
                 DIFFERENT_FORMULA
             ),
             DelimiterSeparatedValuesKind.SEMI_COLON,
-            "=1+2\n" +
-                "\";;\"\n"
+            "=1+2"
         );
     }
 
@@ -106,8 +103,7 @@ public final class SpreadsheetCellReferenceToSpreadsheetFormulaMapTest extends S
                 DIFFERENT_FORMULA
             ),
             DelimiterSeparatedValuesKind.TAB,
-            "=1+2\n" +
-                "\"\t\t\"\n"
+            "=1+2"
         );
     }
 

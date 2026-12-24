@@ -3188,8 +3188,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.csvStringListAndCheck(
             this.createJsonNodeMarshallable()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY),
-            "\"AUD\"\n" +
-                "\",\"\n"
+            "\"AUD\"\n"
         );
     }
 
@@ -3198,8 +3197,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.csvStringListAndCheck(
             this.createJsonNodeMarshallable()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER),
-                "test-currency-exchange-rater-111\n" +
-                "\",\"\n"
+                "test-currency-exchange-rater-111"
         );
     }
 
@@ -3208,8 +3206,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.csvStringListAndCheck(
             this.createJsonNodeMarshallable()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.DATE_TIME_SYMBOLS),
-            "\"\"\"\"\"\"\"am,pm\"\"\"\",\"\"\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\"\"\",\"\"\"\"Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.\"\"\"\",\"\"\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\"\"\",\"\"\"\"Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.\"\"\"\"\"\"\"\n" +
-                "\",\"\n"
+            "\"\"\"\"\"\"\"am,pm\"\"\"\",\"\"\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\"\"\",\"\"\"\"Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.\"\"\"\",\"\"\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\"\"\",\"\"\"\"Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.\"\"\"\"\"\"\"\n"
         );
     }
 
@@ -3218,8 +3215,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.csvStringListAndCheck(
             this.createJsonNodeMarshallable()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS),
-            "\"-,+,0,$,.,e,\"\"\"\",\"\"\"\",∞,.,NaN,%,‰\"\n" +
-                "\",\"\n"
+            "\"-,+,0,$,.,e,\"\"\"\",\"\"\"\",∞,.,NaN,%,‰\"\n"
         );
     }
 
@@ -3228,8 +3224,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.csvStringListAndCheck(
             this.createJsonNodeMarshallable()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.FORMATTER),
-            "formatter-selector-111\n" +
-                "\",\"\n"
+            "formatter-selector-111"
         );
     }
 
@@ -3248,8 +3243,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.csvStringListAndCheck(
             this.createJsonNodeMarshallable()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.LOCALE),
-            "en-AU\n" +
-                "\",\"\n"
+            "en-AU"
         );
     }
 
@@ -3258,8 +3252,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.csvStringListAndCheck(
             this.createJsonNodeMarshallable()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.OUTPUT),
-            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"*output*\"\"\"\"\n}\"\n" +
-                "\",\"\n"
+            "\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"*output*\"\"\"\"\n}\""
         );
     }
 
@@ -3268,8 +3261,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.csvStringListAndCheck(
             this.createJsonNodeMarshallable()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.PARSER),
-            "parser-selector-111\n" +
-                "\",\"\n"
+            "parser-selector-111"
         );
     }
 
@@ -3278,8 +3270,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.csvStringListAndCheck(
             this.createJsonNodeMarshallable()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.STYLE),
-            "color: black\n" +
-                "\",\"\n"
+            "color: black"
         );
     }
 
@@ -3288,8 +3279,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.csvStringListAndCheck(
             this.createJsonNodeMarshallable()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALIDATOR),
-            "absolute-url\n" +
-                "\",\"\n"
+            "absolute-url"
         );
     }
 
@@ -3298,8 +3288,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.csvStringListAndCheck(
             this.createJsonNodeMarshallable()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE),
-            "\"\"\"\"\"\"\"***value***\"\"\"\"\"\"\"\n" +
-                "\",\"\n"
+            "\"\"\"\"\"\"\"***value***\"\"\"\"\"\"\"\n"
         );
     }
 
@@ -3308,8 +3297,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.csvStringListAndCheck(
             this.createJsonNodeMarshallable()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE_TYPE),
-            "Text\n" +
-                "\",\"\n"
+            "text/Text"
         );
     }
 
@@ -3318,8 +3306,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.pipeStringListAndCheck(
             this.createJsonNodeMarshallable()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE_TYPE),
-            "Text\n" +
-                "\"|\"\n"
+            "text/Text"
         );
     }
 
@@ -3328,8 +3315,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.semiColonStringListAndCheck(
             this.createJsonNodeMarshallable()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE_TYPE),
-            "Text\n" +
-                "\";\"\n"
+            "text/Text"
         );
     }
 
@@ -3338,8 +3324,7 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
         this.tsvStringListAndCheck(
             this.createJsonNodeMarshallable()
                 .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.VALUE_TYPE),
-            "Text\n" +
-                "\"\t\"\n"
+            "text/Text"
         );
     }
 
