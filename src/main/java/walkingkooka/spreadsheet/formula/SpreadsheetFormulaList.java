@@ -30,6 +30,7 @@ import walkingkooka.text.HasText;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.AbstractList;
@@ -46,7 +47,8 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
     implements ImmutableListDefaults<SpreadsheetFormulaList, SpreadsheetFormula>,
     HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     HasSpreadsheetCellValueKind,
-    HasText {
+    HasText,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     /**
      * Empty singleton
@@ -180,7 +182,8 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
         return context.marshall(this.formulas);
     }
 
