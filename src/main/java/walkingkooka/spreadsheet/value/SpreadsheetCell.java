@@ -47,6 +47,7 @@ import walkingkooka.spreadsheet.reference.CanReplaceReferences;
 import walkingkooka.spreadsheet.reference.HasSpreadsheetReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.text.CharSequences;
 import walkingkooka.text.HasText;
 import walkingkooka.text.printer.IndentingPrinter;
 import walkingkooka.text.printer.TreePrintable;
@@ -1081,8 +1082,11 @@ public final class SpreadsheetCell implements CanBeEmpty,
         Objects.requireNonNull(delimiterStringList, "delimiterStringList");
 
         final int count = delimiterStringList.size();
-        if (14 != count) {
-            throw new IllegalArgumentException("Expected 14 tokens but got " + count);
+        if (count < 1) {
+            throw new IllegalArgumentException("Missing cell reference in first column");
+        }
+        if (count > 14) {
+            throw new IllegalArgumentException("Invalid token count " + count + " expected 14 or less");
         }
 
         final DelimiterSeparatedValuesKind<?> kind = delimiterStringList.delimiterSeparatedValuesKind();
@@ -1092,71 +1096,72 @@ public final class SpreadsheetCell implements CanBeEmpty,
         );
 
         SpreadsheetFormula formula = SpreadsheetFormula.EMPTY.setText(
-            delimiterStringList.get(1)
+            delimiterStringList.getStringOrNull(1)
         );
 
         final Optional<Currency> currency = parseCellComponent(
-            delimiterStringList.get(2),
+            delimiterStringList.getStringOrNull(2),
             Currency::getInstance
         );
 
         final Optional<CurrencyExchangeRaterSelector> currencyExchangeRater = parseCellComponent(
-            delimiterStringList.get(3),
+            delimiterStringList.getStringOrNull(3),
             CurrencyExchangeRaterSelector::parse
         );
 
         final Optional<DateTimeSymbols> dateTimeSymbols = parseCellComponent(
-            delimiterStringList.get(4),
+            delimiterStringList.getStringOrNull(4),
             (final String string) -> DateTimeSymbols.fromDelimiterStringList(
                 kind.parse(string)
             )
         );
 
         final Optional<DecimalNumberSymbols> decimalNumberSymbols = parseCellComponent(
-            delimiterStringList.get(5),
+            delimiterStringList.getStringOrNull(5),
             (final String string) -> DecimalNumberSymbols.fromStringsLikeList(
                 kind.parse(string)
             )
         );
 
         final Optional<SpreadsheetFormatterSelector> formatter = parseCellComponent(
-            delimiterStringList.get(6),
+            delimiterStringList.getStringOrNull(6),
             SpreadsheetFormatterSelector::parse
         );
 
         final Optional<Locale> locale = parseCellComponent(
-            delimiterStringList.get(7),
+            delimiterStringList.getStringOrNull(7),
             Locale::forLanguageTag
         );
 
         final Optional<TextNode> output = Optional.ofNullable(
             TextNodeList.fromString(
-                delimiterStringList.get(8)
+                delimiterStringList.getStringOrNull(8)
             )
         );
 
         final Optional<SpreadsheetParserSelector> parser = parseCellComponent(
-            delimiterStringList.get(9),
+            delimiterStringList.getStringOrNull(9),
             SpreadsheetParserSelector::parse
         );
 
-        final TextStyle style = TextStyle.parse(
-            delimiterStringList.get(10)
-        );
+        final String styleString = delimiterStringList.getStringOrNull(10);
+        final TextStyle style = CharSequences.isNullOrEmpty(styleString) ?
+            TextStyle.EMPTY :
+            TextStyle.parse(styleString);
 
         final Optional<ValidatorSelector> validator = parseCellComponent(
-            delimiterStringList.get(11),
+            delimiterStringList.getStringOrNull(11),
             ValidatorSelector::parse
         );
 
         final Optional<Object> value = Optional.ofNullable(
             SpreadsheetCellValueList.fromString(
-                delimiterStringList.get(12)
+                delimiterStringList.getStringOrNull(12)
             )
         );
 
         final Optional<ValueType> valueType = parseCellComponent(
-            delimiterStringList.get(13),
+            delimiterStringList.getStringOrNull(13),
             ValueType::parseOrFail
         );
 
@@ -1177,7 +1182,7 @@ public final class SpreadsheetCell implements CanBeEmpty,
     private static <TT> Optional<TT> parseCellComponent(final String text,
                                                         final Function<String, TT> componentParser) {
         return Optional.ofNullable(
-            text.isEmpty() ?
+            CharSequences.isNullOrEmpty(text) ?
                 null :
                 componentParser.apply(text)
         );

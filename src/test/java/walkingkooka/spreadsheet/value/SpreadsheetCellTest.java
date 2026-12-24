@@ -1400,6 +1400,48 @@ public final class SpreadsheetCellTest implements CanBeEmptyTesting,
     // parse............................................................................................................
 
     @Test
+    public void testParseEmptyStringFails() {
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> SpreadsheetCell.parse("")
+            ),
+            "Missing cell reference in first column"
+        );
+    }
+
+    @Test
+    public void testParseExtraTokensFails() {
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> SpreadsheetCell.parse(",,,,,,,,,,,,,,")
+            ),
+            "Invalid token count 15 expected 14 or less"
+        );
+    }
+
+    @Test
+    public void testParseTwoTokens() {
+        this.parseStringAndCheck(
+            "A1,=1+2+3",
+            SpreadsheetSelection.A1.setFormula(
+                SpreadsheetFormula.EMPTY.setText("=1+2+3")
+            )
+        );
+    }
+
+    @Test
+    public void testParseThreeTokens() {
+        this.parseStringAndCheck(
+            "A1,=1+2+3,AUD",
+            SpreadsheetSelection.A1.setFormula(
+                SpreadsheetFormula.EMPTY.setText("=1+2+3")
+            ).setCurrency(OPTIONAL_CURRENCY)
+        );
+    }
+
+    @Test
     public void testParseReferenceAndFormulaText() {
         this.textAndParseAndCheck(
             SpreadsheetSelection.A1.setFormula(
