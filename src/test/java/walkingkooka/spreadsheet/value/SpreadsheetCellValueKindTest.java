@@ -1342,6 +1342,14 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
+    public void testCheckMapValueStyleWithStyleEmpty() {
+        this.checkMapValueAndCheck(
+            SpreadsheetCellValueKind.STYLE,
+            TextStyle.EMPTY
+        );
+    }
+
+    @Test
     public void testCheckMapValueValidatorWithStringFails() {
         this.checkMapValueFails(
             SpreadsheetCellValueKind.VALIDATOR,
@@ -1432,7 +1440,21 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
 
     private void checkMapValueAndCheck(final SpreadsheetCellValueKind kind,
                                        final Object value) {
-        kind.checkMapValue(value);
+        this.checkMapValueAndCheck(
+            kind,
+            value,
+            value
+        );
+    }
+
+    private void checkMapValueAndCheck(final SpreadsheetCellValueKind kind,
+                                       final Object value,
+                                       final Object expected) {
+        this.checkEquals(
+            expected,
+            kind.checkMapValue(value),
+            () -> kind + " " + CharSequences.quoteIfChars(value)
+        );
     }
 
     // mapValueToDelimiterStringListElement.............................................................................
