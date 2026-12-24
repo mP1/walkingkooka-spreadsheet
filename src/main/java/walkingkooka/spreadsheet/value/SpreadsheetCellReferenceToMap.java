@@ -59,7 +59,7 @@ abstract public class SpreadsheetCellReferenceToMap<T> extends AbstractMap<Sprea
 
     static <T> Map<SpreadsheetCellReference, T> copy(final Map<SpreadsheetCellReference, T> cellReferenceToValue,
                                                      final SpreadsheetCellValueKind spreadsheetCellValueKind) {
-        Objects.requireNonNull(cellReferenceToValue, "map");
+        Objects.requireNonNull(cellReferenceToValue, "cellReferenceToValue");
 
         final Map<SpreadsheetCellReference, T> copy = SpreadsheetSelectionMaps.cell();
         for (final Entry<SpreadsheetCellReference, T> referenceAndValue : cellReferenceToValue.entrySet()) {
