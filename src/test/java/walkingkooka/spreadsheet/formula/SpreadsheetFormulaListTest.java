@@ -563,7 +563,7 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
                 "  \"444\",\n" +
                 "  \"555\",\n" +
                 "  null,\n" +
-                "  \"\"\n" +
+                "  null\n" +
                 "]"
         );
     }

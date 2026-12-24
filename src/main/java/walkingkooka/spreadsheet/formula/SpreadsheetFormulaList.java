@@ -56,7 +56,14 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
     public static SpreadsheetFormulaList fromDelimiterStringList(final DelimiterStringList<?> delimiterStringList) {
         Objects.requireNonNull(delimiterStringList, "delimiterStringList");
 
-        return new SpreadsheetFormulaList(delimiterStringList);
+        return new SpreadsheetFormulaList(
+            delimiterStringList.stream()
+                .map(
+                    (final String string) -> CharSequences.isNullOrEmpty(string) ?
+                        null :
+                        string
+                ).collect(Collectors.toList())
+        );
     }
 
     // @VisibleForTesting
@@ -93,9 +100,10 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
             for (final SpreadsheetFormula each : elements) {
                 this.elementCheck(each);
                 copy.add(
-                    null != each ?
-                        each.text() :
-                        null
+                    null == each || each.text()
+                        .isEmpty() ?
+                        null :
+                        each.text()
                 );
             }
 
