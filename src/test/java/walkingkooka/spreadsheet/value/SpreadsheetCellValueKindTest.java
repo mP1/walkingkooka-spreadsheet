@@ -1903,7 +1903,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
         );
     }
 
-    // parse............................................................................................................
+    // parseFileExtension...............................................................................................
 
     @Override
     public void testParseStringEmptyFails() {
@@ -1911,7 +1911,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testParseWithEmptyString() {
+    public void testParseFileExtensionWithEmptyString() {
         this.parseStringAndCheck(
             "",
             SpreadsheetCellValueKind.CELL
@@ -1919,18 +1919,18 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testParseWithUnknownFileExtensionFails() {
+    public void testParseFileExtensionWithUnknownFileExtensionFails() {
         this.getMessageAndCheck(
             assertThrows(
                 IllegalArgumentException.class,
-                () -> SpreadsheetCellValueKind.parse("unknown")
+                () -> SpreadsheetCellValueKind.parseFileExtension("unknown")
             ),
             "Unknown file extension \"unknown\""
         );
     }
 
     @Test
-    public void testParseWithCurrencyExchangeRaterString() {
+    public void testParseFileExtensionWithCurrencyExchangeRaterString() {
         this.parseStringAndCheck(
             "currencyExchangeRater",
             SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER
@@ -1938,7 +1938,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testParseWithFormatter() {
+    public void testParseFileExtensionWithFormatter() {
         this.parseStringAndCheck(
             "formatter",
             SpreadsheetCellValueKind.FORMATTER
@@ -1946,7 +1946,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testParseWithOutputString() {
+    public void testParseFileExtensionWithOutputString() {
         this.parseStringAndCheck(
             "output",
             SpreadsheetCellValueKind.OUTPUT
@@ -1954,7 +1954,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testParseWithValueType() {
+    public void testParseFileExtensionWithValueType() {
         this.parseStringAndCheck(
             "valueType",
             SpreadsheetCellValueKind.VALUE_TYPE
@@ -1962,7 +1962,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     }
 
     @Test
-    public void testParseWithValueTypeMixedCase() {
+    public void testParseFileExtensionWithValueTypeMixedCase() {
         this.parseStringAndCheck(
             "valueTYPE",
             SpreadsheetCellValueKind.VALUE_TYPE
@@ -1971,7 +1971,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
 
     @Override
     public SpreadsheetCellValueKind parseString(final String text) {
-        return SpreadsheetCellValueKind.parse(text);
+        return SpreadsheetCellValueKind.parseFileExtension(text);
     }
 
     // fromFileExtension................................................................................................

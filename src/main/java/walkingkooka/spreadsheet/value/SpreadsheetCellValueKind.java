@@ -740,7 +740,7 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
     /**
      * Parses the given file extension trying to match a {@link SpreadsheetCellValueKind}.
      */
-    public static SpreadsheetCellValueKind parse(final String fileExtension) {
+    public static SpreadsheetCellValueKind parseFileExtension(final String fileExtension) {
         Objects.requireNonNull(fileExtension, "fileExtension");
 
         final SpreadsheetCellValueKind spreadsheetCellValueKind = fromFileExtensionOrNull(fileExtension);
