@@ -18,6 +18,8 @@
 package walkingkooka.spreadsheet.value;
 
 import walkingkooka.Cast;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.ImmutableList;
 import walkingkooka.currency.CurrencyList;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
@@ -36,8 +38,12 @@ import walkingkooka.spreadsheet.formula.SpreadsheetFormula;
 import walkingkooka.spreadsheet.formula.SpreadsheetFormulaList;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelectorList;
+import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
+import walkingkooka.spreadsheet.reference.SpreadsheetColumnReference;
+import walkingkooka.spreadsheet.reference.SpreadsheetRowReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
+import walkingkooka.spreadsheet.reference.SpreadsheetSelectionMaps;
 import walkingkooka.text.CaseKind;
 import walkingkooka.text.CharSequences;
 import walkingkooka.tree.json.JsonNode;
@@ -60,6 +66,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 /**
@@ -73,6 +80,32 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         SpreadsheetCellReferenceToSpreadsheetCellMap.class,
         SpreadsheetCellList.EMPTY
     ) {
+        @Override
+        <DSL extends DelimiterStringList<DSL>> Map<SpreadsheetCellReference, Object> fromDelimiterStringList(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                                             final DSL delimiterStringList) {
+            Objects.requireNonNull(spreadsheetCellRangeReference, "spreadsheetCellRangeReference");
+            Objects.requireNonNull(delimiterStringList, "delimiterStringList");
+
+            final DelimiterSeparatedValuesKind<?> kind = delimiterStringList.delimiterSeparatedValuesKind();
+            final Map<SpreadsheetCellReference, SpreadsheetCell> referenceToCell = SpreadsheetSelectionMaps.cell();
+
+            for (final DSL line : delimiterStringList.lines()) {
+                final SpreadsheetCell spreadsheetCell = SpreadsheetCell.fromDelimiterStringList(
+                    kind.parse(
+                        line.getStringOrEmpty(0)
+                    )
+                );
+
+                referenceToCell.put(
+                    spreadsheetCell.reference(),
+                    spreadsheetCell
+                );
+            }
+
+            return Cast.to(
+                SpreadsheetCellReferenceToSpreadsheetCellMap.EMPTY.setMap(referenceToCell)
+            );
+        }
 
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
@@ -118,6 +151,17 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         CurrencyList.EMPTY
     ) {
         @Override
+        <DSL extends DelimiterStringList<DSL>> Map<SpreadsheetCellReference, Object> fromDelimiterStringList(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                                             final DSL delimiterStringList) {
+            return this.fromDelimiterStringListNonSpreadsheetCell(
+                spreadsheetCellRangeReference,
+                delimiterStringList,
+                CurrencyList::fromStringLikeList,
+                Optional::of
+            );
+        }
+
+        @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
             return SpreadsheetCellReferenceToCurrencyMap.EMPTY.setMap(
                 Cast.to(map)
@@ -155,6 +199,17 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.class,
         CurrencyExchangeRaterSelectorList.EMPTY
     ) {
+        @Override
+        <DSL extends DelimiterStringList<DSL>> Map<SpreadsheetCellReference, Object> fromDelimiterStringList(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                                             final DSL delimiterStringList) {
+            return this.fromDelimiterStringListNonSpreadsheetCell(
+                spreadsheetCellRangeReference,
+                delimiterStringList,
+                CurrencyExchangeRaterSelectorList::fromStringLikeList,
+                Optional::of
+            );
+        }
+
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
             return SpreadsheetCellReferenceToCurrencyExchangeRaterSelectorMap.EMPTY.setMap(
@@ -194,6 +249,17 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         DateTimeSymbolsList.EMPTY
     ) {
         @Override
+        <DSL extends DelimiterStringList<DSL>> Map<SpreadsheetCellReference, Object> fromDelimiterStringList(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                                             final DSL delimiterStringList) {
+            return this.fromDelimiterStringListNonSpreadsheetCell(
+                spreadsheetCellRangeReference,
+                delimiterStringList,
+                DateTimeSymbolsList::fromDelimiterStringList,
+                Optional::of
+            );
+        }
+
+        @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
             return SpreadsheetCellReferenceToDateTimeSymbolsMap.EMPTY.setMap(
                 Cast.to(map)
@@ -231,6 +297,17 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         SpreadsheetCellReferenceToDecimalNumberSymbolsMap.class,
         DecimalNumberSymbolsList.EMPTY
     ) {
+        @Override
+        <DSL extends DelimiterStringList<DSL>> Map<SpreadsheetCellReference, Object> fromDelimiterStringList(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                                             final DSL delimiterStringList) {
+            return this.fromDelimiterStringListNonSpreadsheetCell(
+                spreadsheetCellRangeReference,
+                delimiterStringList,
+                DecimalNumberSymbolsList::fromDelimiterStringList,
+                Optional::of
+            );
+        }
+
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
             return SpreadsheetCellReferenceToDecimalNumberSymbolsMap.EMPTY.setMap(
@@ -270,6 +347,17 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         SpreadsheetFormatterSelectorList.EMPTY
     ) {
         @Override
+        <DSL extends DelimiterStringList<DSL>> Map<SpreadsheetCellReference, Object> fromDelimiterStringList(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                                             final DSL delimiterStringList) {
+            return this.fromDelimiterStringListNonSpreadsheetCell(
+                spreadsheetCellRangeReference,
+                delimiterStringList,
+                SpreadsheetFormatterSelectorList::fromStringLikeList,
+                Optional::of
+            );
+        }
+
+        @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
             return SpreadsheetCellReferenceToSpreadsheetFormatterSelectorMap.EMPTY.setMap(
                 Cast.to(map)
@@ -308,6 +396,17 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         SpreadsheetCellReferenceToSpreadsheetFormulaMap.class,
         SpreadsheetFormulaList.EMPTY
     ) {
+        @Override
+        <DSL extends DelimiterStringList<DSL>> Map<SpreadsheetCellReference, Object> fromDelimiterStringList(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                                             final DSL delimiterStringList) {
+            return this.fromDelimiterStringListNonSpreadsheetCell(
+                spreadsheetCellRangeReference,
+                delimiterStringList,
+                SpreadsheetFormulaList::fromStringLikeList,
+                (final SpreadsheetFormula spreadsheetFormula) -> spreadsheetFormula
+            );
+        }
+
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
             return SpreadsheetCellReferenceToSpreadsheetFormulaMap.EMPTY.setMap(
@@ -353,6 +452,17 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         LocaleList.EMPTY
     ) {
         @Override
+        <DSL extends DelimiterStringList<DSL>> Map<SpreadsheetCellReference, Object> fromDelimiterStringList(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                                             final DSL delimiterStringList) {
+            return this.fromDelimiterStringListNonSpreadsheetCell(
+                spreadsheetCellRangeReference,
+                delimiterStringList,
+                LocaleList::fromStringLikeList,
+                Optional::of
+            );
+        }
+
+        @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
             return SpreadsheetCellReferenceToLocaleMap.EMPTY.setMap(
                 Cast.to(map)
@@ -390,6 +500,17 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         SpreadsheetCellReferenceToTextNodeMap.class,
         TextNodeList.EMPTY
     ) {
+        @Override
+        <DSL extends DelimiterStringList<DSL>> Map<SpreadsheetCellReference, Object> fromDelimiterStringList(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                                             final DSL delimiterStringList) {
+            return this.fromDelimiterStringListNonSpreadsheetCell(
+                spreadsheetCellRangeReference,
+                delimiterStringList,
+                TextNodeList::fromStringLikeList,
+                Optional::of
+            );
+        }
+
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
             return SpreadsheetCellReferenceToTextNodeMap.EMPTY.setMap(
@@ -429,6 +550,17 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         SpreadsheetParserSelectorList.EMPTY
     ) {
         @Override
+        <DSL extends DelimiterStringList<DSL>> Map<SpreadsheetCellReference, Object> fromDelimiterStringList(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                                             final DSL delimiterStringList) {
+            return this.fromDelimiterStringListNonSpreadsheetCell(
+                spreadsheetCellRangeReference,
+                delimiterStringList,
+                SpreadsheetParserSelectorList::fromStringLikeList,
+                Optional::of
+            );
+        }
+
+        @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
             return SpreadsheetCellReferenceToSpreadsheetParserSelectorMap.EMPTY.setMap(
                 Cast.to(map)
@@ -467,6 +599,17 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         TextStyleList.EMPTY
     ) {
         @Override
+        <DSL extends DelimiterStringList<DSL>> Map<SpreadsheetCellReference, Object> fromDelimiterStringList(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                                             final DSL delimiterStringList) {
+            return this.fromDelimiterStringListNonSpreadsheetCell(
+                spreadsheetCellRangeReference,
+                delimiterStringList,
+                TextStyleList::fromStringLikeList,
+                (final TextStyle textStyle) -> textStyle
+            );
+        }
+
+        @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
             return SpreadsheetCellReferenceToTextStyleMap.EMPTY.setMap(
                 Cast.to(map)
@@ -503,6 +646,17 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         SpreadsheetCellReferenceToValidatorSelectorMap.class,
         ValidatorSelectorList.EMPTY
     ) {
+        @Override
+        <DSL extends DelimiterStringList<DSL>> Map<SpreadsheetCellReference, Object> fromDelimiterStringList(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                                             final DSL delimiterStringList) {
+            return this.fromDelimiterStringListNonSpreadsheetCell(
+                spreadsheetCellRangeReference,
+                delimiterStringList,
+                ValidatorSelectorList::fromStringLikeList,
+                Optional::of
+            );
+        }
+
         @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
             return SpreadsheetCellReferenceToValidatorSelectorMap.EMPTY.setMap(
@@ -542,6 +696,17 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         SpreadsheetCellValueList.EMPTY
     ) {
         @Override
+        <DSL extends DelimiterStringList<DSL>> Map<SpreadsheetCellReference, Object> fromDelimiterStringList(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                                             final DSL delimiterStringList) {
+            return this.fromDelimiterStringListNonSpreadsheetCell(
+                spreadsheetCellRangeReference,
+                delimiterStringList,
+                SpreadsheetCellValueList::fromStringLikeList,
+                Optional::of
+            );
+        }
+
+        @Override
         public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
             return SpreadsheetCellReferenceToObjectMap.EMPTY.setMap(
                 Cast.to(map)
@@ -576,6 +741,17 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         SpreadsheetCellReferenceToValueTypeMap.class,
         ValueTypeList.EMPTY
     ) {
+        @Override
+        <DSL extends DelimiterStringList<DSL>> Map<SpreadsheetCellReference, Object> fromDelimiterStringList(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                                             final DSL delimiterStringList) {
+            return this.fromDelimiterStringListNonSpreadsheetCell(
+                spreadsheetCellRangeReference,
+                delimiterStringList,
+                ValueTypeList::fromStringLikeList,
+                Optional::of
+            );
+        }
+
         @Override
             public SpreadsheetCellReferenceToMap<?> map(final Map<SpreadsheetCellReference, Object> map) {
             return SpreadsheetCellReferenceToValueTypeMap.EMPTY.setMap(
@@ -688,6 +864,49 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
     }
 
     private final Class<?> valueMapType;
+
+    // fromDelimiterStringList..........................................................................................
+
+    abstract <DSL extends DelimiterStringList<DSL>> Map<SpreadsheetCellReference, Object> fromDelimiterStringList(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                                                  final DSL delimiterStringList);
+
+    final <DSL extends DelimiterStringList<DSL>, VALUE> Map<SpreadsheetCellReference, Object> fromDelimiterStringListNonSpreadsheetCell(final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                                                                        final DSL delimiterStringList,
+                                                                                                                                        final Function<DSL, List<VALUE>> valueFromDelimiterStringList,
+                                                                                                                                        final Function<VALUE, Object> toMapValue) {
+        Objects.requireNonNull(spreadsheetCellRangeReference, "spreadsheetCellRangeReference");
+        Objects.requireNonNull(delimiterStringList, "delimiterStringList");
+
+        final Map<SpreadsheetCellReference, Object> referenceToValue = SpreadsheetSelectionMaps.cell();
+        final SpreadsheetCellReference topLeft = spreadsheetCellRangeReference.begin();
+
+        final SpreadsheetColumnReference left = topLeft.column();
+        SpreadsheetRowReference row = topLeft.row();
+
+        for (final DSL line : delimiterStringList.lines()) {
+            SpreadsheetColumnReference column = left;
+
+            for (final VALUE value : valueFromDelimiterStringList.apply(line)) {
+                if (null != value) {
+                    final Object valueMaybeNull = toMapValue.apply(value);
+                    if (null != valueMaybeNull) {
+                        referenceToValue.put(
+                            column.setRow(row),
+                            valueMaybeNull
+                        );
+                    }
+                }
+
+                column = column.add(1);
+            }
+
+            row = row.add(1);
+        }
+
+        return Cast.to(
+            this.map(referenceToValue)
+        );
+    }
 
     // Map..............................................................................................................
 
