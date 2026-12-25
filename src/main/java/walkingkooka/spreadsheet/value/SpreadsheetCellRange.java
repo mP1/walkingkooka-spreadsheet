@@ -510,6 +510,18 @@ public final class SpreadsheetCellRange implements CanBeEmpty,
         );
     }
 
+    // setDelimiterStringList...........................................................................................
+
+    public <DSL extends DelimiterStringList<DSL>> SpreadsheetCellRange setDelimiterStringList(final DSL delimiterStringList) {
+        return this.setValue(
+            this.spreadsheetCellValueKind()
+                .fromDelimiterStringList(
+                    this.range,
+                    delimiterStringList
+                )
+        );
+    }
+
     // Object...........................................................................................................
 
     @Override
