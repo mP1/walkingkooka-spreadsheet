@@ -20,6 +20,8 @@ package walkingkooka.spreadsheet.value;
 import org.junit.jupiter.api.Test;
 import walkingkooka.Cast;
 import walkingkooka.HasValueTesting;
+import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.ListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.map.Maps;
@@ -48,6 +50,7 @@ import walkingkooka.spreadsheet.formula.SpreadsheetFormulaList;
 import walkingkooka.spreadsheet.parser.provider.HasOptionalSpreadsheetParserSelectorTesting;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelector;
 import walkingkooka.spreadsheet.parser.provider.SpreadsheetParserSelectorList;
+import walkingkooka.spreadsheet.reference.SpreadsheetCellRangeReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.test.ParseStringTesting;
@@ -100,6 +103,7 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
     PublicClassTesting<SpreadsheetCellValueKind> {
 
     private final static Optional<Object> OPTIONAL_VALUE = Optional.of("***value***");
+    private final static Optional<Object> OPTIONAL_DIFFERENT_VALUE = Optional.of("***different-value***");
 
     // emptyList........................................................................................................
 
@@ -386,6 +390,230 @@ public final class SpreadsheetCellValueKindTest implements TreePrintableTesting,
             expected,
             kind.map(
                 Cast.to(map)
+            )
+        );
+    }
+
+    // fromDelimiterStringList..........................................................................................
+
+    @Test
+    public void testFromDelimiterStringListWithCellAndCsvStringList() {
+        this.fromDelimiterStringListAndCheck(
+            SpreadsheetCellValueKind.CELL,
+            CsvStringList.parse(
+                "\"A1,,AUD,test-currency-exchange-rater-111,\"\"\"\"\"\"am,pm\"\"\"\",\"\"\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\"\"\",\"\"\"\"Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.\"\"\"\",\"\"\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\"\"\",\"\"\"\"Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.\"\"\"\"\"\",\"\"-,+,0,$,.,e,\"\"\"\",\"\"\"\",∞,.,NaN,%,‰\"\",formatter-selector-111,en-AU,\"\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"*output*\"\"\"\"\n}\"\",parser-selector-111,color: black,absolute-url,,Text\"\n" +
+                    "\"B2,,NZD,test-different-currency-exchange-rater-222,\"\"\"\"\"\"AM,PM\"\"\"\",\"\"\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\"\"\",\"\"\"\"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\"\"\"\",\"\"\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\"\"\",\"\"\"\"Sun,Mon,Tue,Wed,Thu,Fri,Sat\"\"\"\"\"\",\"\"-,+,0,$,.,E,\"\"\"\",\"\"\"\",∞,.,NaN,%,‰\"\",different-formatter-selector-222,en-NZ,\"\"{\n  \"\"\"\"type\"\"\"\": \"\"\"\"text\"\"\"\",\n  \"\"\"\"value\"\"\"\": \"\"\"\"*different-output*\"\"\"\"\n}\"\",different-parser-selector-222,color: white,email-address,,Number\"\n"
+            ),
+            SPREADSHEET_CELL,
+            DIFFERENT_SPREADSHEET_CELL
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithCurrencyAndCsvStringList() {
+        this.fromDelimiterStringListAndCheck(
+            SpreadsheetCellValueKind.CURRENCY,
+            CsvStringList.parse(
+                "AUD\n" +
+                    ",NZD"
+            ),
+            OPTIONAL_CURRENCY,
+            OPTIONAL_DIFFERENT_CURRENCY
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithCurrencyExchangeRaterAndCsvStringList() {
+        this.fromDelimiterStringListAndCheck(
+            SpreadsheetCellValueKind.CURRENCY_EXCHANGE_RATER,
+            CsvStringList.parse(
+                "test-currency-exchange-rater-111\n" +
+                ",test-different-currency-exchange-rater-222"
+            ),
+            OPTIONAL_CURRENCY_EXCHANGE_RATER_SELECTOR,
+            OPTIONAL_DIFFERENT_CURRENCY_EXCHANGE_RATER_SELECTOR
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithDateTimeSymbolsAndCsvStringList() {
+        this.fromDelimiterStringListAndCheck(
+            SpreadsheetCellValueKind.DATE_TIME_SYMBOLS,
+            CsvStringList.parse(
+                "\"\"\"am,pm\"\",\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\",\"\"Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.\"\",\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\",\"\"Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.\"\"\"\n" +
+                    ",\"\"\"AM,PM\"\",\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\",\"\"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\"\",\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\",\"\"Sun,Mon,Tue,Wed,Thu,Fri,Sat\"\"\"\n"
+            ),
+            OPTIONAL_DATE_TIME_SYMBOLS,
+            OPTIONAL_DIFFERENT_DATE_TIME_SYMBOLS
+        );
+    }
+    
+    @Test
+    public void testFromDelimiterStringListWithDecimalNumberSymbolsAndCsvStringList() {
+        this.fromDelimiterStringListAndCheck(
+            SpreadsheetCellValueKind.DECIMAL_NUMBER_SYMBOLS,
+            CsvStringList.parse(
+                "\"-,+,0,$,.,e,\"\",\"\",∞,.,NaN,%,‰\"\n" +
+                    ",\"-,+,0,$,.,E,\"\",\"\",∞,.,NaN,%,‰\""
+            ),
+            OPTIONAL_DECIMAL_NUMBER_SYMBOLS,
+            OPTIONAL_DIFFERENT_DECIMAL_NUMBER_SYMBOLS
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithFormatterAndCsvStringList() {
+        this.fromDelimiterStringListAndCheck(
+            SpreadsheetCellValueKind.FORMATTER,
+            CsvStringList.parse(
+                "formatter-selector-111\n" +
+                    ",different-formatter-selector-222"
+            ),
+            OPTIONAL_FORMATTER_SELECTOR,
+            OPTIONAL_DIFFERENT_FORMATTER_SELECTOR
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithLocaleAndCsvStringList() {
+        this.fromDelimiterStringListAndCheck(
+            SpreadsheetCellValueKind.LOCALE,
+            CsvStringList.parse(
+                "en-AU\n" +
+                    ",en-NZ"
+            ),
+            OPTIONAL_LOCALE,
+            OPTIONAL_DIFFERENT_LOCALE
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithOutputAndCsvStringList() {
+        this.fromDelimiterStringListAndCheck(
+            SpreadsheetCellValueKind.OUTPUT,
+            CsvStringList.parse(
+            "\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"*output*\"\"\n}\"\n" +
+                ",\"{\n  \"\"type\"\": \"\"text\"\",\n  \"\"value\"\": \"\"*different-output*\"\"\n}\"\n"
+            ),
+            OPTIONAL_OUTPUT,
+            OPTIONAL_DIFFERENT_OUTPUT
+        );
+    }
+    
+    @Test
+    public void testFromDelimiterStringListWithParserAndCsvStringList() {
+        this.fromDelimiterStringListAndCheck(
+            SpreadsheetCellValueKind.PARSER,
+            CsvStringList.parse(
+                "parser-selector-111\n" +
+                    ",different-parser-selector-222"
+            ),
+            OPTIONAL_PARSER_SELECTOR,
+            OPTIONAL_DIFFERENT_PARSER_SELECTOR
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithStyleAndCsvStringList() {
+        this.fromDelimiterStringListAndCheck(
+            SpreadsheetCellValueKind.STYLE,
+            CsvStringList.parse(
+                "color: black\n" +
+                    ",color: white"
+            ),
+            TEXT_STYLE,
+            DIFFERENT_TEXT_STYLE
+        );
+    }
+    
+    @Test
+    public void testFromDelimiterStringListWithValidatorAndCsvStringList() {
+        this.fromDelimiterStringListAndCheck(
+            SpreadsheetCellValueKind.VALIDATOR,
+            CsvStringList.parse(
+                "absolute-url\n" +
+                    ",email-address"
+            ),
+            OPTIONAL_VALIDATOR_SELECTOR,
+            OPTIONAL_DIFFERENT_VALIDATOR_SELECTOR
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithValueAndCsvStringList() {
+        this.fromDelimiterStringListAndCheck(
+            SpreadsheetCellValueKind.VALUE,
+            CsvStringList.parse(
+                "\"\"\"***value***\"\"\"\n" +
+                    ",\"\"\"***different-value***\"\"\""
+            ),
+            OPTIONAL_VALUE,
+            OPTIONAL_DIFFERENT_VALUE
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithValueTypeAndCsvStringList() {
+        this.fromDelimiterStringListAndCheck(
+            SpreadsheetCellValueKind.VALUE_TYPE,
+            CsvStringList.parse(
+                "text/Text\n" +
+                    ",number/Number"
+            ),
+            OPTIONAL_VALUE_TYPE,
+            OPTIONAL_DIFFERENT_VALUE_TYPE
+        );
+    }
+
+
+    private <DSL extends DelimiterStringList<DSL>> void fromDelimiterStringListAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
+                                                                                        final DSL delimiterStringList,
+                                                                                        final Object expectedValue1,
+                                                                                        final Object expectedValue2) {
+        this.fromDelimiterStringListAndCheck(
+            spreadsheetCellValueKind,
+            delimiterStringList,
+            Maps.of(
+                SPREADSHEET_CELL.reference(),
+                expectedValue1,
+                DIFFERENT_SPREADSHEET_CELL.reference(),
+                expectedValue2
+            )
+        );
+    }
+
+    private <DSL extends DelimiterStringList<DSL>> void fromDelimiterStringListAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
+                                                                                        final DSL delimiterStringList,
+                                                                                        final Map<SpreadsheetCellReference, Object> expected) {
+        this.fromDelimiterStringListAndCheck(
+            spreadsheetCellValueKind,
+            delimiterStringList,
+            spreadsheetCellValueKind.map(expected)
+        );
+    }
+
+    private final static SpreadsheetCellRangeReference RANGE = SpreadsheetSelection.parseCellRange("A1:C3");
+
+    private <DSL extends DelimiterStringList<DSL>> void fromDelimiterStringListAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
+                                                                                        final DSL delimiterStringList,
+                                                                                        final SpreadsheetCellReferenceToMap<?> expected) {
+        this.fromDelimiterStringListAndCheck(
+            spreadsheetCellValueKind,
+            RANGE,
+            delimiterStringList,
+            expected
+        );
+    }
+
+    private <DSL extends DelimiterStringList<DSL>> void fromDelimiterStringListAndCheck(final SpreadsheetCellValueKind spreadsheetCellValueKind,
+                                                                                        final SpreadsheetCellRangeReference spreadsheetCellRangeReference,
+                                                                                        final DSL delimiterStringList,
+                                                                                        final SpreadsheetCellReferenceToMap<?> expected) {
+        this.checkEquals(
+            expected,
+            spreadsheetCellValueKind.fromDelimiterStringList(
+                spreadsheetCellRangeReference,
+                delimiterStringList
             )
         );
     }
