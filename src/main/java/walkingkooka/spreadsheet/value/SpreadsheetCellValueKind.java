@@ -82,11 +82,6 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public SpreadsheetCell spreadsheetCellValue(final SpreadsheetCell cell) {
-            return cell;
-        }
-
-        @Override
         SpreadsheetCell checkMapValue(final Object value) {
             this.requireMapValue(
                 (v) -> v instanceof SpreadsheetCell,
@@ -94,6 +89,11 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 SpreadsheetCell.class
             );
             return (SpreadsheetCell) value;
+        }
+
+        @Override
+        public SpreadsheetCell spreadsheetCellValue(final SpreadsheetCell cell) {
+            return cell;
         }
 
         @Override
@@ -125,12 +125,6 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public Currency spreadsheetCellValue(final SpreadsheetCell cell) {
-            return cell.currency()
-                .orElse(null);
-        }
-
-        @Override
         Optional<Currency> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof Currency,
@@ -138,6 +132,12 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 Currency.class
             );
             return Cast.to(value);
+        }
+
+        @Override
+        public Currency spreadsheetCellValue(final SpreadsheetCell cell) {
+            return cell.currency()
+                .orElse(null);
         }
 
         @Override
@@ -163,12 +163,6 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public CurrencyExchangeRaterSelector spreadsheetCellValue(final SpreadsheetCell cell) {
-            return cell.currencyExchangeRater()
-                .orElse(null);
-        }
-
-        @Override
         Optional<CurrencyExchangeRaterSelector> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof CurrencyExchangeRaterSelector,
@@ -176,6 +170,12 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 CurrencyExchangeRaterSelector.class
             );
             return Cast.to(value);
+        }
+
+        @Override
+        public CurrencyExchangeRaterSelector spreadsheetCellValue(final SpreadsheetCell cell) {
+            return cell.currencyExchangeRater()
+                .orElse(null);
         }
 
         @Override
@@ -201,12 +201,6 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public DateTimeSymbols spreadsheetCellValue(final SpreadsheetCell cell) {
-            return cell.dateTimeSymbols()
-                .orElse(null);
-        }
-
-        @Override
         Optional<DateTimeSymbols> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof DateTimeSymbols,
@@ -214,6 +208,12 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 DateTimeSymbols.class
             );
             return Cast.to(value);
+        }
+
+        @Override
+        public DateTimeSymbols spreadsheetCellValue(final SpreadsheetCell cell) {
+            return cell.dateTimeSymbols()
+                .orElse(null);
         }
 
         @Override
@@ -239,12 +239,6 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public DecimalNumberSymbols spreadsheetCellValue(final SpreadsheetCell cell) {
-            return cell.decimalNumberSymbols()
-                .orElse(null);
-        }
-
-        @Override
         Optional<DecimalNumberSymbols> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof DecimalNumberSymbols,
@@ -252,6 +246,12 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 DecimalNumberSymbols.class
             );
             return Cast.to(value);
+        }
+
+        @Override
+        public DecimalNumberSymbols spreadsheetCellValue(final SpreadsheetCell cell) {
+            return cell.decimalNumberSymbols()
+                .orElse(null);
         }
 
         @Override
@@ -277,12 +277,6 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public SpreadsheetFormatterSelector spreadsheetCellValue(final SpreadsheetCell cell) {
-            return cell.formatter()
-                .orElse(null);
-        }
-
-        @Override
         Optional<SpreadsheetFormatterSelector> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof SpreadsheetFormatterSelector,
@@ -291,6 +285,12 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
             );
 
             return Cast.to(value);
+        }
+
+        @Override
+        public SpreadsheetFormatterSelector spreadsheetCellValue(final SpreadsheetCell cell) {
+            return cell.formatter()
+                .orElse(null);
         }
 
         @Override
@@ -315,16 +315,6 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
             );
         }
 
-        /**
-         * Only returns a {@link SpreadsheetFormula} with text, all other properties will be cleared/missing.
-         */
-
-        @Override
-        public SpreadsheetFormula spreadsheetCellValue(final SpreadsheetCell cell) {
-            return cell.formula()
-                .clearNotText();
-        }
-
         @Override
         SpreadsheetFormula checkMapValue(final Object value) {
             this.requireMapValue(
@@ -335,6 +325,15 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
             return null != value ?
                 ((SpreadsheetFormula) value).clearNotText() :
                 null;
+        }
+
+        /**
+         * Only returns a {@link SpreadsheetFormula} with text, all other properties will be cleared/missing.
+         */
+        @Override
+        public SpreadsheetFormula spreadsheetCellValue(final SpreadsheetCell cell) {
+            return cell.formula()
+                .clearNotText();
         }
 
         @Override
@@ -361,12 +360,6 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public Locale spreadsheetCellValue(final SpreadsheetCell cell) {
-            return cell.locale()
-                .orElse(null);
-        }
-
-        @Override
         Optional<Locale> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof Locale,
@@ -374,6 +367,12 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 Locale.class
             );
             return Cast.to(value);
+        }
+
+        @Override
+        public Locale spreadsheetCellValue(final SpreadsheetCell cell) {
+            return cell.locale()
+                .orElse(null);
         }
 
         @Override
@@ -399,12 +398,6 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public TextNode spreadsheetCellValue(final SpreadsheetCell cell) {
-            return cell.output()
-                .orElse(null);
-        }
-
-        @Override
         Optional<TextNode> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof TextNode,
@@ -412,6 +405,12 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 TextNode.class
             );
             return Cast.to(value);
+        }
+
+        @Override
+        public TextNode spreadsheetCellValue(final SpreadsheetCell cell) {
+            return cell.output()
+                .orElse(null);
         }
 
         @Override
@@ -437,12 +436,6 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public SpreadsheetParserSelector spreadsheetCellValue(final SpreadsheetCell cell) {
-            return cell.parser()
-                .orElse(null);
-        }
-
-        @Override
         Optional<SpreadsheetParserSelector> checkMapValue(final Object value) {
             this.requireOptionalMapValue(
                 (v) -> v instanceof SpreadsheetParserSelector,
@@ -450,6 +443,12 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 SpreadsheetParserSelector.class
             );
             return Cast.to(value);
+        }
+
+        @Override
+        public SpreadsheetParserSelector spreadsheetCellValue(final SpreadsheetCell cell) {
+            return cell.parser()
+                .orElse(null);
         }
 
         @Override
@@ -475,11 +474,6 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
         }
 
         @Override
-        public TextStyle spreadsheetCellValue(final SpreadsheetCell cell) {
-            return cell.style();
-        }
-
-        @Override
         TextStyle checkMapValue(final Object value) {
             this.requireMapValue(
                 (v) -> v instanceof TextStyle,
@@ -487,6 +481,11 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 TextStyle.class
             );
             return (TextStyle) value;
+        }
+
+        @Override
+        public TextStyle spreadsheetCellValue(final SpreadsheetCell cell) {
+            return cell.style();
         }
 
         @Override
@@ -510,12 +509,6 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 Cast.to(map)
             );
         }
-        
-        @Override
-        public ValidatorSelector spreadsheetCellValue(final SpreadsheetCell cell) {
-            return cell.validator()
-                .orElse(null);
-        }
 
         @Override
         Optional<ValidatorSelector> checkMapValue(final Object value) {
@@ -525,6 +518,12 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 ValidatorSelector.class
             );
             return Cast.to(value);
+        }
+
+        @Override
+        public ValidatorSelector spreadsheetCellValue(final SpreadsheetCell cell) {
+            return cell.validator()
+                .orElse(null);
         }
 
         @Override
@@ -548,17 +547,17 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 Cast.to(map)
             );
         }
-        
+
+        @Override
+        Optional<Object> checkMapValue(final Object value) {
+            return Cast.to(value);
+        }
+
         @Override
         public Object spreadsheetCellValue(final SpreadsheetCell cell) {
             return cell.formula()
                 .value()
                 .orElse(null);
-        }
-
-        @Override
-        Optional<Object> checkMapValue(final Object value) {
-            return Cast.to(value);
         }
 
         @Override
@@ -583,13 +582,6 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 Cast.to(map)
             );
         }
-        
-        @Override
-        public ValueType spreadsheetCellValue(final SpreadsheetCell cell) {
-            return cell.formula()
-                .valueType()
-                .orElse(null);
-        }
 
         @Override
         Optional<ValueType> checkMapValue(final Object value) {
@@ -599,6 +591,13 @@ public enum SpreadsheetCellValueKind implements HasFileExtension,
                 ValueType.class
             );
             return Cast.to(value);
+        }
+
+        @Override
+        public ValueType spreadsheetCellValue(final SpreadsheetCell cell) {
+            return cell.formula()
+                .valueType()
+                .orElse(null);
         }
 
         @Override
