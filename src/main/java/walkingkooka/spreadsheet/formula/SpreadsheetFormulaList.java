@@ -22,6 +22,7 @@ import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.spreadsheet.value.HasSpreadsheetCellValueKind;
 import walkingkooka.spreadsheet.value.SpreadsheetCellValueKind;
@@ -55,11 +56,11 @@ public final class SpreadsheetFormulaList extends AbstractList<SpreadsheetFormul
      */
     public final static SpreadsheetFormulaList EMPTY = new SpreadsheetFormulaList(Lists.empty());
 
-    public static SpreadsheetFormulaList fromDelimiterStringList(final DelimiterStringList<?> delimiterStringList) {
-        Objects.requireNonNull(delimiterStringList, "delimiterStringList");
+    public static SpreadsheetFormulaList fromStringLikeList(final StringLikeList stringLikeList) {
+        Objects.requireNonNull(stringLikeList, "stringLikeList");
 
         return new SpreadsheetFormulaList(
-            delimiterStringList.stream()
+            stringLikeList.stream()
                 .map(
                     (final String string) -> CharSequences.isNullOrEmpty(string) ?
                         null :

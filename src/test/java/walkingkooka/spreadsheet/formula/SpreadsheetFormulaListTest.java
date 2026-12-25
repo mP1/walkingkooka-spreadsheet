@@ -439,112 +439,112 @@ public final class SpreadsheetFormulaListTest implements ImmutableListTesting<Sp
         );
     }
 
-    // fromDelimiterStringList..........................................................................................
+    // fromStringLikeList...............................................................................................
 
     @Test
-    public void testFromDelimiterStringListWithNullFails() {
+    public void testFromStringLikeListWithNullFails() {
         assertThrows(
             NullPointerException.class,
-            () -> SpreadsheetFormulaList.fromDelimiterStringList(null)
+            () -> SpreadsheetFormulaList.fromStringLikeList(null)
         );
     }
 
     @Test
-    public void testFromDelimiterStringListWithCsvStringListEmpty() {
-        this.fromDelimiterStringList(
+    public void testFromStringLikeListWithCsvStringListEmpty() {
+        this.fromStringLikeList(
             CsvStringList.EMPTY,
             SpreadsheetFormulaList.EMPTY
         );
     }
 
     @Test
-    public void testFromDelimiterStringListWithCsvStringList() {
+    public void testFromStringLikeListWithCsvStringList() {
         final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
             .concat(SPREADSHEET_FORMULA2);
 
-        this.fromDelimiterStringList(
+        this.fromStringLikeList(
             spreadsheetFormulaList.csvStringList(),
             spreadsheetFormulaList
         );
     }
 
     @Test
-    public void testFromDelimiterStringListWithCsvStringListNotEmptyWithEmptyString() {
+    public void testFromStringLikeListWithCsvStringListNotEmptyWithEmptyString() {
         final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
             .concat(SpreadsheetFormula.EMPTY)
             .concat(SPREADSHEET_FORMULA2);
 
-        this.fromDelimiterStringList(
+        this.fromStringLikeList(
             spreadsheetFormulaList.csvStringList(),
             spreadsheetFormulaList
         );
     }
 
     @Test
-    public void testFromDelimiterStringListWithCsvStringListNotEmptyWithEmptyQuotedString() {
+    public void testFromStringLikeListWithCsvStringListNotEmptyWithEmptyQuotedString() {
         final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
             .concat(SpreadsheetFormula.EMPTY.setText("\"\""))
             .concat(SPREADSHEET_FORMULA2);
 
-        this.fromDelimiterStringList(
+        this.fromStringLikeList(
             spreadsheetFormulaList.csvStringList(),
             spreadsheetFormulaList
         );
     }
 
     @Test
-    public void testFromDelimiterStringListWithCsvStringListWithFormulaExpression() {
+    public void testFromStringLikeListWithCsvStringListWithFormulaExpression() {
         final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
             .concat(SpreadsheetFormula.EMPTY.setText("1+2+concat(\"hello\").concat(\"world\")"))
             .concat(SPREADSHEET_FORMULA2);
 
-        this.fromDelimiterStringList(
+        this.fromStringLikeList(
             spreadsheetFormulaList.csvStringList(),
             spreadsheetFormulaList
         );
     }
 
     @Test
-    public void testFromDelimiterStringListWithPipeStringListWithFormulaExpression() {
+    public void testFromStringLikeListWithPipeStringListWithFormulaExpression() {
         final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
             .concat(SpreadsheetFormula.EMPTY.setText("1+2+concat(\"hello\").concat(\"world\")"))
             .concat(SPREADSHEET_FORMULA2);
 
-        this.fromDelimiterStringList(
+        this.fromStringLikeList(
             spreadsheetFormulaList.pipeStringList(),
             spreadsheetFormulaList
         );
     }
 
     @Test
-    public void testFromDelimiterStringListWithSemiColonStringListWithFormulaExpression() {
+    public void testFromStringLikeListWithSemiColonStringListWithFormulaExpression() {
         final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
             .concat(SpreadsheetFormula.EMPTY.setText("1+2+concat(\"hello\").concat(\"world\")"))
             .concat(SPREADSHEET_FORMULA2);
 
-        this.fromDelimiterStringList(
+        this.fromStringLikeList(
             spreadsheetFormulaList.semiColonStringList(),
             spreadsheetFormulaList
         );
     }
 
     @Test
-    public void testFromDelimiterStringListWithTsvStringListWithFormulaExpression() {
+    public void testFromStringLikeListWithTsvStringListWithFormulaExpression() {
         final SpreadsheetFormulaList spreadsheetFormulaList = SpreadsheetFormulaList.EMPTY.concat(SPREADSHEET_FORMULA1)
             .concat(SpreadsheetFormula.EMPTY.setText("1+2+concat(\"hello\").concat(\"world\")"))
             .concat(SPREADSHEET_FORMULA2);
 
-        this.fromDelimiterStringList(
+        this.fromStringLikeList(
             spreadsheetFormulaList.tsvStringList(),
             spreadsheetFormulaList
         );
     }
 
-    private void fromDelimiterStringList(final DelimiterStringList<?> delimiterStringList,
-                                         final SpreadsheetFormulaList expected) {
+    private void fromStringLikeList(final DelimiterStringList<?> delimiterStringList,
+                                    final SpreadsheetFormulaList expected) {
         this.checkEquals(
             expected,
-            SpreadsheetFormulaList.fromDelimiterStringList(delimiterStringList),
+            SpreadsheetFormulaList.fromStringLikeList(delimiterStringList),
             delimiterStringList::toString
         );
     }
