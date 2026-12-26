@@ -331,7 +331,7 @@ public final class SpreadsheetViewportRectangleTest implements PublicClassTestin
     public void testParseMissingHeightFails() {
         this.parseStringFails2(
             "A1",
-            "Expected 3 tokens in \"A1\""
+            "Invalid token count 1 expected 3"
         );
     }
 
@@ -346,7 +346,7 @@ public final class SpreadsheetViewportRectangleTest implements PublicClassTestin
     public void testParseCellRangeFails() {
         this.parseStringFails2(
             "A1:B2:300:400",
-            "Expected 3 tokens in \"A1:B2:300:400\""
+            "Invalid token count 4 expected 3"
         );
     }
 
