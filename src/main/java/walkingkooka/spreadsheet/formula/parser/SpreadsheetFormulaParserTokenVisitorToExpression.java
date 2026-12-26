@@ -50,11 +50,11 @@ final class SpreadsheetFormulaParserTokenVisitorToExpression extends Spreadsheet
             Optional.of(nodes.get(0)) :
             count == 0 ?
                 Optional.empty() :
-                fail(count, nodes);
+                fail(count);
     }
 
-    private static Optional<Expression> fail(final int count, final List<Expression> nodes) {
-        throw new ParserException("Expected either 0 or 1 Expressions but got " + count + "=" + nodes);
+    private static Optional<Expression> fail(final int count) {
+        throw new ParserException("Invalid Expression count " + count + " > 1");
     }
 
     // @VisibleForTesting
