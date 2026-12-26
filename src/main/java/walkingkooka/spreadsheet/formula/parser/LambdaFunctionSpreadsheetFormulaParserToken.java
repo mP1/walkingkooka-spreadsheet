@@ -41,11 +41,11 @@ public final class LambdaFunctionSpreadsheetFormulaParserToken extends FunctionS
                                                         final String text) {
         super(value, text);
 
-        final List<ParserToken> without = ParserToken.filterWithoutNoise(value);
-        final int count = without.size();
-        if (3 != count) {
-            throw new IllegalArgumentException("Expected 3 tokens but got " + count + "=" + without);
-        }
+        final List<ParserToken> without = ParserToken.filterWithoutNoiseAndCheckCount(
+            value,
+            3
+        );
+        
         final SpreadsheetFormulaParserToken name = without.get(0)
             .cast(SpreadsheetFormulaParserToken.class);
         if (!name.isFunctionName()) {
