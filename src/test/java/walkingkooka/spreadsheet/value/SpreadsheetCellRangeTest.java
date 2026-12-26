@@ -23,8 +23,13 @@ import walkingkooka.Cast;
 import walkingkooka.HasValueTesting;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
+import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.PipeStringList;
+import walkingkooka.collect.list.SemiColonStringList;
+import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.collect.set.Sets;
 import walkingkooka.currency.provider.CurrencyExchangeRaterSelector;
@@ -1554,6 +1559,141 @@ public final class SpreadsheetCellRangeTest implements PublicClassTesting<Spread
                 expected,
                 actual,
                 () -> "setValue " + value
+            );
+        }
+    }
+
+    // setDelimiterStringList...........................................................................................
+
+    @Test
+    public void testSetDelimiterStringListWithNullDelimiterStringListFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> this.createObject()
+                .setDelimiterStringList(null)
+        );
+    }
+
+    @Test
+    public void testSetDelimiterStringListWithSameCsvStringList() {
+        this.setDelimiterStringListAndCheck(
+            SpreadsheetCellRange.EMPTY,
+            CsvStringList.EMPTY
+        );
+    }
+
+    @Test
+    public void testSetDelimiterStringListWithSamePipeStringList() {
+        this.setDelimiterStringListAndCheck(
+            SpreadsheetCellRange.EMPTY,
+            PipeStringList.EMPTY
+        );
+    }
+
+    @Test
+    public void testSetDelimiterStringListWithSameSemiColonStringList() {
+        this.setDelimiterStringListAndCheck(
+            SpreadsheetCellRange.EMPTY,
+            SemiColonStringList.EMPTY
+        );
+    }
+
+    @Test
+    public void testSetDelimiterStringListWithSameTsvStringList() {
+        this.setDelimiterStringListAndCheck(
+            SpreadsheetCellRange.EMPTY,
+            TsvStringList.EMPTY
+        );
+    }
+
+    private final static SpreadsheetCellRangeReference DIFFERENT_RANGE = SpreadsheetSelection.parseCellRange("C3:E5");
+
+    private final static SpreadsheetCellReference E5 = DIFFERENT_RANGE.end();
+
+    @Test
+    public void testSetDelimiterStringListWithSameCsvStringList2() {
+        this.setDelimiterStringListAndCheck(
+            SpreadsheetCellRange.EMPTY.setRange(DIFFERENT_RANGE)
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY)
+                .setValue(
+                    Maps.of(
+                        C3,
+                        OPTIONAL_CURRENCY,
+                        E5,
+                        OPTIONAL_DIFFERENT_CURRENCY
+                    )
+                ),
+            CsvStringList.parse(
+                "AUD\n" + // 3
+                    "\n" + // 4
+                    ",,NZD"
+            )
+        );
+    }
+
+    @Test
+    public void testSetDelimiterStringListWithDifferentCsvStringList() {
+        this.setDelimiterStringListAndCheck(
+            SpreadsheetCellRange.EMPTY.setRange(DIFFERENT_RANGE)
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY)
+                .setValue(
+                    Maps.of(
+                        C3,
+                        OPTIONAL_CURRENCY
+                    )
+                ),
+            CsvStringList.parse(
+                "AUD\n" + // 3
+                    "\n" + // 4
+                    ",,NZD"
+            ),
+            SpreadsheetCellRange.EMPTY.setRange(DIFFERENT_RANGE)
+                .setSpreadsheetCellValueKind(SpreadsheetCellValueKind.CURRENCY)
+                .setValue(
+                    Maps.of(
+                        C3,
+                        OPTIONAL_CURRENCY,
+                        E5,
+                        OPTIONAL_DIFFERENT_CURRENCY
+                    )
+                )
+        );
+    }
+
+    private <DSL extends DelimiterStringList<DSL>> void setDelimiterStringListAndCheck(final SpreadsheetCellRange spreadsheetCellRange,
+                                                                                       final DSL delimiterStringList) {
+        this.setDelimiterStringListAndCheck(
+            spreadsheetCellRange,
+            delimiterStringList,
+            spreadsheetCellRange
+        );
+    }
+
+    private <DSL extends DelimiterStringList<DSL>> void setDelimiterStringListAndCheck(final SpreadsheetCellRange spreadsheetCellRange,
+                                                                                       final DSL delimiterStringList,
+                                                                                       final SpreadsheetCellRange expected) {
+        final SpreadsheetCellRange actual = spreadsheetCellRange.setDelimiterStringList(delimiterStringList);
+        if (expected.equals(spreadsheetCellRange)) {
+            assertSame(
+                expected,
+                actual,
+                () -> "setDelimiterStringList " + delimiterStringList
+            );
+        } else {
+            this.checkEquals(
+                expected,
+                actual,
+                () -> "setDelimiterStringList " + delimiterStringList
+            );
+
+            this.rangeAndCheck(
+                expected,
+                actual.range()
+            );
+
+            this.spreadsheetCellValueKindAndCheck(
+                expected,
+                actual.spreadsheetCellValueKind()
             );
         }
     }
