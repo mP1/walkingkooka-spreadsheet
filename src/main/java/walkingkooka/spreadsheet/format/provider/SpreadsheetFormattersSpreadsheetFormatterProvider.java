@@ -151,7 +151,6 @@ final class SpreadsheetFormattersSpreadsheetFormatterProvider implements Spreads
         Objects.requireNonNull(context, "context");
 
         final List<?> copy = Lists.immutable(values);
-        final int count = copy.size();
 
         final SpreadsheetFormatter formatter;
 
@@ -163,48 +162,10 @@ final class SpreadsheetFormattersSpreadsheetFormatterProvider implements Spreads
                 );
                 break;
             case SpreadsheetFormatterName.AUTOMATIC_STRING:
-                switch (count) {
-                    case 0:
-                        formatter = SpreadsheetFormatters.automatic(
-                            this.spreadsheetFormatter(
-                                DATE_FORMATTER,
-                                context
-                            ),
-                            this.spreadsheetFormatter(
-                                DATE_TIME_FORMATTER,
-                                context
-                            ),
-                            this.spreadsheetFormatter(
-                                ERROR_FORMATTER,
-                                context
-                            ),
-                            this.spreadsheetFormatter(
-                                NUMBER_FORMATTER,
-                                context
-                            ),
-                            this.spreadsheetFormatter(
-                                TEXT_FORMATTER,
-                                context
-                            ),
-                            this.spreadsheetFormatter(
-                                TIME_FORMATTER,
-                                context
-                            )
-                        );
-                        break;
-                    case 6:
-                        formatter = SpreadsheetFormatters.automatic(
-                            (SpreadsheetFormatter) copy.get(0), // date
-                            (SpreadsheetFormatter) copy.get(1), // date-time
-                            (SpreadsheetFormatter) copy.get(2), // error
-                            (SpreadsheetFormatter) copy.get(3), // number
-                            (SpreadsheetFormatter) copy.get(4), // text
-                            (SpreadsheetFormatter) copy.get(5) // time
-                        );
-                        break;
-                    default:
-                        throw new IllegalArgumentException("Invalid parameter count " + count + ", expected 0 or 6");
-                }
+                formatter = automatic(
+                    copy,
+                    context
+                );
                 break;
             case SpreadsheetFormatterName.BADGE_ERROR_STRING:
                 this.parameterCountCheck(
@@ -354,6 +315,75 @@ final class SpreadsheetFormattersSpreadsheetFormatterProvider implements Spreads
 
         return formatter;
     }
+
+    private SpreadsheetFormatter automatic(final List<?> values,
+                                           final ProviderContext context) {
+        final SpreadsheetFormatter formatter;
+
+        final int count = values.size();
+        switch (count) {
+            case 0:
+                formatter = SpreadsheetFormatters.automatic(
+                    this.spreadsheetFormatter(
+                        DATE_FORMATTER,
+                        context
+                    ),
+                    this.spreadsheetFormatter(
+                        DATE_TIME_FORMATTER,
+                        context
+                    ),
+                    this.spreadsheetFormatter(
+                        ERROR_FORMATTER,
+                        context
+                    ),
+                    this.spreadsheetFormatter(
+                        NUMBER_FORMATTER,
+                        context
+                    ),
+                    this.spreadsheetFormatter(
+                        TEXT_FORMATTER,
+                        context
+                    ),
+                    this.spreadsheetFormatter(
+                        TIME_FORMATTER,
+                        context
+                    )
+                );
+                break;
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                // Invalid parameter count 5, expected 0 or 6, missing time
+                throw new IllegalArgumentException("Missing formatters: " + AUTOMATIC_FORMATTERS.subList(count, 6)
+                    .stream()
+                    .collect(Collectors.joining(", ")));
+            case 6:
+                formatter = SpreadsheetFormatters.automatic(
+                    (SpreadsheetFormatter) values.get(0), // date
+                    (SpreadsheetFormatter) values.get(1), // date-time
+                    (SpreadsheetFormatter) values.get(2), // error
+                    (SpreadsheetFormatter) values.get(3), // number
+                    (SpreadsheetFormatter) values.get(4), // text
+                    (SpreadsheetFormatter) values.get(5) // time
+                );
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid parameter count " + count + ", expected 0 or 6");
+        }
+
+        return formatter;
+    }
+
+    private final static List<String> AUTOMATIC_FORMATTERS = Lists.of(
+        "date",
+        "date-time",
+        "error",
+        "number",
+        "text",
+        "time"
+    );
 
     private static SpreadsheetFormatter accounting(final List<?> values,
                                                    final ProviderContext context) {

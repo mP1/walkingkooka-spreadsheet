@@ -25,6 +25,7 @@ import walkingkooka.datetime.DateFormatKind;
 import walkingkooka.environment.EnvironmentValueName;
 import walkingkooka.plugin.FakeProviderContext;
 import walkingkooka.plugin.ProviderContext;
+import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.spreadsheet.SpreadsheetContexts;
 import walkingkooka.spreadsheet.convert.SpreadsheetConverters;
 import walkingkooka.spreadsheet.engine.SpreadsheetEngines;
@@ -58,7 +59,10 @@ import java.time.LocalTime;
 import java.util.Locale;
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 public final class SpreadsheetFormattersSpreadsheetFormatterProviderTest implements SpreadsheetFormatterProviderTesting<SpreadsheetFormattersSpreadsheetFormatterProvider>,
+    ThrowableTesting,
     ToStringTesting,
     SpreadsheetEnvironmentContextTesting {
 
@@ -178,6 +182,72 @@ public final class SpreadsheetFormattersSpreadsheetFormatterProviderTest impleme
             PROVIDER_CONTEXT,
             SpreadsheetPattern.parseNumberFormatPattern("$0.00 ;($0.00);- ")
                 .formatter()
+        );
+    }
+
+    // automatic........................................................................................................
+
+    @Test
+    public void testSpreadsheetFormatterNameWithAutomaticAndOneValue() {
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> this.createSpreadsheetFormatterProvider()
+                    .spreadsheetFormatter(
+                        SpreadsheetFormatterName.AUTOMATIC,
+                        Lists.of(
+                            "a1"
+                        ),
+                        PROVIDER_CONTEXT
+                    )
+            ),
+            "Missing formatters: date-time, error, number, text, time"
+        );
+    }
+
+    @Test
+    public void testSpreadsheetFormatterNameWithAutomaticAndFiveValues() {
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> this.createSpreadsheetFormatterProvider()
+                    .spreadsheetFormatter(
+                        SpreadsheetFormatterName.AUTOMATIC,
+                        Lists.of(
+                            "a1",
+                            "b2",
+                            "c3",
+                            "d4",
+                            "e5"
+                        ),
+                        PROVIDER_CONTEXT
+                    )
+            ),
+            "Missing formatters: time"
+        );
+    }
+
+    @Test
+    public void testSpreadsheetFormatterNameWithAutomaticAndSevenValues() {
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> this.createSpreadsheetFormatterProvider()
+                    .spreadsheetFormatter(
+                        SpreadsheetFormatterName.AUTOMATIC,
+                        Lists.of(
+                            "a1",
+                            "b2",
+                            "c3",
+                            "d4",
+                            "e5",
+                            "f6",
+                            "g7"
+                        ),
+                        PROVIDER_CONTEXT
+                    )
+            ),
+            "Invalid parameter count 7, expected 0 or 6"
         );
     }
 
