@@ -26,8 +26,8 @@ public final class SpreadsheetMetadataPropertyNameExpressionNumberKindTest exten
     @Test
     public void testCheckValueWithInvalidExpressionNumberKindFails() {
         this.checkValueFails(
-            "invalid",
-            "Metadata expressionNumberKind=\"invalid\", Expected ExpressionNumberKind"
+            "invalid123",
+            "Invalid Metadata expressionNumberKind=\"invalid123\", Expected ExpressionNumberKind"
         );
     }
 

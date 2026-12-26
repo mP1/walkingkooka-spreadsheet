@@ -25,7 +25,7 @@ public final class SpreadsheetMetadataPropertyNameIntegerPrecisionTest extends S
     public void testCheckValueWithNegativeValueFails() {
         this.checkValueFails(
             -1,
-            "Metadata precision=-1, < 0"
+            "Invalid Metadata precision=-1, < 0"
         );
     }
 

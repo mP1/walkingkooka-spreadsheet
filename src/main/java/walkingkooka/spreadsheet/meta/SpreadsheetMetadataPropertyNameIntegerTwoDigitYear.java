@@ -37,7 +37,11 @@ final class SpreadsheetMetadataPropertyNameIntegerTwoDigitYear extends Spreadshe
     Integer checkValueNonNull(final Object value) {
         final Integer integerValue = this.checkValueTypeInteger(value);
         if (integerValue < 0 || integerValue > 99) {
-            throw new SpreadsheetMetadataPropertyValueException("must be between 0 and including 99", this, integerValue);
+            throw new SpreadsheetMetadataPropertyValueException(
+                this,
+                integerValue,
+                "Must be between 0 and including 99"
+            );
         }
         return integerValue;
     }

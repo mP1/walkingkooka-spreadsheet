@@ -25,7 +25,7 @@ public final class SpreadsheetMetadataPropertyNameIntegerTwoDigitYearTest extend
     public void testCheckValueNegativeValueFails() {
         this.checkValueFails(
             -1,
-            "Metadata twoDigitYear=-1, must be between 0 and including 99"
+            "Invalid Metadata twoDigitYear=-1, Must be between 0 and including 99"
         );
     }
 
@@ -33,7 +33,7 @@ public final class SpreadsheetMetadataPropertyNameIntegerTwoDigitYearTest extend
     public void testCheckValue100ValueFails() {
         this.checkValueFails(
             100,
-            "Metadata twoDigitYear=100, must be between 0 and including 99"
+            "Invalid Metadata twoDigitYear=100, Must be between 0 and including 99"
         );
     }
 

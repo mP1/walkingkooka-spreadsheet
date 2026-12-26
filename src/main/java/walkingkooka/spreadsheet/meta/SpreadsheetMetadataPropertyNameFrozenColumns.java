@@ -51,7 +51,11 @@ final class SpreadsheetMetadataPropertyNameFrozenColumns extends SpreadsheetMeta
             v -> v instanceof SpreadsheetColumnRangeReference
         );
         if (range.begin().isNotFirst()) {
-            throw new SpreadsheetMetadataPropertyValueException("Column range must begin at 'A'", this, range);
+            throw new SpreadsheetMetadataPropertyValueException(
+                this,
+                range,
+                "Column range must begin at 'A'"
+            );
         }
         return range;
     }

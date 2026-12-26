@@ -26,7 +26,7 @@ public final class SpreadsheetMetadataPropertyNameSpreadsheetNameTest extends Sp
     public void testCheckValueWithInvalidSpreadsheetNameFails() {
         this.checkValueFails(
             "\r",
-            "Metadata spreadsheetName=\"\\r\", Expected SpreadsheetName"
+            "Invalid Metadata spreadsheetName=\"\\r\", Expected SpreadsheetName"
         );
     }
 

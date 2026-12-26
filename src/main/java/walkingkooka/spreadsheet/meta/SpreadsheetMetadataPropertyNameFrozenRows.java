@@ -52,7 +52,11 @@ final class SpreadsheetMetadataPropertyNameFrozenRows extends SpreadsheetMetadat
             v -> v instanceof SpreadsheetRowRangeReference
         );
         if (range.begin().isNotFirst()) {
-            throw new SpreadsheetMetadataPropertyValueException("Row range must begin at '1'", this, range);
+            throw new SpreadsheetMetadataPropertyValueException(
+                this,
+                range,
+                "Row range must begin at '1'"
+            );
         }
         return range;
     }

@@ -28,7 +28,7 @@ public final class SpreadsheetMetadataPropertyNameFrozenColumnsTest extends Spre
     public void testCheckValueWithInvalidSpreadsheetColumnRangeReferenceFails() {
         this.checkValueFails(
             SpreadsheetSelection.parseColumnRange("C:D"),
-            "Metadata frozenColumns=C:D, Column range must begin at 'A'"
+            "Invalid Metadata frozenColumns=C:D, Column range must begin at 'A'"
         );
     }
 

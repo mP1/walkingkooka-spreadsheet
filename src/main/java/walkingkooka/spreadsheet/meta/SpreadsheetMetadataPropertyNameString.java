@@ -32,11 +32,16 @@ abstract class SpreadsheetMetadataPropertyNameString extends SpreadsheetMetadata
         super(name);
     }
 
-    @Override final String checkValueNonNull(final Object value) {
+    @Override //
+    final String checkValueNonNull(final Object value) {
         final String stringValue = this.checkValueType(value,
             v -> v instanceof String);
         if (stringValue.isEmpty()) {
-            throw new SpreadsheetMetadataPropertyValueException("Is empty", this, stringValue);
+            throw new SpreadsheetMetadataPropertyValueException(
+                this,
+                stringValue,
+                "Is empty"
+            );
         }
         return stringValue;
     }

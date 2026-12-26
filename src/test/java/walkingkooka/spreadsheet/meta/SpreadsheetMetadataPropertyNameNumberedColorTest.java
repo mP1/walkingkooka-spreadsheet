@@ -107,7 +107,7 @@ public final class SpreadsheetMetadataPropertyNameNumberedColorTest extends Spre
     public void testCheckValueWithIndexedColorFails() {
         this.checkValueFails(
             Color.indexed(1),
-            "Metadata color2=1, Invalid color type 1 must not be indexed or named"
+            "Invalid Metadata color2=1, Must not be indexed or named color"
         );
     }
 
@@ -115,7 +115,7 @@ public final class SpreadsheetMetadataPropertyNameNumberedColorTest extends Spre
     public void testCheckValueWithNamedColor() {
         this.checkValueFails(
             Color.named("Named123"),
-            "Metadata color2=\"Named123\", Invalid color type \"Named123\" must not be indexed or named"
+            "Invalid Metadata color2=\"Named123\", Must not be indexed or named color"
         );
     }
 

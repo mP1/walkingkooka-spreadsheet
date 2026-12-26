@@ -27,8 +27,8 @@ public final class SpreadsheetMetadataPropertyNameRoundingModeTest extends Sprea
     @Test
     public void testCheckValueWithInvalidRoundingModeFails() {
         this.checkValueFails(
-            "invalid",
-            "Metadata roundingMode=\"invalid\", Expected RoundingMode"
+            "invalid123",
+            "Invalid Metadata roundingMode=\"invalid123\", Expected RoundingMode"
         );
     }
 

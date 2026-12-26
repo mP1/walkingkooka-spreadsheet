@@ -62,7 +62,7 @@ public abstract class SpreadsheetMetadataPropertyNameCharacterTestCase<N extends
     private void checkValueFails2(final char c) {
         this.checkValueFails(
             c,
-            "Metadata " + this.createName() + "=" + CharSequences.quoteIfChars(c) + ", Expected Character symbol, not control character, whitespace, letter or digit"
+            "Invalid Metadata " + this.createName() + '=' + CharSequences.quoteIfChars(c) + ", Expected Character symbol, not control character, whitespace, letter or digit"
         );
     }
 

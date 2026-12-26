@@ -25,7 +25,7 @@ public final class SpreadsheetMetadataPropertyNameIntegerCellCharacterWidthTest 
     public void testCheckValueWithNegativeValueFails() {
         this.checkValueFails(
             -1,
-            "Metadata cellCharacterWidth=-1, <= 0"
+            "Invalid Metadata cellCharacterWidth=-1, <= 0"
         );
     }
 

@@ -28,8 +28,8 @@ public final class SpreadsheetMetadataPropertyNameDateTimeSymbolsTest extends Sp
     @Test
     public void testCheckValueWithInvalidDateTimeSymbolsFails() {
         this.checkValueFails(
-            "invalid",
-            "Metadata dateTimeSymbols=\"invalid\", Expected DateTimeSymbols"
+            "invalid123",
+            "Invalid Metadata dateTimeSymbols=\"invalid123\", Expected DateTimeSymbols"
         );
     }
 

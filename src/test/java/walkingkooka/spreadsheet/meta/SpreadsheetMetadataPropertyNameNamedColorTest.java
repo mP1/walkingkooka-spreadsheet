@@ -64,7 +64,7 @@ public final class SpreadsheetMetadataPropertyNameNamedColorTest extends Spreads
     public void testCheckValueWithColorNumberZeroFails() {
         this.checkValueFails(
             Color.indexed(0),
-            "Metadata colordull=0, Invalid color number 0 < 1 or > 56"
+            "Invalid Metadata colordull=0, Invalid color number 0 < 1 or > 56"
         );
     }
 
