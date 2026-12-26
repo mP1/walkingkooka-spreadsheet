@@ -678,9 +678,7 @@ public final class SpreadsheetNumberParsePatternSpreadsheetParserTest extends Sp
 
     @Override
     public SpreadsheetParserContext createContext() {
-        return this.createContext(
-            this.decimalNumberContext()
-        );
+        return this.createContext(DECIMAL_NUMBER_CONTEXT);
     }
 
     SpreadsheetParserContext createContext(final DecimalNumberContext decimalNumberContext) {

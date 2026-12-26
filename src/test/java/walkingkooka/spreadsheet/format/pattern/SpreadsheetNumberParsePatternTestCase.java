@@ -48,68 +48,65 @@ public abstract class SpreadsheetNumberParsePatternTestCase<T> implements Packag
     final static char DECIMAL = 'd';
     final static char ZERO = '0';
 
-    @Override
-    public final DecimalNumberContext decimalNumberContext() {
-        return new FakeDecimalNumberContext() {
-            @Override
-            public String currencySymbol() {
-                return CURRENCY;
-            }
+    final static DecimalNumberContext DECIMAL_NUMBER_CONTEXT = new FakeDecimalNumberContext() {
+        @Override
+        public String currencySymbol() {
+            return CURRENCY;
+        }
 
-            @Override
-            public char decimalSeparator() {
-                return DECIMAL;
-            }
+        @Override
+        public char decimalSeparator() {
+            return DECIMAL;
+        }
 
-            @Override
-            public String exponentSymbol() {
-                return EXPONENT;
-            }
+        @Override
+        public String exponentSymbol() {
+            return EXPONENT;
+        }
 
-            @Override
-            public char groupSeparator() {
-                return GROUP;
-            }
+        @Override
+        public char groupSeparator() {
+            return GROUP;
+        }
 
-            @Override
-            public char negativeSign() {
-                return MINUS;
-            }
+        @Override
+        public char negativeSign() {
+            return MINUS;
+        }
 
-            @Override
-            public char percentSymbol() {
-                return PERCENT;
-            }
+        @Override
+        public char percentSymbol() {
+            return PERCENT;
+        }
 
-            @Override
-            public char positiveSign() {
-                return PLUS;
-            }
+        @Override
+        public char positiveSign() {
+            return PLUS;
+        }
 
-            @Override
-            public char zeroDigit() {
-                return ZERO;
-            }
+        @Override
+        public char zeroDigit() {
+            return ZERO;
+        }
 
-            @Override
-            public MathContext mathContext() {
-                return MathContext.UNLIMITED;
-            }
+        @Override
+        public MathContext mathContext() {
+            return MathContext.UNLIMITED;
+        }
 
-            @Override
-            public String toString() {
-                return ToStringBuilder.empty()
-                    .label("currencySymbol").value(this.currencySymbol())
-                    .label("decimalSeparator").value(this.decimalSeparator())
-                    .label("exponentSymbol").value(this.exponentSymbol())
-                    .label("groupSeparator").value(this.groupSeparator())
-                    .label("negativeSign").value(this.negativeSign())
-                    .label("percentSymbol").value(this.percentSymbol())
-                    .label("positiveSign").value(this.positiveSign())
-                    .label("zeroDigit").value(this.zeroDigit())
-                    .label("mathContext").value(this.mathContext())
-                    .build();
-            }
-        };
-    }
+        @Override
+        public String toString() {
+            return ToStringBuilder.empty()
+                .label("currencySymbol").value(this.currencySymbol())
+                .label("decimalSeparator").value(this.decimalSeparator())
+                .label("exponentSymbol").value(this.exponentSymbol())
+                .label("groupSeparator").value(this.groupSeparator())
+                .label("negativeSign").value(this.negativeSign())
+                .label("percentSymbol").value(this.percentSymbol())
+                .label("positiveSign").value(this.positiveSign())
+                .label("zeroDigit").value(this.zeroDigit())
+                .label("mathContext").value(this.mathContext())
+                .build();
+        }
+    };
 }

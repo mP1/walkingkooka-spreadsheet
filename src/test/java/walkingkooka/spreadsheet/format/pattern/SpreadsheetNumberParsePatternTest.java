@@ -1393,7 +1393,7 @@ public final class SpreadsheetNumberParsePatternTest extends SpreadsheetParsePat
                             BINARY_TEXT_CONTEXT,
                             CurrencyLocaleContexts.fake(),
                             DateTimeContexts.fake(), // DateTimeContext unused
-                            this.decimalNumberContext()
+                            DECIMAL_NUMBER_CONTEXT
                         )
                     ),
                     ENVIRONMENT_CONTEXT,

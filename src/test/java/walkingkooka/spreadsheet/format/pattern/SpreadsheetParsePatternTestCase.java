@@ -109,18 +109,58 @@ public abstract class SpreadsheetParsePatternTestCase<P extends SpreadsheetParse
     final static char PLUS = 'p';
     final static char ZERO = '0';
 
+    final static DecimalNumberContext DECIMAL_NUMBER_CONTEXT = new FakeDecimalNumberContext() {
+        @Override
+        public String currencySymbol() {
+            return CURRENCY;
+        }
+
+        @Override
+        public char decimalSeparator() {
+            return DECIMAL;
+        }
+
+        @Override
+        public String exponentSymbol() {
+            return EXPONENT;
+        }
+
+        @Override
+        public char groupSeparator() {
+            return GROUP_SEPARATOR;
+        }
+
+        @Override
+        public char negativeSign() {
+            return MINUS;
+        }
+
+        @Override
+        public char percentSymbol() {
+            return PERCENT;
+        }
+
+        @Override
+        public char positiveSign() {
+            return PLUS;
+        }
+
+        @Override
+        public char zeroDigit() {
+            return ZERO;
+        }
+    };
+
     SpreadsheetParsePatternTestCase() {
         super();
         this.checkEquals(
-            this.decimalNumberContext()
-                .currencySymbol(),
+            DECIMAL_NUMBER_CONTEXT.currencySymbol(),
             currencyDollarSign()
                 .text(),
             "currencySymbol"
         );
         this.checkEquals(
-            this.decimalNumberContext()
-                .exponentSymbol(),
+            DECIMAL_NUMBER_CONTEXT.exponentSymbol(),
             e()
                 .text(),
             "exponentSymbol"
@@ -533,51 +573,6 @@ public abstract class SpreadsheetParsePatternTestCase<P extends SpreadsheetParse
         );
     }
 
-    @Override
-    public DecimalNumberContext decimalNumberContext() {
-        return new FakeDecimalNumberContext() {
-            @Override
-            public String currencySymbol() {
-                return CURRENCY;
-            }
-
-            @Override
-            public char decimalSeparator() {
-                return DECIMAL;
-            }
-
-            @Override
-            public String exponentSymbol() {
-                return EXPONENT;
-            }
-
-            @Override
-            public char groupSeparator() {
-                return GROUP_SEPARATOR;
-            }
-
-            @Override
-            public char negativeSign() {
-                return MINUS;
-            }
-
-            @Override
-            public char percentSymbol() {
-                return PERCENT;
-            }
-
-            @Override
-            public char positiveSign() {
-                return PLUS;
-            }
-
-            @Override
-            public char zeroDigit() {
-                return ZERO;
-            }
-        };
-    }
-
     @Test
     public final void testParserToString() {
         final P pattern = this.createPattern();
@@ -824,9 +819,7 @@ public abstract class SpreadsheetParsePatternTestCase<P extends SpreadsheetParse
     }
 
     final SpreadsheetParserContext parserContext() {
-        return this.parserContext(
-            this.decimalNumberContext()
-        );
+        return this.parserContext(DECIMAL_NUMBER_CONTEXT);
     }
 
     final SpreadsheetParserContext parserContext(final DecimalNumberContext decimalNumberContext) {
@@ -906,7 +899,7 @@ public abstract class SpreadsheetParsePatternTestCase<P extends SpreadsheetParse
                             BINARY_TEXT_CONTEXT,
                             CurrencyLocaleContexts.fake(),
                             this.dateTimeContext(),
-                            this.decimalNumberContext()
+                            DECIMAL_NUMBER_CONTEXT
                         )
                     ),
                     ENVIRONMENT_CONTEXT,
