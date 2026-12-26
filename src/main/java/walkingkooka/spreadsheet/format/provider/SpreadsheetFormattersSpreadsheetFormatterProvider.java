@@ -203,7 +203,7 @@ final class SpreadsheetFormattersSpreadsheetFormatterProvider implements Spreads
                         );
                         break;
                     default:
-                        throw new IllegalArgumentException("Expected 0 or 6 value(s) got " + count);
+                        throw new IllegalArgumentException("Invalid parameter count " + count + ", expected 0 or 6");
                 }
                 break;
             case SpreadsheetFormatterName.BADGE_ERROR_STRING:
