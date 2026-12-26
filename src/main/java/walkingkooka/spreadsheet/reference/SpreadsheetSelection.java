@@ -1518,7 +1518,8 @@ public abstract class SpreadsheetSelection implements HasText,
                                 row
                             );
                     } else {
-                        throw new IllegalStateException("Expected cell, column or row got " + this);
+                        // Invalid reference "A1", expected column or row
+                        throw new IllegalStateException("Invalid reference " + CharSequences.quoteAndEscape(this.text()) + ", expected cell, column or row");
                     }
                 }
             }
