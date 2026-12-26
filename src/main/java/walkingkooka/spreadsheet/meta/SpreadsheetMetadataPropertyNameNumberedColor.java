@@ -100,9 +100,9 @@ final class SpreadsheetMetadataPropertyNameNumberedColor extends SpreadsheetMeta
         );
         if (color.isIndexed() || color.isNamed()) {
             throw new SpreadsheetMetadataPropertyValueException(
-                "Invalid color type " + color + " must not be indexed or named",
                 this,
-                color
+                color,
+                "Must not be indexed or named color"
             );
         }
         return color;

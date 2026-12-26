@@ -37,7 +37,7 @@ public final class SpreadsheetMetadataPropertyNameViewportHomeTest extends Sprea
     public void testCheckValueWithCellRangeFails() {
         this.checkValueFails(
             SpreadsheetSelection.parseCellRange("B2:C3"),
-            "Metadata viewportHome=B2:C3, Expected SpreadsheetCellReference"
+            "Invalid Metadata viewportHome=B2:C3, Expected SpreadsheetCellReference"
         );
     }
 
@@ -45,7 +45,7 @@ public final class SpreadsheetMetadataPropertyNameViewportHomeTest extends Sprea
     public void testCheckValueWithColumnFails() {
         this.checkValueFails(
             SpreadsheetSelection.A1.column(),
-            "Metadata viewportHome=A, Expected SpreadsheetCellReference"
+            "Invalid Metadata viewportHome=A, Expected SpreadsheetCellReference"
         );
     }
 
@@ -53,7 +53,7 @@ public final class SpreadsheetMetadataPropertyNameViewportHomeTest extends Sprea
     public void testCheckValueWithLabel() {
         this.checkValueFails(
             SpreadsheetSelection.labelName("Label123"),
-            "Metadata viewportHome=Label123, Expected SpreadsheetCellReference"
+            "Invalid Metadata viewportHome=Label123, Expected SpreadsheetCellReference"
         );
     }
 
@@ -61,7 +61,7 @@ public final class SpreadsheetMetadataPropertyNameViewportHomeTest extends Sprea
     public void testCheckValueWithRowFails() {
         this.checkValueFails(
             SpreadsheetSelection.A1.row(),
-            "Metadata viewportHome=1, Expected SpreadsheetCellReference"
+            "Invalid Metadata viewportHome=1, Expected SpreadsheetCellReference"
         );
     }
 
@@ -69,7 +69,7 @@ public final class SpreadsheetMetadataPropertyNameViewportHomeTest extends Sprea
     public void testCheckValueWithRowRangeFails() {
         this.checkValueFails(
             SpreadsheetSelection.parseRowRange("3:4"),
-            "Metadata viewportHome=3:4, Expected SpreadsheetCellReference"
+            "Invalid Metadata viewportHome=3:4, Expected SpreadsheetCellReference"
         );
     }
 

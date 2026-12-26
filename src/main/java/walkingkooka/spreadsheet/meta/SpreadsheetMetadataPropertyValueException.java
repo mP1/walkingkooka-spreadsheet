@@ -20,7 +20,6 @@ package walkingkooka.spreadsheet.meta;
 import walkingkooka.HasValue;
 import walkingkooka.naming.HasName;
 import walkingkooka.text.CharSequences;
-import walkingkooka.text.Whitespace;
 
 import java.util.Objects;
 
@@ -30,50 +29,50 @@ public class SpreadsheetMetadataPropertyValueException extends IllegalArgumentEx
 
     private static final long serialVersionUID = 1L;
 
-    public SpreadsheetMetadataPropertyValueException(final String message,
-                                                     final SpreadsheetMetadataPropertyName<?> name,
-                                                     final Object value) {
-        super(checkMessage(message));
+    public SpreadsheetMetadataPropertyValueException(final SpreadsheetMetadataPropertyName<?> name,
+                                                     final Object value,
+                                                     final String message) {
+        super((String) null);
 
-        this.name = checkName(name);
+        this.name = Objects.requireNonNull(name, "name");
         this.value = value;
+        this.message = CharSequences.failIfNullOrEmpty(message, "message");
     }
 
-    public SpreadsheetMetadataPropertyValueException(final String message,
-                                                     final SpreadsheetMetadataPropertyName<?> name,
+    public SpreadsheetMetadataPropertyValueException(final SpreadsheetMetadataPropertyName<?> name,
                                                      final Object value,
+                                                     final String message,
                                                      final Throwable cause) {
         super(
-            checkMessage(message),
-            checkCause(cause)
+            Objects.requireNonNull(cause, "cause")
         );
 
-        this.name = checkName(name);
+        this.name = Objects.requireNonNull(name, "name");
         this.value = value;
-    }
-
-    private static String checkMessage(String message) {
-        return Whitespace.failIfNullOrEmptyOrWhitespace(message, "message");
-    }
-
-    static SpreadsheetMetadataPropertyName<?> checkName(final SpreadsheetMetadataPropertyName<?> name) {
-        return Objects.requireNonNull(name, "name");
-    }
-
-    private static Throwable checkCause(final Throwable cause) {
-        return Objects.requireNonNull(cause, "cause");
+        this.message = CharSequences.failIfNullOrEmpty(message, "message");
     }
 
     @Override
     public String getMessage() {
-        // Metadata frozen-column A:B: Column range must begin at 'A'
-        return "Metadata " +//
-            this.name.value() + //
-            "=" +
-            CharSequences.quoteIfChars(this.value()) +
-            ", " +
-            super.getMessage();
+        // Invalid Metadata frozen-column A:B: Column range must begin at 'A'
+        final StringBuilder message = new StringBuilder();
+
+        message.append("Invalid Metadata ")
+            .append(this.name);
+
+        final Object value = this.value;
+        if (null != value) {
+            message.append('=')
+                .append(CharSequences.quoteIfChars(value));
+        }
+
+        message.append(", ")
+            .append(this.message);
+
+        return message.toString();
     }
+
+    private final String message;
 
     // HasName..........................................................................................................
 

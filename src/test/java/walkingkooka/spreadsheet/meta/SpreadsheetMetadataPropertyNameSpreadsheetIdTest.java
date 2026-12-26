@@ -26,7 +26,7 @@ public final class SpreadsheetMetadataPropertyNameSpreadsheetIdTest extends Spre
     public void testCheckValueWithInvalidSpreadsheetIdFails() {
         this.checkValueFails(
             "123-invalid",
-            "Metadata spreadsheetId=\"123-invalid\", Expected SpreadsheetId"
+            "Invalid Metadata spreadsheetId=\"123-invalid\", Expected SpreadsheetId"
         );
     }
 

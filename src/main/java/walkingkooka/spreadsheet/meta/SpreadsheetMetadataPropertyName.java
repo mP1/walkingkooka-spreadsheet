@@ -647,7 +647,11 @@ public abstract class SpreadsheetMetadataPropertyName<T> implements Name,
     @SuppressWarnings("UnusedReturnValue")
     public final T checkValue(final Object value) {
         if (null == value) {
-            throw new SpreadsheetMetadataPropertyValueException("Missing value", this, value);
+            throw new SpreadsheetMetadataPropertyValueException(
+                this,
+                value,
+                "Missing value"
+            );
         }
 
         try {
@@ -656,9 +660,9 @@ public abstract class SpreadsheetMetadataPropertyName<T> implements Name,
             throw rethrow;
         } catch (final RuntimeException cause) {
             throw new SpreadsheetMetadataPropertyValueException(
-                cause.getMessage(),
                 this,
-                value
+                value,
+                cause.getMessage()
             );
         }
     }
@@ -682,10 +686,9 @@ public abstract class SpreadsheetMetadataPropertyName<T> implements Name,
     final SpreadsheetMetadataPropertyValueException spreadsheetMetadataPropertyValueException(final Object value) {
         // Metadata hide-zero-values=123, Expected XYZ
         return new SpreadsheetMetadataPropertyValueException(
-            "Expected " +
-                this.expected(),
             this,
-            value
+            value,
+            "Expected " + this.expected()
         );
     }
 

@@ -25,7 +25,7 @@ public final class SpreadsheetMetadataPropertyNameIntegerDecimalNumberDigitCount
     public void testCheckValueWithNegativeValueFails() {
         this.checkValueFails(
             -1,
-            "Metadata decimalNumberDigitCount=-1, < 0"
+            "Invalid Metadata decimalNumberDigitCount=-1, < 0"
         );
     }
 

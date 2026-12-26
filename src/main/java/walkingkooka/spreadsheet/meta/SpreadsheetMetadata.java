@@ -403,9 +403,9 @@ public abstract class SpreadsheetMetadata implements CanBeEmpty,
 
             if (viewport.navigations().isNotEmpty()) {
                 throw new SpreadsheetMetadataPropertyValueException(
-                    "Navigations not empty",
                     propertyName,
-                    viewport
+                    viewport,
+                    "Navigations not empty"
                 );
             }
         }

@@ -110,7 +110,7 @@ public abstract class SpreadsheetMetadataPropertyNameTestCase<N extends Spreadsh
     public final void testCheckValueWithNullFails() {
         this.checkValueFails(
             null,
-            "Metadata " + this.createName() + "=null, Missing value"
+            "Invalid Metadata " + this.createName() + ", Missing value"
         );
     }
 
@@ -118,7 +118,7 @@ public abstract class SpreadsheetMetadataPropertyNameTestCase<N extends Spreadsh
     public final void testCheckValueWithInvalidFails() {
         this.checkValueFails(
             this,
-            "Metadata " + this.createName() + "=" + CharSequences.quoteIfChars(this) + ", Expected " + this.propertyValueType()
+            "Invalid Metadata " + this.createName() + '=' + CharSequences.quoteIfChars(this) + ", Expected " + this.propertyValueType()
         );
     }
 
@@ -127,10 +127,10 @@ public abstract class SpreadsheetMetadataPropertyNameTestCase<N extends Spreadsh
         final StringBuilder value = new StringBuilder("123abc");
 
         // sample:
-        // Metadata decimal-separator="123abc", Expected Character symbol, not control character, whitespace, letter or digit
+        // Invalid Metadata decimal-separator="123abc", Expected Character symbol, not control character, whitespace, letter or digit
         this.checkValueFails(
             value,
-            "Metadata " + this.createName() + "=" + CharSequences.quoteIfChars(value) + ", Expected " + this.propertyValueType()
+            "Invalid Metadata " + this.createName() + '=' + CharSequences.quoteIfChars(value) + ", Expected " + this.propertyValueType()
         );
     }
 

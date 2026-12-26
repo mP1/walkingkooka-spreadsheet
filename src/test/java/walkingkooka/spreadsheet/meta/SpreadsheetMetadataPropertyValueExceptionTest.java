@@ -38,12 +38,14 @@ public final class SpreadsheetMetadataPropertyValueExceptionTest implements Stan
 
     @Test
     public void testCreate() {
-        final SpreadsheetMetadataPropertyValueException throwable = new SpreadsheetMetadataPropertyValueException(MESSAGE,
+        final SpreadsheetMetadataPropertyValueException throwable = new SpreadsheetMetadataPropertyValueException(
             this.name(),
-            this.value());
+            this.value(),
+            MESSAGE
+        );
         this.getMessageAndCheck(
             throwable,
-            "Metadata auditInfo=\"abc123\", message"
+            "Invalid Metadata auditInfo=\"abc123\", message"
         );
         this.nameValueAndCheck(throwable);
     }
@@ -51,14 +53,14 @@ public final class SpreadsheetMetadataPropertyValueExceptionTest implements Stan
     @Test
     public void testCreateWithThrowable() {
         final SpreadsheetMetadataPropertyValueException throwable = new SpreadsheetMetadataPropertyValueException(
-            MESSAGE,
             this.name(),
             this.value(),
+            MESSAGE,
             CAUSE
         );
         this.getMessageAndCheck(
             throwable,
-            "Metadata auditInfo=\"abc123\", message"
+            "Invalid Metadata auditInfo=\"abc123\", message"
         );
         this.nameValueAndCheck(throwable);
         this.getCauseAndCheck(throwable, CAUSE);
@@ -77,12 +79,22 @@ public final class SpreadsheetMetadataPropertyValueExceptionTest implements Stan
 
     @Override
     public SpreadsheetMetadataPropertyValueException createThrowable(final String message) {
-        return new SpreadsheetMetadataPropertyValueException(message, this.name(), this.value());
+        return new SpreadsheetMetadataPropertyValueException(
+            this.name(),
+            this.value(),
+            message
+        );
     }
 
     @Override
-    public SpreadsheetMetadataPropertyValueException createThrowable(final String message, final Throwable cause) {
-        return new SpreadsheetMetadataPropertyValueException(message, this.name(), this.value(), cause);
+    public SpreadsheetMetadataPropertyValueException createThrowable(final String message,
+                                                                     final Throwable cause) {
+        return new SpreadsheetMetadataPropertyValueException(
+            this.name(),
+            this.value(),
+            message,
+            cause
+        );
     }
 
     @SuppressWarnings("SameReturnValue")

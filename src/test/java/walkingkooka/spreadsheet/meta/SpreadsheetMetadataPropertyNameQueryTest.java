@@ -30,7 +30,7 @@ public final class SpreadsheetMetadataPropertyNameQueryTest extends SpreadsheetM
     public void testCheckValueWithInvalidFails3() {
         this.checkValueFails(
             "invalid",
-            "Metadata query=\"invalid\", Expected SpreadsheetCellQuery"
+            "Invalid Metadata query=\"invalid\", Expected SpreadsheetCellQuery"
         );
     }
 

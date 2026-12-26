@@ -28,8 +28,8 @@ public final class SpreadsheetMetadataPropertyNameDecimalNumberSymbolsTest exten
     @Test
     public void testCheckValueWithInvalidDecimalNumberSymbolsFails() {
         this.checkValueFails(
-            "invalid",
-            "Metadata decimalNumberSymbols=\"invalid\", Expected DecimalNumberSymbols"
+            "invalid123",
+            "Invalid Metadata decimalNumberSymbols=\"invalid123\", Expected DecimalNumberSymbols"
         );
     }
 

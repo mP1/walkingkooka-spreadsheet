@@ -37,7 +37,11 @@ final class SpreadsheetMetadataPropertyNameIntegerPrecision extends SpreadsheetM
     Integer checkValueNonNull(final Object value) {
         final Integer integerValue = this.checkValueTypeInteger(value);
         if (integerValue < 0) {
-            throw new SpreadsheetMetadataPropertyValueException("< 0", this, integerValue);
+            throw new SpreadsheetMetadataPropertyValueException(
+                this,
+                integerValue,
+                "< 0"
+            );
         }
         return integerValue;
     }

@@ -32,7 +32,7 @@ public final class SpreadsheetMetadataPropertyNameLocaleTest extends Spreadsheet
     public void testCheckValueWithRootLocaleFails() {
         this.checkValueFails(
             Locale.ROOT,
-            "Metadata locale=, Invalid locale \"\""
+            "Invalid Metadata locale=, Invalid locale \"\""
         );
     }
 
@@ -40,7 +40,7 @@ public final class SpreadsheetMetadataPropertyNameLocaleTest extends Spreadsheet
     public void testCheckValueWithUndefinedLocaleFails() {
         this.checkValueFails(
             Locale.forLanguageTag("UND"),
-            "Metadata locale=und, Invalid locale \"und\""
+            "Invalid Metadata locale=und, Invalid locale \"und\""
         );
     }
 
