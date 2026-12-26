@@ -42,11 +42,11 @@ public final class ColorSpreadsheetFormatParserToken extends ParentSpreadsheetFo
     private ColorSpreadsheetFormatParserToken(final List<ParserToken> value, final String text) {
         super(value, text);
 
-        final List<ParserToken> without = ParserToken.filterWithoutNoise(value);
-        final int count = without.size();
-        if (1 != count) {
-            throw new IllegalArgumentException("Expected 1 token but got " + count + "=" + without);
-        }
+        final List<ParserToken> without = ParserToken.filterWithoutNoiseAndCheckCount(
+            value,
+            1
+        );
+
         final Optional<SpreadsheetFormatParserToken> nameOrNumber = without.stream()
             .map(t -> t.cast(SpreadsheetFormatParserToken.class))
             .filter(t -> t.isColorName() || t.isColorNumber())

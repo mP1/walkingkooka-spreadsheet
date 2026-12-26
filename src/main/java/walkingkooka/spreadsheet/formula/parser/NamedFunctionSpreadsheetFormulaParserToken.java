@@ -41,11 +41,11 @@ public final class NamedFunctionSpreadsheetFormulaParserToken extends FunctionSp
                                                        final String text) {
         super(value, text);
 
-        final List<ParserToken> without = ParserToken.filterWithoutNoise(value);
-        final int count = without.size();
-        if (2 != count) {
-            throw new IllegalArgumentException("Expected 2 tokens but got " + count + "=" + without);
-        }
+        final List<ParserToken> without = ParserToken.filterWithoutNoiseAndCheckCount(
+            value,
+            2
+        );
+
         final SpreadsheetFormulaParserToken name = without.get(0)
             .cast(SpreadsheetFormulaParserToken.class);
         if (!name.isFunctionName()) {

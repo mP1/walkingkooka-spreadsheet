@@ -28,11 +28,11 @@ abstract public class BinarySpreadsheetFormulaParserToken extends ParentSpreadsh
     BinarySpreadsheetFormulaParserToken(final List<ParserToken> value, final String text) {
         super(value, text);
 
-        final List<ParserToken> without = ParserToken.filterWithoutNoise(value);
-        final int count = without.size();
-        if (2 != count) {
-            throw new IllegalArgumentException("Expected 2 tokens but got " + count + "=" + without);
-        }
+        final List<ParserToken> without = ParserToken.filterWithoutNoiseAndCheckCount(
+            value,
+            2
+        );
+
         this.left = without.get(0).cast(SpreadsheetFormulaParserToken.class);
         this.right = without.get(1).cast(SpreadsheetFormulaParserToken.class);
     }

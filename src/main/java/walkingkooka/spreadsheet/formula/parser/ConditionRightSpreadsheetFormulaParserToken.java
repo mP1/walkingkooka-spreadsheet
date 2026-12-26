@@ -32,11 +32,11 @@ public abstract class ConditionRightSpreadsheetFormulaParserToken extends Parent
                                                 final String text) {
         super(value, text);
 
-        final List<ParserToken> without = ParserToken.filterWithoutNoise(value);
-        final int count = without.size();
-        if (1 != count) {
-            throw new IllegalArgumentException("Expected 1 tokens but got " + count + "=" + without);
-        }
+        final List<ParserToken> without = ParserToken.filterWithoutNoiseAndCheckCount(
+            value,
+            1
+        );
+
         this.right = without.get(0)
             .cast(SpreadsheetFormulaParserToken.class);
     }
