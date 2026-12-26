@@ -516,7 +516,7 @@ public final class SpreadsheetRowReferenceTest extends SpreadsheetColumnOrRowRef
     public void testReplaceReferenceMapperColumnFails() {
         this.replaceReferencesMapperFails(
             SpreadsheetSelection.parseColumn("B"),
-            "Expected rows(s) or cell(s) but got B"
+            "Invalid reference \"B\", expected rows(s) or cell(s)"
         );
     }
 
@@ -524,7 +524,7 @@ public final class SpreadsheetRowReferenceTest extends SpreadsheetColumnOrRowRef
     public void testReplaceReferenceMapperColumnRangeFails() {
         this.replaceReferencesMapperFails(
             SpreadsheetSelection.parseColumnRange("C:D"),
-            "Expected rows(s) or cell(s) but got C:D"
+            "Invalid reference \"C:D\", expected rows(s) or cell(s)"
         );
     }
 

@@ -27,6 +27,7 @@ import walkingkooka.spreadsheet.value.SpreadsheetRow;
 import walkingkooka.spreadsheet.viewport.AnchoredSpreadsheetSelection;
 import walkingkooka.spreadsheet.viewport.SpreadsheetViewportAnchor;
 import walkingkooka.spreadsheet.viewport.SpreadsheetViewportNavigationContext;
+import walkingkooka.text.CharSequences;
 
 import java.util.Iterator;
 import java.util.Objects;
@@ -209,7 +210,7 @@ public final class SpreadsheetRowReference extends SpreadsheetRowReferenceOrRang
     @Override
     Optional<Function<SpreadsheetCellReference, Optional<SpreadsheetCellReference>>> replaceReferencesMapper0(final SpreadsheetSelection moveTo) {
         if (moveTo.isColumn() || moveTo.isColumnRange()) {
-            throw new IllegalArgumentException("Expected rows(s) or cell(s) but got " + moveTo);
+            throw new IllegalArgumentException("Invalid reference " + CharSequences.quoteAndEscape(moveTo.toString()) + ", expected rows(s) or cell(s)");
         }
 
         final int delta = moveTo.toRow()
