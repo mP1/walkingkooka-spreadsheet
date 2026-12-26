@@ -33,7 +33,7 @@ import walkingkooka.currency.CurrencyLocaleContexts;
 import walkingkooka.datetime.DateTimeContext;
 import walkingkooka.locale.LocaleContexts;
 import walkingkooka.logging.LoggingContexts;
-import walkingkooka.math.DecimalNumberContext;
+import walkingkooka.math.DecimalNumberContextTesting;
 import walkingkooka.reflect.PublicStaticHelperTesting;
 import walkingkooka.spreadsheet.SpreadsheetStrings;
 import walkingkooka.spreadsheet.expression.SpreadsheetFunctionName;
@@ -133,6 +133,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 public final class SpreadsheetFormulaParsersTest implements PublicStaticHelperTesting<SpreadsheetFormulaParsers>,
     ParserTesting2<Parser<SpreadsheetParserContext>, SpreadsheetParserContext>,
+    DecimalNumberContextTesting,
     BinaryTextContextTesting {
 
     private final static int TWO_DIGIT_YEAR = 20;
@@ -4268,7 +4269,7 @@ public final class SpreadsheetFormulaParsersTest implements PublicStaticHelperTe
                             BINARY_TEXT_CONTEXT,
                             CurrencyLocaleContexts.fake(),
                             dateTimeContext(),
-                            decimalNumberContext()
+                            DECIMAL_NUMBER_CONTEXT
                         )
                     )
                 );
@@ -4293,7 +4294,6 @@ public final class SpreadsheetFormulaParsersTest implements PublicStaticHelperTe
 
     private SpreadsheetParserContext createContext(final ExpressionNumberKind kind) {
         final DateTimeContext dateTimeContext = this.dateTimeContext();
-        final DecimalNumberContext decimalNumberContext = this.decimalNumberContext();
         return new FakeSpreadsheetParserContext() {
 
             @Override
@@ -4342,52 +4342,52 @@ public final class SpreadsheetFormulaParsersTest implements PublicStaticHelperTe
 
             @Override
             public String currencySymbol() {
-                return decimalNumberContext.currencySymbol();
+                return DECIMAL_NUMBER_CONTEXT.currencySymbol();
             }
 
             @Override
             public char decimalSeparator() {
-                return decimalNumberContext.decimalSeparator();
+                return DECIMAL_NUMBER_CONTEXT.decimalSeparator();
             }
 
             @Override
             public String exponentSymbol() {
-                return decimalNumberContext.exponentSymbol();
+                return DECIMAL_NUMBER_CONTEXT.exponentSymbol();
             }
 
             @Override
             public char groupSeparator() {
-                return decimalNumberContext.groupSeparator();
+                return DECIMAL_NUMBER_CONTEXT.groupSeparator();
             }
 
             @Override
             public char percentSymbol() {
-                return decimalNumberContext.percentSymbol();
+                return DECIMAL_NUMBER_CONTEXT.percentSymbol();
             }
 
             @Override
             public MathContext mathContext() {
-                return decimalNumberContext.mathContext();
+                return DECIMAL_NUMBER_CONTEXT.mathContext();
             }
 
             @Override
             public char negativeSign() {
-                return decimalNumberContext.negativeSign();
+                return DECIMAL_NUMBER_CONTEXT.negativeSign();
             }
 
             @Override
             public char positiveSign() {
-                return decimalNumberContext.positiveSign();
+                return DECIMAL_NUMBER_CONTEXT.positiveSign();
             }
 
             @Override
             public char zeroDigit() {
-                return decimalNumberContext.zeroDigit();
+                return DECIMAL_NUMBER_CONTEXT.zeroDigit();
             }
 
             @Override
             public Locale locale() {
-                return decimalNumberContext.locale();
+                return DECIMAL_NUMBER_CONTEXT.locale();
             }
 
             @Override

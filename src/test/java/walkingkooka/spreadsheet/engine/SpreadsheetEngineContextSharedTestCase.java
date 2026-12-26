@@ -95,6 +95,29 @@ public abstract class SpreadsheetEngineContextSharedTestCase<C extends Spreadshe
     final static char PLUS = '@';
     final static char ZERO_DIGIT = '0';
 
+    final static DecimalNumberContext DECIMAL_NUMBER_CONTEXT = DecimalNumberContexts.basic(
+        DecimalNumberContext.DEFAULT_NUMBER_DIGIT_COUNT,
+        DecimalNumberSymbols.with(
+            MINUS,
+            PLUS,
+            ZERO_DIGIT,
+            CURRENCY_SYMBOL,
+            DECIMAL,
+            EXPONENT,
+            GROUP_SEPARATOR,
+            INFINITY,
+            MONETARY_DECIMAL_SEPARATOR,
+            NAN,
+            PERCENT,
+            PERMILL_SYMBOL
+        ),
+        LOCALE,
+        new MathContext(
+            MathContext.DECIMAL32.getPrecision(),
+            RoundingMode.HALF_UP
+        )
+    );
+
     final static int WIDTH = 1;
 
     final static String TEST_CONTEXT_LOADCELL = "test-context-loadCell";
@@ -833,32 +856,6 @@ public abstract class SpreadsheetEngineContextSharedTestCase<C extends Spreadshe
                 return "DateTimeContext123";
             }
         };
-    }
-
-    @Override
-    public final DecimalNumberContext decimalNumberContext() {
-        return DecimalNumberContexts.basic(
-            DecimalNumberContext.DEFAULT_NUMBER_DIGIT_COUNT,
-            DecimalNumberSymbols.with(
-                MINUS,
-                PLUS,
-                ZERO_DIGIT,
-                CURRENCY_SYMBOL,
-                DECIMAL,
-                EXPONENT,
-                GROUP_SEPARATOR,
-                INFINITY,
-                MONETARY_DECIMAL_SEPARATOR,
-                NAN,
-                PERCENT,
-                PERMILL_SYMBOL
-            ),
-            LOCALE,
-            new MathContext(
-                MathContext.DECIMAL32.getPrecision(),
-                RoundingMode.HALF_UP
-            )
-        );
     }
 
     // class............................................................................................................

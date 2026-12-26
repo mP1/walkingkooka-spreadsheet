@@ -30,7 +30,7 @@ public final class SpreadsheetNumberParsePatternRequestTest extends SpreadsheetN
     public void testToString() {
         this.toStringAndCheck(
             this.createRequest(),
-            "context=" + decimalNumberContext() + " digitMode=" + SpreadsheetNumberParsePatternComponentDigitMode.INTEGER_OR_SIGN
+            "context=" + DECIMAL_NUMBER_CONTEXT + " digitMode=" + SpreadsheetNumberParsePatternComponentDigitMode.INTEGER_OR_SIGN
         );
     }
 
@@ -38,7 +38,7 @@ public final class SpreadsheetNumberParsePatternRequestTest extends SpreadsheetN
         return SpreadsheetNumberParsePatternRequest.with(
             Iterators.fake(),
             SpreadsheetNumberParsePatternMode.VALUE,
-            this.decimalNumberContext()
+            DECIMAL_NUMBER_CONTEXT
         );
     }
 

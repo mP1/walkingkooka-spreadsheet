@@ -51,7 +51,7 @@ public abstract class SpreadsheetNumberParsePatternComponentTestCase<C extends S
         return SpreadsheetNumberParsePatternRequest.with(
             nextComponent,
             SpreadsheetNumberParsePatternMode.VALUE,
-            this.decimalNumberContext()
+            DECIMAL_NUMBER_CONTEXT
         );
     }
 
