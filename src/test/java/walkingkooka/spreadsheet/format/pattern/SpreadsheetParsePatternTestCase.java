@@ -27,7 +27,10 @@ import walkingkooka.convert.ConverterContexts;
 import walkingkooka.convert.ConverterTesting;
 import walkingkooka.convert.Converters;
 import walkingkooka.currency.CurrencyLocaleContexts;
+import walkingkooka.datetime.DateTimeContext;
 import walkingkooka.datetime.DateTimeContextTesting;
+import walkingkooka.datetime.DateTimeContexts;
+import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.locale.LocaleContexts;
 import walkingkooka.math.DecimalNumberContext;
 import walkingkooka.math.DecimalNumberContexts;
@@ -85,8 +88,11 @@ import walkingkooka.tree.json.convert.JsonNodeConverterContexts;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContexts;
 
 import java.math.BigDecimal;
+import java.text.DateFormatSymbols;
 import java.text.DecimalFormatSymbols;
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -99,6 +105,22 @@ public abstract class SpreadsheetParsePatternTestCase<P extends SpreadsheetParse
     DateTimeContextTesting,
     SpreadsheetEnvironmentContextTesting,
     SpreadsheetParserContextTesting {
+
+    static {
+        final Locale locale = Locale.ENGLISH;
+
+        DATE_TIME_CONTEXT = DateTimeContexts.basic(
+            DateTimeSymbols.fromDateFormatSymbols(
+                new DateFormatSymbols(locale)
+            ),
+            locale,
+            1900,
+            20,
+            LocalDateTime::now
+        );
+    }
+
+    private final static DateTimeContext DATE_TIME_CONTEXT;
 
     final static String CURRENCY = "NZ$";
     final static char DECIMAL = 'd';
@@ -826,7 +848,7 @@ public abstract class SpreadsheetParsePatternTestCase<P extends SpreadsheetParse
         return SpreadsheetParserContexts.basic(
             SpreadsheetColorContexts.spreadsheetMetadataDefaults(), // CanIndexedNamedColor
             InvalidCharacterExceptionFactory.COLUMN_AND_LINE,
-            this.dateTimeContext(),
+            DATE_TIME_CONTEXT,
             ExpressionNumberContexts.basic(
                 EXPRESSION_NUMBER_KIND,
                 decimalNumberContext
@@ -898,7 +920,7 @@ public abstract class SpreadsheetParsePatternTestCase<P extends SpreadsheetParse
                             BinaryNumberConverterFunctions.fake(), // multiplier
                             BINARY_TEXT_CONTEXT,
                             CurrencyLocaleContexts.fake(),
-                            this.dateTimeContext(),
+                            DATE_TIME_CONTEXT,
                             DECIMAL_NUMBER_CONTEXT
                         )
                     ),

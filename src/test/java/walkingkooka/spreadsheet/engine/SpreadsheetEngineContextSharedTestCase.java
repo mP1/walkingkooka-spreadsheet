@@ -21,8 +21,6 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.set.Sets;
-import walkingkooka.datetime.DateTimeContext;
-import walkingkooka.datetime.FakeDateTimeContext;
 import walkingkooka.environment.EnvironmentContext;
 import walkingkooka.environment.EnvironmentValueName;
 import walkingkooka.math.DecimalNumberContext;
@@ -846,17 +844,6 @@ public abstract class SpreadsheetEngineContextSharedTestCase<C extends Spreadshe
     }
 
     abstract C createContext(final SpreadsheetEnvironmentContext spreadsheetEnvironmentContext);
-
-    @Override
-    public final DateTimeContext dateTimeContext() {
-        return new FakeDateTimeContext() {
-
-            @Override
-            public String toString() {
-                return "DateTimeContext123";
-            }
-        };
-    }
 
     // class............................................................................................................
 
