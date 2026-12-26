@@ -1037,7 +1037,7 @@ public final class SpreadsheetSelectionTest implements PublicClassTesting<Spread
     public void testParseExpressionReferenceExtraComponentFails() {
         this.parseStringFails(
             "A1:B2:C3",
-            new IllegalArgumentException("Expected cell, label or range got \"A1:B2:C3\"")
+            new IllegalArgumentException("Invalid reference \"A1:B2:C3\" expected cell, label or range")
         );
     }
 
