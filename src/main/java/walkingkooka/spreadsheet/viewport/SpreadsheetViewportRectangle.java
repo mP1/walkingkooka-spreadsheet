@@ -63,7 +63,7 @@ public final class SpreadsheetViewportRectangle implements Comparable<Spreadshee
             case 3:
                 break;
             default:
-                throw new IllegalArgumentException("Expected 3 tokens in " + CharSequences.quoteAndEscape(text));
+                throw new IllegalArgumentException("Invalid token count " + tokens.length + " expected 3");
         }
 
         final SpreadsheetCellReference home;
