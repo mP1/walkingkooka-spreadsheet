@@ -513,7 +513,7 @@ public abstract class SpreadsheetSelectionTestCase<S extends SpreadsheetSelectio
     public final void testReplaceReferencesMapperLabelFails() {
         this.replaceReferencesMapperFails(
             SpreadsheetSelection.labelName("Label123"),
-            "Expected non label but got Label123"
+            "Invalid moveTo target \"Label123\" expected non label"
         );
     }
 

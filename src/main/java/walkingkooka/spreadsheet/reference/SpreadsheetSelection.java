@@ -823,7 +823,7 @@ public abstract class SpreadsheetSelection implements HasText,
         Objects.requireNonNull(movedTo, "movedTo");
 
         if (movedTo.isLabelName()) {
-            throw new IllegalArgumentException("Expected non label but got " + movedTo);
+            throw new IllegalArgumentException("Invalid moveTo target " + CharSequences.quoteAndEscape(movedTo.toString()) + " expected non label");
         }
 
         return this.replaceReferencesMapper0(movedTo);
