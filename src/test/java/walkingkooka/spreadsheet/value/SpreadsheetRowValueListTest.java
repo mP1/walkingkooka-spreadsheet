@@ -70,7 +70,7 @@ public final class SpreadsheetRowValueListTest implements ListTesting2<Spreadshe
                     SpreadsheetSelection.parseCellRange("C3:Z99")
                 )
             ),
-            "Expected 1 row got 97 C3:Z99"
+            "Invalid row count 97 in C3:Z99 expected 1"
         );
     }
 

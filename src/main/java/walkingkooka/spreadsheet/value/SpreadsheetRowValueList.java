@@ -42,7 +42,8 @@ final class SpreadsheetRowValueList<T> extends AbstractList<T> {
 
         final int height = spreadsheetCellRangeReference.height();
         if (height != 1) {
-            throw new IllegalArgumentException("Expected 1 row got " + height + " " + spreadsheetCellRangeReference);
+            // Invalid row count 2 in A1:B2 expected 1
+            throw new IllegalArgumentException("Invalid row count " + height + " in " + spreadsheetCellRangeReference + " expected 1");
         }
 
         return new SpreadsheetRowValueList<>(
