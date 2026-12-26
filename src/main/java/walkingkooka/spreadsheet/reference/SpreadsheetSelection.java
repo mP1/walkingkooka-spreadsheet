@@ -424,7 +424,8 @@ public abstract class SpreadsheetSelection implements HasText,
                 reference = parseCellRange(text);
                 break;
             default:
-                throw new IllegalArgumentException("Expected cell, label or range got " + CharSequences.quote(text));
+                // Invalid reference "C" expected cell, label or range
+                throw new IllegalArgumentException("Invalid reference " + CharSequences.quote(text) + " expected cell, label or range");
         }
 
         return reference;
