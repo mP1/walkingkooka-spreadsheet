@@ -827,6 +827,9 @@ public final class MissingConverterVerifierTest implements TreePrintableTesting,
                 "converter.verify DEBUG from java.lang.String: \"spreadsheetName\" to walkingkooka.spreadsheet.meta.SpreadsheetMetadataPropertyName\n" +
                 "converter.verify DEBUG from walkingkooka.props.Properties: spreadsheetId=7b\n" +
                 " to walkingkooka.spreadsheet.meta.SpreadsheetMetadata\n" +
+                "converter.verify DEBUG from walkingkooka.spreadsheet.meta.SpreadsheetMetadataNonEmpty: {\n" +
+                "  \"spreadsheetId\": \"7b\"\n" +
+                "} to walkingkooka.spreadsheet.meta.SpreadsheetId\n" +
                 "converter.verify DEBUG from java.lang.String: \"/tmp/File1.txt\" to java.nio.file.Path\n" +
                 "converter.verify DEBUG from walkingkooka.Binary: 48 65 6c 6c 6f 20 57 6f 72 6c 64 20 42 69 6e 61 72 79       Hello World Binary  \n" +
                 " to walkingkooka.Binary\n" +

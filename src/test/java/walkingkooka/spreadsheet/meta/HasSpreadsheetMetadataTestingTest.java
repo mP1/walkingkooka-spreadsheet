@@ -978,6 +978,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "      ConverterCustomToString\n" +
                 "        \"spreadsheet-metadata\"\n" +
                 "          ConverterCollection\n" +
+                "            HasSpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterToSpreadsheetId)\n" +
                 "            Properties to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterPropertiesToSpreadsheetMetadata)\n" +
                 "            TEXT to SpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetId)\n" +
                 "            SpreadsheetId to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetIdToSpreadsheetMetadata)\n" +
@@ -1224,6 +1225,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "      ConverterCustomToString\n" +
                 "        \"spreadsheet-metadata\"\n" +
                 "          ConverterCollection\n" +
+                "            HasSpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterToSpreadsheetId)\n" +
                 "            Properties to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterPropertiesToSpreadsheetMetadata)\n" +
                 "            TEXT to SpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetId)\n" +
                 "            SpreadsheetId to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetIdToSpreadsheetMetadata)\n" +
@@ -1441,6 +1443,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "      ConverterCustomToString\n" +
                 "        \"spreadsheet-metadata\"\n" +
                 "          ConverterCollection\n" +
+                "            HasSpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterToSpreadsheetId)\n" +
                 "            Properties to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterPropertiesToSpreadsheetMetadata)\n" +
                 "            TEXT to SpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetId)\n" +
                 "            SpreadsheetId to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetIdToSpreadsheetMetadata)\n" +
@@ -1653,6 +1656,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "      ConverterCustomToString\n" +
                 "        \"spreadsheet-metadata\"\n" +
                 "          ConverterCollection\n" +
+                "            HasSpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterToSpreadsheetId)\n" +
                 "            Properties to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterPropertiesToSpreadsheetMetadata)\n" +
                 "            TEXT to SpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetId)\n" +
                 "            SpreadsheetId to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetIdToSpreadsheetMetadata)\n" +
