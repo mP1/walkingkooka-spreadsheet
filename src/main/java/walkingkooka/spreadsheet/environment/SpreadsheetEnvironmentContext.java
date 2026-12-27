@@ -21,6 +21,7 @@ import walkingkooka.color.Color;
 import walkingkooka.environment.EnvironmentContext;
 import walkingkooka.environment.EnvironmentValueName;
 import walkingkooka.net.AbsoluteUrl;
+import walkingkooka.spreadsheet.meta.HasSpreadsheetId;
 import walkingkooka.spreadsheet.meta.HasSpreadsheetMetadata;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetMetadata;
@@ -51,6 +52,7 @@ import java.util.Optional;
  */
 public interface SpreadsheetEnvironmentContext extends StorageEnvironmentContext,
     HasSpreadsheetCell,
+    HasSpreadsheetId,
     HasSpreadsheetMetadata,
     HasSpreadsheetServerUrl {
 
@@ -91,19 +93,11 @@ public interface SpreadsheetEnvironmentContext extends StorageEnvironmentContext
      */
     void setSpreadsheetCell(final Optional<SpreadsheetCell> spreadsheetCell);
 
-    // SpreadsheetId....................................................................................................
+    // HasSpreadsheetId.................................................................................................
 
-    /**
-     * The {@link SpreadsheetId} that identifies a spreadsheet.
-     */
-    Optional<SpreadsheetId> spreadsheetId();
-
-    /**
-     * Fails if the {@link SpreadsheetId} is missing.
-     */
-    default SpreadsheetId spreadsheetIdOrFail() {
-        return this.spreadsheetId()
-            .orElseThrow(SPREADSHEET_ID::missingEnvironmentValueException);
+    @Override
+    default RuntimeException missingSpreadsheetIdException() {
+        return SPREADSHEET_ID.missingEnvironmentValueException();
     }
 
     /**

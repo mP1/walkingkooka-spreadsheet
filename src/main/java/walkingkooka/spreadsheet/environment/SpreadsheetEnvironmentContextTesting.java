@@ -21,6 +21,8 @@ import walkingkooka.environment.CanParseEnvironmentValueName;
 import walkingkooka.net.AbsoluteUrl;
 import walkingkooka.net.Url;
 import walkingkooka.predicate.Predicates;
+import walkingkooka.spreadsheet.meta.HasSpreadsheetId;
+import walkingkooka.spreadsheet.meta.HasSpreadsheetIdTesting;
 import walkingkooka.spreadsheet.meta.HasSpreadsheetMetadataTesting;
 import walkingkooka.spreadsheet.meta.SpreadsheetId;
 import walkingkooka.spreadsheet.meta.SpreadsheetMetadataLoaderTesting;
@@ -41,6 +43,7 @@ import java.util.Optional;
 public interface SpreadsheetEnvironmentContextTesting extends StorageEnvironmentContextTesting,
     HasSpreadsheetCellTesting,
     HasSpreadsheetMetadataTesting,
+    HasSpreadsheetIdTesting,
     HasSpreadsheetServerUrlTesting,
     SpreadsheetMetadataLoaderTesting {
 
@@ -165,36 +168,24 @@ public interface SpreadsheetEnvironmentContextTesting extends StorageEnvironment
             spreadsheetCell
         );
     }
-    
+
     // spreadsheetId....................................................................................................
 
-    default void spreadsheetIdAndCheck(final SpreadsheetEnvironmentContext context) {
-        this.spreadsheetIdAndCheck(
-            context,
-            Optional.empty()
-        );
-    }
-
-    default void spreadsheetIdAndCheck(final SpreadsheetEnvironmentContext context,
-                                       final SpreadsheetId expected) {
-        this.spreadsheetIdAndCheck(
-            context,
-            Optional.of(expected)
-        );
-    }
-
-    default void spreadsheetIdAndCheck(final SpreadsheetEnvironmentContext context,
+    @Override
+    default void spreadsheetIdAndCheck(final HasSpreadsheetId has,
                                        final Optional<SpreadsheetId> expected) {
-        this.checkEquals(
-            expected,
-            context.spreadsheetId()
-        );
-
-        this.environmentValueAndCheck(
-            context,
-            SpreadsheetEnvironmentContext.SPREADSHEET_ID,
+        HasSpreadsheetIdTesting.super.spreadsheetIdAndCheck(
+            has,
             expected
         );
+
+        if(has instanceof SpreadsheetEnvironmentContext) {
+            this.environmentValueAndCheck(
+                (SpreadsheetEnvironmentContext) has,
+                SpreadsheetEnvironmentContext.SPREADSHEET_ID,
+                expected
+            );
+        }
     }
 
     // setSpreadsheetId.................................................................................................
