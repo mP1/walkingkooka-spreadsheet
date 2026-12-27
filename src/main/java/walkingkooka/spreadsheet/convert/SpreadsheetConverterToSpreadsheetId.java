@@ -19,6 +19,7 @@ package walkingkooka.spreadsheet.convert;
 
 import walkingkooka.Either;
 import walkingkooka.spreadsheet.meta.HasSpreadsheetId;
+import walkingkooka.spreadsheet.meta.SpreadsheetId;
 
 /**
  * A {@link walkingkooka.convert.Converter} that returns a {@link walkingkooka.spreadsheet.meta.SpreadsheetId}.
@@ -38,7 +39,8 @@ final class SpreadsheetConverterToSpreadsheetId extends SpreadsheetConverter {
     public boolean canConvert(final Object value,
                               final Class<?> type,
                               final SpreadsheetConverterContext context) {
-        return value instanceof HasSpreadsheetId;
+        return value instanceof HasSpreadsheetId &&
+            type == SpreadsheetId.class;
     }
 
     @Override
