@@ -188,6 +188,7 @@ public abstract class SpreadsheetMetadata implements CanBeEmpty,
     HasOptionalAuditInfo,
     HasOptionalName<SpreadsheetName>,
     HasProperties,
+    HasSpreadsheetId,
     HasSpreadsheetMetadata,
     HateosResource<SpreadsheetId>,
     Patchable<SpreadsheetMetadata>,
@@ -263,6 +264,13 @@ public abstract class SpreadsheetMetadata implements CanBeEmpty,
         return this instanceof SpreadsheetMetadataEmpty;
     }
 
+    // HasSpreadsheetId.................................................................................................
+
+    @Override
+    public final Optional<SpreadsheetId> spreadsheetId() {
+        return this.get(SpreadsheetMetadataPropertyName.SPREADSHEET_ID);
+    }
+
     // HateosResource...................................................................................................
 
     /**
@@ -270,7 +278,7 @@ public abstract class SpreadsheetMetadata implements CanBeEmpty,
      */
     @Override
     public final Optional<SpreadsheetId> id() {
-        return this.get(SpreadsheetMetadataPropertyName.SPREADSHEET_ID);
+        return this.spreadsheetId();
     }
 
     @Override

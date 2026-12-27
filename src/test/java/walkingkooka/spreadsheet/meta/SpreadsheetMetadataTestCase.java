@@ -82,6 +82,7 @@ public abstract class SpreadsheetMetadataTestCase<T extends SpreadsheetMetadata>
     CurrencyLocaleContextTesting,
     HasContentTypeTesting,
     HasOptionalNameTesting,
+    HasSpreadsheetIdTesting,
     HashCodeEqualsDefinedTesting2<T>,
     HateosResourceTesting2<T, SpreadsheetId, JsonNodeMarshallUnmarshallContext>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<T, JsonNodeMarshallContext>, T, JsonNodeMarshallContext>,
