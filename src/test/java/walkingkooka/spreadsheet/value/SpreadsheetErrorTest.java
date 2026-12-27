@@ -33,6 +33,7 @@ import walkingkooka.spreadsheet.reference.SpreadsheetLabelName;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
 import walkingkooka.spreadsheet.validation.SpreadsheetValidationReference;
 import walkingkooka.spreadsheet.validation.form.SpreadsheetForms;
+import walkingkooka.terminal.FakeTerminalContext;
 import walkingkooka.terminal.HasTerminalErrorTextTesting2;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
@@ -1633,7 +1634,7 @@ public final class SpreadsheetErrorTest implements ParseStringTesting<Spreadshee
     @Test
     public void testHasTerminalErrorText() {
         this.terminalErrorTextAndCheck(
-            TEXT_CONTEXT,
+            new FakeTerminalContext(),
             KIND + " \"" + MESSAGE + "\" " + VALUE.get()
         );
     }

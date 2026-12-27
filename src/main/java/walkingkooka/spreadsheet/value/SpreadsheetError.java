@@ -34,10 +34,10 @@ import walkingkooka.spreadsheet.reference.SpreadsheetExpressionReference;
 import walkingkooka.spreadsheet.validation.SpreadsheetValidationReference;
 import walkingkooka.spreadsheet.validation.form.SpreadsheetForms;
 import walkingkooka.terminal.HasTerminalErrorText;
+import walkingkooka.terminal.TerminalContext;
 import walkingkooka.text.CaseSensitivity;
 import walkingkooka.text.CharSequences;
 import walkingkooka.text.HasText;
-import walkingkooka.text.TextContext;
 import walkingkooka.text.printer.IndentingPrinter;
 import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.tree.expression.ExpressionFunctionName;
@@ -661,7 +661,7 @@ public final class SpreadsheetError implements Comparable<SpreadsheetError>,
     // HasTerminalErrorText.............................................................................................
 
     @Override
-    public String terminalErrorText(final TextContext context) {
+    public String terminalErrorText(final TerminalContext context) {
         Objects.requireNonNull(context, "context");
 
         return this.toString();
