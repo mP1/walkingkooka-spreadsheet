@@ -40,6 +40,7 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 public final class SpreadsheetIdTest implements PublicClassTesting<SpreadsheetId>,
     ComparableTesting2<SpreadsheetId>,
     HasNotFoundTextTesting,
+    HasSpreadsheetIdTesting,
     HasTextTesting,
     HasUrlFragmentTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<SpreadsheetId, JsonNodeMarshallContext>, SpreadsheetId, JsonNodeMarshallContext>,
@@ -154,6 +155,18 @@ public final class SpreadsheetIdTest implements PublicClassTesting<SpreadsheetId
     public void testToString() {
         this.toStringAndCheck(SpreadsheetId.with(VALUE),
             Long.toHexString(VALUE));
+    }
+
+    // HasSpreadsheetId.................................................................................................
+
+    @Test
+    public void testSpreadsheetId() {
+        final SpreadsheetId spreadsheetId = this.createObject();
+
+        this.spreadsheetIdAndCheck(
+            spreadsheetId,
+            spreadsheetId
+        );
     }
 
     // JsonNodeMarshallerUnmarshallerTesting.......................................................................................

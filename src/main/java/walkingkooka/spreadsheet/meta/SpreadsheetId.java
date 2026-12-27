@@ -32,7 +32,9 @@ import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
+import java.util.NoSuchElementException;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Identifies a single spreadsheet.
@@ -40,6 +42,7 @@ import java.util.Objects;
 public final class SpreadsheetId implements Comparable<SpreadsheetId>,
     HasId<Long>,
     HasValue<Long>,
+    HasSpreadsheetId,
     HasText,
     HasUrlFragment,
     HasNotFoundText,
@@ -179,5 +182,17 @@ public final class SpreadsheetId implements Comparable<SpreadsheetId>,
     @Override
     public String text() {
         return this.toString();
+    }
+
+    // HasSpreadsheetId.................................................................................................
+
+    @Override
+    public Optional<SpreadsheetId> spreadsheetId() {
+        return Optional.of(this);
+    }
+
+    @Override
+    public RuntimeException missingSpreadsheetIdException() {
+        throw new NoSuchElementException("SpreadsheetId");
     }
 }
