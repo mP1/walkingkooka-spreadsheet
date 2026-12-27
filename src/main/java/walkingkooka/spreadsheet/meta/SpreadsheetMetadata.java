@@ -273,9 +273,6 @@ public abstract class SpreadsheetMetadata implements CanBeEmpty,
 
     // HateosResource...................................................................................................
 
-    /**
-     * Returns the {@link SpreadsheetId} or throws a {@link IllegalStateException} if missing.
-     */
     @Override
     public final Optional<SpreadsheetId> id() {
         return this.spreadsheetId();
