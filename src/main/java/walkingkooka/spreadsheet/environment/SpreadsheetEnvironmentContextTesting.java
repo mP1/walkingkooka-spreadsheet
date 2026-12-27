@@ -51,10 +51,6 @@ public interface SpreadsheetEnvironmentContextTesting extends StorageEnvironment
 
     AbsoluteUrl DIFFERENT_SERVER_URL = Url.parseAbsolute("https://example.com/different");
 
-    SpreadsheetId SPREADSHEET_ID = SpreadsheetId.with(0x123);
-
-    Optional<SpreadsheetId> OPTIONAL_SPREADSHEET_ID = Optional.of(SPREADSHEET_ID);
-
     Storage<SpreadsheetStorageContext> STORAGE_SPREADSHEET_STORAGE_CONTEXT = Storages.empty();
 
     /**

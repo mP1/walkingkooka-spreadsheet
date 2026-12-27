@@ -23,6 +23,10 @@ import java.util.Optional;
 
 public interface HasSpreadsheetIdTesting extends TreePrintableTesting {
 
+    SpreadsheetId SPREADSHEET_ID = SpreadsheetId.with(0x123);
+
+    Optional<SpreadsheetId> OPTIONAL_SPREADSHEET_ID = Optional.of(SPREADSHEET_ID);
+
     default void spreadsheetIdAndCheck(final HasSpreadsheetId has) {
         this.spreadsheetIdAndCheck(
             has,
