@@ -25,4 +25,14 @@ import java.util.Optional;
 public interface HasSpreadsheetId {
 
     Optional<SpreadsheetId> spreadsheetId();
+
+    /**
+     * Fails if the {@link SpreadsheetId} is missing.
+     */
+    default SpreadsheetId spreadsheetIdOrFail() {
+        return this.spreadsheetId()
+            .orElseThrow(this::missingSpreadsheetIdException);
+    }
+
+    RuntimeException missingSpreadsheetIdException();
 }

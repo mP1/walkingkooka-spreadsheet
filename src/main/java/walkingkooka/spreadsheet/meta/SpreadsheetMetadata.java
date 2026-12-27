@@ -271,6 +271,11 @@ public abstract class SpreadsheetMetadata implements CanBeEmpty,
         return this.get(SpreadsheetMetadataPropertyName.SPREADSHEET_ID);
     }
 
+    @Override
+    public final RuntimeException missingSpreadsheetIdException() {
+        return new NoSuchElementException("Missing " + SpreadsheetMetadataPropertyName.SPREADSHEET_ID + "=" + this);
+    }
+
     // HateosResource...................................................................................................
 
     @Override
