@@ -256,6 +256,13 @@ public final class SpreadsheetMetadataEmptyTest extends SpreadsheetMetadataTestC
         );
     }
 
+    // SpreadsheetId....................................................................................................
+
+    @Test
+    public void testSpreadsheetId() {
+        this.spreadsheetIdAndCheck(this.createObject());
+    }
+
     // SpreadsheetValidatorContext......................................................................................
 
     @Test

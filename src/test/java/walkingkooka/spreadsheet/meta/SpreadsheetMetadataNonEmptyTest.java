@@ -202,6 +202,21 @@ public final class SpreadsheetMetadataNonEmptyTest extends SpreadsheetMetadataTe
         );
     }
 
+    // SpreadsheetId....................................................................................................
+
+    @Test
+    public void testSpreadsheetId() {
+        this.spreadsheetIdAndCheck(
+            this.createSpreadsheetMetadata(
+                Maps.of(
+                    SpreadsheetMetadataPropertyName.SPREADSHEET_ID,
+                    SPREADSHEET_ID
+                )
+            ),
+            SPREADSHEET_ID
+        );
+    }
+
     // get..............................................................................................................
 
     @Test
