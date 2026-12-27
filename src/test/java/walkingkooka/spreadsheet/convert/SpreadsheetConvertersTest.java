@@ -375,6 +375,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "  ConverterCustomToString\n" +
                 "    \"SPREADSHEET METADATA\"\n" +
                 "      ConverterCollection\n" +
+                "        HasSpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterToSpreadsheetId)\n" +
                 "        Properties to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterPropertiesToSpreadsheetMetadata)\n" +
                 "        TEXT to SpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetId)\n" +
                 "        SpreadsheetId to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetIdToSpreadsheetMetadata)\n" +
@@ -699,6 +700,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "        ConverterCustomToString\n" +
                 "          \"spreadsheet-metadata\"\n" +
                 "            ConverterCollection\n" +
+                "              HasSpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterToSpreadsheetId)\n" +
                 "              Properties to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterPropertiesToSpreadsheetMetadata)\n" +
                 "              TEXT to SpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetId)\n" +
                 "              SpreadsheetId to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetIdToSpreadsheetMetadata)\n" +
@@ -3441,6 +3443,14 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
         );
     }
 
+    @Test
+    public void testSpreadsheetMetadataConvertSpreadsheetMetadataToSpreadsheetId() {
+        this.spreadsheetMetadataConvertAndCheck(
+            SPREADSHEET_METADATA,
+            SPREADSHEET_METADATA.getOrFail(SpreadsheetMetadataPropertyName.SPREADSHEET_ID)
+        );
+    }
+
     private void spreadsheetMetadataConvertAndCheck(final Object value,
                                                     final Object expected) {
         this.spreadsheetMetadataConvertAndCheck(
@@ -3554,6 +3564,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
             "ConverterCustomToString\n" +
                 "  \"SPREADSHEET METADATA\"\n" +
                 "    ConverterCollection\n" +
+                "      HasSpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterToSpreadsheetId)\n" +
                 "      Properties to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterPropertiesToSpreadsheetMetadata)\n" +
                 "      TEXT to SpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetId)\n" +
                 "      SpreadsheetId to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetIdToSpreadsheetMetadata)\n" +
@@ -4902,6 +4913,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "      ConverterCustomToString\n" +
                 "        \"spreadsheet-metadata\"\n" +
                 "          ConverterCollection\n" +
+                "            HasSpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterToSpreadsheetId)\n" +
                 "            Properties to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterPropertiesToSpreadsheetMetadata)\n" +
                 "            TEXT to SpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetId)\n" +
                 "            SpreadsheetId to SpreadsheetMetadata (walkingkooka.spreadsheet.convert.SpreadsheetConverterSpreadsheetIdToSpreadsheetMetadata)\n" +

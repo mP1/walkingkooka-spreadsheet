@@ -689,6 +689,7 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
         if (null == SPREADSHEET_METADATA) {
             SPREADSHEET_METADATA = namedCollection(
                 "SPREADSHEET METADATA",
+                toSpreadsheetId(),
                 propertiesToSpreadsheetMetadata(),
                 textToSpreadsheetId(),
                 spreadsheetIdToSpreadsheetMetadata(), // must appear after textToSpreadsheetId to avoid StackOverflowError

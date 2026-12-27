@@ -1891,6 +1891,16 @@ final class MissingConverterVerifier {
                     metadata
                 );
             }
+
+            // to-spreadsheet-id........................................................................................
+            if (formula || scripting) {
+                verifier.addIfConversionFail(
+                    metadata,
+                    SpreadsheetId.class,
+                    SpreadsheetConvertersConverterProvider.SPREADSHEET_METADATA, //
+                    metadata.getOrFail(SpreadsheetMetadataPropertyName.SPREADSHEET_ID)
+                );
+            }
         }
 
         // storage......................................................................................................
