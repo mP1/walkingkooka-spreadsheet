@@ -1080,14 +1080,6 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
     }
 
     @Test
-    public void testConverterSelectorWithTextStyleToStyle() {
-        this.converterAndCheck(
-            "to-style",
-            SpreadsheetConverters.toStyle()
-        );
-    }
-
-    @Test
     public void testConverterSelectorWithTextToTemplateValueName() {
         this.converterAndCheck(
             "text-to-template-value-name",
@@ -1356,6 +1348,14 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
         this.converterAndCheck(
             "to-spreadsheet-selection",
             SpreadsheetConverters.toSpreadsheetSelection()
+        );
+    }
+
+    @Test
+    public void testConverterSelectorWithToStyle() {
+        this.converterAndCheck(
+            "to-style",
+            SpreadsheetConverters.toStyle()
         );
     }
 
