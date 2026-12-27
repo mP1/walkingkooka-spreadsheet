@@ -292,6 +292,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "        to ValidationErrorList (walkingkooka.validation.convert.ValidationConverterValidationErrorList)\n" +
                 "        TEXT to FormName (walkingkooka.validation.convert.ValidationConverterTextToFormName)\n" +
                 "        TEXT to ValidationError (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToValidationError)\n" +
+                "  HasSpreadsheetId (walkingkooka.spreadsheet.convert.SpreadsheetConverterToSpreadsheetId)\n" +
                 "  HasSpreadsheetReference (walkingkooka.spreadsheet.convert.SpreadsheetConverterToSpreadsheetSelection)\n" +
                 "  HasValue to (walkingkooka.convert.ConverterToValue)\n" +
                 "  ConverterCustomToString\n" +

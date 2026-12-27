@@ -1344,6 +1344,14 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
     }
     
     @Test
+    public void testConverterSelectorWithToSpreadsheetId() {
+        this.converterAndCheck(
+            "to-spreadsheet-id",
+            SpreadsheetConverters.toSpreadsheetId()
+        );
+    }
+
+    @Test
     public void testConverterSelectorWithToSpreadsheetSelection() {
         this.converterAndCheck(
             "to-spreadsheet-selection",
@@ -1726,6 +1734,7 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-pipe-string-list to-pipe-string-list\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-properties to-properties\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-semi-colon-string-list to-semi-colon-string-list\n" +
+                "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-spreadsheet-id to-spreadsheet-id\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-spreadsheet-selection to-spreadsheet-selection\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-style to-style\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-styleable to-styleable\n" +
