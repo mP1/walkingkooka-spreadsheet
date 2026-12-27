@@ -1334,6 +1334,14 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
             SpreadsheetConverters.toPipeStringList()
         );
     }
+
+    @Test
+    public void testConverterSelectorWithToSemiColonStringList() {
+        this.converterAndCheck(
+            "to-semi-colon-string-list",
+            SpreadsheetConverters.toSemiColonStringList()
+        );
+    }
     
     @Test
     public void testConverterSelectorWithToSpreadsheetId() {
