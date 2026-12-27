@@ -285,9 +285,8 @@ public abstract class SpreadsheetMetadata implements CanBeEmpty,
 
     @Override
     public final String hateosLinkId() {
-        return this.id()
-            .orElseThrow(() -> new NoSuchElementException("Missing " + SpreadsheetMetadataPropertyName.SPREADSHEET_ID + "=" + this))
-            .hateosLinkId();
+        return this.spreadsheetIdOrFail()
+            .toString();
     }
 
     // get..............................................................................................................
