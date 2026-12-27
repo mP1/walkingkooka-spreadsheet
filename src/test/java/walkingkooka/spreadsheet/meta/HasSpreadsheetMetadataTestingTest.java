@@ -2290,6 +2290,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "    to-pipe-string-list\n" +
                 "    to-properties\n" +
                 "    to-semi-colon-string-list\n" +
+                "    to-spreadsheet-id\n" +
                 "    to-spreadsheet-selection\n" +
                 "    to-style\n" +
                 "    to-styleable\n" +
@@ -2778,6 +2779,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "    to-pipe-string-list\n" +
                 "    to-properties\n" +
                 "    to-semi-colon-string-list\n" +
+                "    to-spreadsheet-id\n" +
                 "    to-spreadsheet-selection\n" +
                 "    to-style\n" +
                 "    to-styleable\n" +

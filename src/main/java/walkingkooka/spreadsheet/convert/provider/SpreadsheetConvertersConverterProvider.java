@@ -965,6 +965,11 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
                 converter = SpreadsheetConverters.toSemiColonStringList();
                 break;
+            case TO_SPREADSHEET_ID_STRING:
+                this.noParameterCheck(copy);
+
+                converter = SpreadsheetConverters.toSpreadsheetId();
+                break;
             case TO_SPREADSHEET_SELECTION_STRING:
                 this.noParameterCheck(copy);
 
@@ -1769,6 +1774,10 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
     final static ConverterName TO_SEMI_COLON_STRING_LIST = ConverterName.with(TO_SEMI_COLON_STRING_LIST_STRING);
 
+    private final static String TO_SPREADSHEET_ID_STRING = "to-spreadsheet-id";
+
+    final static ConverterName TO_SPREADSHEET_ID = ConverterName.with(TO_SPREADSHEET_ID_STRING);
+
     private final static String TO_SPREADSHEET_SELECTION_STRING = "to-spreadsheet-selection";
 
     final static ConverterName TO_SPREADSHEET_SELECTION = ConverterName.with(TO_SPREADSHEET_SELECTION_STRING);
@@ -2025,6 +2034,7 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
             converterInfo(TO_PROPERTIES),
             converterInfo(TO_SEMI_COLON_STRING_LIST),
             converterInfo(TO_STYLE),
+            converterInfo(TO_SPREADSHEET_ID),
             converterInfo(TO_STYLEABLE),
             converterInfo(TO_TEXT),
             converterInfo(TO_TEXT_NODE),

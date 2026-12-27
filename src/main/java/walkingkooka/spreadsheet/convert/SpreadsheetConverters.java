@@ -1744,6 +1744,13 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     }
 
     /**
+     * {@see SpreadsheetConverterToSpreadsheetId}
+     */
+    public static Converter<SpreadsheetConverterContext> toSpreadsheetId() {
+        return SpreadsheetConverterToSpreadsheetId.INSTANCE;
+    }
+
+    /**
      * {@see TreeTextConverters#toTextStyle}
      */
     public static Converter<SpreadsheetConverterContext> toStyle() {
