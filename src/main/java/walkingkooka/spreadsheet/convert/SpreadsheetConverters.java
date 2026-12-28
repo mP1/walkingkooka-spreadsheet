@@ -1654,13 +1654,6 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     }
 
     /**
-     * {@see SpreadsheetConverterToSpreadsheetFormatterSelector}
-     */
-    public static Converter<SpreadsheetConverterContext> toSpreadsheetFormatterSelector() {
-        return SpreadsheetConverterToSpreadsheetFormatterSelector.INSTANCE;
-    }
-
-    /**
      * {@link  NetConverters#toHasHostAddress()}
      */
     public static Converter<SpreadsheetConverterContext> toHasHostAddress() {
@@ -1707,6 +1700,13 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
      */
     public static Converter<SpreadsheetConverterContext> toNumber() {
         return SpreadsheetConverterToNumber.INSTANCE;
+    }
+
+    /**
+     * {@see SpreadsheetConverterToSpreadsheetFormatterSelector}
+     */
+    public static Converter<SpreadsheetConverterContext> toSpreadsheetFormatterSelector() {
+        return SpreadsheetConverterToSpreadsheetFormatterSelector.INSTANCE;
     }
 
     /**
