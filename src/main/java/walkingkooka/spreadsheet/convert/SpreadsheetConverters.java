@@ -1731,6 +1731,13 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     }
 
     /**
+     * {@see SpreadsheetConverterToSpreadsheetId}
+     */
+    public static Converter<SpreadsheetConverterContext> toSpreadsheetId() {
+        return SpreadsheetConverterToSpreadsheetId.INSTANCE;
+    }
+
+    /**
      * {@see SpreadsheetConverterToSpreadsheetParserSelector}
      */
     public static Converter<SpreadsheetConverterContext> toSpreadsheetParserSelector() {
@@ -1742,13 +1749,6 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
      */
     public static Converter<SpreadsheetConverterContext> toSpreadsheetSelection() {
         return SpreadsheetConverterToSpreadsheetSelection.INSTANCE;
-    }
-
-    /**
-     * {@see SpreadsheetConverterToSpreadsheetId}
-     */
-    public static Converter<SpreadsheetConverterContext> toSpreadsheetId() {
-        return SpreadsheetConverterToSpreadsheetId.INSTANCE;
     }
 
     /**
