@@ -1256,6 +1256,14 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
     }
 
     @Test
+    public void testConverterSelectorWithToExpression() {
+        this.converterAndCheck(
+            "to-expression",
+            SpreadsheetConverters.toExpression()
+        );
+    }
+
+    @Test
     public void testConverterSelectorWithToFormatterSelector() {
         this.converterAndCheck(
             "to-formatter-selector",
@@ -1730,6 +1738,7 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-date-time-symbols to-date-time-symbols\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-decimal-number-symbols to-decimal-number-symbols\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-environment to-environment\n" +
+                "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-expression to-expression\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-formatter-selector to-formatter-selector\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-has-host-address to-has-host-address\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/to-host-address to-host-address\n" +
