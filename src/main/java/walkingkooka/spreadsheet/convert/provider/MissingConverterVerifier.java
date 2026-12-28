@@ -100,6 +100,7 @@ import walkingkooka.text.MultiLineText;
 import walkingkooka.tree.expression.Expression;
 import walkingkooka.tree.expression.ExpressionNumber;
 import walkingkooka.tree.expression.ExpressionNumberKind;
+import walkingkooka.tree.expression.HasExpression;
 import walkingkooka.tree.json.JsonArray;
 import walkingkooka.tree.json.JsonBoolean;
 import walkingkooka.tree.json.JsonNode;
@@ -230,6 +231,14 @@ final class MissingConverterVerifier {
         Lists.of(
             "Apple 1",
             "Banana 2"
+        )
+    );
+
+    private final static Expression EXPRESSION = Expression.value("Expression String Value");
+
+    private final static HasExpression HAS_EXPRESSION = SpreadsheetSelection.A1.setFormula(
+        SpreadsheetFormula.EMPTY.setExpression(
+            Optional.of(EXPRESSION)
         )
     );
 
@@ -1330,6 +1339,13 @@ final class MissingConverterVerifier {
                     Expression.class,
                     SpreadsheetConvertersConverterProvider.EXPRESSION,
                     IS_EXPRESSION
+                );
+
+                verifier.addIfConversionFail(
+                    HAS_EXPRESSION,
+                    Expression.class,
+                    SpreadsheetConvertersConverterProvider.EXPRESSION,
+                    EXPRESSION
                 );
             }
         }

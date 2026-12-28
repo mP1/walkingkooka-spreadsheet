@@ -120,6 +120,7 @@ import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.tree.expression.Expression;
 import walkingkooka.tree.expression.ExpressionNumber;
 import walkingkooka.tree.expression.ExpressionNumberKind;
+import walkingkooka.tree.expression.HasExpression;
 import walkingkooka.tree.expression.convert.ExpressionNumberBinaryNumberConverterFunctions;
 import walkingkooka.tree.expression.convert.TreeConverterContexts;
 import walkingkooka.tree.expression.convert.TreeConverters;
@@ -280,7 +281,9 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "        TEXT to EnvironmentValueName (walkingkooka.environment.convert.EnvironmentConverterTextToEnvironmentValueName)\n" +
                 "  ConverterCustomToString\n" +
                 "    \"EXPRESSION\"\n" +
-                "      TEXT to Expression (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToExpression)\n" +
+                "      ConverterCollection\n" +
+                "        TEXT to Expression (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToExpression)\n" +
+                "        to Expression (walkingkooka.tree.expression.convert.TreeConverterToExpression)\n" +
                 "  Environment to Binary (walkingkooka.environment.convert.EnvironmentConverterEnvironmentToBinary)\n" +
                 "  Environment to TEXT (walkingkooka.environment.convert.EnvironmentConverterEnvironmentToString)\n" +
                 "  ConverterCustomToString\n" +
@@ -659,7 +662,9 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "              TEXT to SpreadsheetMetadata Color (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetMetadataColor)\n" +
                 "        ConverterCustomToString\n" +
                 "          \"expression\"\n" +
-                "            TEXT to Expression (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToExpression)\n" +
+                "            ConverterCollection\n" +
+                "              TEXT to Expression (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToExpression)\n" +
+                "              to Expression (walkingkooka.tree.expression.convert.TreeConverterToExpression)\n" +
                 "        ConverterCustomToString\n" +
                 "          \"environment\"\n" +
                 "            ConverterCollection\n" +
@@ -1835,6 +1840,20 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
         );
     }
 
+    @Test
+    public void testExpressionConvertHasExpressionToExpression() {
+        this.expressionConvertAndCheck(
+            new HasExpression() {
+                @Override
+                public Optional<Expression> expression() {
+                    return Optional.of(EXPRESSION);
+                }
+            },
+            Expression.class,
+            EXPRESSION
+        );
+    }
+
     private void expressionConvertAndCheck(final Object value,
                                            final Object expected) {
         this.expressionConvertAndCheck(
@@ -1976,7 +1995,9 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
             SpreadsheetConverters.expression(),
             "ConverterCustomToString\n" +
                 "  \"EXPRESSION\"\n" +
-                "    TEXT to Expression (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToExpression)\n"
+                "    ConverterCollection\n" +
+                "      TEXT to Expression (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToExpression)\n" +
+                "      to Expression (walkingkooka.tree.expression.convert.TreeConverterToExpression)\n"
         );
     }
 
@@ -4873,7 +4894,9 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "            TEXT to SpreadsheetMetadata Color (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetMetadataColor)\n" +
                 "      ConverterCustomToString\n" +
                 "        \"expression\"\n" +
-                "          TEXT to Expression (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToExpression)\n" +
+                "          ConverterCollection\n" +
+                "            TEXT to Expression (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToExpression)\n" +
+                "            to Expression (walkingkooka.tree.expression.convert.TreeConverterToExpression)\n" +
                 "      ConverterCustomToString\n" +
                 "        \"environment\"\n" +
                 "          ConverterCollection\n" +

@@ -144,7 +144,9 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "            TEXT to SpreadsheetMetadata Color (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetMetadataColor)\n" +
                 "      ConverterCustomToString\n" +
                 "        \"expression\"\n" +
-                "          TEXT to Expression (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToExpression)\n" +
+                "          ConverterCollection\n" +
+                "            TEXT to Expression (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToExpression)\n" +
+                "            to Expression (walkingkooka.tree.expression.convert.TreeConverterToExpression)\n" +
                 "      ConverterCustomToString\n" +
                 "        \"currency\"\n" +
                 "          ConverterCollection\n" +
@@ -391,7 +393,9 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "            TEXT to SpreadsheetMetadata Color (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetMetadataColor)\n" +
                 "      ConverterCustomToString\n" +
                 "        \"expression\"\n" +
-                "          TEXT to Expression (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToExpression)\n" +
+                "          ConverterCollection\n" +
+                "            TEXT to Expression (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToExpression)\n" +
+                "            to Expression (walkingkooka.tree.expression.convert.TreeConverterToExpression)\n" +
                 "      ConverterCustomToString\n" +
                 "        \"currency\"\n" +
                 "          ConverterCollection\n" +
@@ -638,7 +642,9 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "            TEXT to SpreadsheetMetadata Color (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToSpreadsheetMetadataColor)\n" +
                 "      ConverterCustomToString\n" +
                 "        \"expression\"\n" +
-                "          TEXT to Expression (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToExpression)\n" +
+                "          ConverterCollection\n" +
+                "            TEXT to Expression (walkingkooka.spreadsheet.convert.SpreadsheetConverterTextToExpression)\n" +
+                "            to Expression (walkingkooka.tree.expression.convert.TreeConverterToExpression)\n" +
                 "      ConverterCustomToString\n" +
                 "        \"currency\"\n" +
                 "          ConverterCollection\n" +
