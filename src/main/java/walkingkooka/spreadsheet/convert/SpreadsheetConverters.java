@@ -1703,26 +1703,12 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     }
 
     /**
-     * {@see SpreadsheetConverterToSpreadsheetFormatterSelector}
-     */
-    public static Converter<SpreadsheetConverterContext> toSpreadsheetFormatterSelector() {
-        return SpreadsheetConverterToSpreadsheetFormatterSelector.INSTANCE;
-    }
-
-    /**
-     * {@see SpreadsheetConverterToSpreadsheetParserSelector}
-     */
-    public static Converter<SpreadsheetConverterContext> toSpreadsheetParserSelector() {
-        return SpreadsheetConverterToSpreadsheetParserSelector.INSTANCE;
-    }
-
-    /**
      * {@link Converters#toPipeStringList()}
      */
     public static Converter<SpreadsheetConverterContext> toPipeStringList() {
         return Converters.toPipeStringList();
     }
-    
+
     /**
      * {@see Converters#toProperties}
      */
@@ -1736,7 +1722,21 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     public static Converter<SpreadsheetConverterContext> toSemiColonStringList() {
         return Converters.toSemiColonStringList();
     }
-    
+
+    /**
+     * {@see SpreadsheetConverterToSpreadsheetFormatterSelector}
+     */
+    public static Converter<SpreadsheetConverterContext> toSpreadsheetFormatterSelector() {
+        return SpreadsheetConverterToSpreadsheetFormatterSelector.INSTANCE;
+    }
+
+    /**
+     * {@see SpreadsheetConverterToSpreadsheetParserSelector}
+     */
+    public static Converter<SpreadsheetConverterContext> toSpreadsheetParserSelector() {
+        return SpreadsheetConverterToSpreadsheetParserSelector.INSTANCE;
+    }
+
     /**
      * {@see SpreadsheetConverterToSpreadsheetSelection}
      */
