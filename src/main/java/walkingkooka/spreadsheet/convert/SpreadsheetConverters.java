@@ -366,7 +366,8 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
         if (null == EXPRESSION) {
             EXPRESSION = namedCollection(
                 "EXPRESSION",
-                textToExpression()
+                textToExpression(),
+                toExpression()
             );
         }
         return EXPRESSION;
