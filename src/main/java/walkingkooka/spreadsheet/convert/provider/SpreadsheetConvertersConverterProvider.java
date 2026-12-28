@@ -905,6 +905,11 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
                 converter = SpreadsheetConverters.toEnvironment();
                 break;
+            case TO_EXPRESSION_STRING:
+                this.noParameterCheck(copy);
+
+                converter = SpreadsheetConverters.toExpression();
+                break;
             case TO_FORMATTER_SELECTOR_STRING:
                 this.noParameterCheck(copy);
 
@@ -1726,6 +1731,10 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
     final static ConverterName TO_ENVIRONMENT = ConverterName.with(TO_ENVIRONMENT_STRING);
 
+    private final static String TO_EXPRESSION_STRING = "to-expression";
+
+    final static ConverterName TO_EXPRESSION = ConverterName.with(TO_EXPRESSION_STRING);
+
     private final static String TO_FORMATTER_SELECTOR_STRING = "to-formatter-selector";
 
     final static ConverterName TO_FORMATTER_SELECTOR = ConverterName.with(TO_FORMATTER_SELECTOR_STRING);
@@ -2021,6 +2030,7 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
             converterInfo(TO_DATE_TIME_SYMBOLS),
             converterInfo(TO_DECIMAL_NUMBER_SYMBOLS),
             converterInfo(TO_ENVIRONMENT),
+            converterInfo(TO_EXPRESSION),
             converterInfo(TO_FORMATTER_SELECTOR),
             converterInfo(TO_HAS_HOST_ADDRESS),
             converterInfo(TO_HOST_ADDRESS),

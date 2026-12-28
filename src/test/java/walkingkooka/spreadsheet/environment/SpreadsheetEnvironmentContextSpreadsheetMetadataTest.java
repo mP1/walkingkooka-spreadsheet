@@ -772,6 +772,7 @@ public final class SpreadsheetEnvironmentContextSpreadsheetMetadataTest implemen
                 "      to-date-time-symbols\n" +
                 "      to-decimal-number-symbols\n" +
                 "      to-environment\n" +
+                "      to-expression\n" +
                 "      to-formatter-selector\n" +
                 "      to-has-host-address\n" +
                 "      to-host-address\n" +
@@ -1290,6 +1291,7 @@ public final class SpreadsheetEnvironmentContextSpreadsheetMetadataTest implemen
                 "          to-date-time-symbols\n" +
                 "          to-decimal-number-symbols\n" +
                 "          to-environment\n" +
+                "          to-expression\n" +
                 "          to-formatter-selector\n" +
                 "          to-has-host-address\n" +
                 "          to-host-address\n" +

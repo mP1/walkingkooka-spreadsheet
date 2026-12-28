@@ -835,6 +835,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "    LocaleLike to DecimalNumberSymbols (walkingkooka.convert.ConverterLocaleToDecimalNumberSymbols)\n" +
                 "    Properties to DecimalNumberSymbols (walkingkooka.convert.ConverterPropertiesToDecimalNumberSymbols)\n" +
                 "  to Environment (walkingkooka.environment.convert.EnvironmentConverterToEnvironment)\n" +
+                "  to Expression (walkingkooka.tree.expression.convert.TreeConverterToExpression)\n" +
                 "  to HasHostAddress (walkingkooka.net.convert.NetConverterToHasHostAddress)\n" +
                 "  to HostAddress (walkingkooka.net.convert.NetConverterToHostAddress)\n" +
                 "  to MultiLineText (walkingkooka.convert.ConverterToMultiLineText)\n" +

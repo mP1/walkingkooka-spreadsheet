@@ -1654,6 +1654,13 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     }
 
     /**
+     * {@link  TreeConverters#toExpression()}
+     */
+    public static Converter<SpreadsheetConverterContext> toExpression() {
+        return TreeConverters.toExpression();
+    }
+
+    /**
      * {@link  NetConverters#toHasHostAddress()}
      */
     public static Converter<SpreadsheetConverterContext> toHasHostAddress() {
