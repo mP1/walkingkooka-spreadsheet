@@ -672,6 +672,14 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
     }
 
     @Test
+    public void testConverterSelectorWithStorageValueToMultiLineTextSemiColonStringList() {
+        this.converterAndCheck(
+            "storage-value-to-multi-line-text-semi-colon-string-list",
+            SpreadsheetConverters.storageValueToMultiLineTextSemiColonStringList()
+        );
+    }
+
+    @Test
     public void testConverterSelectorWithStorageValueToStorageBinaryBinary() {
         this.converterAndCheck(
             "storage-value-to-storage-binary-binary",
@@ -1699,6 +1707,7 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-multi-line-text-json storage-value-to-multi-line-text-json\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-multi-line-text-pipe-string-list storage-value-to-multi-line-text-pipe-string-list\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-multi-line-text-properties storage-value-to-multi-line-text-properties\n" +
+                "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-multi-line-text-semi-colon-string-list storage-value-to-multi-line-text-semi-colon-string-list\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-storage-binary-binary storage-value-to-storage-binary-binary\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-storage-binary-csv storage-value-to-storage-binary-csv\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-storage-binary-environment storage-value-to-storage-binary-environment\n" +
