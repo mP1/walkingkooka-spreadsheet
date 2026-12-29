@@ -24,6 +24,8 @@ import java.util.Optional;
  */
 public interface HasSpreadsheetId {
 
+    Optional<SpreadsheetId> NO_SPREADSHEET_ID = Optional.empty();
+
     Optional<SpreadsheetId> spreadsheetId();
 
     /**
