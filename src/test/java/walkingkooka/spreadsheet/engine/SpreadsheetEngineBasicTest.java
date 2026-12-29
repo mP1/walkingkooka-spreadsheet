@@ -12149,6 +12149,35 @@ public final class SpreadsheetEngineBasicTest extends SpreadsheetEngineBasicTest
     // delete column with labels to cell references.....................................................................
 
     @Test
+    public void testDeleteAndInsertColumnsAndRowsWithLabelToLabel() {
+        final SpreadsheetEngineBasic engine = this.createSpreadsheetEngine();
+        final SpreadsheetEngineContext context = this.createContext();
+        final SpreadsheetLabelStore labels = context.storeRepository().labels();
+        final SpreadsheetLabelMapping alias = SpreadsheetLabelMapping.with(
+            SpreadsheetLabelName.labelName("Label456"),
+            LABEL
+        );
+        labels.save(SpreadsheetLabelMapping.with(LABEL, SpreadsheetSelection.parseCell("$C$1")));
+        labels.save(alias);
+
+        engine.deleteColumns(SpreadsheetSelection.parseColumn("A"), 1, context);
+        this.checkEquals(Optional.of(alias), labels.load(alias.label()));
+        this.checkEquals(Optional.of(SpreadsheetLabelMapping.with(LABEL, SpreadsheetSelection.parseCell("$B$1"))), labels.load(LABEL));
+
+        engine.insertColumns(SpreadsheetSelection.parseColumn("A"), 1, context);
+        this.checkEquals(Optional.of(alias), labels.load(alias.label()));
+        this.checkEquals(Optional.of(SpreadsheetLabelMapping.with(LABEL, SpreadsheetSelection.parseCell("$C$1"))), labels.load(LABEL));
+
+        engine.insertRows(SpreadsheetSelection.parseRow("1"), 1, context);
+        this.checkEquals(Optional.of(alias), labels.load(alias.label()));
+        this.checkEquals(Optional.of(SpreadsheetLabelMapping.with(LABEL, SpreadsheetSelection.parseCell("$C$2"))), labels.load(LABEL));
+
+        engine.deleteRows(SpreadsheetSelection.parseRow("1"), 1, context);
+        this.checkEquals(Optional.of(alias), labels.load(alias.label()));
+        this.checkEquals(Optional.of(SpreadsheetLabelMapping.with(LABEL, SpreadsheetSelection.parseCell("$C$1"))), labels.load(LABEL));
+    }
+
+    @Test
     public void testDeleteColumnsWithLabelsToCellUnmodified() {
         final SpreadsheetEngineBasic engine = this.createSpreadsheetEngine();
         final SpreadsheetEngineContext context = this.createContext();

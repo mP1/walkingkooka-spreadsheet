@@ -27,7 +27,6 @@ import walkingkooka.spreadsheet.reference.SpreadsheetCellReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetColumnReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetExpressionReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetLabelMapping;
-import walkingkooka.spreadsheet.reference.SpreadsheetLabelName;
 import walkingkooka.spreadsheet.reference.SpreadsheetReferenceKind;
 import walkingkooka.spreadsheet.reference.SpreadsheetRowReference;
 import walkingkooka.spreadsheet.reference.SpreadsheetSelection;
@@ -281,15 +280,11 @@ abstract class SpreadsheetEngineBasicDeleteOrInsertColumnOrRowColumnOrRow {
      * Deletes the mapping because the target was deleted or fixes the reference.
      */
     final void deleteOrFixLabelMapping(final SpreadsheetLabelMapping mapping) {
+        // An alias names another label. Only the mapping containing coordinates needs adjusting.
         new SpreadsheetSelectionVisitor() {
             @Override
             protected void visit(final SpreadsheetCellReference cell) {
                 SpreadsheetEngineBasicDeleteOrInsertColumnOrRowColumnOrRow.this.deleteOrFixSpreadsheetCellReference(cell, mapping);
-            }
-
-            @Override
-            protected void visit(final SpreadsheetLabelName label) {
-                throw new UnsupportedOperationException(mapping.toString());
             }
 
             @Override
@@ -368,15 +363,11 @@ abstract class SpreadsheetEngineBasicDeleteOrInsertColumnOrRowColumnOrRow {
      * Fixes a mapping because the target was moved because of inserted columns or rows.
      */
     final void insertFixLabelMapping(final SpreadsheetLabelMapping mapping) {
+        // An alias names another label. Only the mapping containing coordinates needs adjusting.
         new SpreadsheetSelectionVisitor() {
             @Override
             protected void visit(final SpreadsheetCellReference cell) {
                 SpreadsheetEngineBasicDeleteOrInsertColumnOrRowColumnOrRow.this.insertFixSpreadsheetCellReference(cell, mapping);
-            }
-
-            @Override
-            protected void visit(final SpreadsheetLabelName label) {
-                throw new UnsupportedOperationException(mapping.toString());
             }
 
             @Override
