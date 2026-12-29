@@ -480,6 +480,11 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
                 converter = SpreadsheetConverters.storageValueToMultiLineTextTsv();
                 break;
+            case STORAGE_VALUE_TO_MULTI_LINE_TEXT_TXT_STRING:
+                this.noParameterCheck(copy);
+
+                converter = SpreadsheetConverters.storageValueToMultiLineTextTxt();
+                break;
             case STORAGE_VALUE_TO_STORAGE_BINARY_BINARY_STRING:
                 this.noParameterCheck(copy);
 
@@ -1431,6 +1436,10 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
     final static ConverterName STORAGE_VALUE_TO_MULTI_LINE_TEXT_TSV = ConverterName.with(STORAGE_VALUE_TO_MULTI_LINE_TEXT_TSV_STRING);
 
+    private final static String STORAGE_VALUE_TO_MULTI_LINE_TEXT_TXT_STRING = "storage-value-to-multi-line-text-txt";
+
+    final static ConverterName STORAGE_VALUE_TO_MULTI_LINE_TEXT_TXT = ConverterName.with(STORAGE_VALUE_TO_MULTI_LINE_TEXT_TXT_STRING);
+
     private final static String STORAGE_VALUE_TO_STORAGE_BINARY_BINARY_STRING = "storage-value-to-storage-binary-binary";
 
     final static ConverterName STORAGE_VALUE_TO_STORAGE_BINARY_BINARY = ConverterName.with(STORAGE_VALUE_TO_STORAGE_BINARY_BINARY_STRING);
@@ -2017,6 +2026,7 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
             converterInfo(STORAGE_VALUE_TO_MULTI_LINE_TEXT_PROPERTIES),
             converterInfo(STORAGE_VALUE_TO_MULTI_LINE_TEXT_SEMI_COLON_STRING_LIST),
             converterInfo(STORAGE_VALUE_TO_MULTI_LINE_TEXT_TSV),
+            converterInfo(STORAGE_VALUE_TO_MULTI_LINE_TEXT_TXT),
             converterInfo(STORAGE_VALUE_TO_STORAGE_BINARY_BINARY),
             converterInfo(STORAGE_VALUE_TO_STORAGE_BINARY_CSV),
             converterInfo(STORAGE_VALUE_TO_STORAGE_BINARY_ENVIRONMENT),
