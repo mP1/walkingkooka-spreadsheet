@@ -357,7 +357,10 @@ final class SpreadsheetEngineBasicChanges implements SpreadsheetExpressionRefere
             SpreadsheetEngineBasicChangesCacheStatusCell.UNLOADED
         );
 
-        cache.loadingOrMissing(cell);
+        // A formula may already have loaded this cell as a dependency. Once selected
+        // explicitly it must also appear in the response.
+        cache.setStatus(cache.status().toNonReference())
+            .loadingOrMissing(cell);
 
         if (this.isImmediate()) {
             this.refreshCell(cache);

@@ -18559,6 +18559,40 @@ public final class SpreadsheetEngineBasicTest extends SpreadsheetEngineBasicTest
     // queryCells.......................................................................................................
 
     @Test
+    public void testQueryCellsWithForwardReferenceDoesNotReportCycle() {
+        final SpreadsheetEngineBasic engine = this.createSpreadsheetEngine();
+        final SpreadsheetEngineContext context = this.createContext();
+        final SpreadsheetCellReference a1 = SpreadsheetSelection.parseCell("A1");
+        final SpreadsheetCellReference b2 = SpreadsheetSelection.parseCell("B2");
+        engine.saveCells(
+            Sets.of(
+                this.cell(a1, "=1+B2"),
+                this.cell(b2, "=999")
+            ),
+            context
+        );
+
+        final SpreadsheetDelta result = engine.queryCells(
+            SpreadsheetSelection.ALL_CELLS,
+            SpreadsheetCellRangeReferencePath.LRTD,
+            0,
+            10,
+            SpreadsheetValueType.ANY,
+            Expression.value(true),
+            SpreadsheetDeltaProperties.ALL,
+            context
+        );
+        this.checkEquals(
+            Optional.of(EXPRESSION_NUMBER_KIND.create(1000)),
+            result.cell(a1).get().formula().value()
+        );
+        this.checkEquals(
+            Optional.of(EXPRESSION_NUMBER_KIND.create(999)),
+            result.cell(b2).get().formula().value()
+        );
+    }
+
+    @Test
     public void testQueryCells() {
         final SpreadsheetEngineBasic engine = this.createSpreadsheetEngine();
         final SpreadsheetEngineContext context = this.createContext();
