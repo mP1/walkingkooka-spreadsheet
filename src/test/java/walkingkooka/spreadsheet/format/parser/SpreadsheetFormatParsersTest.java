@@ -3510,10 +3510,9 @@ public final class SpreadsheetFormatParsersTest extends SpreadsheetFormatParserT
     }
 
     @Test
-    public void testNumberFormatUnderscoreFails() {
-        this.numberFormatParseThrows(
-            underscore(),
-            "Invalid character '_' at 0 expected ([[\"[\", [WHITESPACE], (\"=\" | \"<>\" | \">=\" | \">\" | \"<=\" | \"<\"), [WHITESPACE], CONDITION_NUMBER, [WHITESPACE], \"]\"], [{WHITESPACE | COLOR}, GENERAL, {WHITESPACE | COLOR} | {COLOR | \"$\" | \".\" | ESCAPE | \"#\" | \"?\" | \"0\" | \",\" | NUMBER_LITERAL | \"%\" | QUOTED | \"E+\" | \"e+\" | \"E-\" | \"e-\", {\".\" | \"#\" | \"?\" | \"0\" | \",\" | \"$\" | ESCAPE | NUMBER_LITERAL | \"%\" | QUOTED | COLOR}}]], \";\", [[\"[\", [WHITESPACE], (\"=\" | \"<>\" | \">=\" | \">\" | \"<=\" | \"<\"), [WHITESPACE], CONDITION_NUMBER, [WHITESPACE], \"]\"], [{WHITESPACE | COLOR}, GENERAL, {WHITESPACE | COLOR} | {COLOR | \"$\" | \".\" | ESCAPE | \"#\" | \"?\" | \"0\" | \",\" | NUMBER_LITERAL | \"%\" | QUOTED | \"E+\" | \"e+\" | \"E-\" | \"e-\", {\".\" | \"#\" | \"?\" | \"0\" | \",\" | \"$\" | ESCAPE | NUMBER_LITERAL | \"%\" | QUOTED | COLOR}}]], \";\", [[\"[\", [WHITESPACE], (\"=\" | \"<>\" | \">=\" | \">\" | \"<=\" | \"<\"), [WHITESPACE], CONDITION_NUMBER, [WHITESPACE], \"]\"], [{WHITESPACE | COLOR}, GENERAL, {WHITESPACE | COLOR} | {COLOR | \"$\" | \".\" | ESCAPE | \"#\" | \"?\" | \"0\" | \",\" | NUMBER_LITERAL | \"%\" | QUOTED | \"E+\" | \"e+\" | \"E-\" | \"e-\", {\".\" | \"#\" | \"?\" | \"0\" | \",\" | \"$\" | ESCAPE | NUMBER_LITERAL | \"%\" | QUOTED | COLOR}}]], \";\", [([\"[\", [WHITESPACE], (\"=\" | \"<>\" | \">=\" | \">\" | \"<=\" | \"<\"), [WHITESPACE], CONDITION_NUMBER, [WHITESPACE], \"]\"], [{WHITESPACE | COLOR}, GENERAL, {WHITESPACE | COLOR} | {COLOR | \"$\" | \".\" | ESCAPE | \"#\" | \"?\" | \"0\" | \",\" | NUMBER_LITERAL | \"%\" | QUOTED | \"E+\" | \"e+\" | \"E-\" | \"e-\", {\".\" | \"#\" | \"?\" | \"0\" | \",\" | \"$\" | ESCAPE | NUMBER_LITERAL | \"%\" | QUOTED | COLOR}}]) | ({COLOR | {\" \" | \"<\" | \">\" | \"=\" | \"!\" | \"$\" | \"-\" | \"+\" | \"(\" | \")\" | \"%\" | \"&\" | \"/\" | \",\" | \":\" | \".\" | \"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\"} | ESCAPE | QUOTED | \"@\" | UNDERSCORE}, STAR, {COLOR | {\" \" | \"<\" | \">\" | \"=\" | \"!\" | \"$\" | \"-\" | \"+\" | \"(\" | \")\" | \"%\" | \"&\" | \"/\" | \",\" | \":\" | \".\" | \"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\"} | ESCAPE | QUOTED | \"@\" | UNDERSCORE}) | {COLOR | {\" \" | \"<\" | \">\" | \"=\" | \"!\" | \"$\" | \"-\" | \"+\" | \"(\" | \")\" | \"%\" | \"&\" | \"/\" | \",\" | \":\" | \".\" | \"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\"} | ESCAPE | QUOTED | \"@\" | UNDERSCORE}]) | ([[\"[\", [WHITESPACE], (\"=\" | \"<>\" | \">=\" | \">\" | \"<=\" | \"<\"), [WHITESPACE], CONDITION_NUMBER, [WHITESPACE], \"]\"], [{WHITESPACE | COLOR}, GENERAL, {WHITESPACE | COLOR} | {COLOR | \"$\" | \".\" | ESCAPE | \"#\" | \"?\" | \"0\" | \",\" | NUMBER_LITERAL | \"%\" | QUOTED | \"E+\" | \"e+\" | \"E-\" | \"e-\", {\".\" | \"#\" | \"?\" | \"0\" | \",\" | \"$\" | ESCAPE | NUMBER_LITERAL | \"%\" | QUOTED | COLOR}}]], \";\", [[\"[\", [WHITESPACE], (\"=\" | \"<>\" | \">=\" | \">\" | \"<=\" | \"<\"), [WHITESPACE], CONDITION_NUMBER, [WHITESPACE], \"]\"], [{WHITESPACE | COLOR}, GENERAL, {WHITESPACE | COLOR} | {COLOR | \"$\" | \".\" | ESCAPE | \"#\" | \"?\" | \"0\" | \",\" | NUMBER_LITERAL | \"%\" | QUOTED | \"E+\" | \"e+\" | \"E-\" | \"e-\", {\".\" | \"#\" | \"?\" | \"0\" | \",\" | \"$\" | ESCAPE | NUMBER_LITERAL | \"%\" | QUOTED | COLOR}}]], \";\", [([\"[\", [WHITESPACE], (\"=\" | \"<>\" | \">=\" | \">\" | \"<=\" | \"<\"), [WHITESPACE], CONDITION_NUMBER, [WHITESPACE], \"]\"], [{WHITESPACE | COLOR}, GENERAL, {WHITESPACE | COLOR} | {COLOR | \"$\" | \".\" | ESCAPE | \"#\" | \"?\" | \"0\" | \",\" | NUMBER_LITERAL | \"%\" | QUOTED | \"E+\" | \"e+\" | \"E-\" | \"e-\", {\".\" | \"#\" | \"?\" | \"0\" | \",\" | \"$\" | ESCAPE | NUMBER_LITERAL | \"%\" | QUOTED | COLOR}}]) | ({COLOR | {\" \" | \"<\" | \">\" | \"=\" | \"!\" | \"$\" | \"-\" | \"+\" | \"(\" | \")\" | \"%\" | \"&\" | \"/\" | \",\" | \":\" | \".\" | \"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\"} | ESCAPE | QUOTED | \"@\" | UNDERSCORE}, STAR, {COLOR | {\" \" | \"<\" | \">\" | \"=\" | \"!\" | \"$\" | \"-\" | \"+\" | \"(\" | \")\" | \"%\" | \"&\" | \"/\" | \",\" | \":\" | \".\" | \"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\"} | ESCAPE | QUOTED | \"@\" | UNDERSCORE}) | {COLOR | {\" \" | \"<\" | \">\" | \"=\" | \"!\" | \"$\" | \"-\" | \"+\" | \"(\" | \")\" | \"%\" | \"&\" | \"/\" | \",\" | \":\" | \".\" | \"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\"} | ESCAPE | QUOTED | \"@\" | UNDERSCORE}]) | ([[\"[\", [WHITESPACE], (\"=\" | \"<>\" | \">=\" | \">\" | \"<=\" | \"<\"), [WHITESPACE], CONDITION_NUMBER, [WHITESPACE], \"]\"], [{WHITESPACE | COLOR}, GENERAL, {WHITESPACE | COLOR} | {COLOR | \"$\" | \".\" | ESCAPE | \"#\" | \"?\" | \"0\" | \",\" | NUMBER_LITERAL | \"%\" | QUOTED | \"E+\" | \"e+\" | \"E-\" | \"e-\", {\".\" | \"#\" | \"?\" | \"0\" | \",\" | \"$\" | ESCAPE | NUMBER_LITERAL | \"%\" | QUOTED | COLOR}}]], \";\", [([\"[\", [WHITESPACE], (\"=\" | \"<>\" | \">=\" | \">\" | \"<=\" | \"<\"), [WHITESPACE], CONDITION_NUMBER, [WHITESPACE], \"]\"], [{WHITESPACE | COLOR}, GENERAL, {WHITESPACE | COLOR} | {COLOR | \"$\" | \".\" | ESCAPE | \"#\" | \"?\" | \"0\" | \",\" | NUMBER_LITERAL | \"%\" | QUOTED | \"E+\" | \"e+\" | \"E-\" | \"e-\", {\".\" | \"#\" | \"?\" | \"0\" | \",\" | \"$\" | ESCAPE | NUMBER_LITERAL | \"%\" | QUOTED | COLOR}}]) | ({COLOR | {\" \" | \"<\" | \">\" | \"=\" | \"!\" | \"$\" | \"-\" | \"+\" | \"(\" | \")\" | \"%\" | \"&\" | \"/\" | \",\" | \":\" | \".\" | \"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\"} | ESCAPE | QUOTED | \"@\" | UNDERSCORE}, STAR, {COLOR | {\" \" | \"<\" | \">\" | \"=\" | \"!\" | \"$\" | \"-\" | \"+\" | \"(\" | \")\" | \"%\" | \"&\" | \"/\" | \",\" | \":\" | \".\" | \"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\"} | ESCAPE | QUOTED | \"@\" | UNDERSCORE}) | {COLOR | {\" \" | \"<\" | \">\" | \"=\" | \"!\" | \"$\" | \"-\" | \"+\" | \"(\" | \")\" | \"%\" | \"&\" | \"/\" | \",\" | \":\" | \".\" | \"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\"} | ESCAPE | QUOTED | \"@\" | UNDERSCORE}]) | ([\"[\", [WHITESPACE], (\"=\" | \"<>\" | \">=\" | \">\" | \"<=\" | \"<\"), [WHITESPACE], CONDITION_NUMBER, [WHITESPACE], \"]\"], [{WHITESPACE | COLOR}, GENERAL, {WHITESPACE | COLOR} | {COLOR | \"$\" | \".\" | ESCAPE | \"#\" | \"?\" | \"0\" | \",\" | NUMBER_LITERAL | \"%\" | QUOTED | \"E+\" | \"e+\" | \"E-\" | \"e-\", {\".\" | \"#\" | \"?\" | \"0\" | \",\" | \"$\" | ESCAPE | NUMBER_LITERAL | \"%\" | QUOTED | COLOR}}])"
+    public void testNumberFormatUnderscore() {
+        this.numberFormatParseAndCheck(
+            number(underscore())
         );
     }
 
@@ -5760,10 +5759,9 @@ public final class SpreadsheetFormatParsersTest extends SpreadsheetFormatParserT
     }
 
     @Test
-    public void testNumberParseUnderscoreFails() {
-        this.numberParseParseThrows(
-            underscore(),
-            "Invalid character '_' at 0 expected ({WHITESPACE | COLOR}, GENERAL, {WHITESPACE | COLOR} | {\"$\" | \".\" | ESCAPE | \"#\" | \"?\" | \"0\" | \",\" | NUMBER_LITERAL | \"%\" | QUOTED | \"E+\" | \"e+\" | \"E-\" | \"e-\", {\".\" | \"#\" | \"?\" | \"0\" | \",\" | \"$\" | ESCAPE | NUMBER_LITERAL | \"%\" | QUOTED}}), {\";\", ({WHITESPACE | COLOR}, GENERAL, {WHITESPACE | COLOR} | {\"$\" | \".\" | ESCAPE | \"#\" | \"?\" | \"0\" | \",\" | NUMBER_LITERAL | \"%\" | QUOTED | \"E+\" | \"e+\" | \"E-\" | \"e-\", {\".\" | \"#\" | \"?\" | \"0\" | \",\" | \"$\" | ESCAPE | NUMBER_LITERAL | \"%\" | QUOTED}})}, [\";\"]"
+    public void testNumberParseUnderscore() {
+        this.numberParseParseAndCheck(
+            number(underscore())
         );
     }
 
@@ -7897,10 +7895,12 @@ public final class SpreadsheetFormatParsersTest extends SpreadsheetFormatParserT
     }
 
     @Test
-    public void testFractionUnderscoreFails() {
-        this.fractionParseThrows(
-            underscore(),
-            "Invalid character '_' at 0 expected {COLOR | \"$\" | ESCAPE | FRACTION_LITERAL | QUOTED}, (\"#\" | \"?\" | \"0\"), {\"#\" | \"?\" | \"0\" | COLOR | \"$\" | ESCAPE | FRACTION_LITERAL | QUOTED}, \"/\", {COLOR | \"$\" | ESCAPE | FRACTION_LITERAL | QUOTED}, (\"#\" | \"?\" | \"0\"), {\"#\" | \"?\" | \"0\" | COLOR | \"$\" | ESCAPE | FRACTION_LITERAL | QUOTED}"
+    public void testFractionUnderscore() {
+        this.fractionParseAndCheck(
+            digitSpace(),
+            fractionSymbol(),
+            digitSpace(),
+            underscore()
         );
     }
 

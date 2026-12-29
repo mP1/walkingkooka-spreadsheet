@@ -36,6 +36,7 @@ import walkingkooka.spreadsheet.format.parser.SpreadsheetFormatParserToken;
 import walkingkooka.spreadsheet.format.parser.SpreadsheetFormatParserTokenKind;
 import walkingkooka.spreadsheet.format.parser.SpreadsheetFormatParserTokenVisitor;
 import walkingkooka.spreadsheet.format.parser.TextLiteralSpreadsheetFormatParserToken;
+import walkingkooka.spreadsheet.format.parser.UnderscoreSpreadsheetFormatParserToken;
 import walkingkooka.spreadsheet.format.parser.WhitespaceSpreadsheetFormatParserToken;
 import walkingkooka.spreadsheet.format.parser.YearSpreadsheetFormatParserToken;
 
@@ -224,6 +225,11 @@ final class SpreadsheetPatternSpreadsheetFormatterDateTimeFormatSpreadsheetForma
         return 7 == value ?
             0 :
             value;
+    }
+
+    @Override
+    protected void visit(final UnderscoreSpreadsheetFormatParserToken token) {
+        this.append(' ');
     }
 
     @Override

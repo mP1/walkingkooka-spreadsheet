@@ -72,7 +72,7 @@ NUMBER_EXPONENT_SYMBOL            = 'E+' | 'e+' | 'E-' | 'e-';
 
 NUMBER_DIGIT                      = DIGIT | DIGIT_SPACE | DIGIT_ZERO | GROUP_SEPARATOR;
 
-NUMBER_COMPONENT                  = CURRENCY | DECIMAL_POINT | ESCAPE | NUMBER_DIGIT | NUMBER_LITERAL | PERCENTAGE | QUOTED;
+NUMBER_COMPONENT                  = CURRENCY | DECIMAL_POINT | FORMAT_ESCAPE | NUMBER_DIGIT | NUMBER_LITERAL | PERCENTAGE | QUOTED;
 
 NUMBER_EXPONENT                   = NUMBER_EXPONENT_SYMBOL,
                                     { DECIMAL_POINT | NUMBER_DIGIT | NUMBER_COMPONENT };
@@ -99,7 +99,7 @@ NUMBER_PARSE                      = GENERAL_OR_NUMBER,
 
 
 (* fractions .........................................................................................................*)
-FRACTION_OR_LITERAL           = COLOR | CURRENCY | ESCAPE | FRACTION_LITERAL | QUOTED;
+FRACTION_OR_LITERAL           = COLOR | CURRENCY | FORMAT_ESCAPE | FRACTION_LITERAL | QUOTED;
 
 FRACTION_DIGIT                = DIGIT | DIGIT_SPACE | DIGIT_ZERO;
 
@@ -114,7 +114,7 @@ FRACTION                      = FRACTION_COMPONENT,
 
 
 (* date, datetime, time ..............................................................................................*)
-DATE_OR_DATETIME_OR_TIME_LITERAL = ESCAPE | DATETIME_TEXT_LITERAL | QUOTED;
+DATE_OR_DATETIME_OR_TIME_LITERAL = FORMAT_ESCAPE | DATETIME_TEXT_LITERAL | QUOTED;
 
 (* seconds decimal zeroes.............................................................................................*)
 SECOND_MILLIS                 = SECOND,
