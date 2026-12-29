@@ -632,6 +632,14 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
     }
 
     @Test
+    public void testConverterSelectorWithStorageValueToMultiLineTextEnvironment() {
+        this.converterAndCheck(
+            "storage-value-to-multi-line-text-environment",
+            SpreadsheetConverters.storageValueToMultiLineTextEnvironment()
+        );
+    }
+    
+    @Test
     public void testConverterSelectorWithStorageValueToMultiLineTextExpression() {
         this.converterAndCheck(
             "storage-value-to-multi-line-text-expression",
