@@ -907,6 +907,13 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     }
 
     /**
+     * {@see StorageConverters.storageValueToMultiLineTextTsv}
+     */
+    public static <C extends StorageConverterContext> Converter<C> storageValueToMultiLineTextTsv() {
+        return StorageConverters.storageValueToMultiLineTextTsv();
+    }
+    
+    /**
      * {@see StorageConverterStorageValueToStorageBinarySharedBinary}
      */
     public static <C extends StorageConverterContext> Converter<C> storageValueToStorageBinaryBinary() {

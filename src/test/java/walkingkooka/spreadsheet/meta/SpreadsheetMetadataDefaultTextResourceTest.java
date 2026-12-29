@@ -8365,6 +8365,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "    storage-value-to-multi-line-text-pipe-string-list\n" +
                 "    storage-value-to-multi-line-text-properties\n" +
                 "    storage-value-to-multi-line-text-semi-colon-string-list\n" +
+                "    storage-value-to-multi-line-text-tsv\n" +
                 "    storage-value-to-storage-binary-binary\n" +
                 "    storage-value-to-storage-binary-csv\n" +
                 "    storage-value-to-storage-binary-environment\n" +
@@ -8851,6 +8852,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "    storage-value-to-multi-line-text-pipe-string-list\n" +
                 "    storage-value-to-multi-line-text-properties\n" +
                 "    storage-value-to-multi-line-text-semi-colon-string-list\n" +
+                "    storage-value-to-multi-line-text-tsv\n" +
                 "    storage-value-to-storage-binary-binary\n" +
                 "    storage-value-to-storage-binary-csv\n" +
                 "    storage-value-to-storage-binary-environment\n" +
