@@ -1654,6 +1654,7 @@ public class SpreadsheetConvertersConverterProviderTest implements ConverterProv
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-binary-to-storage-value-txt storage-binary-to-storage-value-txt\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-info-list-to-text storage-value-info-list-to-text\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-multi-line-text-csv storage-value-to-multi-line-text-csv\n" +
+                "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-multi-line-text-environment storage-value-to-multi-line-text-environment\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-storage-binary-binary storage-value-to-storage-binary-binary\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-storage-binary-csv storage-value-to-storage-binary-csv\n" +
                 "    https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-storage-binary-environment storage-value-to-storage-binary-environment\n" +
