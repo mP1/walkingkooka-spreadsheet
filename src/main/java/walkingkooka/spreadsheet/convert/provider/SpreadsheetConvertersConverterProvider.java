@@ -450,6 +450,11 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
                 converter = SpreadsheetConverters.storageValueToMultiLineTextEnvironment();
                 break;
+            case STORAGE_VALUE_TO_MULTI_LINE_TEXT_EXPRESSION_STRING:
+                this.noParameterCheck(copy);
+
+                converter = SpreadsheetConverters.storageValueToMultiLineTextExpression();
+                break;
             case STORAGE_VALUE_TO_MULTI_LINE_TEXT_JSON_STRING:
                 this.noParameterCheck(copy);
 
