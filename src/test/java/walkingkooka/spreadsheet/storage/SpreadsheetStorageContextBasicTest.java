@@ -1143,6 +1143,12 @@ public final class SpreadsheetStorageContextBasicTest implements SpreadsheetStor
                 public Optional<SpreadsheetContext> spreadsheetContext(final SpreadsheetId id) {
                     return Optional.of(
                         new FakeSpreadsheetContext() {
+
+                            @Override
+                            public boolean isDebugEnabled() {
+                                return false;
+                            }
+
                             @Override
                             public SpreadsheetStoreRepository storeRepository() {
                                 return repo;

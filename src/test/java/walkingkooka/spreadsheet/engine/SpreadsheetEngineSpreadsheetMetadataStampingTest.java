@@ -483,6 +483,11 @@ public final class SpreadsheetEngineSpreadsheetMetadataStampingTest implements S
         return new FakeSpreadsheetEngineContext() {
 
             @Override
+            public boolean isDebugEnabled() {
+                return false;
+            }
+
+            @Override
             public SpreadsheetEngineContext setSpreadsheetMetadataMode(final SpreadsheetMetadataMode mode) {
                 return this;
             }

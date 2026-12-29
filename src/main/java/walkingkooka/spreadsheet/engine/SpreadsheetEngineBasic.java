@@ -1977,24 +1977,28 @@ final class SpreadsheetEngineBasic implements SpreadsheetEngine {
 
     private static SpreadsheetCell formatValueAndStyle(final SpreadsheetCell cell,
                                                        final SpreadsheetEngineContext context) {
-        SpreadsheetCell formatted;
-
+        final boolean debug = context.isDebugEnabled();
+        if (debug) {
+            context.debug("enter formatValueAndStyle " + cell.reference());
+        }
         try {
-            formatted = context.formatValueAndStyle(
+            return context.formatValueAndStyle(
                 cell,
                 cell.formatter()
             );
         } catch (final UnsupportedOperationException rethrow) {
             throw rethrow;
         } catch (final RuntimeException cause) {
-            formatted = setError(
+            return setError(
                 cell,
                 cause,
                 SpreadsheetErrorKind.FORMATTING
             );
+        } finally {
+            if (debug) {
+                context.debug("exit formatValueAndStyle " + cell.reference());
+            }
         }
-
-        return formatted;
     }
 
     private static SpreadsheetCell setError(final SpreadsheetCell cell,
@@ -2054,14 +2058,24 @@ final class SpreadsheetEngineBasic implements SpreadsheetEngine {
                                   final SpreadsheetExpressionReferenceLoader loader,
                                   final SpreadsheetEngineContext context) {
 
-        return Optional.ofNullable(
-            context.spreadsheetExpressionEvaluationContext(
-                Optional.of(cell),
-                loader
-            ).evaluateExpression(
-                cell.expressionOrFail()
-            )
-        );
+        final boolean debug = context.isDebugEnabled();
+        if (debug) {
+            context.debug("enter evaluateCell " + cell.reference());
+        }
+        try {
+            return Optional.ofNullable(
+                context.spreadsheetExpressionEvaluationContext(
+                    Optional.of(cell),
+                    loader
+                ).evaluateExpression(
+                    cell.expressionOrFail()
+                )
+            );
+        } finally {
+            if (debug) {
+                context.debug("exit evaluateCell " + cell.reference());
+            }
+        }
     }
 
     // prepareResponse..................................................................................................
