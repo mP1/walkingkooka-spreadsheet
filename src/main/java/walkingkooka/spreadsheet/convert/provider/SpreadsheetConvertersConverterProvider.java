@@ -1382,6 +1382,10 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
 
     final static ConverterName STORAGE_VALUE_TO_MULTI_LINE_TEXT_ENVIRONMENT = ConverterName.with(STORAGE_VALUE_TO_MULTI_LINE_TEXT_ENVIRONMENT_STRING);
 
+    private final static String STORAGE_VALUE_TO_MULTI_LINE_TEXT_EXPRESSION_STRING = "storage-value-to-multi-line-text-expression";
+
+    final static ConverterName STORAGE_VALUE_TO_MULTI_LINE_TEXT_EXPRESSION = ConverterName.with(STORAGE_VALUE_TO_MULTI_LINE_TEXT_EXPRESSION_STRING);
+
     private final static String STORAGE_VALUE_TO_MULTI_LINE_TEXT_JSON_STRING = "storage-value-to-multi-line-text-json";
 
     final static ConverterName STORAGE_VALUE_TO_MULTI_LINE_TEXT_JSON = ConverterName.with(STORAGE_VALUE_TO_MULTI_LINE_TEXT_JSON_STRING);
@@ -1966,6 +1970,7 @@ final class SpreadsheetConvertersConverterProvider implements ConverterProvider,
             converterInfo(STORAGE_VALUE_INFO_LIST_TO_TEXT),
             converterInfo(STORAGE_VALUE_TO_MULTI_LINE_TEXT_CSV),
             converterInfo(STORAGE_VALUE_TO_MULTI_LINE_TEXT_ENVIRONMENT),
+            converterInfo(STORAGE_VALUE_TO_MULTI_LINE_TEXT_EXPRESSION),
             converterInfo(STORAGE_VALUE_TO_MULTI_LINE_TEXT_JSON),
             converterInfo(STORAGE_VALUE_TO_STORAGE_BINARY_BINARY),
             converterInfo(STORAGE_VALUE_TO_STORAGE_BINARY_CSV),

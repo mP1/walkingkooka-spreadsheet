@@ -872,6 +872,13 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     }
 
     /**
+     * {@see StorageConverters.storageValueToMultiLineTextExpression}
+     */
+    public static <C extends StorageConverterContext> Converter<C> storageValueToMultiLineTextExpression() {
+        return StorageConverters.storageValueToMultiLineTextExpression();
+    }
+
+    /**
      * {@see StorageConverters.storageValueToMultiLineTextJson}
      */
     public static <C extends StorageConverterContext> Converter<C> storageValueToMultiLineTextJson() {

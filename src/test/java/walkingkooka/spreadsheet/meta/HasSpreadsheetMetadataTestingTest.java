@@ -2201,6 +2201,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "    storage-value-info-list-to-text\n" +
                 "    storage-value-to-multi-line-text-csv\n" +
                 "    storage-value-to-multi-line-text-environment\n" +
+                "    storage-value-to-multi-line-text-expression\n" +
                 "    storage-value-to-multi-line-text-json\n" +
                 "    storage-value-to-storage-binary-binary\n" +
                 "    storage-value-to-storage-binary-csv\n" +
@@ -2694,6 +2695,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "    storage-value-info-list-to-text\n" +
                 "    storage-value-to-multi-line-text-csv\n" +
                 "    storage-value-to-multi-line-text-environment\n" +
+                "    storage-value-to-multi-line-text-expression\n" +
                 "    storage-value-to-multi-line-text-json\n" +
                 "    storage-value-to-storage-binary-binary\n" +
                 "    storage-value-to-storage-binary-csv\n" +
