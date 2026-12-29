@@ -224,6 +224,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "  *.json to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedJson)\n" +
                 "  *.json to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedJson)\n" +
                 "  *.properties to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedProperties)\n" +
+                "  *.psv to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedPipeStringList)\n" +
                 "  *.psv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedPipeStringList)\n" +
                 "  *.ssv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedSemiColonStringList)\n" +
                 "  *.tsv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTsv)\n" +

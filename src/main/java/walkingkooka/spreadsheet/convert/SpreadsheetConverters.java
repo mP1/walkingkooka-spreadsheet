@@ -886,6 +886,13 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     }
 
     /**
+     * {@see StorageConverters.storageValueToMultiLineTextPipeStringList}
+     */
+    public static <C extends StorageConverterContext> Converter<C> storageValueToMultiLineTextPipeStringList() {
+        return StorageConverters.storageValueToMultiLineTextPipeStringList();
+    }
+
+    /**
      * {@see StorageConverterStorageValueToStorageBinarySharedBinary}
      */
     public static <C extends StorageConverterContext> Converter<C> storageValueToStorageBinaryBinary() {
