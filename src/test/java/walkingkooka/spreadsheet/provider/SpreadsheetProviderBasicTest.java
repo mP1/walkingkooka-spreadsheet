@@ -571,6 +571,7 @@ public final class SpreadsheetProviderBasicTest implements SpreadsheetProviderTe
                 "        https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-multi-line-text-properties storage-value-to-multi-line-text-properties\n" +
                 "        https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-multi-line-text-semi-colon-string-list storage-value-to-multi-line-text-semi-colon-string-list\n" +
                 "        https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-multi-line-text-tsv storage-value-to-multi-line-text-tsv\n" +
+                "        https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-multi-line-text-txt storage-value-to-multi-line-text-txt\n" +
                 "        https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-storage-binary-binary storage-value-to-storage-binary-binary\n" +
                 "        https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-storage-binary-csv storage-value-to-storage-binary-csv\n" +
                 "        https://github.com/mP1/walkingkooka-spreadsheet/Converter/storage-value-to-storage-binary-environment storage-value-to-storage-binary-environment\n" +
