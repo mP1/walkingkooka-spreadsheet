@@ -1004,6 +1004,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "            StorageBinary *.txt | text/plain to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTxt)\n" +
                 "            * to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueBinary)\n" +
                 "            *.csv to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedCsv)\n" +
+                "            *.env to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedEnvironment)\n" +
                 "            *.csv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedCsv)\n" +
                 "            *.env to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedEnvironment)\n" +
                 "            *.expression.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedExpression)\n" +
@@ -1254,6 +1255,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "            StorageBinary *.txt | text/plain to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTxt)\n" +
                 "            * to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueBinary)\n" +
                 "            *.csv to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedCsv)\n" +
+                "            *.env to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedEnvironment)\n" +
                 "            *.csv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedCsv)\n" +
                 "            *.env to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedEnvironment)\n" +
                 "            *.expression.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedExpression)\n" +
@@ -1690,6 +1692,7 @@ public final class HasSpreadsheetMetadataTestingTest implements HasSpreadsheetMe
                 "            StorageBinary *.txt | text/plain to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTxt)\n" +
                 "            * to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueBinary)\n" +
                 "            *.csv to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedCsv)\n" +
+                "            *.env to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedEnvironment)\n" +
                 "            *.csv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedCsv)\n" +
                 "            *.env to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedEnvironment)\n" +
                 "            *.expression.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedExpression)\n" +

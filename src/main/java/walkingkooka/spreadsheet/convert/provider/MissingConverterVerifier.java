@@ -2071,6 +2071,26 @@ final class MissingConverterVerifier {
                     );
 
                     verifier.addIfConversionFail(
+                        StorageValue.with(
+                            STORAGE_PATH_ENVIRONMENT
+                        ).setValue(
+                            Optional.of(environmentText)
+                        ),
+                        MultiLineText.class,
+                        SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_MULTI_LINE_TEXT_ENVIRONMENT,
+                        MultiLineText.EMPTY.setText(
+                            "charset=UTF-8\n" +
+                            "currency=AUD\n" +
+                            "indentation=\"  \"\n" +
+                            "lineEnding=\"\\n\"\n" +
+                            "locale=en-AU\n".replace(
+                                "\n",
+                                context.lineEnding()
+                            )
+                        )
+                    );
+
+                    verifier.addIfConversionFail(
                         StorageBinary.with(
                             STORAGE_PATH_ENVIRONMENT,
                             Binary.with(
