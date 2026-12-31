@@ -3987,27 +3987,6 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
     }
 
     @Test
-    public void testStorageConvertStorageValueToMultiLineTextProperties() {
-        final Properties properties = Properties.parse("a=b\nc=d");
-
-        this.storageConvertAndCheck(
-            StorageValue.with(
-                StoragePath.parse("/file.properties")
-            ).setValue(
-                Optional.of(
-                    new HasProperties() {
-                        @Override
-                        public Properties properties() {
-                            return properties;
-                        }
-                    }
-                )
-            ),
-            properties.multiLineText(TEXT_CONTEXT)
-        );
-    }
-
-    @Test
     public void testStorageConvertStorageValueToStorageBinaryProperties() {
         final StoragePath storagePath = StoragePath.parse("/file.properties");
 
@@ -4187,6 +4166,27 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                     )
                 ),
             PIPE_STRING_LIST.multiLineText(TEXT_CONTEXT)
+        );
+    }
+
+    @Test
+    public void testStorageConvertStorageValueToMultiLineTextProperties() {
+        final Properties properties = Properties.parse("a=b\nc=d");
+
+        this.storageConvertAndCheck(
+            StorageValue.with(
+                StoragePath.parse("/file.properties")
+            ).setValue(
+                Optional.of(
+                    new HasProperties() {
+                        @Override
+                        public Properties properties() {
+                            return properties;
+                        }
+                    }
+                )
+            ),
+            properties.multiLineText(TEXT_CONTEXT)
         );
     }
 
