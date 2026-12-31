@@ -24,6 +24,7 @@ import walkingkooka.Either;
 import walkingkooka.HasCharsetTesting;
 import walkingkooka.collect.list.BooleanList;
 import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.HasCsvStringList;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.PipeStringList;
 import walkingkooka.collect.list.SemiColonStringList;
@@ -417,6 +418,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "        StorageBinary *.tsv | text/tsv to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTsv)\n" +
                 "        StorageBinary *.txt | text/plain to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTxt)\n" +
                 "        * to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueBinary)\n" +
+                "        *.csv to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedCsv)\n" +
                 "        *.csv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedCsv)\n" +
                 "        *.env to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedEnvironment)\n" +
                 "        *.expression.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedExpression)\n" +
@@ -4060,6 +4062,24 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
     }
 
     @Test
+    public void testStorageConvertStorageValueToMultiLineTextCsv() {
+        this.storageConvertAndCheck(
+            StorageValue.with(StoragePath.parse("/file.csv"))
+                .setValue(
+                    Optional.of(
+                        new HasCsvStringList() {
+                            @Override
+                            public CsvStringList csvStringList() {
+                                return CSV_STRING_LIST;
+                            }
+                        }
+                    )
+                ),
+            CSV_STRING_LIST.multiLineText(TEXT_CONTEXT)
+        );
+    }
+
+    @Test
     public void testStorageConvertStorageValueToStorageBinaryBinary() {
         final StoragePath storagePath = StoragePath.parse("/file.binary");
 
@@ -4233,6 +4253,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "      StorageBinary *.tsv | text/tsv to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTsv)\n" +
                 "      StorageBinary *.txt | text/plain to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTxt)\n" +
                 "      * to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueBinary)\n" +
+                "      *.csv to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedCsv)\n" +
                 "      *.csv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedCsv)\n" +
                 "      *.env to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedEnvironment)\n" +
                 "      *.expression.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedExpression)\n" +
