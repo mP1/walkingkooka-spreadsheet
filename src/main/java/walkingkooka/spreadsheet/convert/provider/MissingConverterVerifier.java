@@ -2373,6 +2373,13 @@ final class MissingConverterVerifier {
 
                     verifier.addIfConversionFail(
                         storageValueTxt,
+                        MultiLineText.class,
+                        SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_MULTI_LINE_TEXT_TXT,
+                        MultiLineText.EMPTY.setText(TEXT)
+                    );
+
+                    verifier.addIfConversionFail(
+                        storageValueTxt,
                         StorageBinary.class,
                         SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_STORAGE_BINARY_TXT,
                         storageBinaryTxt.setContentType(
