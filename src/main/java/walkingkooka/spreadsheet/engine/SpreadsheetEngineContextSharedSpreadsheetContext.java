@@ -245,12 +245,21 @@ final class SpreadsheetEngineContextSharedSpreadsheetContext extends Spreadsheet
                 )
             );
 
-        return spreadsheetFormatter.format(
+        final Optional<TextNode> output = spreadsheetFormatter.format(
             value,
             this.spreadsheetFormatterContext(
                 Optional.of(cell)
             )
         );
+        if (this.isDebugEnabled()) {
+            this.debug(
+                "formatValue " + cell.reference() +
+                    " formatter=" + spreadsheetFormatter +
+                    " value=" + CharSequences.quoteIfChars(value.orElse(null)) +
+                    " output=" + CharSequences.quoteIfChars(output.map(TextNode::text).orElse(null))
+            );
+        }
+        return output;
     }
 
     // FORMAT .........................................................................................................
