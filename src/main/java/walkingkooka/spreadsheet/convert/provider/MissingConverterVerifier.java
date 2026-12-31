@@ -2278,7 +2278,7 @@ final class MissingConverterVerifier {
                         )
                     );
 
-                    final StorageValue storageValueSemi_ColonStringList = StorageValue.with(STORAGE_PATH_SEMI_COLON_STRING_LIST)
+                    final StorageValue storageValueSemiColonStringList = StorageValue.with(STORAGE_PATH_SEMI_COLON_STRING_LIST)
                         .setValue(
                             Optional.of(SEMI_COLON_STRING_LIST)
                         );
@@ -2287,20 +2287,20 @@ final class MissingConverterVerifier {
                         storageBinarySemi_ColonStringList,
                         StorageValue.class,
                         SpreadsheetConvertersConverterProvider.STORAGE_BINARY_TO_STORAGE_VALUE_SEMI_COLON_STRING_LIST,
-                        storageValueSemi_ColonStringList.setContentType(
+                        storageValueSemiColonStringList.setContentType(
                             Optional.of(MediaType.TEXT_SEMI_COLON_STRING_LIST)
                         )
                     );
 
                     verifier.addIfConversionFail(
-                        storageValueSemi_ColonStringList,
+                        storageValueSemiColonStringList,
                         MultiLineText.class,
                         SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_MULTI_LINE_TEXT_SEMI_COLON_STRING_LIST,
                         SEMI_COLON_STRING_LIST.multiLineText(context)
                     );
 
                     verifier.addIfConversionFail(
-                        storageValueSemi_ColonStringList,
+                        storageValueSemiColonStringList,
                         StorageBinary.class,
                         SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_STORAGE_BINARY_SEMI_COLON_STRING_LIST,
                         storageBinarySemi_ColonStringList.setContentType(
