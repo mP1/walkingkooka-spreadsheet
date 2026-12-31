@@ -428,6 +428,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "        *.json to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedJson)\n" +
                 "        *.psv to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedPipeStringList)\n" +
                 "        *.properties to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedProperties)\n" +
+                "        *.ssv to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedSemiColonStringList)\n" +
                 "        *.csv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedCsv)\n" +
                 "        *.env to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedEnvironment)\n" +
                 "        *.expression.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedExpression)\n" +
@@ -4188,6 +4189,20 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
     }
 
     @Test
+    public void testStorageConvertStorageValueToMultiLineTextSemiColonStringList() {
+        final StoragePath storagePath = StoragePath.parse("/file.ssv");
+
+        this.storageConvertAndCheck(
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(SEMICOLON_STRING_LIST)
+                ),
+            MultiLineText.class,
+            SEMICOLON_STRING_LIST.multiLineText(TEXT_CONTEXT)
+        );
+    }
+
+    @Test
     public void testStorageConvertStorageValueToStorageBinaryBinary() {
         final StoragePath storagePath = StoragePath.parse("/file.binary");
 
@@ -4372,6 +4387,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "      *.json to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedJson)\n" +
                 "      *.psv to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedPipeStringList)\n" +
                 "      *.properties to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedProperties)\n" +
+                "      *.ssv to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedSemiColonStringList)\n" +
                 "      *.csv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedCsv)\n" +
                 "      *.env to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedEnvironment)\n" +
                 "      *.expression.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedExpression)\n" +

@@ -769,6 +769,7 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
                 SpreadsheetConverters.storageValueToMultiLineTextJson(),
                 SpreadsheetConverters.storageValueToMultiLineTextPipeStringList(),
                 SpreadsheetConverters.storageValueToMultiLineTextProperties(),
+                SpreadsheetConverters.storageValueToMultiLineTextSemiColonStringList(),
                 SpreadsheetConverters.storageValueToStorageBinaryCsv(),
                 SpreadsheetConverters.storageValueToStorageBinaryEnvironment(),
                 SpreadsheetConverters.storageValueToStorageBinaryExpression(),

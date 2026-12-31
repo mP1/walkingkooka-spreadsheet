@@ -2294,6 +2294,13 @@ final class MissingConverterVerifier {
 
                     verifier.addIfConversionFail(
                         storageValueSemi_ColonStringList,
+                        MultiLineText.class,
+                        SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_MULTI_LINE_TEXT_SEMI_COLON_STRING_LIST,
+                        SEMI_COLON_STRING_LIST.multiLineText(context)
+                    );
+
+                    verifier.addIfConversionFail(
+                        storageValueSemi_ColonStringList,
                         StorageBinary.class,
                         SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_STORAGE_BINARY_SEMI_COLON_STRING_LIST,
                         storageBinarySemi_ColonStringList.setContentType(
