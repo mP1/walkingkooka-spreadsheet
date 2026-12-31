@@ -2334,6 +2334,13 @@ final class MissingConverterVerifier {
 
                     verifier.addIfConversionFail(
                         storageValueTsv,
+                        MultiLineText.class,
+                        SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_MULTI_LINE_TEXT_TSV,
+                        TSV_STRING_LIST.multiLineText(context)
+                    );
+
+                    verifier.addIfConversionFail(
+                        storageValueTsv,
                         StorageBinary.class,
                         SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_STORAGE_BINARY_TSV,
                         storageBinaryTsv.setContentType(
