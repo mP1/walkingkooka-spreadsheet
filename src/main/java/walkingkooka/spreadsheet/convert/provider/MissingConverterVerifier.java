@@ -2214,6 +2214,13 @@ final class MissingConverterVerifier {
 
                     verifier.addIfConversionFail(
                         storageValuePipeStringList,
+                        MultiLineText.class,
+                        SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_MULTI_LINE_TEXT_PIPE_STRING_LIST,
+                        PIPE_STRING_LIST.multiLineText(context)
+                    );
+
+                    verifier.addIfConversionFail(
+                        storageValuePipeStringList,
                         StorageBinary.class,
                         SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_STORAGE_BINARY_PIPE_STRING_LIST,
                         storageBinaryPipeStringList.setContentType(
