@@ -2119,6 +2119,19 @@ final class MissingConverterVerifier {
                         IS_STORAGE_BINARY
                     );
 
+                    verifier.addIfConversionFail(
+                        StorageValue.with(
+                            STORAGE_PATH_EXPRESSION
+                        ).setValue(
+                            Optional.of(EXPRESSION)
+                        ),
+                        MultiLineText.class,
+                        SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_MULTI_LINE_TEXT_EXPRESSION,
+                        MultiLineText.EMPTY.setText(
+                            EXPRESSION.toString()
+                        )
+                    );
+
                     verifier.addIfConversionFailTest(
                         StorageBinary.with(
                             STORAGE_PATH_EXPRESSION,
