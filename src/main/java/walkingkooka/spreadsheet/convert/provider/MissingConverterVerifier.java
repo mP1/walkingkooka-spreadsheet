@@ -2174,6 +2174,13 @@ final class MissingConverterVerifier {
 
                     verifier.addIfConversionFail(
                         storageValueJson,
+                        MultiLineText.class,
+                        SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_MULTI_LINE_TEXT_JSON,
+                        JSON_OBJECT.multiLineText(context)
+                    );
+
+                    verifier.addIfConversionFail(
+                        storageValueJson,
                         StorageBinary.class,
                         SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_STORAGE_BINARY_JSON,
                         storageBinaryJson.setContentType(
