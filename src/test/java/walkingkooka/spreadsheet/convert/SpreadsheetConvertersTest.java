@@ -74,6 +74,7 @@ import walkingkooka.net.AbsoluteUrl;
 import walkingkooka.net.Url;
 import walkingkooka.net.header.MediaType;
 import walkingkooka.net.header.MediaTypeDetectorTesting;
+import walkingkooka.props.HasProperties;
 import walkingkooka.props.Properties;
 import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.reflect.MethodAttributes;
@@ -426,6 +427,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "        *.expression.txt to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedExpression)\n" +
                 "        *.json to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedJson)\n" +
                 "        *.psv to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedPipeStringList)\n" +
+                "        *.properties to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedProperties)\n" +
                 "        *.csv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedCsv)\n" +
                 "        *.env to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedEnvironment)\n" +
                 "        *.expression.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedExpression)\n" +
@@ -3982,6 +3984,27 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
     }
 
     @Test
+    public void testStorageConvertStorageValueToMultiLineTextProperties() {
+        final Properties properties = Properties.parse("a=b\nc=d");
+
+        this.storageConvertAndCheck(
+            StorageValue.with(
+                StoragePath.parse("/file.properties")
+            ).setValue(
+                Optional.of(
+                    new HasProperties() {
+                        @Override
+                        public Properties properties() {
+                            return properties;
+                        }
+                    }
+                )
+            ),
+            properties.multiLineText(TEXT_CONTEXT)
+        );
+    }
+
+    @Test
     public void testStorageConvertStorageValueToStorageBinaryProperties() {
         final StoragePath storagePath = StoragePath.parse("/file.properties");
 
@@ -4348,6 +4371,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "      *.expression.txt to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedExpression)\n" +
                 "      *.json to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedJson)\n" +
                 "      *.psv to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedPipeStringList)\n" +
+                "      *.properties to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedProperties)\n" +
                 "      *.csv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedCsv)\n" +
                 "      *.env to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedEnvironment)\n" +
                 "      *.expression.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedExpression)\n" +
