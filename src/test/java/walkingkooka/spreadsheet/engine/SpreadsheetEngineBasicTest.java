@@ -12152,29 +12152,29 @@ public final class SpreadsheetEngineBasicTest extends SpreadsheetEngineBasicTest
     public void testDeleteAndInsertColumnsAndRowsWithLabelToLabel() {
         final SpreadsheetEngineBasic engine = this.createSpreadsheetEngine();
         final SpreadsheetEngineContext context = this.createContext();
-        final SpreadsheetLabelStore labels = context.storeRepository().labels();
+        final SpreadsheetLabelStore labelStore = context.storeRepository().labels();
         final SpreadsheetLabelMapping alias = SpreadsheetLabelMapping.with(
             SpreadsheetLabelName.labelName("Label456"),
             LABEL
         );
-        labels.save(SpreadsheetLabelMapping.with(LABEL, SpreadsheetSelection.parseCell("$C$1")));
-        labels.save(alias);
+        labelStore.save(SpreadsheetLabelMapping.with(LABEL, SpreadsheetSelection.parseCell("$C$1")));
+        labelStore.save(alias);
 
         engine.deleteColumns(SpreadsheetSelection.parseColumn("A"), 1, context);
-        this.checkEquals(Optional.of(alias), labels.load(alias.label()));
-        this.checkEquals(Optional.of(SpreadsheetLabelMapping.with(LABEL, SpreadsheetSelection.parseCell("$B$1"))), labels.load(LABEL));
+        this.loadLabelAndCheck(labelStore, alias.label(), LABEL);
+        this.loadLabelAndCheck(labelStore, LABEL, SpreadsheetSelection.parseCell("$B$1"));
 
         engine.insertColumns(SpreadsheetSelection.parseColumn("A"), 1, context);
-        this.checkEquals(Optional.of(alias), labels.load(alias.label()));
-        this.checkEquals(Optional.of(SpreadsheetLabelMapping.with(LABEL, SpreadsheetSelection.parseCell("$C$1"))), labels.load(LABEL));
+        this.loadLabelAndCheck(labelStore, alias.label(), LABEL);
+        this.loadLabelAndCheck(labelStore, LABEL, SpreadsheetSelection.parseCell("$C$1"));
 
         engine.insertRows(SpreadsheetSelection.parseRow("1"), 1, context);
-        this.checkEquals(Optional.of(alias), labels.load(alias.label()));
-        this.checkEquals(Optional.of(SpreadsheetLabelMapping.with(LABEL, SpreadsheetSelection.parseCell("$C$2"))), labels.load(LABEL));
+        this.loadLabelAndCheck(labelStore, alias.label(), LABEL);
+        this.loadLabelAndCheck(labelStore, LABEL, SpreadsheetSelection.parseCell("$C$2"));
 
         engine.deleteRows(SpreadsheetSelection.parseRow("1"), 1, context);
-        this.checkEquals(Optional.of(alias), labels.load(alias.label()));
-        this.checkEquals(Optional.of(SpreadsheetLabelMapping.with(LABEL, SpreadsheetSelection.parseCell("$C$1"))), labels.load(LABEL));
+        this.loadLabelAndCheck(labelStore, alias.label(), LABEL);
+        this.loadLabelAndCheck(labelStore, LABEL, SpreadsheetSelection.parseCell("$C$1"));
     }
 
     @Test
