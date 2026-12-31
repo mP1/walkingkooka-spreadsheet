@@ -12149,6 +12149,35 @@ public final class SpreadsheetEngineBasicTest extends SpreadsheetEngineBasicTest
     // delete column with labels to cell references.....................................................................
 
     @Test
+    public void testDeleteAndInsertColumnsAndRowsWithLabelToLabel() {
+        final SpreadsheetEngineBasic engine = this.createSpreadsheetEngine();
+        final SpreadsheetEngineContext context = this.createContext();
+        final SpreadsheetLabelStore labelStore = context.storeRepository().labels();
+        final SpreadsheetLabelMapping alias = SpreadsheetLabelMapping.with(
+            SpreadsheetLabelName.labelName("Label456"),
+            LABEL
+        );
+        labelStore.save(SpreadsheetLabelMapping.with(LABEL, SpreadsheetSelection.parseCell("$C$1")));
+        labelStore.save(alias);
+
+        engine.deleteColumns(SpreadsheetSelection.parseColumn("A"), 1, context);
+        this.loadLabelAndCheck(labelStore, alias.label(), LABEL);
+        this.loadLabelAndCheck(labelStore, LABEL, SpreadsheetSelection.parseCell("$B$1"));
+
+        engine.insertColumns(SpreadsheetSelection.parseColumn("A"), 1, context);
+        this.loadLabelAndCheck(labelStore, alias.label(), LABEL);
+        this.loadLabelAndCheck(labelStore, LABEL, SpreadsheetSelection.parseCell("$C$1"));
+
+        engine.insertRows(SpreadsheetSelection.parseRow("1"), 1, context);
+        this.loadLabelAndCheck(labelStore, alias.label(), LABEL);
+        this.loadLabelAndCheck(labelStore, LABEL, SpreadsheetSelection.parseCell("$C$2"));
+
+        engine.deleteRows(SpreadsheetSelection.parseRow("1"), 1, context);
+        this.loadLabelAndCheck(labelStore, alias.label(), LABEL);
+        this.loadLabelAndCheck(labelStore, LABEL, SpreadsheetSelection.parseCell("$C$1"));
+    }
+
+    @Test
     public void testDeleteColumnsWithLabelsToCellUnmodified() {
         final SpreadsheetEngineBasic engine = this.createSpreadsheetEngine();
         final SpreadsheetEngineContext context = this.createContext();
