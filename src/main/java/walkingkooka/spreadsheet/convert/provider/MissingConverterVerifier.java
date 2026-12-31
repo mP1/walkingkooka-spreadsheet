@@ -2253,6 +2253,13 @@ final class MissingConverterVerifier {
                     );
 
                     verifier.addIfConversionFail(
+                        PROPERTIES,
+                        MultiLineText.class,
+                        SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_MULTI_LINE_TEXT_PROPERTIES,
+                        PROPERTIES.multiLineText(context)
+                    );
+
+                    verifier.addIfConversionFail(
                         storageValueProperties,
                         StorageBinary.class,
                         SpreadsheetConvertersConverterProvider.STORAGE_VALUE_TO_STORAGE_BINARY_PROPERTIES,
