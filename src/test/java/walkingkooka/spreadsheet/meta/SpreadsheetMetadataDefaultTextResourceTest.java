@@ -210,6 +210,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "            *.csv to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedCsv)\n" +
                 "            *.env to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedEnvironment)\n" +
                 "            *.expression.txt to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedExpression)\n" +
+                "            *.json to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedJson)\n" +
                 "            *.csv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedCsv)\n" +
                 "            *.env to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedEnvironment)\n" +
                 "            *.expression.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedExpression)\n" +
@@ -462,6 +463,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "            *.csv to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedCsv)\n" +
                 "            *.env to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedEnvironment)\n" +
                 "            *.expression.txt to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedExpression)\n" +
+                "            *.json to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedJson)\n" +
                 "            *.csv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedCsv)\n" +
                 "            *.env to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedEnvironment)\n" +
                 "            *.expression.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedExpression)\n" +
@@ -714,6 +716,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "            *.csv to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedCsv)\n" +
                 "            *.env to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedEnvironment)\n" +
                 "            *.expression.txt to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedExpression)\n" +
+                "            *.json to MultiLineText (walkingkooka.storage.convert.StorageConverterStorageValueToMultiLineTextSharedJson)\n" +
                 "            *.csv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedCsv)\n" +
                 "            *.env to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedEnvironment)\n" +
                 "            *.expression.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedExpression)\n" +
