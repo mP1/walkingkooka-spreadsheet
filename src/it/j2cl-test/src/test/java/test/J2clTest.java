@@ -525,6 +525,11 @@ public class J2clTest {
             public ProviderContext providerContext() {
                 return ProviderContexts.fake();
             }
+
+            @Override
+            public boolean isDebugEnabled() {
+                return false;
+            }
         };
     }
 
