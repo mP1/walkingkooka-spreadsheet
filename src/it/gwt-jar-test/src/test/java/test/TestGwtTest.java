@@ -530,6 +530,11 @@ public class TestGwtTest extends GWTTestCase {
             public ProviderContext providerContext() {
                 return ProviderContexts.fake();
             }
+
+            @Override
+            public boolean isDebugEnabled() {
+                return false;
+            }
         };
     }
 
