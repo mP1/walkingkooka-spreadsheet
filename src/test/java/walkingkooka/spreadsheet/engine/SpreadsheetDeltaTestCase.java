@@ -338,7 +338,7 @@ public abstract class SpreadsheetDeltaTestCase<D extends SpreadsheetDelta> imple
         JsonObject updated = object;
         for (Map.Entry<JsonPropertyName, JsonNode> propertyAndValue : JSON_NODE_MARSHALL_CONTEXT.marshall(cell)
             .objectOrFail()
-            .asMap()
+            .toMap()
             .entrySet()) {
             updated = updated.set(propertyAndValue.getKey(), propertyAndValue.getValue());
         }
@@ -526,7 +526,7 @@ public abstract class SpreadsheetDeltaTestCase<D extends SpreadsheetDelta> imple
         JsonObject updated = object;
         for (Map.Entry<JsonPropertyName, JsonNode> propertyAndValue : JSON_NODE_MARSHALL_CONTEXT.marshall(column)
             .objectOrFail()
-            .asMap()
+            .toMap()
             .entrySet()) {
             updated = updated.set(propertyAndValue.getKey(), propertyAndValue.getValue());
         }
@@ -1046,7 +1046,7 @@ public abstract class SpreadsheetDeltaTestCase<D extends SpreadsheetDelta> imple
 
         for (Map.Entry<JsonPropertyName, JsonNode> propertyAndValue : JSON_NODE_MARSHALL_CONTEXT.marshall(row)
             .objectOrFail()
-            .asMap()
+            .toMap()
             .entrySet()) {
             updated = updated.set(propertyAndValue.getKey(), propertyAndValue.getValue());
         }
