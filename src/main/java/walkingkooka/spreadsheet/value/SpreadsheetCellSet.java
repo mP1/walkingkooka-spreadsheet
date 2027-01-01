@@ -35,6 +35,7 @@ import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContexts;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.AbstractSet;
@@ -58,6 +59,7 @@ public final class SpreadsheetCellSet extends AbstractSet<SpreadsheetCell> imple
     HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     HasSpreadsheetCellValueKind,
     HasUrlFragment,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable {
 
     public static SpreadsheetCellSet fromDelimiterStringList(final DelimiterStringList<?> delimiterStringList) {
@@ -289,7 +291,8 @@ public final class SpreadsheetCellSet extends AbstractSet<SpreadsheetCell> imple
         }
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
         return marshallCollection(
             this,
             context
