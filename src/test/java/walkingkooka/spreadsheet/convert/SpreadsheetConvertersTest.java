@@ -442,6 +442,7 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "        *.tsv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTsv)\n" +
                 "        *.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTxt)\n" +
                 "        StorageValue(Binary) to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryBinary)\n" +
+                "        StorageValue to MultiLineText to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryMultiLineText)\n" +
                 "  ConverterCustomToString\n" +
                 "    \"STYLE\"\n" +
                 "      ConverterCollection\n" +
@@ -4254,6 +4255,28 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
         );
     }
 
+    @Test
+    public void testStorageConvertStorageValueToStorageBinaryMultiLineText() {
+        final StoragePath storagePath = StoragePath.parse("/file.txt");
+
+        final Binary binary = Binary.with(
+            "0123".getBytes(CHARSET)
+        );
+
+        this.storageConvertAndCheck(
+            StorageValue.with(storagePath)
+                .setValue(
+                    Optional.of(binary)
+                ),
+            StorageBinary.with(
+                storagePath,
+                binary
+            ).setContentType(
+                Optional.of(MediaType.TEXT_PLAIN)
+            )
+        );
+    }
+
     private void storageConvertAndCheck(final Object value,
                                         final Object expected) {
         this.storageConvertAndCheck(
@@ -4431,7 +4454,8 @@ public final class SpreadsheetConvertersTest implements ClassTesting2<Spreadshee
                 "      *.ssv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedSemiColonStringList)\n" +
                 "      *.tsv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTsv)\n" +
                 "      *.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTxt)\n" +
-                "      StorageValue(Binary) to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryBinary)\n"
+                "      StorageValue(Binary) to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryBinary)\n" +
+                "      StorageValue to MultiLineText to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryMultiLineText)\n"
         );
     }
     
