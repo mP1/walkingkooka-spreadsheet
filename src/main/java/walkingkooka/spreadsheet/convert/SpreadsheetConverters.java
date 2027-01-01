@@ -931,7 +931,7 @@ public final class SpreadsheetConverters implements PublicStaticHelper {
     }
     
     /**
-     * {@see StorageConverterStorageValueToStorageBinarySharedBinary}
+     * {@see StorageConverterStorageValueToStorageBinaryBinary}
      */
     public static <C extends StorageConverterContext> Converter<C> storageValueToStorageBinaryBinary() {
         return StorageConverters.storageValueToStorageBinaryBinary();
