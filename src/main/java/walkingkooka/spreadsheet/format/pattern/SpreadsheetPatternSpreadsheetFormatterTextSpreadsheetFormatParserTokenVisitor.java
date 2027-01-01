@@ -120,7 +120,7 @@ final class SpreadsheetPatternSpreadsheetFormatterTextSpreadsheetFormatParserTok
 
     @Override
     protected void visit(final UnderscoreSpreadsheetFormatParserToken token) {
-        this.append(token.value());
+        this.append(' ');
     }
 
     @Override

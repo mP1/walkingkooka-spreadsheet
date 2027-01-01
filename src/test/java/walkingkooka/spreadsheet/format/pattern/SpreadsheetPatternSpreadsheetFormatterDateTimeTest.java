@@ -78,6 +78,11 @@ public final class SpreadsheetPatternSpreadsheetFormatterDateTimeTest extends Sp
     // year.............................................................................................................
 
     @Test
+    public void testFormatDateTimeUnderscore() {
+        this.parseFormatAndCheck("yyyy_)", this.text(), "2000 ");
+    }
+
+    @Test
     public void testFormatDateTimeYear2000() {
         this.parseFormatAndCheck("y", this.text(), "00");
     }

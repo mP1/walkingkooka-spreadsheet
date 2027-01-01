@@ -31,6 +31,7 @@ import walkingkooka.spreadsheet.format.parser.QuotedTextSpreadsheetFormatParserT
 import walkingkooka.spreadsheet.format.parser.SpreadsheetFormatParserToken;
 import walkingkooka.spreadsheet.format.parser.SpreadsheetFormatParserTokenVisitor;
 import walkingkooka.spreadsheet.format.parser.TextLiteralSpreadsheetFormatParserToken;
+import walkingkooka.spreadsheet.format.parser.UnderscoreSpreadsheetFormatParserToken;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -78,6 +79,11 @@ final class SpreadsheetPatternSpreadsheetFormatterFractionSpreadsheetFormatParse
     @Override
     protected void visit(final DigitZeroSpreadsheetFormatParserToken token) {
         this.addDigit(SpreadsheetPatternSpreadsheetFormatterFractionZero.ZERO);
+    }
+
+    @Override
+    protected void visit(final UnderscoreSpreadsheetFormatParserToken token) {
+        this.add(SpreadsheetPatternSpreadsheetFormatterFractionComponent.textLiteral(" "));
     }
 
     @Override

@@ -83,6 +83,11 @@ public final class SpreadsheetPatternSpreadsheetFormatterFractionTest extends Sp
     // format text-literal, escaped etc.................................................................................
 
     @Test
+    public void testFormatFractionUnderscore() {
+        this.parseFormatAndCheck("#/#_)", 0.2, "1/5 ");
+    }
+
+    @Test
     public void testFormatCloseParensFails() {
         this.parsePatternFails(")");
     }

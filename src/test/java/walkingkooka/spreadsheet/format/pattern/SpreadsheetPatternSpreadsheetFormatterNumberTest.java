@@ -61,6 +61,12 @@ public final class SpreadsheetPatternSpreadsheetFormatterNumberTest extends Spre
     implements TreePrintableTesting {
 
     @Test
+    public void testFormatUnderscoreReservesSpace() {
+        this.parseFormatAndCheck("0_)", 12, "12 ");
+        this.parseFormatAndCheck("_(0", 12, " 12");
+    }
+
+    @Test
     public void testFormatNull() {
         this.formatAndCheck(
             this.createFormatter("0.00"),

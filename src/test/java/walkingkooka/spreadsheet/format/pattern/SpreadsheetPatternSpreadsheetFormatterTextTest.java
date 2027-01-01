@@ -82,7 +82,7 @@ public final class SpreadsheetPatternSpreadsheetFormatterTextTest extends Spread
         this.parseFormatAndCheck(
             "@_A",
             TEXT,
-            TEXT + "A"
+            TEXT + " "
         );
     }
 

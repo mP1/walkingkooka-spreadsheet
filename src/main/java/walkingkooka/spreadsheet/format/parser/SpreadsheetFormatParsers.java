@@ -447,7 +447,7 @@ public final class SpreadsheetFormatParsers implements PublicStaticHelper {
 
     private static final EbnfIdentifierName STAR_IDENTIFIER = EbnfIdentifierName.with("STAR");
     private static final Parser<SpreadsheetFormatParserContext> STAR = escapeStarOrUnderline(
-        '*',
+        "*",
         SpreadsheetFormatParserToken::star,
         "STAR"
     );
@@ -460,7 +460,7 @@ public final class SpreadsheetFormatParsers implements PublicStaticHelper {
 
     private static final EbnfIdentifierName UNDERSCORE_IDENTIFIER = EbnfIdentifierName.with("UNDERSCORE");
     private static final Parser<SpreadsheetFormatParserContext> UNDERSCORE = escapeStarOrUnderline(
-        '_',
+        "_",
         SpreadsheetFormatParserToken::underscore,
         "UNDERSCORE"
     );
@@ -524,6 +524,18 @@ public final class SpreadsheetFormatParsers implements PublicStaticHelper {
         predefined.put(BRACKET_CLOSE_IDENTIFIER, BRACKET_CLOSE);
 
         predefined.put(ESCAPE_IDENTIFIER, ESCAPE);
+        // Non-text patterns accept both a literal escape and a spacing escape.
+        // Keep their common diagnostic name and preserve the distinct token types.
+        predefined.put(
+            EbnfIdentifierName.with("FORMAT_ESCAPE"),
+            escapeStarOrUnderline(
+                "\\_",
+                (c, text) -> '_' == text.charAt(0) ?
+                    SpreadsheetFormatParserToken.underscore(c, text) :
+                    SpreadsheetFormatParserToken.escape(c, text),
+                "ESCAPE"
+            )
+        );
         predefined.put(NUMBER_LITERAL_IDENTIFIER, NUMBER_LITERAL);
         predefined.put(FRACTION_LITERAL_IDENTIFIER, FRACTION_LITERAL);
         predefined.put(DATETIME_TEXT_LITERAL_IDENTIFIER, DATETIME_TEXT_LITERAL);
@@ -543,7 +555,7 @@ public final class SpreadsheetFormatParsers implements PublicStaticHelper {
 
     private static final EbnfIdentifierName ESCAPE_IDENTIFIER = EbnfIdentifierName.with("ESCAPE");
     private static final Parser<SpreadsheetFormatParserContext> ESCAPE = escapeStarOrUnderline(
-        '\\',
+        "\\",
         SpreadsheetFormatParserToken::escape,
         "ESCAPE"
     );
@@ -731,11 +743,11 @@ public final class SpreadsheetFormatParsers implements PublicStaticHelper {
     /**
      * This parser requires two characters, the second becomes the {@link Character} value of the {@link SpreadsheetFormatParserToken}
      */
-    private static Parser<SpreadsheetFormatParserContext> escapeStarOrUnderline(final char initial,
+    private static Parser<SpreadsheetFormatParserContext> escapeStarOrUnderline(final String initial,
                                                                                 final BiFunction<Character, String, ParserToken> factory,
                                                                                 final String toString) {
         return Parsers.initialAndPartCharPredicateString(
-                CharPredicates.is(initial),
+                CharPredicates.any(initial),
                 CharPredicates.always(),
                 2,
                 2
