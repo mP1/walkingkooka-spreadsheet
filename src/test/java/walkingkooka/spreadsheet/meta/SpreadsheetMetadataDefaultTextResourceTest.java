@@ -226,6 +226,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "            *.tsv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTsv)\n" +
                 "            *.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTxt)\n" +
                 "            StorageValue(Binary) to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryBinary)\n" +
+                "            StorageValue to MultiLineText to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryMultiLineText)\n" +
                 "      ConverterCustomToString\n" +
                 "        \"style\"\n" +
                 "          ConverterCollection\n" +
@@ -484,6 +485,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "            *.tsv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTsv)\n" +
                 "            *.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTxt)\n" +
                 "            StorageValue(Binary) to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryBinary)\n" +
+                "            StorageValue to MultiLineText to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryMultiLineText)\n" +
                 "      ConverterCustomToString\n" +
                 "        \"style\"\n" +
                 "          ConverterCollection\n" +
@@ -742,6 +744,7 @@ public final class SpreadsheetMetadataDefaultTextResourceTest implements JsonNod
                 "            *.tsv to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTsv)\n" +
                 "            *.txt to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinarySharedTxt)\n" +
                 "            StorageValue(Binary) to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryBinary)\n" +
+                "            StorageValue to MultiLineText to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryMultiLineText)\n" +
                 "      ConverterCustomToString\n" +
                 "        \"style\"\n" +
                 "          ConverterCollection\n" +
