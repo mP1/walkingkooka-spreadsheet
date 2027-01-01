@@ -119,6 +119,8 @@ public final class SpreadsheetEngineLoggingTest implements SpreadsheetEngineTest
         );
     }
 
+    private static final String DEFAULT_FORMATTER = "yyyy/mm/dd | yyyy/mm/dd hh:mm | badge-error @ | >0 0.#;<0 0.#;=0 0;@ | @ | hh:mm:ss";
+
     @Test
     public void testSaveCell() {
         this.logAndCheck(
@@ -133,7 +135,13 @@ public final class SpreadsheetEngineLoggingTest implements SpreadsheetEngineTest
             },
             "environment DEBUG environmentValue spreadsheetId change null to 123\n" +
                 "engine INFO saveCell: A2 \"=1+2\"\n" +
+                "engine DEBUG evaluateCell A2 expression=\"=1+2\" result=3\n" +
                 "environment DEBUG environmentValue spreadsheetCell change null to A2 \"=1+2\" value=3\n" +
+                "engine DEBUG formatValue A2 formatter=" + DEFAULT_FORMATTER + " value=3 output=\"3.\"\n" +
+                "engine DEBUG evaluateCell A2 expression=\"=1+2\" result=3\n" +
+                "engine DEBUG formatValue A2 formatter=" + DEFAULT_FORMATTER + " value=3 output=\"3.\"\n" +
+                "engine DEBUG evaluateCell A2 expression=\"=1+2\" result=3\n" +
+                "engine DEBUG formatValue A2 formatter=" + DEFAULT_FORMATTER + " value=3 output=\"3.\"\n" +
                 "engine INFO saveCell: A2 \"=1+2\" > cells: A2 \"=1+2\" value: 3 output: \"3.\" max: A=100.0, 2=50.0 columnCount=1 rowCount=2\n"
         );
     }
@@ -154,7 +162,13 @@ public final class SpreadsheetEngineLoggingTest implements SpreadsheetEngineTest
             },
             "environment DEBUG environmentValue spreadsheetId change null to 123\n" +
                 "engine INFO saveCells [A2 \"=1+2\"]\n" +
+                "engine DEBUG evaluateCell A2 expression=\"=1+2\" result=3\n" +
                 "environment DEBUG environmentValue spreadsheetCell change null to A2 \"=1+2\" value=3\n" +
+                "engine DEBUG formatValue A2 formatter=" + DEFAULT_FORMATTER + " value=3 output=\"3.\"\n" +
+                "engine DEBUG evaluateCell A2 expression=\"=1+2\" result=3\n" +
+                "engine DEBUG formatValue A2 formatter=" + DEFAULT_FORMATTER + " value=3 output=\"3.\"\n" +
+                "engine DEBUG evaluateCell A2 expression=\"=1+2\" result=3\n" +
+                "engine DEBUG formatValue A2 formatter=" + DEFAULT_FORMATTER + " value=3 output=\"3.\"\n" +
                 "engine INFO saveCells [A2 \"=1+2\"] > cells: A2 \"=1+2\" value: 3 output: \"3.\" max: A=100.0, 2=50.0 columnCount=1 rowCount=2\n"
         );
     }
@@ -194,11 +208,17 @@ public final class SpreadsheetEngineLoggingTest implements SpreadsheetEngineTest
             "environment DEBUG environmentValue spreadsheetId change null to 123\n" +
                 "engine INFO fillCells [A2] from: $A$2:B2 to: B2:C3\n" +
                 "environment DEBUG environmentValue spreadsheetCell change null to B2\n" +
+                "engine DEBUG formatValue B2 formatter=" + DEFAULT_FORMATTER + " value=null output=\"\"\n" +
                 "environment DEBUG environmentValue spreadsheetCell change B2 to B3\n" +
+                "engine DEBUG formatValue B3 formatter=" + DEFAULT_FORMATTER + " value=null output=\"\"\n" +
                 "environment DEBUG environmentValue spreadsheetCell change B3 to B2 output=\"\"\n" +
+                "engine DEBUG formatValue B2 formatter=" + DEFAULT_FORMATTER + " value=null output=\"\"\n" +
                 "environment DEBUG environmentValue spreadsheetCell change B2 output=\"\" to B3 output=\"\"\n" +
+                "engine DEBUG formatValue B3 formatter=" + DEFAULT_FORMATTER + " value=null output=\"\"\n" +
                 "environment DEBUG environmentValue spreadsheetCell change B3 output=\"\" to B2 output=\"\"\n" +
+                "engine DEBUG formatValue B2 formatter=" + DEFAULT_FORMATTER + " value=null output=\"\"\n" +
                 "environment DEBUG environmentValue spreadsheetCell change B2 output=\"\" to B3 output=\"\"\n" +
+                "engine DEBUG formatValue B3 formatter=" + DEFAULT_FORMATTER + " value=null output=\"\"\n" +
                 "engine INFO fillCells [A2] from: $A$2:B2 to: B2:C3 > cells: B2 output: \"\", B3 output: \"\" max: B=100.0, 2=50.0, 3=50.0 columnCount=2 rowCount=3\n"
         );
     }

@@ -2054,14 +2054,20 @@ final class SpreadsheetEngineBasic implements SpreadsheetEngine {
                                   final SpreadsheetExpressionReferenceLoader loader,
                                   final SpreadsheetEngineContext context) {
 
-        return Optional.ofNullable(
-            context.spreadsheetExpressionEvaluationContext(
-                Optional.of(cell),
-                loader
-            ).evaluateExpression(
-                cell.expressionOrFail()
-            )
+        final Object result = context.spreadsheetExpressionEvaluationContext(
+            Optional.of(cell),
+            loader
+        ).evaluateExpression(
+            cell.expressionOrFail()
         );
+        if (context.isDebugEnabled()) {
+            context.debug(
+                "evaluateCell " + cell.reference() +
+                    " expression=" + CharSequences.quoteIfChars(cell.formula().text()) +
+                    " result=" + CharSequences.quoteIfChars(result)
+            );
+        }
+        return Optional.ofNullable(result);
     }
 
     // prepareResponse..................................................................................................
